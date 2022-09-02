@@ -1,11 +1,14 @@
 #ignore the temporary files
 *~
+\#*
+.\#*
 #and compiliation files
 Source_code/*.o
 #and output files
 Source_code/Output/*
 #and the executable
 Source_code/hercules
+Source_code/test_EOS
 
 #do not store the latex generated files, just the pdf and core codes
 Manual/HERCULES_users_manual.log

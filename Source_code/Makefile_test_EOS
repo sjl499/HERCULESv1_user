@@ -1,0 +1,24 @@
+#SJL: 8/22
+#The make file for developing new 
+
+#CFLAGS = -o3 -ansi -g -Wall -std=c++11 -I /Applications/C_libraries/boost_1_59_0
+CFLAGS = -o3 -ansi -g -Wall -std=c++11 #-I /usr/local/opt/boost/include 
+LIBS = -l stdc++ -lm 
+CXX = g++
+OBJECTS= test_EOS_functions.o EOS_functions.o vector_operators.o
+
+# These lines define what each file depends on, and how to make it
+all: test_EOS #clean #add clean if needed
+
+test_EOS: ${OBJECTS}
+	$(CXX) $(CFLAGS) $(LIBS) ${OBJECTS} -o test_EOS
+
+%.o: %.cc
+	$(CXX) $(CFLAGS) $< -c -o $@
+%: %.cc Makefile
+	$(CXX) $(CFLAGS) $(LIBS) $< -o $@
+
+
+clean:
+	rm *.o
+	echo Clean done

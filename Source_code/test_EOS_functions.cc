@@ -1,0 +1,52 @@
+//SJL: 8/22
+// Code to test adaptions to EOS function for HERCULES
+#include "header.h"
+
+
+int main()
+{
+
+  std::clock_t start;
+  start = std::clock();
+
+  //initialise main variables
+  EOS HEOS, GEOS, SEOS;
+  std::string GEOS_fname="NEW-GADGET-STD-NOTENSION.TXT";
+  std::string GEOS_ext_fname="NEW-GADGET-EXT-NOTENSION.TXT";
+  std::string SESAME_EOS_fname="NEW-SESAME-STD.TXT";
+  std::string SESAME_ext_EOS_fname="NEW-SESAME-EXT.TXT";
+
+  GEOS.flag_EOS=2;
+  GEOS.read_EOSfile(GEOS_fname, GEOS_ext_fname);
+
+
+  SEOS.flag_EOS=1;
+  SEOS.read_EOSfile(SESAME_EOS_fname, SESAME_ext_EOS_fname);
+
+  std::vector<double> var=std::vector<double>(2);
+  std::vector<double> output=std::vector<double>(2);
+  std::vector<std::string> var_in=std::vector<std::string>(2);
+  std::vector<std::string> var_out=std::vector<std::string>(2);
+
+  var[0]=300.0;
+  var[1]=4E3;
+  var_in[0]="T";
+  var_in[1]="rho";
+  var_out[0]="S";
+  var_out[1]="p";
+  output=SEOS.calc_var(var, var_in, var_out);
+
+  std::cout << var_in[0] <<std::endl;
+
+  std::cout << var_in[0] << " " << var_in[1] << "\t" << var_out[0] << " " << var_out[1]
+	    << "\t" << var[0] << " " << var[1] <<"\t" << output[0] << " " << output[1] << std::endl;
+  
+
+  std::cout<< "Back to main" << std::endl;
+
+  std::cout << "run time (s) " << (std::clock() - start) / (double)(CLOCKS_PER_SEC)  << std::endl; 
+
+
+
+  return 0;
+}

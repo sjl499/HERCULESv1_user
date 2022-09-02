@@ -11,79 +11,452 @@ Function for the class structure for an EOS for the HERCULES code
 
 ////////////////////////////////////////////////////////////
 /*Function to read in an EOS file and process the data 
-to the format used in HERCULES */
-void EOS::read_EOSfile(std::string file_name) 
+to the format used in HERCULES. Note all values converted to SI from table read */
+void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name) 
 {
+  //Variables used in read
+  std::string temp("temp");
+  double rhoread, pread, Tread, Sread;
+  int intread, flag_ext=0;
 
   //Define the EOS file name
-  fname=file_name;
+  std_fname=std_file_name;
+  ext_fname=ext_file_name;
 
-  //Read in the file
-  //EDIT
-  std::ifstream EOSfile(fname.c_str());
-
-  //ignore the header and read the data type
-  std::string temp("temp");
-  std::string delimiter("#");
-
-  while (delimiter.compare(temp.substr(0,1)) != 0){
-    EOSfile >> temp;
+  //Read in the standard file
+  std::ifstream std_EOSfile(std_fname.c_str());
+  if(!std_EOSfile.is_open()){
+    std::cout << "No standard EOS file found" << std::endl;
+    std::exit(-1);
   }
-  EOSfile >> EOS_type;
-  getline(EOSfile, temp);
-  getline(EOSfile, temp);
+
+  //Read in the extended file and identify whether it exists
+  std::ifstream ext_EOSfile(ext_fname.c_str());
+  if(ext_EOSfile.is_open()){
+    flag_ext=1;
+  }
+
+
+  //Read in the file depending on what type it is
+  switch(flag_EOS)
+    {
+    case 0: //rho-p profile as in original HERCULES
+      {
+      //ignore the header and read the data type
+      //std::string temp("temp");
+      std::string delimiter("#");
+
+      while (delimiter.compare(temp.substr(0,1)) != 0){
+	std_EOSfile >> temp;
+      }
+      std_EOSfile >> EOS_type;
+      getline(std_EOSfile, temp);
+      getline(std_EOSfile, temp);
 
   
-  //Process depending on read type
-  if (EOS_type==0 || EOS_type==1){
-    //read in the columns of data
-    double rhoread, pread, Tread, Sread;
-    while (EOSfile >> rhoread >> pread >> Tread >> Sread)
-      {
-	rho.push_back(rhoread);
-	p.push_back(pread);
-	T.push_back(Tread);
-	S.push_back(Sread);
-      }
+      //Process depending on read type
+      if (EOS_type==0 || EOS_type==1){
+	//read in the columns of data
+	double rhoread, pread, Tread, Sread;
+	while (std_EOSfile >> rhoread >> pread >> Tread >> Sread)
+	  {
+	    rho.push_back(rhoread);
+	    p.push_back(pread);
+	    T.push_back(Tread);
+	    S.push_back(Sread);
+	  }
     
-    //Find length of arrays
-    Ndata=rho.size();
+	//Find length of arrays
+	Ndata=rho.size();
 
-  }
-  else if (EOS_type==2){
-
-    //read in the columns of data
-    double rhoread, pread, Tread;
-    while (EOSfile >> rhoread >> pread >> Tread)
-      {
-	rho.push_back(rhoread);
-	p.push_back(pread);
-	T.push_back(Tread);
       }
+      else if (EOS_type==2){
+
+	//read in the columns of data
+
+	while (std_EOSfile >> rhoread >> pread >> Tread)
+	  {
+	    rho.push_back(rhoread);
+	    p.push_back(pread);
+	    T.push_back(Tread);
+	  }
     
-    //Find length of arrays
-    Ndata=rho.size();
+	//Find length of arrays
+	Ndata=rho.size();
     
-    //for Hubbard need to convert to SI and log
-    std::vector<double> temp_vec;
+	//for Hubbard need to convert to SI and log
+	std::vector<double> temp_vec;
     
-    temp_vec=VecDoub::VecExponent(10.0, rho);
-    rho=VecDoub::ScalMultiply(1.0E3,temp_vec);
+	temp_vec=VecDoub::VecExponent(10.0, rho);
+	rho=VecDoub::ScalMultiply(1.0E3,temp_vec);
     
-    temp_vec=VecDoub::VecExponent(10.0, p);
-    p=VecDoub::ScalMultiply(0.1,temp_vec);
+	temp_vec=VecDoub::VecExponent(10.0, p);
+	p=VecDoub::ScalMultiply(0.1,temp_vec);
     
-    temp_vec=VecDoub::VecExponent(10.0, T);
-    T=temp_vec;
+	temp_vec=VecDoub::VecExponent(10.0, T);
+	T=temp_vec;
     
-  }
-  else {
-    std::cerr << "Unrecognised EOS read type" << std::endl;
-    std::exit(1);
-  }
+      }
+      else {
+	std::cerr << "Unrecognised EOS read type" << std::endl;
+	std::exit(1);
+      }
+
+      break;
+    }
+
+      ///////////////////////////////////////////////////////
+    case 1: //tabulated EOS in SESAME rho-T format
+      {
+	//Ignore the INDEX and 201 card for now
+	std_EOSfile >> temp;
+	while (temp.compare("301")!=0) {
+	  std_EOSfile >> temp;
+	  //std::cout << temp << std::endl;
+	}
+	std_EOSfile >> temp;
+	std_EOSfile >> temp;
+	std_EOSfile >> temp;
+
+	//Extract the number of data points
+	std_EOSfile >> temp;
+	Ndata=std::atof(temp.c_str());
+	std_EOSfile >> temp;
+	Ndata2=std::atof(temp.c_str());
+
+	//std::cout << "N " << Ndata << "\t" << Ndata2 << std::endl;
+
+	
+	//resize arrays
+	rho.resize(Ndata);
+	T.resize(Ndata2);
+
+	rhoarr.resize(Ndata, std::vector<double>(Ndata2));
+	Tarr.resize(Ndata, std::vector<double>(Ndata2));
+	parr.resize(Ndata, std::vector<double>(Ndata2));
+	Earr.resize(Ndata, std::vector<double>(Ndata2));
+	Farr.resize(Ndata, std::vector<double>(Ndata2));
+
+
+	
+	//Read in the density array
+	for (int i=0; i<Ndata; i++) {
+	  std_EOSfile >> rhoread;
+	  rho[i]=rhoread*1E3;
+	}
+	//std::cout << rho[0] << std::endl;
+
+	//Read in the temperature array
+	for (int i=0; i<Ndata2; i++) {
+	  std_EOSfile >> Tread;
+	  T[i]=Tread;
+	}
+
+	//Make the T and rho 2D arrays
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    rhoarr[j][i]=rho[j];
+	    Tarr[j][i]=T[i];
+
+	  }
+	}
+	
+
+	//Read in the pressure array
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    std_EOSfile >> pread;
+	    parr[j][i]=pread*1E9;
+
+	  }
+	}
+
+
+	//Read in the energy array
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    std_EOSfile >> pread;
+	    Earr[j][i]=pread*1E6;
+	  }
+	}
+
+
+	//Read in the Helmholtz array
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    std_EOSfile >> pread;
+	    Farr[j][i]=pread*1E6;
+	  }
+	}
+
+	
+	//if an extended EOS table is provided, also extract the other thermo parameters
+	if (flag_ext) {
+	  //std::cout << "Read the extended table" << std::endl;
+
+	  //Read in the number of data points and check they are the same as the standard table
+	  ext_EOSfile >> temp;
+	  while (temp.compare("301")!=0) {
+	    ext_EOSfile >> temp;
+	    //std::cout << temp << std::endl;
+	  }
+	  ext_EOSfile >> temp;
+	  ext_EOSfile >> temp;
+	  ext_EOSfile >> temp;
+
+	  //Extract the number of data points
+	  ext_EOSfile >> temp;
+	  if (Ndata!=std::atof(temp.c_str())){
+	      std::cout << "Extended EOS file has a different number of points than standard file" << std::endl;
+	      std::exit(-1);
+	    }
+	  ext_EOSfile >> temp;
+	  if (Ndata2!=std::atof(temp.c_str())){
+	      std::cout << "Extended EOS file has a different number of points than standard file" << std::endl;
+	      std::exit(-1);
+	    }
+
+	  //ignore the density and entropy arrays as we already have them but check they are correct
+	  for (int i=0; i<(Ndata); i++) {
+	    ext_EOSfile >> rhoread;
+	    if ((rho[i]-rhoread*1E3)/rho[i]>1E-13) {
+	       std::cout << "Extended EOS file has different density points than standard file" << std::endl;
+	       std::cout << rho[i] << "\t" << rhoread*1E3 << std::endl;
+	       std::exit(-1);
+	    }
+	  }
+	  for (int i=0; i<(Ndata2); i++) {
+	    ext_EOSfile >> Tread;
+	    if ((T[i]-Tread)/T[i]>1E-13) {
+	       std::cout << "Extended EOS file has different entropy points than standard file" << std::endl;
+	       std::cout << T[i] << "\t" << Tread << "\t" << (T[i]-Tread)/T[i] << std::endl;
+	       std::exit(-1);
+	    }
+	  }
+
+	  
+	  Sarr.resize(Ndata, std::vector<double>(Ndata2));
+	  carr.resize(Ndata, std::vector<double>(Ndata2));
+	  cvarr.resize(Ndata, std::vector<double>(Ndata2));
+	  KPAflag_arr.resize(Ndata, std::vector<int>(Ndata2));
+
+	  
+
+	  //Read in the entropy array
+	  for (int i=0; i<Ndata2; i++) {
+	    for (int j=0; j<Ndata; j++) {
+	      ext_EOSfile >> Sread;
+	      //std::cout << i << "\t" << j << "\t" << Sread << std::endl;
+	      Sarr[j][i]=Sread*1E6;
+	    }
+	  }
+
+	  //Read in the sound speed array
+	  for (int i=0; i<Ndata2; i++) {
+	    for (int j=0; j<Ndata; j++) {
+	      ext_EOSfile >> Sread;
+	      //std::cout << i << "\t" << j << "\t" << pread << std::endl;
+	      carr[j][i]=Sread/1E2;
+	    }
+	  }
+
+	  //Read in the sp. heat capacity array
+	  for (int i=0; i<Ndata2; i++) {
+	    for (int j=0; j<Ndata; j++) {
+	      ext_EOSfile >> Sread;
+	      //std::cout << i << "\t" << j << "\t" << pread << std::endl;
+	      cvarr[j][i]=Sread*1E6;
+	    }
+	  }
+
+	  //Read in the KPA flag array
+	  for (int i=0; i<Ndata2; i++) {
+	    for (int j=0; j<Ndata; j++) {
+	      ext_EOSfile >> intread;
+	      //std::cout << i << "\t" << j << "\t" << pread << std::endl;
+	      KPAflag_arr[j][i]=intread;
+	    }
+	  }
+	}
+
+
+	
+	
+      break;
+      }
+
+
+      
+      ///////////////////////////////////////////////////////
+    case 2: //Tabulated EOS in GADGET rho-S format
+      {
+	//Read in the number of data points making up the EOS table
+	std_EOSfile >> temp;
+	Ndata=std::atof(temp.c_str());
+	//std::cout<< Ndata << std::endl;
+
+	std_EOSfile >> temp;
+	Ndata2=std::atof(temp.c_str());
+	//std::cout<< Ndata2 << std::endl;
+
+	//resize arrays
+	rho.resize(Ndata);
+	S.resize(Ndata2);
+
+	rhoarr.resize(Ndata, std::vector<double>(Ndata2));
+	Sarr.resize(Ndata, std::vector<double>(Ndata2));
+	parr.resize(Ndata, std::vector<double>(Ndata2));
+	Tarr.resize(Ndata, std::vector<double>(Ndata2));
+	Earr.resize(Ndata, std::vector<double>(Ndata2));
+	carr.resize(Ndata, std::vector<double>(Ndata2));
+
+	
+	//Read in the density array
+	for (int i=0; i<Ndata; i++) {
+	  std_EOSfile >> rhoread;
+	  rho[i]=rhoread*1E3;
+	}
+	//std::cout << rho[0] << std::endl;
+
+	//Read in the entropy array
+	for (int i=0; i<Ndata2; i++) {
+	  std_EOSfile >> Sread;
+	  S[i]=Sread/1E4;
+	}
+
+	
+	//Make the S and rho 2D arrays
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    rhoarr[j][i]=rho[j];
+	    Sarr[j][i]=S[i];
+
+	  }
+	}
+
+	//Read in the pressure array
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    std_EOSfile >> pread;
+	    
+	    parr[j][i]=pread/10.0;
+	  }
+	}
+
+	//Read in the temperature array
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    std_EOSfile >> pread;
+	    
+	    Tarr[j][i]=pread;
+	  }
+	  
+	}
+
+	
+	//Read in the energy array
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    std_EOSfile >> pread;
+	    //std::cout << i << "\t" << j << "\t" << pread << std::endl;
+	    
+	    Earr[j][i]=pread*1E-4;
+	  }
+	}
+
+	//Read in the sound speed array
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    std_EOSfile >> pread;
+	    // std::cout << i << "\t" << j << "\t" << pread << std::endl;
+	    
+	    carr[j][i]=pread/100.0;
+	  }
+	}
+	//std::cout << "final val "<<(pread-3.49746749e+07)/3.49746749e+07<< std::endl;
+
+	//if an extended EOS table is provided, also extract the other thermo parameters
+	if (flag_ext) {
+	  //std::cout << "Read the extended table" << std::endl;
+
+	  //Read in the number of data points and check they are the same as the standard table
+	  ext_EOSfile >> temp;
+	  if (Ndata!=std::atof(temp.c_str())){
+	      std::cout << "Extended EOS file has a different number of points than standard file" << std::endl;
+	      std::exit(-1);
+	    }
+	  ext_EOSfile >> temp;
+	  if (Ndata2!=std::atof(temp.c_str())){
+	      std::cout << "Extended EOS file has a different number of points than standard file" << std::endl;
+	      std::exit(-1);
+	    }
+
+	  //ignore the density and entropy arrays as we already have them but check they are correct
+	  for (int i=0; i<(Ndata); i++) {
+	    ext_EOSfile >> rhoread;
+	    if ((rho[i]-rhoread*1E3)/rho[i]>1E-13) {
+	       std::cout << "Extended EOS file has different density points than standard file" << std::endl;
+	       std::cout << rho[i] << "\t" << rhoread*1E3 << std::endl;
+	       std::exit(-1);
+	    }
+	  }
+	  for (int i=0; i<(Ndata2); i++) {
+	    ext_EOSfile >> Sread;
+	    if ((S[i]-Sread*1E-4)/S[i]>1E-13) {
+	       std::cout << "Extended EOS file has different entropy points than standard file" << std::endl;
+	       std::cout << S[i] << "\t" << Sread*1E-4 << "\t" << (S[i]-Sread*1E-4)/S[i] << std::endl;
+	       std::exit(-1);
+	    }
+	  }
+
+	  Farr.resize(Ndata, std::vector<double>(Ndata2));
+	  KPAflag_arr.resize(Ndata, std::vector<int>(Ndata2));
+	  MDQflag_arr.resize(Ndata, std::vector<int>(Ndata2));
+	  
+
+	  //Read in the helmholtz free energy array
+	  for (int i=0; i<Ndata2; i++) {
+	    for (int j=0; j<Ndata; j++) {
+	      ext_EOSfile >> pread;
+	      //std::cout << i << "\t" << j << "\t" << pread << std::endl;
+	      Farr[j][i]=pread*1E-4;
+	    }
+	  }
+
+	  //Read in the KPA flag array
+	  for (int i=0; i<Ndata2; i++) {
+	    for (int j=0; j<Ndata; j++) {
+	      ext_EOSfile >> intread;
+	      //std::cout << i << "\t" << j << "\t" << pread << std::endl;
+	      KPAflag_arr[j][i]=intread;
+	    }
+	  }
+
+	  //Read in the MDQ flag array
+	  for (int i=0; i<Ndata2; i++) {
+	    for (int j=0; j<Ndata; j++) {
+	      ext_EOSfile >> intread;
+	      //std::cout << i << "\t" << j << "\t" << pread << std::endl;
+	      MDQflag_arr[j][i]=intread;
+	    }
+	  }
+
+	}
+
+      
+	break;
+      }
+
+    default:
+      {
+      break;
+      }
+      
+    }
+      
   
   //Close the file
-  EOSfile.close();
+  std_EOSfile.close();
   
 }
 
@@ -96,7 +469,7 @@ void EOS::write_binary(std::ofstream& file)
   int string_length=200;
   char temp_char[string_length];
 
-  std::string temp_string=fname;
+  std::string temp_string=std_fname;
   temp_string.insert(temp_string.end(), string_length - temp_string.size(), ' ');
   std::strcpy(temp_char, temp_string.c_str());
   file.write (temp_char, string_length*sizeof(char));
@@ -118,7 +491,7 @@ void EOS::read_binary(std::ifstream& file)
   file.read(temp_char, string_length*sizeof(char));
   std::string temp_string=temp_char;
   temp_string.erase(remove_if(temp_string.begin(), temp_string.end(), isspace), temp_string.end()); //remove white space
-  fname=temp_string;
+  std_fname=temp_string;
 
   file.read ((char*)&EOS_type, sizeof(int));
   
@@ -126,36 +499,107 @@ void EOS::read_binary(std::ifstream& file)
 
 ///////////////////////////////////////////////////////////////
 //Function to calculate the density given the pressure
-double EOS::calc_rho(double press)
+std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::string> var_in, std::vector<std::string> var_out)
 {
-  double density;				
+
+  double rhoi, pi, Ti, Si, ci, cvi, Fi, Ei;
+  std::vector<double> output=std::vector<double>(var_out.size());
   std::vector<double>::iterator pos;
-  int ind;
+  int flag_var, ind;
+
+  switch (flag_EOS)
+    {
+    case 0:
+      {
+	//if dealing with pressure
+	if (var_in[0].compare("p")&(var_out[0].compare("rho"))){
+	  pi=var[0];
+	}
+	else {
+	  std::cout << "Unknown variable request in EOS.calc_var for flag_EOS " << flag_EOS << std::endl;
+	  std::exit(-2);
+	}
+				
   
-  //Search the pressure vector to find the nearest pressure
-  pos=std::lower_bound (p.begin(), p.end(), press);
-  pos=pos-1;
-  ind=std::distance(p.begin(), pos);
+	//Search the pressure vector to find the nearest pressure
+	pos=std::lower_bound (p.begin(), p.end(), pi);
+	pos=pos-1;
+	ind=std::distance(p.begin(), pos);
 
-  //if EOS_type is log then do a mixed log/linear interpolation
-  if (EOS_type==1){
-    //if low density do a log log interpolation
-    if (rho[ind]<3.0E3) {
-      density=pow(10.0, (log10(rho[ind])+(log10(press)-log10(p[ind]))*(log10(rho[ind+1])-log10(rho[ind]))/(log10(p[ind+1]) - log10(p[ind]))));
-      return density;
+	//if EOS_type is log then do a mixed log/linear interpolation
+	if (EOS_type==1){
+	  //if low density do a log log interpolation
+	  if (rho[ind]<3.0E3) {
+	    rhoi=pow(10.0, (log10(rho[ind])+(log10(pi)-log10(p[ind]))*(log10(rho[ind+1])-log10(rho[ind]))/(log10(p[ind+1]) - log10(p[ind]))));
+	    output[0]=rhoi;
+	    return output;
+	  }
+	  //else do linear interpolation
+	  else {
+	    rhoi=rho[ind]+(pi-p[ind])*(rho[ind+1]-rho[ind])/(p[ind+1] - p[ind]);
+	    output[0]=rhoi;
+	    return output;
+	  }
+	}
+
+	else {
+	  //linearly interpolate to find the density
+	  rhoi=rho[ind]+(pi-p[ind])*(rho[ind+1]-rho[ind])/(p[ind+1] - p[ind]);
+	  output[0]=rhoi;
+	  return output;
+	}
+	
+
+	break;
+      }
+
+      ////////////////////////////////////////////////////
+    case 1:
+      {
+	//rho-T native variables
+	if (var_in[0].compare("rho")&var_in[1].compare("T")){
+	  rhoi=var[0];
+	  Ti=var[1];
+	  flag_var=0;
+	}
+	else if (var_in[0].compare("T")&var_in[1].compare("rho")){
+	  rhoi=var[1];
+	  Ti=var[0];
+	  flag_var=0;
+	}
+	else {
+	  std::cout << "Unknown variable request in EOS.calc_var for flag_EOS " << flag_EOS << std::endl;
+	  std::exit(-2);
+	}
+
+	std::cout <<"made it" << std::endl;
+
+	
+
+	for (int i=0; i<output.size(); i++){
+	  output[i]=0.0;
+	  }
+	return output;
+
+	break;
+      }
+
+    case 2:
+      {
+
+
+	for (int i=0; i<output.size();i++){
+	  output[i]=0.0;
+	  }
+	return output;
+	break;
+      }
+
+
     }
-    //else do linear interpolation
-    else {
-      density=rho[ind]+(press-p[ind])*(rho[ind+1]-rho[ind])/(p[ind+1] - p[ind]);
-      return density;
-    }
-  }
-
-  else {
-    //linearly interpolate to find the density
-    density=rho[ind]+(press-p[ind])*(rho[ind+1]-rho[ind])/(p[ind+1] - p[ind]);
-    return density;
-  }
-
-  return density;
+  
+  for (int i=0; i<output.size();i++){
+    output[i]=0.0;
+      }
+  return output;
 }

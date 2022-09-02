@@ -156,6 +156,7 @@ void itterate(planet& p, parameters& params)
       int counter_M=0;
       double converge_M=1E99;
       double pcore_old=0.0, omega_rot_old=0.0;
+      double ppass[2]=[0,0];
       while ((converge_M>params.toll) && (counter_M<params.xi_nint_max))
 	{
 	  ++counter_M;
@@ -176,9 +177,11 @@ void itterate(planet& p, parameters& params)
 	  //Now use the pressure to recalculate the density 
 	  //Pressure is calculated as the average of the two neighbouring zone
 	  for (int count=0; count<p.Nlayer-1; ++count){
-	    p.real_rho[count]=p.materials[p.flag_material[count]].calc_rho(0.5*(p.press[count]+p.press[count+1]));
+	    ppass[0]=0.5*(p.press[count]+p.press[count+1])
+	    p.real_rho[count]=p.materials[p.flag_material[count]].calc_var(ppass,0);
 	  }
-	  p.real_rho[p.Nlayer-1]=p.materials[p.flag_material[p.Nlayer-1]].calc_rho(0.5*(p.press[p.Nlayer-1]+p.pcore));
+	  ppass[0]=0.5*(p.press[p.Nlayer-1]+p.pcore)
+	  p.real_rho[p.Nlayer-1]=p.materials[p.flag_material[p.Nlayer-1]].calc_var(ppass,0);
 	  
 	  //Distribute the density over the layers
 	  p.layers[0].rho=p.real_rho[0];

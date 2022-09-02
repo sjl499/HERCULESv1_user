@@ -17,7 +17,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
   //Variables used in read
   std::string temp("temp");
   double rhoread, pread, Tread, Sread;
-  int intread, flag_ext=0;
+  int intread;
 
   //Define the EOS file name
   std_fname=std_file_name;
@@ -613,9 +613,11 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 {
 
   double rhoi, pi, Ti, Si, ci, cvi, Fi, Ei;
-  std::vector<double> output=std::vector<double>(var_out.size());
+  double frac1, frac2, temp1, temp2;
+  std::vector<double> output=std::vector<double>(var_out.size(),std::nan(0));
   std::vector<double>::iterator pos;
-  int flag_var, ind;
+  std::vector<std::string>::iterator pos_str;
+  int flag_var, ind, ind1, ind2, ind_out;
 
   switch (flag_EOS)
     {
@@ -664,9 +666,9 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
       }
 
       ////////////////////////////////////////////////////
-    case 1: case 3:
+    case 1: 
       {
-	//rho-T native variables
+	//find which set of variables we are dealing with
 	if (var_in[0].compare("rho")&var_in[1].compare("T")){
 	  rhoi=var[0];
 	  Ti=var[1];
@@ -685,10 +687,111 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	std::cout <<"made it" << std::endl;
 
 	
+	switch(flag_var)
+	  {
+	  case 0:
+	    {
+	      //find the indices for both rho and T
+	      pos=std::lower_bound (rho.begin(), rho.end(), rhoi);
+	      pos=pos-1;
+	      ind1=std::distance(rho.begin(), pos);
 
-	for (int i=0; i<output.size(); i++){
-	  output[i]=0.0;
+	      pos=std::lower_bound (T.begin(), T.end(), Ti);
+	      pos=pos-1;
+	      ind2=std::distance(T.begin(), pos);
+
+	      //#now linearly interpolate
+	      frac1=(rhoi-rho[ind1-1])/(rho[ind1]-rho[ind1-1]);
+	      frac2=(Ti-T[ind2-1])/(T[ind2]-T[ind2-1]);
+
+	      //pressure
+	      pos_str=find(var_out.begin(), var_out.end(), "p");
+	      if (pos_str!=var_out.end()){
+		ind_out=pos_str - var_out.begin();
+		//std::cout << var_out[ind_out]<< std::endl;
+		//for p
+		temp1=parr[ind1-1][ind2-1]*(1-frac2)+parr[ind1-1][ind2]*frac2;
+		temp2=parr[ind1][ind2-1]*(1-frac2)+parr[ind1][ind2]*frac2;
+		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
+	      }
+
+
+	      //energy
+	      pos_str=find(var_out.begin(), var_out.end(), "E");
+	      if (pos_str!=var_out.end()){
+		ind_out=pos_str - var_out.begin();
+		//std::cout << var_out[ind_out]<< std::endl;
+		//for E
+		temp1=Earr[ind1-1][ind2-1]*(1-frac2)+Earr[ind1-1][ind2]*frac2;
+		temp2=Earr[ind1][ind2-1]*(1-frac2)+Earr[ind1][ind2]*frac2;
+		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
+	      }
+
+	      //Helmholtz
+	      pos_str=find(var_out.begin(), var_out.end(), "F");
+	      if (pos_str!=var_out.end()){
+		ind_out=pos_str - var_out.begin();
+		//std::cout << var_out[ind_out]<< std::endl;
+		//for F
+		temp1=Farr[ind1-1][ind2-1]*(1-frac2)+Farr[ind1-1][ind2]*frac2;
+		temp2=Farr[ind1][ind2-1]*(1-frac2)+Farr[ind1][ind2]*frac2;
+		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
+	      }
+
+	      if (flag_ext==1)
+		{
+		  //entropy
+		  pos_str=find(var_out.begin(), var_out.end(), "S");
+		  if (pos_str!=var_out.end()){
+		    ind_out=pos_str - var_out.begin();
+		    //std::cout << var_out[ind_out]<< std::endl;
+		    //for S
+		    temp1=Sarr[ind1-1][ind2-1]*(1-frac2)+Sarr[ind1-1][ind2]*frac2;
+		    temp2=Sarr[ind1][ind2-1]*(1-frac2)+Sarr[ind1][ind2]*frac2;
+		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
+		  }
+
+		  //sound speed
+		  pos_str=find(var_out.begin(), var_out.end(), "c");
+		  if (pos_str!=var_out.end()){
+		    ind_out=pos_str - var_out.begin();
+		    //std::cout << var_out[ind_out]<< std::endl;
+		    //for c
+		    temp1=carr[ind1-1][ind2-1]*(1-frac2)+carr[ind1-1][ind2]*frac2;
+		    temp2=carr[ind1][ind2-1]*(1-frac2)+carr[ind1][ind2]*frac2;
+		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
+		  }
+	      
+		  //specific heat
+		  pos_str=find(var_out.begin(), var_out.end(), "cv");
+		  if (pos_str!=var_out.end()){
+		    ind_out=pos_str - var_out.begin();
+		    //std::cout << var_out[ind_out]<< std::endl;
+		    //for cv
+		    temp1=cvarr[ind1-1][ind2-1]*(1-frac2)+cvarr[ind1-1][ind2]*frac2;
+		    temp2=cvarr[ind1][ind2-1]*(1-frac2)+cvarr[ind1][ind2]*frac2;
+		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
+		  }
+	      
+		  //KPA_flag
+		  pos_str=find(var_out.begin(), var_out.end(), "KPAflag");
+		  if (pos_str!=var_out.end()){
+		    ind_out=pos_str - var_out.begin();
+		    //std::cout << var_out[ind_out]<< std::endl;
+		    //for KPAflag
+		    temp1=KPAflag_arr[ind1-1][ind2-1]*(1-frac2)+KPAflag_arr[ind1-1][ind2]*frac2;
+		    temp2=KPAflag_arr[ind1][ind2-1]*(1-frac2)+KPAflag_arr[ind1][ind2]*frac2;
+		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
+		  }
+		}
+	      
+
+
+	      return output;
+	    }
 	  }
+	
+
 	return output;
 
 	break;
@@ -698,18 +801,21 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
       {
 
 
-	for (int i=0; i<output.size();i++){
-	  output[i]=0.0;
-	  }
+	return output;
+	break;
+      }
+
+    case 3:
+      {
+
+
 	return output;
 	break;
       }
 
 
+
     }
   
-  for (int i=0; i<output.size();i++){
-    output[i]=0.0;
-      }
   return output;
 }

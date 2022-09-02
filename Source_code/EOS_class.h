@@ -16,7 +16,7 @@ public:
 
   //type of EOS
   // flag_EOS (0=rho-p profile; 1: tabulated EOS SESAME rho-T; 2: tabulated EOS GADGET rho-S, 3: Tabulated EOS in the style of Senft & Stewart 2008 water table [SESAME with p, E, S and c as variables])
-  int flag_EOS=0;
+  int flag_EOS=0, flag_ext=0;
   // for rho-p profile (flag_EOS=0): (0=standard linear, 1=standard log, 2=Hubbard)
   int EOS_type=0;
 

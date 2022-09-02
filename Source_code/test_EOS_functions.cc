@@ -36,7 +36,7 @@ int main()
   var[1]=4E3;
   var_in[0]="T";
   var_in[1]="rho";
-  var_out[0]="S";
+  var_out[0]="KPAflag";
   var_out[1]="p";
   output=SEOS.calc_var(var, var_in, var_out);
 

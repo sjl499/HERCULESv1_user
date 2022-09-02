@@ -447,6 +447,116 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	break;
       }
 
+    ///////////////////////////////////////////////////////
+    case 3: //Tabulated EOS in the style of Senft & Stewart, 2018 (similar to SESAME but different)
+      {
+	
+	//Ignore the INDEX and 201 card for now
+	std_EOSfile >> temp;
+	while (temp.compare("301")!=0) {
+	  std_EOSfile >> temp;
+	  //std::cout << temp << std::endl;
+	}
+	std_EOSfile >> temp;
+	std_EOSfile >> temp;
+	std_EOSfile >> temp;
+
+	//Extract the number of data points
+	std_EOSfile >> temp;
+	Ndata=std::atof(temp.c_str());
+	std_EOSfile >> temp;
+	Ndata2=std::atof(temp.c_str());
+
+	//std::cout << "N " << Ndata << "\t" << Ndata2 << std::endl;
+
+	
+	//resize arrays
+	rho.resize(Ndata);
+	T.resize(Ndata2);
+
+	rhoarr.resize(Ndata, std::vector<double>(Ndata2));
+	Tarr.resize(Ndata, std::vector<double>(Ndata2));
+	parr.resize(Ndata, std::vector<double>(Ndata2));
+	Earr.resize(Ndata, std::vector<double>(Ndata2));
+	Sarr.resize(Ndata, std::vector<double>(Ndata2));
+	carr.resize(Ndata, std::vector<double>(Ndata2));
+
+
+	
+	//Read in the density array
+	for (int i=0; i<Ndata; i++) {
+	  std_EOSfile >> rhoread;
+	  rho[i]=rhoread*1E3;
+	}
+	//std::cout << rho[1] << "\t" << rho[-1] << "\t" << rho[Ndata-1] << "\t" << rho[Ndata] << std::endl;
+
+	//Read in the temperature array
+	for (int i=0; i<Ndata2; i++) {
+	  std_EOSfile >> Tread;
+	  T[i]=Tread;
+	}
+
+	//std::cout << T[0] << "\t" << T[Ndata2-1] << std::endl;
+
+	//Make the T and rho 2D arrays
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    rhoarr[j][i]=rho[j];
+	    Tarr[j][i]=T[i];
+
+	  }
+	}
+	
+
+	//Read in the pressure array
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    std_EOSfile >> pread;
+	    parr[j][i]=pread*1E9;
+
+	  }
+	}
+
+	
+	//Read in the pressure array
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    std_EOSfile >> pread;
+	    Earr[j][i]=pread*1E6;
+
+	  }
+	}
+
+	
+	//Read in the pressure array
+	for (int i=0; i<Ndata2; i++) {
+	  for (int j=0; j<Ndata; j++) {
+	    std_EOSfile >> Sread;
+	    Sarr[j][i]=Sread*1E6;
+
+	  }
+	}
+
+	//std:: cout << "last " << Sarr[Ndata-1][Ndata2-1] << std:: endl;
+
+	
+	// //Read in the pressure array
+	// for (int i=0; i<Ndata2; i++) {
+	//   for (int j=0; j<Ndata; j++) {
+	//     std_EOSfile >> pread;
+	//     carr[j][i]=pread/100.0;
+
+	//   }
+	// }
+
+	// std:: cout << "last " << carr[Ndata-1][Ndata2-1] << std:: endl;
+
+	
+
+	break;
+
+      }
+
     default:
       {
       break;
@@ -554,7 +664,7 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
       }
 
       ////////////////////////////////////////////////////
-    case 1:
+    case 1: case 3:
       {
 	//rho-T native variables
 	if (var_in[0].compare("rho")&var_in[1].compare("T")){

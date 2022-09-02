@@ -10,14 +10,18 @@ int main()
   start = std::clock();
 
   //initialise main variables
-  EOS HEOS, GEOS, SEOS;
+  EOS HEOS, GEOS, SEOS, SS08EOS;
   std::string GEOS_fname="NEW-GADGET-STD-NOTENSION.TXT";
   std::string GEOS_ext_fname="NEW-GADGET-EXT-NOTENSION.TXT";
   std::string SESAME_EOS_fname="NEW-SESAME-STD.TXT";
   std::string SESAME_ext_EOS_fname="NEW-SESAME-EXT.TXT";
+  std::string SS08_EOS_fname="h2o_table_v8.3bNT.txt";
 
   GEOS.flag_EOS=2;
   GEOS.read_EOSfile(GEOS_fname, GEOS_ext_fname);
+
+  SS08EOS.flag_EOS=3;
+  SS08EOS.read_EOSfile(SS08_EOS_fname, "");
 
 
   SEOS.flag_EOS=1;
@@ -35,8 +39,6 @@ int main()
   var_out[0]="S";
   var_out[1]="p";
   output=SEOS.calc_var(var, var_in, var_out);
-
-  std::cout << var_in[0] <<std::endl;
 
   std::cout << var_in[0] << " " << var_in[1] << "\t" << var_out[0] << " " << var_out[1]
 	    << "\t" << var[0] << " " << var[1] <<"\t" << output[0] << " " << output[1] << std::endl;

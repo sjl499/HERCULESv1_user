@@ -17,27 +17,41 @@ int main()
   std::string SESAME_ext_EOS_fname="NEW-SESAME-EXT.TXT";
   std::string SS08_EOS_fname="h2o_table_v8.3bNT.txt";
 
-  GEOS.flag_EOS=2;
-  GEOS.read_EOSfile(GEOS_fname, GEOS_ext_fname);
-
-  SS08EOS.flag_EOS=3;
-  SS08EOS.read_EOSfile(SS08_EOS_fname, "");
-
-
-  SEOS.flag_EOS=1;
-  SEOS.read_EOSfile(SESAME_EOS_fname, SESAME_ext_EOS_fname);
-
+  
   std::vector<double> var=std::vector<double>(2);
   std::vector<double> output=std::vector<double>(2);
   std::vector<std::string> var_in=std::vector<std::string>(2);
   std::vector<std::string> var_out=std::vector<std::string>(2);
 
-  var[0]=300.0;
+  var[0]=5E3;
+  var[1]=4E3;
+  var_in[0]="S";
+  var_in[1]="rho";
+  var_out[0]="T";
+  var_out[1]="p";
+
+  GEOS.flag_EOS=2;
+  GEOS.read_EOSfile(GEOS_fname, GEOS_ext_fname);
+
+  output=GEOS.calc_var(var, var_in, var_out);
+
+  std::cout << var_in[0] << " " << var_in[1] << "\t" << var_out[0] << " " << var_out[1]
+	    << "\t" << var[0] << " " << var[1] <<"\t" << output[0] << " " << output[1] << std::endl;
+
+  SS08EOS.flag_EOS=3;
+  SS08EOS.read_EOSfile(SS08_EOS_fname, "");
+
+  var[0]=output[0];
   var[1]=4E3;
   var_in[0]="T";
   var_in[1]="rho";
-  var_out[0]="KPAflag";
+  var_out[0]="S";
   var_out[1]="p";
+
+
+  SEOS.flag_EOS=1;
+  SEOS.read_EOSfile(SESAME_EOS_fname, SESAME_ext_EOS_fname);
+
   output=SEOS.calc_var(var, var_in, var_out);
 
   std::cout << var_in[0] << " " << var_in[1] << "\t" << var_out[0] << " " << var_out[1]

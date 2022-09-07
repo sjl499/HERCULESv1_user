@@ -141,7 +141,8 @@ void read_input(planet& p, parameters& param)
   for (int count=0; count < p.Nmaterial; ++count) 
     {
       input >> file_name  >> temp;
-      p.materials.at(count).read_EOSfile(file_name);
+      p.materials.at(count).flag_EOS=0;
+      p.materials.at(count).read_EOSfile(file_name,"");
     }
   getline(input, temp);
   

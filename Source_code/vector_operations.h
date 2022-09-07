@@ -23,7 +23,23 @@ namespace VecDoub{
   std::vector<double> ScalAdd(double c1, std::vector<double>& v1);
 
   std::vector<double> VecGrad2(std::vector<double>& y, std::vector<double>& x);
- 
+
+  //Has to be defined here as it uses a template form
+  template <typename T>
+  std::vector<std::vector<T>> Mat2DRotate(std::vector<std::vector<T>>& M)
+  {
+    std::vector<std::vector<T>> answer;
+    answer.resize(M[0].size(),std::vector<T>(M.size(),0.0));
+
+    for (int i=0; i<M.size(); i++){
+      for (int j=0; j<M[0].size(); j++){
+	answer[j][i]=M[i][j];
+      }
+    }
+
+    return answer;
+  }
+
 };
 
 #endif

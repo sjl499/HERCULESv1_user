@@ -9,4 +9,5 @@ Header for the general functions used in HERCULES
 double integrate(std::vector<double>& integrand, double h, int ind_start, int ind_end);
 
 
+
 #endif

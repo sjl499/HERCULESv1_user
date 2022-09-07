@@ -137,6 +137,15 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	Earr.resize(Ndata, std::vector<double>(Ndata2));
 	Farr.resize(Ndata, std::vector<double>(Ndata2));
 
+	rhoarrT.resize(Ndata2, std::vector<double>(Ndata));
+	TarrT.resize(Ndata2, std::vector<double>(Ndata));
+	parrT.resize(Ndata2, std::vector<double>(Ndata));
+	EarrT.resize(Ndata2, std::vector<double>(Ndata));
+	FarrT.resize(Ndata2, std::vector<double>(Ndata));
+
+
+	std::cout << "pub" << std::endl;
+
 
 	
 	//Read in the density array
@@ -157,9 +166,10 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	  for (int j=0; j<Ndata; j++) {
 	    rhoarr[j][i]=rho[j];
 	    Tarr[j][i]=T[i];
-
 	  }
 	}
+	rhoarrT=VecDoub::Mat2DRotate(rhoarr);
+	TarrT=VecDoub::Mat2DRotate(Tarr);
 	
 
 	//Read in the pressure array
@@ -167,9 +177,9 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	  for (int j=0; j<Ndata; j++) {
 	    std_EOSfile >> pread;
 	    parr[j][i]=pread*1E9;
-
 	  }
 	}
+	parrT=VecDoub::Mat2DRotate(parr);
 
 
 	//Read in the energy array
@@ -179,6 +189,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	    Earr[j][i]=pread*1E6;
 	  }
 	}
+	EarrT=VecDoub::Mat2DRotate(Earr);
 
 
 	//Read in the Helmholtz array
@@ -188,6 +199,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	    Farr[j][i]=pread*1E6;
 	  }
 	}
+	FarrT=VecDoub::Mat2DRotate(Farr);
 
 	
 	//if an extended EOS table is provided, also extract the other thermo parameters
@@ -240,6 +252,11 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	  cvarr.resize(Ndata, std::vector<double>(Ndata2));
 	  KPAflag_arr.resize(Ndata, std::vector<int>(Ndata2));
 
+	  SarrT.resize(Ndata2, std::vector<double>(Ndata));
+	  carrT.resize(Ndata2, std::vector<double>(Ndata));
+	  cvarrT.resize(Ndata2, std::vector<double>(Ndata));
+	  KPAflag_arrT.resize(Ndata2, std::vector<int>(Ndata));
+
 	  
 
 	  //Read in the entropy array
@@ -250,6 +267,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	      Sarr[j][i]=Sread*1E6;
 	    }
 	  }
+	  SarrT=VecDoub::Mat2DRotate(Sarr);
 
 	  //Read in the sound speed array
 	  for (int i=0; i<Ndata2; i++) {
@@ -259,6 +277,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	      carr[j][i]=Sread/1E2;
 	    }
 	  }
+	  carrT=VecDoub::Mat2DRotate(carr);
 
 	  //Read in the sp. heat capacity array
 	  for (int i=0; i<Ndata2; i++) {
@@ -268,6 +287,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	      cvarr[j][i]=Sread*1E6;
 	    }
 	  }
+	  cvarrT=VecDoub::Mat2DRotate(cvarr);
 
 	  //Read in the KPA flag array
 	  for (int i=0; i<Ndata2; i++) {
@@ -277,6 +297,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	      KPAflag_arr[j][i]=intread;
 	    }
 	  }
+	  KPAflag_arrT=VecDoub::Mat2DRotate(KPAflag_arr);
 	}
 
 
@@ -310,6 +331,13 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	Earr.resize(Ndata, std::vector<double>(Ndata2));
 	carr.resize(Ndata, std::vector<double>(Ndata2));
 
+	rhoarrT.resize(Ndata2, std::vector<double>(Ndata));
+	SarrT.resize(Ndata2, std::vector<double>(Ndata));
+	parrT.resize(Ndata2, std::vector<double>(Ndata));
+	TarrT.resize(Ndata2, std::vector<double>(Ndata));
+	EarrT.resize(Ndata2, std::vector<double>(Ndata));
+	carrT.resize(Ndata2, std::vector<double>(Ndata));
+
 	
 	//Read in the density array
 	for (int i=0; i<Ndata; i++) {
@@ -330,49 +358,49 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	  for (int j=0; j<Ndata; j++) {
 	    rhoarr[j][i]=rho[j];
 	    Sarr[j][i]=S[i];
-
 	  }
 	}
+	rhoarrT=VecDoub::Mat2DRotate(rhoarr);
+	SarrT=VecDoub::Mat2DRotate(Sarr);
 
 	//Read in the pressure array
 	for (int i=0; i<Ndata2; i++) {
 	  for (int j=0; j<Ndata; j++) {
 	    std_EOSfile >> pread;
-	    
 	    parr[j][i]=pread/10.0;
 	  }
 	}
+	parrT=VecDoub::Mat2DRotate(parr);
 
 	//Read in the temperature array
 	for (int i=0; i<Ndata2; i++) {
 	  for (int j=0; j<Ndata; j++) {
-	    std_EOSfile >> pread;
-	    
+	    std_EOSfile >> pread;	    
 	    Tarr[j][i]=pread;
 	  }
-	  
 	}
+	TarrT=VecDoub::Mat2DRotate(Tarr);
 
 	
 	//Read in the energy array
 	for (int i=0; i<Ndata2; i++) {
 	  for (int j=0; j<Ndata; j++) {
 	    std_EOSfile >> pread;
-	    //std::cout << i << "\t" << j << "\t" << pread << std::endl;
-	    
+	    //std::cout << i << "\t" << j << "\t" << pread << std::endl;	    
 	    Earr[j][i]=pread*1E-4;
 	  }
 	}
+	EarrT=VecDoub::Mat2DRotate(Earr);
 
 	//Read in the sound speed array
 	for (int i=0; i<Ndata2; i++) {
 	  for (int j=0; j<Ndata; j++) {
 	    std_EOSfile >> pread;
 	    // std::cout << i << "\t" << j << "\t" << pread << std::endl;
-	    
 	    carr[j][i]=pread/100.0;
 	  }
 	}
+	carrT=VecDoub::Mat2DRotate(carr);
 	//std::cout << "final val "<<(pread-3.49746749e+07)/3.49746749e+07<< std::endl;
 
 	//if an extended EOS table is provided, also extract the other thermo parameters
@@ -412,6 +440,10 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	  Farr.resize(Ndata, std::vector<double>(Ndata2));
 	  KPAflag_arr.resize(Ndata, std::vector<int>(Ndata2));
 	  MDQflag_arr.resize(Ndata, std::vector<int>(Ndata2));
+
+	  FarrT.resize(Ndata2, std::vector<double>(Ndata));
+	  KPAflag_arrT.resize(Ndata2, std::vector<int>(Ndata));
+	  MDQflag_arrT.resize(Ndata2, std::vector<int>(Ndata));
 	  
 
 	  //Read in the helmholtz free energy array
@@ -422,6 +454,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	      Farr[j][i]=pread*1E-4;
 	    }
 	  }
+	  FarrT=VecDoub::Mat2DRotate(Farr);
 
 	  //Read in the KPA flag array
 	  for (int i=0; i<Ndata2; i++) {
@@ -431,6 +464,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	      KPAflag_arr[j][i]=intread;
 	    }
 	  }
+	  KPAflag_arrT=VecDoub::Mat2DRotate(KPAflag_arr);
 
 	  //Read in the MDQ flag array
 	  for (int i=0; i<Ndata2; i++) {
@@ -440,6 +474,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	      MDQflag_arr[j][i]=intread;
 	    }
 	  }
+	  MDQflag_arrT=VecDoub::Mat2DRotate(MDQflag_arr);
 
 	}
 
@@ -481,6 +516,13 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	Sarr.resize(Ndata, std::vector<double>(Ndata2));
 	carr.resize(Ndata, std::vector<double>(Ndata2));
 
+	rhoarrT.resize(Ndata2, std::vector<double>(Ndata));
+	TarrT.resize(Ndata2, std::vector<double>(Ndata));
+	parrT.resize(Ndata2, std::vector<double>(Ndata));
+	EarrT.resize(Ndata2, std::vector<double>(Ndata));
+	SarrT.resize(Ndata2, std::vector<double>(Ndata));
+	carrT.resize(Ndata2, std::vector<double>(Ndata));
+
 
 	
 	//Read in the density array
@@ -503,9 +545,10 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	  for (int j=0; j<Ndata; j++) {
 	    rhoarr[j][i]=rho[j];
 	    Tarr[j][i]=T[i];
-
 	  }
 	}
+	rhoarrT=VecDoub::Mat2DRotate(rhoarr);
+	TarrT=VecDoub::Mat2DRotate(Tarr);
 	
 
 	//Read in the pressure array
@@ -513,9 +556,9 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	  for (int j=0; j<Ndata; j++) {
 	    std_EOSfile >> pread;
 	    parr[j][i]=pread*1E9;
-
 	  }
 	}
+	parrT=VecDoub::Mat2DRotate(parr);
 
 	
 	//Read in the pressure array
@@ -523,9 +566,9 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	  for (int j=0; j<Ndata; j++) {
 	    std_EOSfile >> pread;
 	    Earr[j][i]=pread*1E6;
-
 	  }
 	}
+	EarrT=VecDoub::Mat2DRotate(Earr);
 
 	
 	//Read in the pressure array
@@ -533,9 +576,9 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	  for (int j=0; j<Ndata; j++) {
 	    std_EOSfile >> Sread;
 	    Sarr[j][i]=Sread*1E6;
-
 	  }
 	}
+	SarrT=VecDoub::Mat2DRotate(Sarr);
 
 	//std:: cout << "last " << Sarr[Ndata-1][Ndata2-1] << std:: endl;
 
@@ -548,6 +591,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 
 	//   }
 	// }
+	// carrT=VecDoub::Mat2DRotate(carr);
 
 	// std:: cout << "last " << carr[Ndata-1][Ndata2-1] << std:: endl;
 
@@ -618,6 +662,7 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
   std::vector<double>::iterator pos;
   std::vector<std::string>::iterator pos_str;
   int flag_var, ind, ind1, ind2, ind_out;
+  std::vector<double> temp_arr, temp_var_arr;
 
   switch (flag_EOS)
     {
@@ -687,7 +732,7 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	
 	switch(flag_var)
 	  {
-	  case 0:
+	  case 0: // rho-T
 	    {
 	      //find the indices for both rho and T
 	      pos=std::lower_bound (rho.begin(), rho.end(), rhoi);
@@ -803,6 +848,7 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
       {
 	
 	//find which set of variables we are dealing with
+	//rho-S
 	if ((var_in[0].compare("rho")==0)&(var_in[1].compare("S")==0)){
 	  rhoi=var[0];
 	  Si=var[1];
@@ -813,32 +859,93 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	  Si=var[0];
 	  flag_var=0;
 	}
+	//p-S
+	else if ((var_in[0].compare("S")==0)&(var_in[1].compare("p")==0)){
+	  Si=var[0];
+	  pi=var[1];
+	  flag_var=1;
+	}
+	else if ((var_in[0].compare("p")==0)&(var_in[1].compare("S")==0)){
+	  pi=var[0];
+	  Si=var[1];
+	  flag_var=1;
+	}
 	else {
 	  std::cout << "Unknown variable request in EOS.calc_var for flag_EOS " << flag_EOS << std::endl;
 	  std::exit(-2);
 	}
 
-	std::cout <<"made it" << std::endl;
-
-	
-	switch(flag_var)
+	//for cases 1 and 2 rho-S, X-S and rho-X find the fractions and do the awkward variables
+	switch(flag_var) 
 	  {
-	  case 0:
+	  case 0: //rho-S 
 	    {
-	
+	      
 	      //find the indices for both rho and S
 	      pos=std::lower_bound (rho.begin(), rho.end(), rhoi);
-	      pos=pos-1;
 	      ind1=std::distance(rho.begin(), pos);
+	      //std::cout << rho[ind1-1] << "\t" << rho[ind1] << "\t" << rho[ind1+1]  << "\t" << rhoi << std::endl;
 
 	      pos=std::lower_bound (S.begin(), S.end(), Si);
-	      pos=pos-1;
 	      ind2=std::distance(S.begin(), pos);
-
+	      //std::cout << S[ind2-1] << "\t" << S[ind2] << "\t" << S[ind2+1]  << "\t" << Si << std::endl;
+       
+	
 	      //#now linearly interpolate
 	      frac1=(rhoi-rho[ind1-1])/(rho[ind1]-rho[ind1-1]);
 	      frac2=(Si-S[ind2-1])/(S[ind2]-S[ind2-1]);
 
+	      break;
+
+	    }
+	    
+	   ///////////////
+	  case 1: //p-S
+	    {
+	      
+	      //find the indices for S
+	      pos=std::lower_bound (S.begin(), S.end(), Si);
+	      ind2=std::distance(S.begin(), pos);
+	      std::cout << Ndata << "\t" << Ndata2 << "\t" << S[ind2-1] << "\t" << S[ind2] << "\t" << S[ind2+1]  << "\t" << Si << std::endl;
+
+	      //now define the array of presure linearly interpolated between the s points
+	      frac2=(Si-S[ind2-1])/(S[ind2]-S[ind2-1]);
+	      temp_var_arr.resize(Ndata);
+	      temp_arr.resize(Ndata);
+	      temp_var_arr=VecDoub::ScalMultiply((1.0-frac2),parrT[ind2-1]);
+	      temp_arr=VecDoub::ScalMultiply(frac2, parrT[ind2]);
+	      temp_var_arr=VecDoub::VecAdd(temp_var_arr, temp_arr);
+
+	      
+	      //find the density points that correspond to this pressure
+	      //note we DO NOT pick up degenerate values
+	      pos=std::lower_bound(temp_var_arr.begin(), temp_var_arr.end(), pi);
+	      ind1=std::distance(temp_var_arr.begin(), pos);
+	      //std::cout << ind1 << "\t" << temp_var_arr[ind1-1] << "\t" << temp_var_arr[ind1] << "\t" << temp_var_arr[ind1+1]  << "\t" << pi << std::endl;
+
+	      //std::cout << parr[ind1-1][ind2] << "\t" << parr[ind1][ind2] << "\t" << parr[ind1+1][ind2]  << "\t" << pi << std::endl;
+	      //std::cout << parr[ind1-1][ind2-1] << "\t" << parr[ind1][ind2-1] << "\t" << parr[ind1+1][ind2-1]  << "\t" << pi << std::endl;
+
+	      //Now find the corresponding variables
+	      frac1=(pi-temp_var_arr[ind1-1])/(temp_var_arr[ind1]-temp_var_arr[ind1-1]);
+
+	      //density
+	      pos_str=find(var_out.begin(), var_out.end(), "rho");
+	      if (pos_str!=var_out.end()){
+		ind_out=pos_str - var_out.begin();
+		output[ind_out]=rho[ind1-1]*(1-frac1)+rho[ind1]*frac1;
+	      }
+	      break;
+
+	    }
+	  }
+
+	//for cases 1 and 2 rho-S, X-S and rho-X now do interpolation for the other variables
+	switch(flag_var) 
+	  {
+
+	  case 0: case 1:
+	    {
 	      //pressure
 	      pos_str=find(var_out.begin(), var_out.end(), "p");
 	      if (pos_str!=var_out.end()){
@@ -923,13 +1030,16 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 
 	    
 	      return output;
+	      break;
 	    }
+
 	  }
 	
 	return output;
 	break;
       }
 
+      ///////////////
     case 3:
       {
 
@@ -1019,3 +1129,4 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
   
   return output;
 }
+

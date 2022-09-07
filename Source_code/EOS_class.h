@@ -19,6 +19,9 @@ public:
   int flag_EOS=0, flag_ext=0;
   // for rho-p profile (flag_EOS=0): (0=standard linear, 1=standard log, 2=Hubbard)
   int EOS_type=0;
+  // Some EOS options allow for log-log interpolations at low densities/pressures (0: linear, 1: log-log)
+  int flag_interp=0;
+  double rho_interp_min=3E3;
 
   //length of vectors for EOS data
   int Ndata, Ndata2;
@@ -26,9 +29,11 @@ public:
   //Arrays for 1D parameters
   std::vector<double> p, rho, T, S;
 
-  //Arrays for 2D parameters
+  //Arrays for 2D parameters (and their transposes)
   std::vector< std::vector<double> > parr, rhoarr, Tarr, Sarr, Earr, carr, Farr, cvarr;
   std::vector< std::vector<int >> KPAflag_arr, MDQflag_arr;
+  std::vector< std::vector<double> > parrT, rhoarrT, TarrT, SarrT, EarrT, carrT, FarrT, cvarrT;
+  std::vector< std::vector<int >> KPAflag_arrT, MDQflag_arrT;
 
 
   //Functions

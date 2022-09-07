@@ -5,7 +5,7 @@
 CFLAGS = -o3 -ansi -g -Wall -std=c++11 #-I /usr/local/opt/boost/include 
 LIBS = -l stdc++ -lm 
 CXX = g++
-OBJECTS= test_EOS_functions.o EOS_functions.o vector_operators.o
+OBJECTS= test_EOS_functions.o EOS_functions.o vector_operators.o general_functions.o
 
 # These lines define what each file depends on, and how to make it
 all: test_EOS #clean #add clean if needed

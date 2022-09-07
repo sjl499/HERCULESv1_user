@@ -49,6 +49,7 @@ The header file for the HERCULES code
 
 //For developmetn only
 #include <ctime>
+#include <typeinfo>
 
 //functions defined in other files
 void initialisation(planet& p, parameters& params);

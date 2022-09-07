@@ -2,7 +2,6 @@
 // Code to test adaptions to EOS function for HERCULES
 #include "header.h"
 
-
 int main()
 {
 
@@ -23,8 +22,8 @@ int main()
   std::vector<std::string> var_in=std::vector<std::string>(2);
   std::vector<std::string> var_out=std::vector<std::string>(2);
 
-  var[0]=5E3;
-  var[1]=4E3;
+  var[0]=5.06E3;
+  var[1]=4.12E3;
   var_in[0]="S";
   var_in[1]="rho";
   var_out[0]="T";
@@ -42,7 +41,7 @@ int main()
   SS08EOS.read_EOSfile(SS08_EOS_fname, "");
 
   var[0]=output[0];
-  var[1]=4E3;
+  var[1]=var[1];
   var_in[0]="T";
   var_in[1]="rho";
   var_out[0]="S";
@@ -53,6 +52,19 @@ int main()
   SEOS.read_EOSfile(SESAME_EOS_fname, SESAME_ext_EOS_fname);
 
   output=SEOS.calc_var(var, var_in, var_out);
+
+  std::cout << var_in[0] << " " << var_in[1] << "\t" << var_out[0] << " " << var_out[1]
+	    << "\t" << var[0] << " " << var[1] <<"\t" << output[0] << " " << output[1] << std::endl;
+
+
+  var[0]=output[0];
+  var[1]=output[1];
+  var_in[0]="S";
+  var_in[1]="p";
+  var_out[0]="T";
+  var_out[1]="rho";
+
+  output=GEOS.calc_var(var, var_in, var_out);
 
   std::cout << var_in[0] << " " << var_in[1] << "\t" << var_out[0] << " " << var_out[1]
 	    << "\t" << var[0] << " " << var[1] <<"\t" << output[0] << " " << output[1] << std::endl;

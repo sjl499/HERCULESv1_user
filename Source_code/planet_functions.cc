@@ -404,12 +404,6 @@ void planet::calc_Mint_material()
   std::vector<int>::iterator pos;
   double M_materials_temp=0.0;
 
-  M_materials_temp=0.0;
-  for (int j=0; j<Nlayer; j++){
-    M_materials_temp+=layers[j].M;
-  }
-  std::cout << M_materials_temp << "\t" << Mtot << std::endl;
-
   //Loop over each material
   for (int i=0; i<Nmaterial; i++)
     {
@@ -419,14 +413,11 @@ void planet::calc_Mint_material()
       pos=std::find(flag_material.begin(), flag_material.end(), i);
       outside=std::distance(flag_material.begin(), pos);
 
-      std::cout << inside << "\t" << outside << std::endl;
-
       //Run between the inside and outside and find the total mass
       M_materials_temp=0.0;
       for (int j=outside; j<inside; j++){
 	M_materials_temp+=(layers[j].Vol-layers[j+1].Vol)*real_rho[j];
       }
-      std::cout << M_materials_temp << "\t" << M_materials[i] << std::endl;
 
       //No go through and find the integrated mass
       Mint_material[outside]=0.0;
@@ -435,25 +426,10 @@ void planet::calc_Mint_material()
 	  (layers[j-1].Vol-layers[j].Vol)*real_rho[j-1]/M_materials_temp;
       }
     }
-     	
-  // //std::cout << "calc_Mint_material called" << std::endl;
-  // Mint_material[0]=1.0;
-  // int ind_material=0;
-  // for (int i=1; i<Nlayer; ++i){
-  //   if (flag_material[i]!=ind_material){
 
-  //     ind_material=flag_material[i];
-  //     Mint_material[i]=1.0;
-  //   }
-  //   else {
-  //     Mint_material[i]=Mint_material[i-1]-layers[i].M/M_materials[ind_material]; 
-  //   }
-  //   //std::cout << i << "\t" << ind_material << "\t" << Mint_material[i] << std::endl;
+  // for (int i=0; i<Nlayer; ++i){
+  //   std::cout << i << "\t" << Mint_material[i] << std::endl;
   // }
-
-  for (int i=0; i<Nlayer; ++i){
-    std::cout << i << "\t" << Mint_material[i] << std::endl;
-  }
   
 }
 

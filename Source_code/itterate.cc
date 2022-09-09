@@ -179,7 +179,7 @@ void itterate(planet& p, parameters& params)
 
 	  // XXXXX
 	  //Currently forcing for testing
-	  params.flag_thermo_profile=0;
+	  params.flag_thermo_profile=1;
 	  // XXXXXX
 	  //Now use the pressure and thermal profile to recalculate the density
 	  switch(params.flag_thermo_profile)
@@ -199,16 +199,17 @@ void itterate(planet& p, parameters& params)
 	      }
 	    case 1: //If the profiles are given as M-S relations
 	      {
-		std::cout<< "Now try M-S relation" << std::endl;
+
 		// XXXXXX
 		// Currently forcing this function to test before read in
 		if ((counter==1)&(counter_M==1)){
-		  std::cout<< "Read" << std::endl;
 		  p.thermo_profiles.resize(p.Nmaterial);
 		  p.thermo_profiles.at(0).m.resize(3,1.0);
 		  p.thermo_profiles.at(0).m[0]=0.0;
 		  p.thermo_profiles.at(0).m[1]=0.5;
-		  p.thermo_profiles.at(0).S.resize(3,6.0E3);
+		  p.thermo_profiles.at(0).S.resize(3,5.0E3);
+		  p.thermo_profiles.at(0).S[0]=4.0E3;
+		  p.thermo_profiles.at(0).S[1]=7.0E3;
 
 
 		  p.thermo_profiles.at(1).m.resize(3,1.0);
@@ -227,7 +228,6 @@ void itterate(planet& p, parameters& params)
 
 		//XXXXXXX
 
-		std::cout<< "Made it through read" << std::endl;
 		  
 		var_in_rhocalc[0]="p";
 		var_in_rhocalc[1]="S";
@@ -235,7 +235,6 @@ void itterate(planet& p, parameters& params)
 		p.calc_Mint_material();
 		
 		for (int count=0; count<p.Nlayer-1; ++count){
-		  std::cout<< count << std::endl;
 		  var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
 		  if (p.flag_material[count]==p.flag_material[count+1]){
 		    var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+p.Mint_material[count+1]));
@@ -243,18 +242,12 @@ void itterate(planet& p, parameters& params)
 		  else {
 		    var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+1.0));
 		  }
-		  std::cout<< "\t" << var_rhocalc[0] << "\t" << var_rhocalc[1] << "\t" << 0.5*(p.Mint_material[count]+p.Mint_material[count+1]) << "\t" <<
-		    p.Mint_material[count]<< "\t" << p.Mint_material[count+1]<<std::endl;
 		  p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
 		}
-
-		std::cout<< "Made it through loop" << std::endl;
 		
 		var_rhocalc[0]=0.5*(p.press[p.Nlayer-1]+p.pcore);
 		var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[p.Nlayer-1]).calc_S_flag1(0.5*(p.Mint_material[p.Nlayer-1]+1.0));
 		p.real_rho[p.Nlayer-1]=p.materials.at(p.flag_material[p.Nlayer-1]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
-
-		std::cout<< "Made it through core" << std::endl;
 
 	      }
 	    }
@@ -549,4 +542,9 @@ void itterate(planet& p, parameters& params)
     std::string temp_name="final";
     write_binary_structure(p, params, temp_name);
   }
+
+
+  // for (int i=0; i<p.Nlayer; i++){
+  //   std::cout << i << "\t"<< p.press[i] << "\t" << p.layers.at(i).rho  << "\t" << p.real_rho[i] << "\t" << std::endl;
+  // }
 }

@@ -23,6 +23,8 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
   std_fname=std_file_name;
   ext_fname=ext_file_name;
 
+  //std::cout << std_fname << "\t" << ext_fname << std::endl;
+
   //Read in the standard file
   std::ifstream std_EOSfile(std_fname.c_str());
   if(!std_EOSfile.is_open()){
@@ -906,7 +908,7 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	      //find the indices for S
 	      pos=std::lower_bound (S.begin(), S.end(), Si);
 	      ind2=std::distance(S.begin(), pos);
-	      std::cout << Ndata << "\t" << Ndata2 << "\t" << S[ind2-1] << "\t" << S[ind2] << "\t" << S[ind2+1]  << "\t" << Si << std::endl;
+	      //std::cout << Ndata << "\t" << Ndata2 << "\t" << S[ind2-1] << "\t" << S[ind2] << "\t" << S[ind2+1]  << "\t" << Si << std::endl;
 
 	      //now define the array of presure linearly interpolated between the s points
 	      frac2=(Si-S[ind2-1])/(S[ind2]-S[ind2-1]);

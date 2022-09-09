@@ -9,6 +9,9 @@ Class structure for the parameters for the HERCULES code
 class parameters
 {
  public:
+  //Version of HERCULES
+  int flag_version=1;
+  
   //run name and name of start file if needed
   std::string run_name;
   //max itterations of whole model itteration
@@ -27,6 +30,9 @@ class parameters
   int flag_start;
   std::string start_file;
   int flag_Mconc, flag_Lconc, flag_iter_print;
+
+  int flag_thermo_profile=0;
+  std::vector<std::string> thermo_profile_files;
 
   //Rotational profile properties
   std::vector<double> omega_param;

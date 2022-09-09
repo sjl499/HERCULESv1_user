@@ -41,13 +41,14 @@ The header file for the HERCULES code
 #include "parameters_class.h"
 #include "concentric_layer_class.h"
 #include "EOS_class.h"
+#include "thermo_profile_class.h"
 #include "planet_class.h"
-
 
 //include the io functions
 #include "io_routines.h"
 
-//For developmetn only
+
+//For development only
 #include <ctime>
 #include <typeinfo>
 

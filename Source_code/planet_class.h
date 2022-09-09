@@ -28,6 +28,8 @@ class planet
 
   //Vector of the real density, pressure, dpdr of the layers, angles and potential layers
   std::vector<double> real_rho, press, dpdr, mu, Ulayers;
+  //Array of the integrated mass of the current material at the top of each layer
+  std::vector<double> Mint_material;
   //vector of flags for which layers are which materials
   std::vector<int> flag_material;
 
@@ -39,6 +41,7 @@ class planet
   std::vector<concentric_layer> layers;
   //Array of the EOS for the different materials
   std::vector<EOS> materials;
+  std::vector<thermo_profile> thermo_profiles;
 
   //Array of precomputed Legendre polynomials
   std::vector< std::vector<double> > Plegendre;
@@ -61,6 +64,7 @@ class planet
   void calc_Mout();
   void calc_Lout();
   void calc_Js();
+  void calc_Mint_material();
   
   void write_binary(std::ofstream& file);
   void read_binary(std::ifstream& file);

@@ -10,24 +10,24 @@ Functions to write data from HERCULES code
 Function that reads in the input from the HERCULES input file.
 This function also defines the length of the vectors
 */
-void read_input(planet& p, parameters& param, int flag_version_read, std::string input_file)
+void read_input(planet& p, parameters& param)
 {
   std::cout << "\t Reading input file " <<  std::endl;
   //define the input file
-  std::ifstream input(input_file);
+  std::ifstream input(param.input_file);
 
   //Exit if couldn't open the input file stream for reading
   if (!input){
     // Print an error and exit
-    std::cerr << "Input file " << input_file << " unreadable" << std::endl;
+    std::cerr << "Input file " << param.input_file << " unreadable" << std::endl;
     std::exit(1);
   }
 
-  switch(flag_version_read)
+  switch(param.flag_input_version)
     {
       //////////////////////////////////////////
     //Original read in function
-    case 0: {
+    case 1: {
       
       //Define a throw away string and the delimiter dividing input sections
       std::string temp("temp");
@@ -255,7 +255,7 @@ void read_input(planet& p, parameters& param, int flag_version_read, std::string
      
       //////////////////////////////////////////
     //New read in function
-    case 1:
+    case 2:
       {
 	std::cout << "You need to write this you fool" << std::endl;
 	break;

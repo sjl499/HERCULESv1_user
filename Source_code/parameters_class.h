@@ -11,6 +11,12 @@ class parameters
  public:
   //Version of HERCULES
   int flag_version=1;
+  //Version of input file
+  int flag_input_version=1;
+  std::string input_file="HERCULES_input.txt";
+
+  //How much to print out
+  int flag_verbosity=0;
   
   //run name and name of start file if needed
   std::string run_name;

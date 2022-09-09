@@ -63,7 +63,7 @@ $" <! .!!!!!!!!!!, !!!;`$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 #include "header.h"
 
 
-int main()
+int main(int argc, char **argv)
 {
 
   std::clock_t start;
@@ -74,7 +74,47 @@ int main()
   parameters param;
   std::cout << "HERCULES is running" << std::endl;
 
-  //read in parameters and innitialise the body
+  //Process the command line flags
+  std::printf("Command line inputs \n");
+  for (int i = 0; i < argc; i++){
+    //Input file version
+    if ((strcmp(argv[i],"-iv")==0)||(strcmp(argv[i],"--input-version")==0)){
+      param.flag_input_version=atoi(argv[i+1]);
+      std::cout<< "\t Version of input file:\t " << param.flag_input_version << std::endl;
+    }
+    
+    //Input file version
+    else if ((strcmp(argv[i],"-if")==0)||(strcmp(argv[i],"--input-file")==0)){
+      param.input_file=argv[i+1];
+      std::cout<< "\t Input file:\t " << param.input_file << std::endl;
+    }
+    
+    //Level of verbosity
+    else if (strcmp(argv[i],"-v")==0){
+	param.flag_verbosity=1;
+	std::cout<< "\t Verbosity level:\t1" << std::endl;
+      }
+    else if (strcmp(argv[i],"-vv")==0){
+      param.flag_verbosity=1;
+      std::cout<< "\t Verbosity level:\t2" << std::endl;
+    }
+    else if (strcmp(argv[i],"-vvv")==0){
+      param.flag_verbosity=1;
+      std::cout<< "\t Verbosity level:\t3" << std::endl;
+    }
+    else if (strcmp(argv[i],"--verbosity")==0){
+      param.flag_verbosity=atoi(argv[i+1]);
+      if ((param.flag_verbosity<0)||(param.flag_verbosity>3)){
+	std::cout << "\t Unknown verbosity flag. Reverting to maximum verbosity" << std::endl;
+	param.flag_verbosity=3;
+      }
+      else {
+	std::cout<< "\t Verbosity level:\t " << param.flag_verbosity << std::endl;
+      }
+    }
+  }
+
+  //read in other parameters and innitialise the body
   initialisation(p, param);
 
   //Itterate to find the equilibrium structure

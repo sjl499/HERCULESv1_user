@@ -676,6 +676,7 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	}
 	else {
 	  std::cout << "Unknown variable request in EOS.calc_var for flag_EOS " << flag_EOS << std::endl;
+	  throw (-2);
 	  std::exit(-2);
 	}
 				
@@ -728,6 +729,7 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	}
 	else {
 	  std::cout << "Unknown variable request in EOS.calc_var for flag_EOS " << flag_EOS << std::endl;
+	  throw (-2);
 	  std::exit(-2);
 	}
 
@@ -874,6 +876,7 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	}
 	else {
 	  std::cout << "Unknown variable request in EOS.calc_var for flag_EOS " << flag_EOS << std::endl;
+	  throw(-2);
 	  std::exit(-2);
 	}
 
@@ -1058,6 +1061,7 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	}
 	else {
 	  std::cout << "Unknown variable request in EOS.calc_var for flag_EOS " << flag_EOS << std::endl;
+	  throw(-2);
 	  std::exit(-2);
 	}
 

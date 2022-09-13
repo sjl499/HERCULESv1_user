@@ -24,7 +24,7 @@
 	Nmaterial = 2		\\Number of materials in model
 	Nmaterial_lay = { 45, 5 }	\\Number of layers for each material (outside in). Need space between brackets and numbers to read.
 	Nmaterial_amax = { 3.0E7, 3.5E6 }		\\Initial max equatorial radius for layers (outside in) (for flag_start=0)
-	material_files = { HERCULES_EOS_forsterite_S5.00c_log.txt , HERCULES_EOS_Fe_S1.50c_lin.txt }   \\Names of the EOS files to read for each material. Need space either side of file name.
+	material_files = { HERCULES_EOS_forsterite_S6.00c_lin.txt , HERCULES_EOS_Fe_S1.50c_lin.txt }   \\Names of the EOS files to read for each material. Need space either side of file name.
 	Mass = { 4.1729748E24, 1.81499E24 }	\\Mass of each of the materials
 	ref_rho = 1.0E3	 	\\Reference density for flag_Mconc=0
 	kmax = 12      		\\Maximum degree to consider

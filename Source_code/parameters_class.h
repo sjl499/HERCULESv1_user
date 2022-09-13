@@ -15,7 +15,7 @@ class parameters
   int flag_input_version=1;
   std::string input_file="HERCULES_input.txt";
 
-  //How much to print out
+  //How much runtime information to print out
   int flag_verbosity=0;
   
   //run name and name of start file if needed
@@ -40,6 +40,11 @@ class parameters
   int flag_thermo_profile=0;
   std::vector<std::string> thermo_profile_files;
 
+  //Run mode flag (0: single planet; 1: Increasing AM)
+  int flag_run_mode=0;
+  int Ndiv_Lstep;
+  double Lstep, Lfinal;
+  
   //Rotational profile properties
   std::vector<double> omega_param;
 

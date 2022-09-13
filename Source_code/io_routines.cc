@@ -298,6 +298,12 @@ void read_binary_structure(planet& p, parameters& params, std::string file_name 
   //Open the file
   std::ifstream file;
   file.open (file_name, std::ios::in | std::ios::binary);
+
+  if (!file){
+    // Print an error and exit
+    std::cerr << "Input binary start file unreadable" << std::endl;
+    std::exit(1);
+  }
   
   //read the parameters
   params.read_binary(file);

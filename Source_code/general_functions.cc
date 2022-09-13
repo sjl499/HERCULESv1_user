@@ -54,6 +54,7 @@ result=result/3.0;
     {
       // Print an error and exit
       std::cerr << "Error in integrate. Non integer ind difference" << std::endl;
+      throw(2);
       std::exit(2);
 }
 return (result*h);

@@ -12,9 +12,11 @@ void itterate(planet& p, parameters& params)
 
   //print the pre-itteration structure
   //EDIT FOR ODYSSEY
-  std::ostringstream temp_ostring;
-  temp_ostring << 0;
-  write_binary_structure(p, params, temp_ostring.str());
+  if (params.flag_run_mode!=1){
+    std::ostringstream temp_ostring;
+    temp_ostring << 0;
+    write_binary_structure(p, params, temp_ostring.str());
+  }
 
   //set up the column headings for main itteration
   std::cout << "\t Main Itteration # \t convergence \t a \t aspect \t ellipticity \t l \t omega_rot \t Mass error \t AM error " << std::endl;
@@ -179,7 +181,7 @@ void itterate(planet& p, parameters& params)
 
 	  // XXXXX
 	  //Currently forcing for testing
-	  params.flag_thermo_profile=1;
+	  params.flag_thermo_profile=0;
 	  // XXXXXX
 	  //Now use the pressure and thermal profile to recalculate the density
 	  switch(params.flag_thermo_profile)
@@ -535,7 +537,7 @@ void itterate(planet& p, parameters& params)
     }
   
   //If not selected to print each itteration print the final structure
-  if (params.flag_iter_print!=1){
+  if ((params.flag_iter_print!=1)&(params.flag_run_mode!=1)){
     p.calc_Mout();
     p.calc_Lout();
     p.calc_Js();

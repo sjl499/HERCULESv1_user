@@ -12,14 +12,19 @@ This function also defines the length of the vectors
 */
 void read_input(planet& p, parameters& param)
 {
-  std::cout << "\t Reading input file " <<  std::endl;
+  if (param.flag_verbosity!=0){
+    std::cout << "\t Reading input file " <<  std::endl;
+  }
+  
   //define the input file
   std::ifstream input(param.input_file);
 
   //Exit if couldn't open the input file stream for reading
   if (!input){
     // Print an error and exit
-    std::cerr << "Input file " << param.input_file << " unreadable" << std::endl;
+    if (param.flag_verbosity!=0){
+      std::cerr << "Input file " << param.input_file << " unreadable" << std::endl;
+    }
     std::exit(1);
   }
 
@@ -236,12 +241,16 @@ void read_input(planet& p, parameters& param)
 	  }
 	default:
 	  {
-	    std::cout << "Unknown flag_naming. Exiting" <<std::endl;
+	    if (param.flag_verbosity!=0){
+	      std::cout << "Unknown flag_naming. Exiting" <<std::endl;
+	    }
 	    std::exit(1);
 	    break;
 	  }
 	}
-      std::cout << "\t Run name: " << param.run_name << std::endl;
+      if (param.flag_verbosity!=0){
+	std::cout << "\t Run name: " << param.run_name << std::endl;
+      }
       //std::cout << param.run_name.length() << std::endl;
   
       ////////////////////////////////////////////////
@@ -294,6 +303,7 @@ void read_input(planet& p, parameters& param)
     //New read in function
     case 2:
       {
+	
 	std::cout << "You need to write this you fool" << std::endl;
 	break;
       }
@@ -301,7 +311,9 @@ void read_input(planet& p, parameters& param)
   
   //Close file
   input.close();
-  std::cout << "\t Input file read successful" <<std::endl;
+  if (param.flag_verbosity!=0){
+    std::cout << "\t Input file read successful" <<std::endl;
+  }
   
 }
 

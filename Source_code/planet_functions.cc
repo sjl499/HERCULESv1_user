@@ -22,11 +22,13 @@ void planet::precalc_Plegendre()
 void planet::initialise_ellipsoids(parameters& params)
 {
 
-  std::cout<< "\t Initialising with ellipsoids"  << std::endl;
+  if (params.flag_verbosity!=0){
+    std::cout<< "\t Initialising with ellipsoids"  << std::endl;
 
-  //define the mu points to use
+    //define the mu points to use
   //For now assume linearly spaced in mu
-  std::cout<< "\t \t Using evenly spaced mu points"  << std::endl;
+    std::cout<< "\t \t Using evenly spaced mu points"  << std::endl;
+  }
   double Deltamu=1.0/(Nmu-1);
   mu[0]=0.0;
   for (int count=1; count<Nmu; ++count){
@@ -153,9 +155,10 @@ void planet::initialise_ellipsoids(parameters& params)
     real_rho[count]=temp;
   }
 
-
-  std::cout<< "\t \t Min density " << real_rho[0] << "(SI)" << std::endl;
-  std::cout<< "\t \t Max density " << real_rho[Nlayer-1] << "(SI)" << std::endl;
+  if (params.flag_verbosity!=0){
+    std::cout<< "\t \t Min density " << real_rho[0] << "(SI)" << std::endl;
+    std::cout<< "\t \t Max density " << real_rho[Nlayer-1] << "(SI)" << std::endl;
+  }
 
   //Calculate the precalc values and J's, I's etc.
   for (int count=0; count<Nlayer; ++count){

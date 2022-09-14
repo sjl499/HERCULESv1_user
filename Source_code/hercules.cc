@@ -117,7 +117,7 @@ int main(int argc, char **argv)
     }
 
   }
-
+  
 
   //read in other parameters and innitialise the body
   initialisation(p, param);
@@ -129,8 +129,8 @@ int main(int argc, char **argv)
   p.Ltot_tar=CONST::LEM*1.2;
   p.Ltot=CONST::LEM*1.2;
   param.Ndiv_Lstep=5;
-  param.Lfinal=1.1*CONST::LEM;
-  param.Lstep=-0.1*CONST::LEM;
+  param.Lfinal=2.0*CONST::LEM;
+  param.Lstep=0.1*CONST::LEM;
   param.flag_run_mode=1;
   param.flag_iter_print=0;
   param.toll=1E-3;
@@ -140,14 +140,12 @@ int main(int argc, char **argv)
 
   //Itterate depending on the run mode
   int Ndiv_Lstep=0;
-  parameters param_temp;
-  planet p_temp;
   std::ifstream file_temp2;
-  std::string dir="Output/";
-  std::string fname_temp=dir+param.run_name+"_final";
+  std::string fname_temp=param.output_dir+param.run_name+"_final";
   double Llast_success=0.0;
   double Lstep=param.Lstep;
   int count_run_mode=0;
+  parameters param_temp;
   switch(param.flag_run_mode)
     {
     case 0: //Find a single equilibrium structure
@@ -162,16 +160,17 @@ int main(int argc, char **argv)
       {
 	std::cout << "Finding an increasing AM array of structures" << std::endl;
 	
+	//Loop until you either reach the final AM or run out of AM subdivistions
 	while ((((signbit(Lstep)==0)&&(((p.Ltot-param.Lfinal)/(1+param.Lfinal))<-1E-13))||((signbit(Lstep)==1)&&(((param.Lfinal-p.Ltot)/(1+param.Lfinal))<-1E-13)))&&(Ndiv_Lstep<=param.Ndiv_Lstep)){
 	  
 	  count_run_mode+=1;
 	  std::cout << count_run_mode <<  "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Ltot/CONST::LEM << "\t" << Ndiv_Lstep << std::endl;
+
+	  //Use try catch to allow for errors
 	  try {
 	    //Itterate to find the equilibrium structure
 	    itterate(p,param);
 
-	    //throw(1);
-	    std::cout << std::abs((p.Mtot-p.Mtot_tar)/p.Mtot_tar) << "\t" << std::abs(p.Ltot-p.Ltot_tar)/(p.Ltot_tar+1) << std::endl; 
 	    //Check for common issues
 	    if (((std::abs((p.Mtot-p.Mtot_tar)/p.Mtot_tar))>1E-13)
 		||((std::abs(p.Ltot-p.Ltot_tar)/(p.Ltot_tar+1))>1E-13)) {
@@ -185,8 +184,21 @@ int main(int argc, char **argv)
 
 	      //If it works then print the final structure
 	      std::ostringstream name;
-	      name << "testing_Earth_S5.0c_L" << p.Ltot_tar/CONST::LEM <<  "_N"  << p.Nlayer << "_Nm" << p.Nmu << "_k" << p.kmax << "_f" << param.flag_start << param.flag_Mconc << param.flag_Lconc << "_p" << p.pmin/1E5 << "_l" << param.omega_param[0] << "_" << param.omega_param[1] << "_" << param.omega_param[2]  ;
-	      param.run_name=name.str();
+	       switch(param.flag_naming)
+		 {
+		 case 0:
+		   {
+		     name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM;
+		     param.run_name=name.str();
+		     break;
+		   }
+		 case 1:
+		   {
+		     name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM <<  "_N"  << p.Nlayer << "_Nm" << p.Nmu << "_k" << p.kmax << "_f" << param.flag_start << param.flag_Mconc << param.flag_Lconc << "_p" << p.pmin/1E5 << "_l" << param.omega_param[0] << "_" << param.omega_param[1] << "_" << param.omega_param[2]  ;
+		     param.run_name=name.str();
+		     break;
+		   }
+		 }
 
 	      p.calc_Mout();
 	      p.calc_Lout();
@@ -194,7 +206,7 @@ int main(int argc, char **argv)
 	      write_binary_structure(p, param, "final");
 
 	      //And record where that is
-	      fname_temp=dir+param.run_name+"_final";
+	      fname_temp=param.output_dir+param.run_name+"_final";
 
 	      //And step up the AM
 	      Llast_success=p.Ltot_tar;
@@ -203,12 +215,11 @@ int main(int argc, char **argv)
 	      
 	    }
 
-	    
-
 	  }
 	  
 	  catch (int flag_catch){
 	    std::cout << "\t Run failed. Reduce AM step and try again? \t" << flag_catch << "\t" << p.Ltot_tar/CONST::LEM  << std::endl;
+	    
 	    //Read in the previous successful run to start from
 	    file_temp2.open(fname_temp, std::ios::in | std::ios::binary);
 	    if (!file_temp2){
@@ -233,10 +244,8 @@ int main(int argc, char **argv)
 	      p.layers[count].calc_I(p.Plegendre);
 	      p.layers[count].calc_Js(p.Plegendre);
 	    }
-
 	    p.calc_Mtot();
 	    p.calc_Ltot();
-	    
 
 	    //Reduce the AM step and try again
 	    Ndiv_Lstep+=1;

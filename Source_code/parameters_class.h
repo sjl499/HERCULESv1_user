@@ -18,8 +18,14 @@ class parameters
   //How much runtime information to print out
   int flag_verbosity=0;
   
-  //run name and name of start file if needed
+  //run name and run nameing flag for output file
+  std::string run_name_base;
+  int flag_naming=1;
   std::string run_name;
+
+  //Output directory
+  std::string output_dir="Output/";
+  
   //max itterations of whole model itteration
   int nint_max;
   //tollerance for whole model itteration

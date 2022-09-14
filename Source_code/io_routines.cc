@@ -42,7 +42,7 @@ void read_input(planet& p, parameters& param)
   
       //////////////////////////////////////////////////
       //Read in run properties
-      input >> temp >> temp >> param.run_name;
+      input >> temp >> temp >> param.run_name_base;
       getline(input, temp);
       input >> temp >> temp >> param.nint_max;
       getline(input, temp);
@@ -202,8 +202,39 @@ void read_input(planet& p, parameters& param)
       ////////////////////////////////////////////////
       //Set up the full run name
       std::ostringstream name;
-      name << param.run_name << "_L" << p.Ltot_tar/CONST::LEM <<  "_N"  << p.Nlayer << "_Nm" << p.Nmu << "_k" << p.kmax << "_f" << param.flag_start << param.flag_Mconc << param.flag_Lconc << "_p" << p.pmin/1E5 << "_l" << param.omega_param[0] << "_" << param.omega_param[1] << "_" << param.omega_param[2]  ;
-      param.run_name=name.str();
+      switch(param.flag_naming)
+	{
+	case 0: //Take the given name (unless doing a series of runs)
+	  {
+	    switch(param.flag_run_mode)
+	      {
+	      case 0:
+		{
+		  param.run_name=param.run_name_base;
+		  break;
+		}
+	      case 1:
+		{
+		  name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM;
+		  param.run_name=name.str();
+		  break;
+		}
+	      }
+	    break;
+	  }
+	case 1:
+	  {
+	    name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM <<  "_N"  << p.Nlayer << "_Nm" << p.Nmu << "_k" << p.kmax << "_f" << param.flag_start << param.flag_Mconc << param.flag_Lconc << "_p" << p.pmin/1E5 << "_l" << param.omega_param[0] << "_" << param.omega_param[1] << "_" << param.omega_param[2]  ;
+	    param.run_name=name.str();
+	    break;
+	  }
+	default:
+	  {
+	    std::cout << "Unknown flag_naming. Exiting" <<std::endl;
+	    std::exit(1);
+	    break;
+	  }
+	}
       std::cout << "\t Run name: " << param.run_name << std::endl;
       //std::cout << param.run_name.length() << std::endl;
   
@@ -274,11 +305,11 @@ void read_input(planet& p, parameters& param)
 void write_binary_structure(planet& p, parameters& params, std::string fileID )
 {
   //Define standard file name
-  std::string dir="Output/";
+  
   
   //Open the file
   std::ofstream file;
-  file.open (dir+params.run_name+"_"+fileID, std::ios::out | std::ios::binary);
+  file.open (params.output_dir+params.run_name+"_"+fileID, std::ios::out | std::ios::binary);
   
   //Write the 'heaader' information
   params.write_binary(file);

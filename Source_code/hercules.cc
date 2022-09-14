@@ -74,6 +74,7 @@ int main(int argc, char **argv)
   parameters param;
   std::cout << "HERCULES is running" << std::endl;
 
+  ////////////////////////////////////////////////
   //Process the command line flags
   std::printf("Command line inputs \n");
   for (int i = 0; i < argc; i++){
@@ -118,7 +119,7 @@ int main(int argc, char **argv)
 
   }
   
-
+  ////////////////////////////////////////////////
   //read in other parameters and innitialise the body
   initialisation(p, param);
   std::cout <<std::endl;
@@ -126,26 +127,37 @@ int main(int argc, char **argv)
 
   // XXXXXXX
   //Temporary definitions for development of CoRoL finding before read in functions can be improved
-  p.Ltot_tar=CONST::LEM*1.2;
-  p.Ltot=CONST::LEM*1.2;
-  param.Ndiv_Lstep=5;
-  param.Lfinal=2.0*CONST::LEM;
-  param.Lstep=0.1*CONST::LEM;
-  param.flag_run_mode=1;
+  p.Ltot_tar=CONST::LEM*1.3;
+  p.Ltot=CONST::LEM*1.3;
+  param.Xfinal=1.5*CONST::LEM;
+  param.Xstep=0.1*CONST::LEM;
+  
+  for(int i=0; i<p.Nmaterial; i++){
+    p.M_materials[i]=p.M_materials[i]*CONST::MEarth/p.Mtot;
+  }
+  p.Mtot=CONST::MEarth;
+  p.Mtot_tar=CONST::MEarth;
+  param.Xfinal=0.8*CONST::MEarth;
+  param.Xstep=-0.1*CONST::MEarth;
+
+  param.Ndiv_Xstep=5;
+  param.flag_run_mode=0;
   param.flag_iter_print=0;
-  param.toll=1E-3;
-  param.xi_toll=1E-5;
+  param.toll=1E-5;
+  param.xi_toll=1E-6;
 
   //XXXXXX
 
+  ////////////////////////////////////////////////
   //Itterate depending on the run mode
-  int Ndiv_Lstep=0;
+  int Ndiv_Xstep=0;
   std::ifstream file_temp2;
   std::string fname_temp=param.output_dir+param.run_name+"_final";
-  double Llast_success=0.0;
-  double Lstep=param.Lstep;
+  double Xlast_success=0.0;
+  double Xstep=param.Xstep;
   int count_run_mode=0;
   parameters param_temp;
+  bool test=1;
   switch(param.flag_run_mode)
     {
     case 0: //Find a single equilibrium structure
@@ -156,15 +168,27 @@ int main(int argc, char **argv)
 
 	break;
       }
-    case 1: //Run an array of AM (including finding the CoRoL)
+    case 1: case 2://Run an array of AM or mass (including finding the CoRoL)
       {
-	std::cout << "Finding an increasing AM array of structures" << std::endl;
-	
-	//Loop until you either reach the final AM or run out of AM subdivistions
-	while ((((signbit(Lstep)==0)&&(((p.Ltot-param.Lfinal)/(1+param.Lfinal))<-1E-13))||((signbit(Lstep)==1)&&(((param.Lfinal-p.Ltot)/(1+param.Lfinal))<-1E-13)))&&(Ndiv_Lstep<=param.Ndiv_Lstep)){
-	  
+	switch(param.flag_run_mode)
+	  {
+	  case 1:
+	    {
+	      std::cout << "Finding an array of structure AM" << std::endl;
+	      break;
+	    }
+	  case 2:
+	    {
+	      std::cout << "Finding an array of structure Masses" << std::endl;
+	      break;
+	    }
+	  }
+	    
+	//Loop until you either reach the final X or run out of X subdivistions
+	while(test) {
+    
 	  count_run_mode+=1;
-	  std::cout << count_run_mode <<  "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Ltot/CONST::LEM << "\t" << Ndiv_Lstep << std::endl;
+	  std::cout << count_run_mode <<  "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Mtot_tar/CONST::MEarth << "\t" << Ndiv_Xstep << std::endl;
 
 	  //Use try catch to allow for errors
 	  try {
@@ -184,21 +208,34 @@ int main(int argc, char **argv)
 
 	      //If it works then print the final structure
 	      std::ostringstream name;
-	       switch(param.flag_naming)
-		 {
-		 case 0:
-		   {
-		     name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM;
-		     param.run_name=name.str();
-		     break;
-		   }
-		 case 1:
-		   {
-		     name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM <<  "_N"  << p.Nlayer << "_Nm" << p.Nmu << "_k" << p.kmax << "_f" << param.flag_start << param.flag_Mconc << param.flag_Lconc << "_p" << p.pmin/1E5 << "_l" << param.omega_param[0] << "_" << param.omega_param[1] << "_" << param.omega_param[2]  ;
-		     param.run_name=name.str();
-		     break;
-		   }
-		 }
+	      switch(param.flag_naming)
+		{
+		case 0:
+		  {
+		    switch(param.flag_run_mode)
+		      {
+		      case 1:
+			{
+			  name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM;
+			  break;
+			}
+		      case 2:
+			{
+			  name << param.run_name_base << "_M" << p.Mtot_tar/CONST::MEarth;
+			  break;
+			}
+		      }
+			   
+		    param.run_name=name.str();
+		    break;
+		  }
+		case 1:
+		  {
+		    name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM <<  "_N"  << p.Nlayer << "_Nm" << p.Nmu << "_k" << p.kmax << "_f" << param.flag_start << param.flag_Mconc << param.flag_Lconc << "_p" << p.pmin/1E5 << "_l" << param.omega_param[0] << "_" << param.omega_param[1] << "_" << param.omega_param[2]  ;
+		    param.run_name=name.str();
+		    break;
+		  }
+		}
 
 	      p.calc_Mout();
 	      p.calc_Lout();
@@ -209,8 +246,24 @@ int main(int argc, char **argv)
 	      fname_temp=param.output_dir+param.run_name+"_final";
 
 	      //And step up the AM
-	      Llast_success=p.Ltot_tar;
-	      p.Ltot_tar=p.Ltot_tar+Lstep;
+	      switch(param.flag_run_mode)
+		{
+		case 1:
+		  {
+		    Xlast_success=p.Ltot_tar;
+		    p.Ltot_tar=p.Ltot_tar+Xstep;
+		    break;
+		  }
+		case 2:
+		  {
+		    Xlast_success=p.Mtot_tar;
+		    for(int i=0; i<p.Nmaterial; i++){
+		      p.M_materials[i]=p.M_materials[i]*(p.Mtot_tar+Xstep)/p.Mtot_tar;
+		    }
+		    p.Mtot_tar=p.Mtot_tar+Xstep;
+		    break;
+		  }
+		}
 
 	      
 	    }
@@ -218,7 +271,7 @@ int main(int argc, char **argv)
 	  }
 	  
 	  catch (int flag_catch){
-	    std::cout << "\t Run failed. Reduce AM step and try again? \t" << flag_catch << "\t" << p.Ltot_tar/CONST::LEM  << std::endl;
+	    std::cout << "\t Run failed. Reduce X step and try again? \t" << flag_catch << "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Mtot_tar/CONST::MEarth  << std::endl;
 	    
 	    //Read in the previous successful run to start from
 	    file_temp2.open(fname_temp, std::ios::in | std::ios::binary);
@@ -248,19 +301,53 @@ int main(int argc, char **argv)
 	    p.calc_Ltot();
 
 	    //Reduce the AM step and try again
-	    Ndiv_Lstep+=1;
-	    Lstep=Lstep/2.0;
-	    p.Ltot_tar=Llast_success+Lstep;
+	    Ndiv_Xstep+=1;
+	    Xstep=Xstep/2.0;
+	    switch(param.flag_run_mode)
+	      {
+	      case 1:
+		{
+		  p.Ltot_tar=Xlast_success+Xstep;
+		  break;
+		}
+	      case 2:
+		{
+		  for(int i=0; i<p.Nmaterial; i++){
+		    p.M_materials[i]=p.M_materials[i]*(Xlast_success+Xstep)/Xlast_success;
+		  }
+		  p.Mtot_tar=Xlast_success+Xstep;
+		  
+		 
+		  break;
+		}
+	      }
+		    
 
 	  }
+
+	  //Check the test condition
+	  switch(param.flag_run_mode)
+	    {
+	    case 1:
+	      {
+		test=((((signbit(Xstep)==0)&&(((p.Ltot-param.Xfinal)/(1+param.Xfinal))<-1E-13))||((signbit(Xstep)==1)&&(((param.Xfinal-p.Ltot)/(1+param.Xfinal))<-1E-13)))&&(Ndiv_Xstep<=param.Ndiv_Xstep));
+		  break;
+	      }
+	    case 2:
+	      {
+		test=((((signbit(Xstep)==0)&&(((p.Mtot-param.Xfinal)/(param.Xfinal))<-1E-13))||((signbit(Xstep)==1)&&(((param.Xfinal-p.Mtot)/(param.Xfinal))<-1E-13)))&&(Ndiv_Xstep<=param.Ndiv_Xstep));
+		  break;
+	      }
+	    }
 	  
 	}
-
-	break;
+	
       }
+      break;
     }
 
-  
+    
+	   
   std::cout<< "HERCULES run complete" << std::endl;
 
   std::cout << "run time (s) " << (std::clock() - start) / (double)(CLOCKS_PER_SEC)  << std::endl; 

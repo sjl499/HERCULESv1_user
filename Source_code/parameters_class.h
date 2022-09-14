@@ -46,10 +46,10 @@ class parameters
   int flag_thermo_profile=0;
   std::vector<std::string> thermo_profile_files;
 
-  //Run mode flag (0: single planet; 1: Increasing AM)
+  //Run mode flag (0: single planet; 1: Increasing AM, 2: Increasing mass)
   int flag_run_mode=0;
-  int Ndiv_Lstep;
-  double Lstep, Lfinal;
+  int Ndiv_Xstep;
+  double Xstep, Xfinal;
   
   //Rotational profile properties
   std::vector<double> omega_param;

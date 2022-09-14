@@ -219,6 +219,12 @@ void read_input(planet& p, parameters& param)
 		  param.run_name=name.str();
 		  break;
 		}
+	      case 2:
+		{
+		  name << param.run_name_base << "_M" << p.Mtot_tar/CONST::MEarth;
+		  param.run_name=name.str();
+		  break;
+		}
 	      }
 	    break;
 	  }

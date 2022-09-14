@@ -12,7 +12,7 @@ void itterate(planet& p, parameters& params)
 
   //print the pre-itteration structure
   //EDIT FOR ODYSSEY
-  if (params.flag_run_mode!=1){
+  if (params.flag_run_mode==0){
     std::ostringstream temp_ostring;
     temp_ostring << 0;
     write_binary_structure(p, params, temp_ostring.str());
@@ -537,7 +537,7 @@ void itterate(planet& p, parameters& params)
     }
   
   //If not selected to print each itteration print the final structure
-  if ((params.flag_iter_print!=1)&(params.flag_run_mode!=1)){
+  if ((params.flag_iter_print!=1)&(params.flag_run_mode==0)){
     p.calc_Mout();
     p.calc_Lout();
     p.calc_Js();

@@ -12,6 +12,7 @@ namespace CONST{
   
   const double G=6.67408E-11;
   const double LEM=3.5E34;
+  const double MEarth=5.9722E24;
 
 };
 

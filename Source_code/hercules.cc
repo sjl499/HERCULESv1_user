@@ -72,49 +72,70 @@ int main(int argc, char **argv)
   //initialise main variables
   planet p;
   parameters param;
-  std::cout << "HERCULES is running" << std::endl;
 
   ////////////////////////////////////////////////
   //Process the command line flags
-  std::printf("Command line inputs \n");
+  
+  //First find the level of verbosity so we know what to print
+  int flag_verbosity_input=0;
   for (int i = 0; i < argc; i++){
-    //Input file version
-    if ((strcmp(argv[i],"-iv")==0)||(strcmp(argv[i],"--input-version")==0)){
-      param.flag_input_version=atoi(argv[i+1]);
-      std::cout<< "\t Version of input file:\t " << param.flag_input_version << std::endl;
-    }
-    
-    //Input file version
-    else if ((strcmp(argv[i],"-if")==0)||(strcmp(argv[i],"--input-file")==0)){
-      param.input_file=argv[i+1];
-      std::cout<< "\t Input file:\t " << param.input_file << std::endl;
-    }
-    
+   
     //Level of verbosity
-    else if (strcmp(argv[i],"-v")==0){
-	param.flag_verbosity=1;
-	std::cout<< "\t Verbosity level:\t1" << std::endl;
-      }
-    else if (strcmp(argv[i],"-vv")==0){
-      param.flag_verbosity=1;
-      std::cout<< "\t Verbosity level:\t2" << std::endl;
-    }
-    else if (strcmp(argv[i],"-vvv")==0){
-      param.flag_verbosity=1;
-      std::cout<< "\t Verbosity level:\t3" << std::endl;
-    }
-    else if (strcmp(argv[i],"--verbosity")==0){
+    if (strcmp(argv[i],"--verbosity")==0){
       param.flag_verbosity=atoi(argv[i+1]);
       if ((param.flag_verbosity<0)||(param.flag_verbosity>3)){
 	std::cout << "\t Unknown verbosity flag. Reverting to maximum verbosity" << std::endl;
 	param.flag_verbosity=3;
       }
-      else {
-	std::cout<< "\t Verbosity level:\t " << param.flag_verbosity << std::endl;
+      flag_verbosity_input=1;
+    }
+    else if (strcmp(argv[i],"-v")==0){
+	param.flag_verbosity=1;
+	flag_verbosity_input=1;
+      }
+    else if (strcmp(argv[i],"-vv")==0){
+      param.flag_verbosity=2;
+      flag_verbosity_input=1;
+    }
+    else if (strcmp(argv[i],"-vvv")==0){
+      param.flag_verbosity=3;
+      flag_verbosity_input=1;
+    }
+  }
+
+  //Print the initialization statements and verbosity
+  if (param.flag_verbosity!=0){
+    std::cout << "HERCULES is running" << std::endl;
+    std::cout<< "Verbosity level:\t " << param.flag_verbosity << std::endl;
+
+    std::printf("Command line inputs \n");
+    if (argc==flag_verbosity_input+1){
+      std::cout << "\t None" << std::endl;
+    }
+  }
+
+  //Read in other inputs
+  for (int i = 0; i < argc; i++){
+
+     //Input file version
+    if ((strcmp(argv[i],"-iv")==0)||(strcmp(argv[i],"--input-version")==0)){
+      param.flag_input_version=atoi(argv[i+1]);
+      if (param.flag_verbosity!=0){
+	std::cout<< "\t Version of input file:\t " << param.flag_input_version << std::endl;
       }
     }
-    else {
-      std::cout << "\t None" << std::endl;
+    
+    //Input file version
+    else if ((strcmp(argv[i],"-if")==0)||(strcmp(argv[i],"--input-file")==0)){
+      param.input_file=argv[i+1];
+      if (param.flag_verbosity!=0){
+	std::cout<< "\t Input file:\t " << param.input_file << std::endl;
+      }
+    }
+
+    //If also got no verbosity input
+    else if ((strcmp(argv[i],"--verbosity")==0)||(strcmp(argv[i],"-v")==0)||(strcmp(argv[i],"-vv")==0)||(strcmp(argv[i],"-vvv")==0)) {
+
     }
 
   }
@@ -122,7 +143,6 @@ int main(int argc, char **argv)
   ////////////////////////////////////////////////
   //read in other parameters and innitialise the body
   initialisation(p, param);
-  std::cout <<std::endl;
   
 
   // XXXXXXX
@@ -137,11 +157,11 @@ int main(int argc, char **argv)
   }
   p.Mtot=CONST::MEarth;
   p.Mtot_tar=CONST::MEarth;
-  param.Xfinal=0.8*CONST::MEarth;
-  param.Xstep=-0.1*CONST::MEarth;
+  //param.Xfinal=0.8*CONST::MEarth;
+  //param.Xstep=-0.1*CONST::MEarth;
 
   param.Ndiv_Xstep=5;
-  param.flag_run_mode=0;
+  param.flag_run_mode=1;
   param.flag_iter_print=0;
   param.toll=1E-5;
   param.xi_toll=1E-6;
@@ -162,7 +182,9 @@ int main(int argc, char **argv)
     {
     case 0: //Find a single equilibrium structure
       {
-	std::cout << "Finding single equilibrium structure" << std::endl;
+	if (param.flag_verbosity!=0){
+	  std::cout << "Finding single equilibrium structure" << std::endl;
+	}
 	//Itterate to find the equilibrium structure
 	itterate(p,param);
 
@@ -170,25 +192,30 @@ int main(int argc, char **argv)
       }
     case 1: case 2://Run an array of AM or mass (including finding the CoRoL)
       {
-	switch(param.flag_run_mode)
-	  {
-	  case 1:
+	if (param.flag_verbosity!=0){
+	  switch(param.flag_run_mode)
 	    {
-	      std::cout << "Finding an array of structure AM" << std::endl;
-	      break;
+	    case 1:
+	      {
+		std::cout << "Finding an array of structure AM" << std::endl;
+		break;
+	      }
+	    case 2:
+	      {
+		std::cout << "Finding an array of structure Masses" << std::endl;
+		break;
+	      }
 	    }
-	  case 2:
-	    {
-	      std::cout << "Finding an array of structure Masses" << std::endl;
-	      break;
-	    }
-	  }
+	  std::cout << "Itteration \t AM [L_EM] \t Mass [M_Earth] \t Ndiv_Xstep" << std::endl;
+	}
 	    
 	//Loop until you either reach the final X or run out of X subdivistions
 	while(test) {
     
 	  count_run_mode+=1;
-	  std::cout << count_run_mode <<  "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Mtot_tar/CONST::MEarth << "\t" << Ndiv_Xstep << std::endl;
+	  if (param.flag_verbosity!=0){
+	    std::cout << count_run_mode <<  "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Mtot_tar/CONST::MEarth << "\t" << Ndiv_Xstep << std::endl;
+	  }
 
 	  //Use try catch to allow for errors
 	  try {
@@ -198,7 +225,7 @@ int main(int argc, char **argv)
 	    //Check for common issues
 	    if (((std::abs((p.Mtot-p.Mtot_tar)/p.Mtot_tar))>1E-13)
 		||((std::abs(p.Ltot-p.Ltot_tar)/(p.Ltot_tar+1))>1E-13)) {
-	      std::cout << std::abs((p.Mtot-p.Mtot_tar)/p.Mtot_tar) << "\t" << std::abs(p.Ltot-p.Ltot_tar)/(p.Ltot_tar+1) << std::endl; 
+	      //std::cout << std::abs((p.Mtot-p.Mtot_tar)/p.Mtot_tar) << "\t" << std::abs(p.Ltot-p.Ltot_tar)/(p.Ltot_tar+1) << std::endl; 
 	      throw(3); //Not converged
 		}
 	    else if ((((*std::min_element(p.press.begin(), p.press.end())-p.pmin)/p.pmin)>param.toll)||((std::abs((p.layers.at(0).omega-p.omega_rot)/(1+p.omega_rot))>=1E-13))) {
@@ -271,13 +298,17 @@ int main(int argc, char **argv)
 	  }
 	  
 	  catch (int flag_catch){
-	    std::cout << "\t Run failed. Reduce X step and try again? \t" << flag_catch << "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Mtot_tar/CONST::MEarth  << std::endl;
+	    if (param.flag_verbosity!=0){
+	      std::cout << "\t Run failed. Reduce X step and try again? \t" << flag_catch << "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Mtot_tar/CONST::MEarth  << std::endl;
+	    }
 	    
 	    //Read in the previous successful run to start from
 	    file_temp2.open(fname_temp, std::ios::in | std::ios::binary);
 	    if (!file_temp2){
 	      // Print an error and exit
-	      std::cerr << "Input file " << fname_temp << " unreadable" << std::endl;
+	      if (param.flag_verbosity!=0){
+		std::cerr << "Input file " << fname_temp << " unreadable" << std::endl;
+	      }
 	      std::exit(1);
 	    }
 	    param_temp.read_binary(file_temp2);
@@ -347,10 +378,12 @@ int main(int argc, char **argv)
     }
 
     
-	   
-  std::cout<< "HERCULES run complete" << std::endl;
 
-  std::cout << "run time (s) " << (std::clock() - start) / (double)(CLOCKS_PER_SEC)  << std::endl; 
+  if (param.flag_verbosity!=0){
+    std::cout<< "HERCULES run complete" << std::endl;
+
+    std::cout << "run time (s) " << (std::clock() - start) / (double)(CLOCKS_PER_SEC)  << std::endl;
+  }
 
 
 

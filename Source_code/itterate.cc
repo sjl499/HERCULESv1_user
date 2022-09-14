@@ -8,7 +8,9 @@ Function that itterates to find the equilibrium structure in the HERCULES code
 
 void itterate(planet& p, parameters& params) 
 {
-  std::cout << "Itterating" << std::endl;
+  if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))) {
+    std::cout << "Itterating" << std::endl;
+  }
 
   //print the pre-itteration structure
   //EDIT FOR ODYSSEY
@@ -19,7 +21,9 @@ void itterate(planet& p, parameters& params)
   }
 
   //set up the column headings for main itteration
-  std::cout << "\t Main Itteration # \t convergence \t a \t aspect \t ellipticity \t l \t omega_rot \t Mass error \t AM error " << std::endl;
+  if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))){
+    std::cout << "\t Main Itteration # \t convergence \t a \t aspect \t ellipticity \t l \t omega_rot \t Mass error \t AM error " << std::endl;
+  }
   
   //set up the counters and convergence test
   int counter=0;
@@ -137,7 +141,9 @@ void itterate(planet& p, parameters& params)
     if (params.flag_Mconc==0){
       //do nothing, your job here is done
       if (params.flag_Lconc!=0){
-	std::cerr << "Lconc!=0 and Mconc=0 combination not yet programmed"  << std::endl;
+	if (params.flag_verbosity!=0){
+	  std::cerr << "Lconc!=0 and Mconc=0 combination not yet programmed"  << std::endl;
+	}
 	std::exit(1);
       }
     }
@@ -152,7 +158,9 @@ void itterate(planet& p, parameters& params)
       ///////////////////////////////////////////////////////////////////////////////////
 
        //set up the column headings for mass itteration
-      std::cout << "\t\t Mass/AM Itteration # \t convergence \t p_core \t a \t omega_rot \t edge corot \t AM error " << std::endl;
+      if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))){
+	std::cout << "\t\t Mass/AM Itteration # \t convergence \t p_core \t a \t omega_rot \t edge corot \t AM error " << std::endl;
+      }
 
       //Need to itterate until the change in central pressure is small
       int counter_M=0;
@@ -503,7 +511,9 @@ void itterate(planet& p, parameters& params)
 	  pcore_old=p.pcore;
 	  omega_rot_old=p.omega_rot;
 
-	  std::cout << "\t \t \t" << counter_M << "\t" << converge_M << "\t" << pcore_old << "\t" << p.amax << "\t" << omega_rot_old << "\t" << ind_orb << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl; 
+	  if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))){
+	    std::cout << "\t \t \t" << counter_M << "\t" << converge_M << "\t" << pcore_old << "\t" << p.amax << "\t" << omega_rot_old << "\t" << ind_orb << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl;
+	  }
 	}
 
     }
@@ -519,7 +529,9 @@ void itterate(planet& p, parameters& params)
     temp_U=VecDoub::VecSubtract(p.Ulayers,Ulayers_old);
     converge=VecDoub::VecSum(temp_U)/(p.Nlayer*p.Ulayers[0]);
     converge=std::abs(converge);
-    std::cout << "\t "<< counter <<"\t" << converge << "\t" << p.amax << "\t" << p.aspect << "\t" << sqrt(1.0-pow(p.aspect,2.0)) << "\t" << sqrt(pow(p.aspect, -2.0)-1) << "\t" << p.omega_rot << "\t" << (p.Mtot-p.Mtot_tar)/p.Mtot_tar << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl;
+    if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))){
+      std::cout << "\t "<< counter <<"\t" << converge << "\t" << p.amax << "\t" << p.aspect << "\t" << sqrt(1.0-pow(p.aspect,2.0)) << "\t" << sqrt(pow(p.aspect, -2.0)-1) << "\t" << p.omega_rot << "\t" << (p.Mtot-p.Mtot_tar)/p.Mtot_tar << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl;
+    }
 
     //If wanted print the structure after each itteration
     if (params.flag_iter_print==1){

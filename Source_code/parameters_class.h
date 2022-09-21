@@ -11,6 +11,7 @@ class parameters
  public:
   //Version of HERCULES
   int flag_version=1;
+  int flag_subversion=0;
   //Version of input file
   int flag_input_version=1;
   std::string input_file="HERCULES_input.txt";

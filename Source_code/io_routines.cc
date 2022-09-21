@@ -16,23 +16,25 @@ void read_input(planet& p, parameters& param)
     std::cout << "\t Reading input file " <<  std::endl;
   }
   
-  //define the input file
-  std::ifstream input(param.input_file);
-
-  //Exit if couldn't open the input file stream for reading
-  if (!input){
-    // Print an error and exit
-    if (param.flag_verbosity!=0){
-      std::cerr << "Input file " << param.input_file << " unreadable" << std::endl;
-    }
-    std::exit(1);
-  }
-
+  std::vector<double> material_amax;
+  int temp_int=0;
   switch(param.flag_input_version)
     {
       //////////////////////////////////////////
     //Original read in function
     case 1: {
+      
+      //define the input file
+      std::ifstream input(param.input_file);
+
+      //Exit if couldn't open the input file stream for reading
+      if (!input){
+	// Print an error and exit
+	if (param.flag_verbosity!=0){
+	  std::cerr << "Input file " << param.input_file << " unreadable" << std::endl;
+	}
+	std::exit(1);
+      }
       
       //Define a throw away string and the delimiter dividing input sections
       std::string temp("temp");
@@ -119,19 +121,8 @@ void read_input(planet& p, parameters& param)
 	std::cerr << "Nlayers given " << p.Nlayer << ". Nmaterial_lay total " << temp_int << std::endl;
 	std::exit(1);
       }
-  
-      //Define the array of material flags by looping over materials
-      p.flag_material.resize(p.Nlayer);
-      int ind=0;
-      for (int i=0; i < p.Nmaterial; ++i) {
-	for (int j=0; j < p.material_lay.at(i); ++j) {
-	  p.flag_material.at(ind)=i;
-	  ++ind;
-	}
-      }
 
       //Read the vector of max layer radii
-      std::vector<double> material_amax;
       material_amax.resize(p.Nmaterial);
       input >> temp >> temp >> temp; //read input definition
       //Loop to read in each item of vector
@@ -184,15 +175,6 @@ void read_input(planet& p, parameters& param)
       input >> temp >> temp >> p.Nmu;
       getline(input, temp);
   
-  
-      //test that the number of angular points is sufficient
-      if (p.Nmu<(2.0*p.kmax)){
-	// Print an error and exit
-	std::cerr << "Error in input. Too few angular points" << std::endl;
-	std::cerr << "Nmu given " << p.Nmu << ". Min Nmu needed " << 2.0*p.kmax << std::endl;
-	std::exit(1);
-      }
-  
       //continue reading planet properties
       input >> temp >> temp >> p.omega_rot;
       getline(input, temp);
@@ -203,117 +185,362 @@ void read_input(planet& p, parameters& param)
       //set the target Ltot
       p.Ltot_tar=p.Ltot;
 
-
-      ////////////////////////////////////////////////
-      //Set up the full run name
-      std::ostringstream name;
-      switch(param.flag_naming)
-	{
-	case 0: //Take the given name (unless doing a series of runs)
-	  {
-	    switch(param.flag_run_mode)
-	      {
-	      case 0:
-		{
-		  param.run_name=param.run_name_base;
-		  break;
-		}
-	      case 1:
-		{
-		  name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM;
-		  param.run_name=name.str();
-		  break;
-		}
-	      case 2:
-		{
-		  name << param.run_name_base << "_M" << p.Mtot_tar/CONST::MEarth;
-		  param.run_name=name.str();
-		  break;
-		}
-	      }
-	    break;
-	  }
-	case 1:
-	  {
-	    name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM <<  "_N"  << p.Nlayer << "_Nm" << p.Nmu << "_k" << p.kmax << "_f" << param.flag_start << param.flag_Mconc << param.flag_Lconc << "_p" << p.pmin/1E5 << "_l" << param.omega_param[0] << "_" << param.omega_param[1] << "_" << param.omega_param[2]  ;
-	    param.run_name=name.str();
-	    break;
-	  }
-	default:
-	  {
-	    if (param.flag_verbosity!=0){
-	      std::cout << "Unknown flag_naming. Exiting" <<std::endl;
-	    }
-	    std::exit(1);
-	    break;
-	  }
-	}
-      if (param.flag_verbosity!=0){
-	std::cout << "\t Run name: " << param.run_name << std::endl;
-      }
-      //std::cout << param.run_name.length() << std::endl;
-  
-      ////////////////////////////////////////////////
-      //Set up the rest of the planet etc.
-      //Redefine the length of the vectors we haven't set yet
-      p.layers.resize(p.Nlayer);
-      p.real_rho.resize(p.Nlayer);
-      p.press.resize(p.Nlayer);
-      p.dpdr.resize(p.Nlayer);
-      p.mu.resize(p.Nmu);
-      p.Ulayers.resize(p.Nlayer);
-      p.Mint_material.resize(p.Nlayer);
-      p.Mout.resize(p.Nlayer);
-      p.Lout.resize(p.Nlayer);
-      p.Js.resize(p.kmax+1);
-  
-      //Loop over the layers to define the size of layer vectors
-      for (int count=0; count < p.Nlayer; ++count){
-	p.layers[count].xi.resize(p.Nmu);
-	p.layers[count].Js.resize(p.kmax+1);
-	p.layers[count].Nbar_mu.resize(p.kmax+1);
-	p.layers[count].Kbar_mu.resize(p.kmax+1);
-	p.layers[count].Nbar_integrand.resize(p.kmax+1);
-	p.layers[count].Kbar_integrand.resize(p.kmax+1);
-	for (int k=0; k<(p.kmax+1); ++k){
-	  p.layers[count].Nbar_integrand[k].resize(p.Nmu);
-	  p.layers[count].Kbar_integrand[k].resize(p.Nmu);
-	  p.layers[count].Nbar_mu[k].resize(p.Nmu);
-	  p.layers[count].Kbar_mu[k].resize(p.Nmu);
-	}	
-      }
-
-      //Assign the radii of the outermost layers in each material 
-	  temp_int=0;
-      for (int count=0; count<p.Nmaterial; ++count){
-	p.layers[temp_int].a=material_amax[count];
-	temp_int+=p.material_lay[count];
-      }
-
-      //Set the size of the precompute Plegendre vector
-      p.Plegendre.resize(p.kmax+1);
-      for (int i=0; i<(p.kmax+1); ++i){
-	p.Plegendre[i].resize(p.Nmu);
-      }	
       
+      //Close file
+      input.close();
+      if (param.flag_verbosity!=0){
+	std::cout << "\t Input file read successful" <<std::endl;
+      }
+
       break;
     }
      
       //////////////////////////////////////////
-    //New read in function
+    //New read in function 9/22 based on SWIFT YAML read format
     case 2:
       {
+	//Variables needed for parsing
+	char *temp_char=(char *)malloc(1000*sizeof(char));
+	const char *temp_def;
+	char** matrix;
+	int *temp_int_arr;
+	int temp_flag_found=0;
+	double *temp_dbl_arr;
 	
-	std::cout << "You need to write this you fool" << std::endl;
+	//Initialize the parser structure
+	struct input_params *iparams =
+	  (struct input_params *)malloc(sizeof(struct input_params));
+	
+	//Read the input file into the parser
+	parser_read_file(param.input_file.c_str(), iparams);
+
+	//MAIN
+	//Single, non-grouped params
+	param.flag_version=parser_get_opt_param_int(iparams, "Main:flag_version",1);
+	param.flag_subversion=parser_get_opt_param_int(iparams, "Main:flag_subversion",0);
+	param.flag_run_mode=parser_get_opt_param_int(iparams, "Main:flag_run_mode",0);
+	
+
+	//Output options
+	parser_get_opt_param_string(iparams, "Output:run_name_base",temp_char,"HERCULES");
+	param.run_name_base=std::string(temp_char);
+	param.flag_naming=parser_get_opt_param_int(iparams, "Output:flag_naming",1);
+	parser_get_opt_param_string(iparams, "Output:output_dir",temp_char,"Output");
+	std::string temp_str = std::string(temp_char);
+	param.output_dir=temp_str;
+	if (param.output_dir.back()!=std::string("/").back()){ //Make sure the last character is a /
+	  param.output_dir.append("/");
+	}
+	param.flag_iter_print=parser_get_opt_param_int(iparams, "Output:flag_iter_print",0);
+
+	//Iteration options
+	param.nint_max=parser_get_opt_param_int(iparams, "Iteration:nint_max",100);
+	param.toll=parser_get_opt_param_double(iparams, "Iteration:toll",1E-10);
+	param.xi_nint_max=parser_get_opt_param_int(iparams, "Iteration:xi_nint_max",100);
+	param.xi_toll=parser_get_opt_param_double(iparams, "Iteration:xi_toll",1E-12);
+	param.dxi=parser_get_opt_param_double(iparams, "Iteration:dxi",1E-2);
+	param.flag_Mconc=parser_get_opt_param_int(iparams, "Iteration:flag_Mconc",0);
+	param.flag_Lconc=parser_get_opt_param_int(iparams, "Iteration:flag_Lconc",0);
+	//Omega params //Depreciated
+	temp_dbl_arr=(double *)malloc(3 * sizeof(double));
+	temp_flag_found=parser_get_opt_param_double_array(iparams, "Iteration:omega_param", 3,temp_dbl_arr);
+	param.omega_param.resize(3);
+	if (temp_flag_found==1){
+	  for (int i=0;i<3; i++){
+	    param.omega_param[i]=temp_dbl_arr[i];
+	    //std::cout << param.omega_param[i] << std::endl;
+	  }
+	}
+
+	//Initialization options
+	param.flag_start=parser_get_opt_param_int(iparams, "Initialization:flag_start",0);
+	parser_get_opt_param_string(iparams, "Initialization:start_file",temp_char,"");
+	param.start_file=std::string(temp_char);
+	p.aspect=parser_get_opt_param_double(iparams, "Initialization:aspect_init",1.0);
+	
+
+	//Planet options
+	//Number of layers and materials
+	p.Nlayer=parser_get_opt_param_int(iparams, "Planet:Nlayers",0);
+	if ((param.flag_start!=1)&(p.Nlayer==0)){
+	  std::cout << "Number of layers not specfied. \nExiting." << std::endl;
+	  std::exit(1);
+	}
+	p.Nmaterial=parser_get_opt_param_int(iparams, "Planet:Nmaterial",0);
+	if ((param.flag_start!=1)&(p.Nmaterial==0)){
+	  std::cout << "Number of materials not specfied. \nExiting." << std::endl;
+	  std::exit(1);
+	}
+	//Number of layers in materials
+	temp_int_arr=(int *)malloc(p.Nmaterial * sizeof(int));
+	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:material_lay", p.Nmaterial,temp_int_arr);
+	if ((param.flag_start!=1)&(temp_flag_found!=true)){
+	  std::cout << "Number of layers in materials not specfied. \nExiting." << std::endl;
+	  std::exit(1);
+	}
+	else if (std::accumulate(temp_int_arr, temp_int_arr+p.Nmaterial, temp_int)!=p.Nlayer){
+	  std::cout << "Number of layers in materials not equal to total number of layers.\t" <<  std::accumulate(temp_int_arr, temp_int_arr+p.Nmaterial, temp_int) << "\t"  << p.Nlayer << "\nExiting." << std::endl;
+	  std::exit(1);
+	}
+	else {
+	  p.material_lay.resize(p.Nmaterial);
+	  for (int i=0;i<p.Nmaterial; i++){
+	    p.material_lay[i]=temp_int_arr[i];
+	  }
+	}
+	//p.amax
+	temp_dbl_arr=(double *)malloc(p.Nmaterial * sizeof(double));
+	temp_flag_found=parser_get_opt_param_double_array(iparams, "Initialization:material_amax_init", p.Nmaterial,temp_dbl_arr);
+	if ((param.flag_start!=1)&(temp_flag_found!=true)){
+	  std::cout << "Initial outer radius of materials not specfied. \nExiting." << std::endl;
+	  std::exit(1);
+	}
+	else {
+	  material_amax.resize(p.Nmaterial);
+	  for (int i=0;i<p.Nmaterial; i++){
+	    material_amax[i]=temp_dbl_arr[i];
+	  }
+	  p.amax=material_amax[0];
+	}
+	// EOS flags
+	temp_int_arr=(int *)malloc(p.Nmaterial * sizeof(int));
+	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:material_flag_EOS", p.Nmaterial,temp_int_arr);
+	p.materials.resize(p.Nmaterial);
+	for (int i=0;i<p.Nmaterial; i++){
+	  p.materials.at(i).flag_EOS=temp_int_arr[i];
+	}
+	// Standard EOS files
+	matrix=new char*[p.Nmaterial];
+	for (int i=0;i<p.Nmaterial;i++){
+	  matrix[i]=new char[1000];
+	}
+	parser_get_param_string_array(iparams,"Planet:EOS_files_std",&p.Nmaterial,&matrix);
+	for (int i=0;i<p.Nmaterial; i++){
+	  p.materials.at(i).std_fname=std::string(matrix[i]);
+	}
+	//Extended EOS files
+	matrix=new char*[p.Nmaterial];
+	temp_def=(char *)malloc(p.Nmaterial*sizeof(char[1000]));
+	for (int i=0;i<p.Nmaterial;i++){
+	  matrix[i]=new char[1000];
+	}
+	temp_flag_found=parser_get_opt_param_string_array(iparams,"Planet:EOS_files_ext",&p.Nmaterial,&matrix,p.Nmaterial,&temp_def);
+	if (temp_flag_found==1){
+	  for (int i=0;i<p.Nmaterial; i++){
+	    p.materials.at(i).ext_fname=std::string(matrix[i]);
+	  }
+	}
+	else {
+	  for (int i=0;i<p.Nmaterial; i++){
+	    p.materials.at(i).ext_fname="";
+	  }
+	}
+	//Read in EOS
+	for (int i=0;i<p.Nmaterial; i++){
+	  p.materials.at(i).read_EOSfile(p.materials.at(i).std_fname,p.materials.at(i).ext_fname);
+	}
+	
+	// Thermal profile flags
+	temp_int_arr=(int *)malloc(p.Nmaterial * sizeof(int));
+	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:flag_thermo_profile", p.Nmaterial,temp_int_arr);
+	if (temp_flag_found==1){
+	  param.flag_thermo_profile=temp_int_arr[0];
+	}
+	else {
+	  param.flag_thermo_profile=0;
+	}
+	
+	//XXXXXXXX
+	//Can make this as an array for each material to have a different profile flag
+	// p.materials.resize(p.Nmaterial);
+	// for (int i=0;i<p.Nmaterial; i++){
+	//   p.materials.at(i).flag_EOS=temp_int_arr[i];
+	// }
+	
+	// Thermo profile files (if required)
+	matrix=new char*[p.Nmaterial];
+	temp_def=(char *)malloc(p.Nmaterial*sizeof(char[1000]));
+	for (int i=0;i<p.Nmaterial;i++){
+	  matrix[i]=new char[1000];
+	}
+	temp_flag_found=parser_get_opt_param_string_array(iparams,"Planet:thermo_profile_files",&p.Nmaterial,&matrix,p.Nmaterial,&temp_def);
+	p.thermo_profiles.resize(p.Nmaterial);
+	if (temp_flag_found==1){
+	  for (int i=0;i<p.Nmaterial; i++){
+	    p.thermo_profiles.at(i).file_name=std::string(matrix[i]); //set file
+	  }
+	}
+	else {
+	  for (int i=0;i<p.Nmaterial; i++){
+	    p.thermo_profiles.at(i).file_name="";
+	  }
+	}
+	
+	//Layer masses
+	temp_dbl_arr=(double *)malloc(p.Nmaterial * sizeof(double));
+	temp_flag_found=parser_get_opt_param_double_array(iparams, "Planet:Mass", p.Nmaterial,temp_dbl_arr);
+	if ((param.flag_start!=1)&(temp_flag_found!=true)){
+	  std::cout << "Mass of layers not specfied. \nExiting." << std::endl;
+	  std::exit(1);
+	}
+	else {
+	  p.M_materials.resize(p.Nmaterial);
+	  for (int i=0;i<p.Nmaterial; i++){
+	    p.M_materials[i]=temp_dbl_arr[i];
+	  }
+	  p.Mtot=std::accumulate(p.M_materials.begin(),p.M_materials.end(),0.0);
+	  p.Mtot_tar=std::accumulate(p.M_materials.begin(),p.M_materials.end(),0.0);
+	}
+	//Ref_rho, kmax, Nmu
+	p.ref_rho=parser_get_opt_param_double(iparams, "Planet:ref_rho",1.0E3);
+	p.kmax=parser_get_opt_param_int(iparams, "Planet:kmax",10);
+	p.Nmu=parser_get_opt_param_int(iparams, "Planet:Nmu",100);
+
+	//omega_rot, Ltot
+	p.omega_rot=parser_get_opt_param_double(iparams, "Planet:omega_rot",0.0);
+	p.Ltot=parser_get_opt_param_double(iparams, "Planet:Ltot",0.0);
+	p.Ltot_tar=p.Ltot;
+
+	//pmin
+	p.pmin=parser_get_opt_param_double(iparams, "Planet:pmin",1E5);
+
+	
+	//Options for calculating an array of planets
+	param.Xfinal=parser_get_opt_param_double(iparams, "Planet_array_calc:Xfinal",0.0);
+	param.Xstep=parser_get_opt_param_double(iparams, "Planet_array_calc:Xstep",0.0);
+	param.Ndiv_Xstep=parser_get_opt_param_int(iparams, "Planet_array_calc:Ndiv_Xstep",5);
+
+	
+      
+	//Close file
+	if (param.flag_verbosity!=0){
+	  std::cout << "\t Input file read successful" <<std::endl;
+	}
+	
+
 	break;
       }
     }
   
-  //Close file
-  input.close();
-  if (param.flag_verbosity!=0){
-    std::cout << "\t Input file read successful" <<std::endl;
+  
+  //test that the number of angular points is sufficient
+  if (p.Nmu<(2.0*p.kmax)){
+    // Print an error and exit
+    std::cerr << "Error in input. Too few angular points" << std::endl;
+    std::cerr << "Nmu given " << p.Nmu << ". Min Nmu needed " << 2.0*p.kmax << std::endl;
+    std::exit(1);
   }
+  
+  ////////////////////////////////////////////////
+  //Set up the full run name
+  std::ostringstream name;
+  switch(param.flag_naming)
+    {
+    case 0: //Take the given name (unless doing a series of runs)
+      {
+	switch(param.flag_run_mode)
+	  {
+	  case 0:
+	    {
+	      param.run_name=param.run_name_base;
+	      break;
+	    }
+	  case 1:
+	    {
+	      name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM;
+	      param.run_name=name.str();
+	      break;
+	    }
+	  case 2:
+	    {
+	      name << param.run_name_base << "_M" << p.Mtot_tar/CONST::MEarth;
+	      param.run_name=name.str();
+	      break;
+	    }
+	  }
+	break;
+      }
+    case 1:
+      {
+	
+	name << param.run_name_base << "_L" << p.Ltot_tar/CONST::LEM <<  "_N"  << p.Nlayer << "_Nm" << p.Nmu << "_k" << p.kmax << "_f" << param.flag_start << param.flag_Mconc << param.flag_Lconc << "_p" << p.pmin/1E5 << "_l" << param.omega_param[0] << "_" << param.omega_param[1] << "_" << param.omega_param[2]  ;
+	
+	param.run_name=name.str();
+	
+	break;
+      }
+    default:
+      {
+	if (param.flag_verbosity!=0){
+	  std::cout << "Unknown flag_naming. Exiting" <<std::endl;
+	}
+	std::exit(1);
+	break;
+      }
+    }
+  if (param.flag_verbosity!=0){
+    std::cout << "\t Run name: " << param.run_name << std::endl;
+  }
+  //std::cout << param.run_name.length() << std::endl;
+  
+  ////////////////////////////////////////////////
+  //Set up the rest of the planet etc.
+  //Redefine the length of the vectors we haven't set yet
+  p.layers.resize(p.Nlayer);
+  p.real_rho.resize(p.Nlayer);
+  p.press.resize(p.Nlayer);
+  p.dpdr.resize(p.Nlayer);
+  p.mu.resize(p.Nmu);
+  p.Ulayers.resize(p.Nlayer);
+  p.Mint_material.resize(p.Nlayer);
+  p.Mout.resize(p.Nlayer);
+  p.Lout.resize(p.Nlayer);
+  p.Js.resize(p.kmax+1);
+
+  
+  //Define the array of material flags by looping over materials
+  p.flag_material.resize(p.Nlayer);
+  int ind=0;
+  for (int i=0; i < p.Nmaterial; ++i) {
+    for (int j=0; j < p.material_lay.at(i); ++j) {
+      p.flag_material.at(ind)=i;
+      ++ind;
+    }
+  }
+  
+  //Loop over the layers to define the size of layer vectors
+  for (int count=0; count < p.Nlayer; ++count){
+    p.layers[count].xi.resize(p.Nmu);
+    p.layers[count].Js.resize(p.kmax+1);
+    p.layers[count].Nbar_mu.resize(p.kmax+1);
+    p.layers[count].Kbar_mu.resize(p.kmax+1);
+    p.layers[count].Nbar_integrand.resize(p.kmax+1);
+    p.layers[count].Kbar_integrand.resize(p.kmax+1);
+    for (int k=0; k<(p.kmax+1); ++k){
+      p.layers[count].Nbar_integrand[k].resize(p.Nmu);
+      p.layers[count].Kbar_integrand[k].resize(p.Nmu);
+      p.layers[count].Nbar_mu[k].resize(p.Nmu);
+      p.layers[count].Kbar_mu[k].resize(p.Nmu);
+    }	
+  }
+
+
+  //Assign the radii of the outermost layers in each material 
+      temp_int=0;
+  for (int count=0; count<p.Nmaterial; ++count){
+    p.layers[temp_int].a=material_amax[count];
+    temp_int+=p.material_lay[count];
+  }
+
+  
+
+  //Set the size of the precompute Plegendre vector
+  p.Plegendre.resize(p.kmax+1);
+  for (int i=0; i<(p.kmax+1); ++i){
+    p.Plegendre[i].resize(p.Nmu);
+  }
+
+  
   
 }
 

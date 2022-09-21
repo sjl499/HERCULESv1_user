@@ -79,6 +79,7 @@ int main(int argc, char **argv)
   //First find the level of verbosity so we know what to print
   int flag_verbosity_input=0;
   for (int i = 0; i < argc; i++){
+    //std::cout << i << "\t" << argv[i] << std::endl;
    
     //Level of verbosity
     if (strcmp(argv[i],"--verbosity")==0){
@@ -94,6 +95,7 @@ int main(int argc, char **argv)
 	flag_verbosity_input=1;
       }
     else if (strcmp(argv[i],"-vv")==0){
+      //std::cout << "hammer" << std::endl;
       param.flag_verbosity=2;
       flag_verbosity_input=1;
     }
@@ -139,34 +141,10 @@ int main(int argc, char **argv)
     }
 
   }
-  
+
   ////////////////////////////////////////////////
   //read in other parameters and innitialise the body
   initialisation(p, param);
-  
-
-  // XXXXXXX
-  //Temporary definitions for development of CoRoL finding before read in functions can be improved
-  p.Ltot_tar=CONST::LEM*1.3;
-  p.Ltot=CONST::LEM*1.3;
-  param.Xfinal=1.5*CONST::LEM;
-  param.Xstep=0.1*CONST::LEM;
-  
-  for(int i=0; i<p.Nmaterial; i++){
-    p.M_materials[i]=p.M_materials[i]*CONST::MEarth/p.Mtot;
-  }
-  p.Mtot=CONST::MEarth;
-  p.Mtot_tar=CONST::MEarth;
-  //param.Xfinal=0.8*CONST::MEarth;
-  //param.Xstep=-0.1*CONST::MEarth;
-
-  param.Ndiv_Xstep=5;
-  param.flag_run_mode=1;
-  param.flag_iter_print=0;
-  param.toll=1E-5;
-  param.xi_toll=1E-6;
-
-  //XXXXXX
 
   ////////////////////////////////////////////////
   //Itterate depending on the run mode

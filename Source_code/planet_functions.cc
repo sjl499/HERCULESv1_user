@@ -43,6 +43,7 @@ void planet::initialise_ellipsoids(parameters& params)
   int counter=Nlayer-1;
   double temp_r=0.0; //Temp array to work outwards in radii
   double Deltar;
+  
   //loop over each material
   for (int i=Nmaterial-1; i>=0; --i){
     Deltar=(layers[counter-material_lay[i]+1].a-temp_r)/material_lay[i]; //radius gap between layers
@@ -73,8 +74,6 @@ void planet::initialise_ellipsoids(parameters& params)
     }
     counter-=material_lay[i];
   }
-
-
 
   //Assign the densities depending on the Mconc flag
   double temp_M;

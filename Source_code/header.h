@@ -46,6 +46,7 @@ The header file for the HERCULES code
 
 //include the io functions
 #include "io_routines.h"
+#include "parser.h"
 
 
 //For development only

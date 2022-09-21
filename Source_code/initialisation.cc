@@ -14,7 +14,7 @@ void initialisation(planet& p, parameters& param)
   //This also reads in the EOS data
   read_input(p, param);
 
-  //std::cout <<param.flag_start << std::endl;
+  //std::cout <<param.flag_start << "\t" << param.flag_verbosity << std::endl;
   
   //Initialise the planet depending on start flag
   ////////////////////////////////////////////////////////////////////////

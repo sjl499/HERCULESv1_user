@@ -188,76 +188,77 @@ void itterate(planet& p, parameters& params)
 	  p.pcore=p.press[p.Nlayer-1]+p.real_rho[p.Nlayer-1]*(p.Ucore-p.Ulayers[p.Nlayer-1]);
 
 	  //Now use the pressure and thermal profile to recalculate the density
-	  switch(params.flag_thermo_profile[0])
-	    {
-	    case 0://If the thermal profiles are given as rho-p relations
+	  for (int kk=0; kk<p.Nmaterial; ++kk){
+	    switch(params.flag_thermo_profile[kk])
 	      {
-		//Pressure is calculated as the average of the two neighbouring zone
-		var_in_rhocalc[0]="p";
-		for (int count=0; count<p.Nlayer-1; ++count){
-		  var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
-		  p.real_rho[count]=p.materials[p.flag_material[count]].calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+	      case 0://If the thermal profiles are given as rho-p relations
+		{
+		  //Pressure is calculated as the average of the two neighbouring zone
+		  var_in_rhocalc[0]="p";
+		  for (int count=0; count<p.Nlayer-1; ++count){
+		    var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
+		    p.real_rho[count]=p.materials[p.flag_material[count]].calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		  }
+		  var_rhocalc[0]=0.5*(p.press[p.Nlayer-1]+p.pcore);
+		  p.real_rho[p.Nlayer-1]=p.materials[p.flag_material[p.Nlayer-1]].calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+
+		  break;
 		}
-		var_rhocalc[0]=0.5*(p.press[p.Nlayer-1]+p.pcore);
-		p.real_rho[p.Nlayer-1]=p.materials[p.flag_material[p.Nlayer-1]].calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+	      case 1: //If the profiles are given as M-S relations
+		{
 
-		break;
-	      }
-	    case 1: //If the profiles are given as M-S relations
-	      {
-
-		// XXXXXX
-		// Currently forcing this function to test before read in
-		if ((counter==1)&(counter_M==1)){
-		  p.thermo_profiles.resize(p.Nmaterial);
-		  p.thermo_profiles.at(0).m.resize(3,1.0);
-		  p.thermo_profiles.at(0).m[0]=0.0;
-		  p.thermo_profiles.at(0).m[1]=0.5;
-		  p.thermo_profiles.at(0).S.resize(3,5.0E3);
-		  p.thermo_profiles.at(0).S[0]=4.0E3;
-		  p.thermo_profiles.at(0).S[1]=7.0E3;
+		  // XXXXXX
+		  // Currently forcing this function to test before read in
+		  if ((counter==1)&(counter_M==1)){
+		    p.thermo_profiles.resize(p.Nmaterial);
+		    p.thermo_profiles.at(0).m.resize(3,1.0);
+		    p.thermo_profiles.at(0).m[0]=0.0;
+		    p.thermo_profiles.at(0).m[1]=0.5;
+		    p.thermo_profiles.at(0).S.resize(3,5.0E3);
+		    p.thermo_profiles.at(0).S[0]=4.0E3;
+		    p.thermo_profiles.at(0).S[1]=7.0E3;
 
 
-		  p.thermo_profiles.at(1).m.resize(3,1.0);
-		  p.thermo_profiles.at(1).m[0]=0.0;
-		  p.thermo_profiles.at(1).m[1]=0.5;
-		  p.thermo_profiles.at(1).S.resize(3,1.5E3);
+		    p.thermo_profiles.at(1).m.resize(3,1.0);
+		    p.thermo_profiles.at(1).m[0]=0.0;
+		    p.thermo_profiles.at(1).m[1]=0.5;
+		    p.thermo_profiles.at(1).S.resize(3,1.5E3);
 
-		  std::string GEOS_fo_fname="/Users/vq21447/Dropbox/Research/Code_repository/EOS/Gadget_EOS_forsterite.txt";
-		  p.materials[0].flag_EOS=2;
-		  p.materials[0].read_EOSfile(GEOS_fo_fname, "");
+		    std::string GEOS_fo_fname="/Users/vq21447/Dropbox/Research/Code_repository/EOS/Gadget_EOS_forsterite.txt";
+		    p.materials[0].flag_EOS=2;
+		    p.materials[0].read_EOSfile(GEOS_fo_fname, "");
 
-		  std::string GEOS_Fe_fname="/Users/vq21447/Dropbox/Research/Code_repository/EOS/Gadget_Fe_EOS.txt";
-		  p.materials[1].flag_EOS=2;
-		  p.materials[1].read_EOSfile(GEOS_Fe_fname, "");
-		}
+		    std::string GEOS_Fe_fname="/Users/vq21447/Dropbox/Research/Code_repository/EOS/Gadget_Fe_EOS.txt";
+		    p.materials[1].flag_EOS=2;
+		    p.materials[1].read_EOSfile(GEOS_Fe_fname, "");
+		  }
 
-		//XXXXXXX
+		  //XXXXXXX
 
 		  
-		var_in_rhocalc[0]="p";
-		var_in_rhocalc[1]="S";
+		  var_in_rhocalc[0]="p";
+		  var_in_rhocalc[1]="S";
 
-		p.calc_Mint_material();
+		  p.calc_Mint_material();
 		
-		for (int count=0; count<p.Nlayer-1; ++count){
-		  var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
-		  if (p.flag_material[count]==p.flag_material[count+1]){
-		    var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+p.Mint_material[count+1]));
+		  for (int count=0; count<p.Nlayer-1; ++count){
+		    var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
+		    if (p.flag_material[count]==p.flag_material[count+1]){
+		      var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+p.Mint_material[count+1]));
+		    }
+		    else {
+		      var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+1.0));
+		    }
+		    p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
 		  }
-		  else {
-		    var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+1.0));
-		  }
-		  p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		
+		  var_rhocalc[0]=0.5*(p.press[p.Nlayer-1]+p.pcore);
+		  var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[p.Nlayer-1]).calc_S_flag1(0.5*(p.Mint_material[p.Nlayer-1]+1.0));
+		  p.real_rho[p.Nlayer-1]=p.materials.at(p.flag_material[p.Nlayer-1]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+
 		}
-		
-		var_rhocalc[0]=0.5*(p.press[p.Nlayer-1]+p.pcore);
-		var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[p.Nlayer-1]).calc_S_flag1(0.5*(p.Mint_material[p.Nlayer-1]+1.0));
-		p.real_rho[p.Nlayer-1]=p.materials.at(p.flag_material[p.Nlayer-1]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
-
 	      }
-	    }
-
+	  }
 	  
 	  //Distribute the density over the layers
 	  p.layers[0].rho=p.real_rho[0];

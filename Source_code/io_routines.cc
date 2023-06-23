@@ -343,7 +343,9 @@ void read_input(planet& p, parameters& param)
 	// Thermal profile flags
 	temp_int_arr=(int *)malloc(p.Nmaterial * sizeof(int));
 	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:flag_thermo_profile", p.Nmaterial,temp_int_arr);
+	param.flag_thermo_profile.resize(p.Nmaterial);
 	if (temp_flag_found==1){
+	  
 	  for (int i=0;i<p.Nmaterial; i++){
 	    param.flag_thermo_profile[i]=temp_int_arr[i];
 	  }

@@ -188,7 +188,7 @@ void itterate(planet& p, parameters& params)
 	  p.pcore=p.press[p.Nlayer-1]+p.real_rho[p.Nlayer-1]*(p.Ucore-p.Ulayers[p.Nlayer-1]);
 
 	  //Now use the pressure and thermal profile to recalculate the density
-	  switch(params.flag_thermo_profile)
+	  switch(params.flag_thermo_profile[0])
 	    {
 	    case 0://If the thermal profiles are given as rho-p relations
 	      {

@@ -44,7 +44,7 @@ class parameters
   std::string start_file;
   int flag_Mconc, flag_Lconc, flag_iter_print;
 
-  int flag_thermo_profile=0;
+  std::vector<int> flag_thermo_profile;
   std::vector<std::string> thermo_profile_files;
 
   //Run mode flag (0: single planet; 1: Increasing AM, 2: Increasing mass)

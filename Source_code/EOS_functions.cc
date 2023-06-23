@@ -874,6 +874,17 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	  Si=var[1];
 	  flag_var=1;
 	}
+	//p-E
+	else if ((var_in[0].compare("E")==0)&(var_in[1].compare("p")==0)){
+	  Ei=var[0];
+	  pi=var[1];
+	  flag_var=2;
+	}
+	else if ((var_in[0].compare("p")==0)&(var_in[1].compare("E")==0)){
+	  pi=var[0];
+	  Ei=var[1];
+	  flag_var=2;
+	}
 	else {
 	  std::cout << "Unknown variable request in EOS.calc_var for flag_EOS " << flag_EOS << std::endl;
 	  throw(-2);
@@ -1038,6 +1049,13 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	      break;
 	    }
 
+	    //Now let's get round to dealing with p-E examples
+	  case 2:
+	    {
+	      return output
+	      break;
+	    }
+
 	  }
 	
 	return output;
@@ -1136,3 +1154,26 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
   return output;
 }
 
+
+//Function required for finding p-E points
+template <class T>
+struct zero_S_p_deriv
+{ // Functor also returning 1st derivative.
+  zero_S_p_deriv(T const& p_find, T const& E_find, EOS EOS) : p(p_find), E(E_find), EOS(EOS)
+  { // Constructor stores value a to find root of,
+    // for example: calling cbrt_functor_deriv<T>(a) to use to get cube root of a.
+  }
+  std::pair<T, T> operator()(T const& S)
+  {
+    // Return both f(x) and f'(x).
+    std::vector<double> var = [p, S];
+    std::vector<std::string> var_in = ["p", "S"];
+    std::vector<std::string> var_out =["E"];
+    std::vector<double> var_calc = EOS.calc_var(var, var_in,  var_out);
+    T fS = var_calc[0] - E;                // Difference (estimate x^3 - value).
+    T dS =  3 * x*x;                 // 1st derivative = 3x^2.
+    return std::make_pair(fS, dS);   // 'return' both fx and dx.
+  }
+private:
+  T a;                               // Store value to be 'cube_rooted'.
+};

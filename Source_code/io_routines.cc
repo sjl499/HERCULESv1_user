@@ -356,14 +356,7 @@ void read_input(planet& p, parameters& param)
 	  }
 	}
 	
-	//XXXXXXXX
-	//Can make this as an array for each material to have a different profile flag
-	// p.materials.resize(p.Nmaterial);
-	// for (int i=0;i<p.Nmaterial; i++){
-	//   p.materials.at(i).flag_EOS=temp_int_arr[i];
-	// }
-	
-	// Thermo profile files (if required)
+	// Record thermo profile files (if required) and read in
 	matrix=new char*[p.Nmaterial];
 	temp_def=(char *)malloc(p.Nmaterial*sizeof(char[1000]));
 	for (int i=0;i<p.Nmaterial;i++){
@@ -373,7 +366,9 @@ void read_input(planet& p, parameters& param)
 	p.thermo_profiles.resize(p.Nmaterial);
 	if (temp_flag_found==1){
 	  for (int i=0;i<p.Nmaterial; i++){
+	    p.thermo_profiles.at(i).flag_type=param.flag_thermo_profile[i]; //set type
 	    p.thermo_profiles.at(i).file_name=std::string(matrix[i]); //set file
+	    p.thermo_profiles.at(i).read_ascii();
 	  }
 	}
 	else {

@@ -24,3 +24,77 @@ double thermo_profile::calc_S_flag1(double mi)
 
 
 }
+
+////////////////////////////////////////////////////
+//Function to read in an ascii file containing the specified 
+void thermo_profile::read_ascii()
+{
+  std::cout << "Thermo profile read started " << flag_type << std::endl;
+  
+  //Read in the thermo profile file
+  std::ifstream pro_file(file_name.c_str());
+  if(!pro_file.is_open()){
+    std::cout << "The specified thermal profile file is not found." << std::endl;
+    std::exit(-1);
+  }
+
+  switch(flag_type)
+    {
+    case 1: //cumlative mass - entropy structure produced by Kleine et al. routine
+      {
+	//ignore the header
+	std::string value("temp");
+
+	for (int i=0; i<9; i++){
+	  
+	  std::getline (pro_file, value);
+	  //std::cout << i << "\t" << value << std::endl;
+	}
+
+	//Loop over each line and extract the values
+	while (std::getline (pro_file, value))
+	  {
+	    std::stringstream ss(value);
+	    //std::cout  << "New set"  << std::endl;
+	    //std::cout  << value << std::endl;
+	    std::getline (ss, value, ',');
+	    //std::cout  << value << std::endl;
+	    m.push_back(std::stod(value));
+
+	    std::getline (ss, value, ',');
+	    //std::cout  << value << std::endl;
+	    S.push_back(std::stod(value));
+
+	    std::getline (ss, value, ',');
+	    //std::cout  << value << std::endl;
+	    rho.push_back(std::stod(value));
+
+	    std::getline (ss, value, ',');
+	    //std::cout  << value << std::endl;
+	    GPE.push_back(std::stod(value));
+
+	    std::getline (ss, value, ',');
+	    //std::cout  << value << std::endl;
+	    U.push_back(std::stod(value));
+
+	    std::getline (ss, value, ',');
+	    //std::cout  << value << std::endl;
+	    KE.push_back(std::stod(value));
+
+	    std::getline (ss, value, ',');
+	    //std::cout  << value << std::endl;
+	    Etot.push_back(std::stod(value));
+
+	  }
+    
+	  //Find length of arrays
+	  Npoints=rho.size();
+
+	  return;
+
+	}
+    }
+ 
+
+  return;
+}

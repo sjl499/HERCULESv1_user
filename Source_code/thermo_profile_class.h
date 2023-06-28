@@ -12,18 +12,21 @@ class thermo_profile
   //Type of profile
   int flag_type=0;
 
+  //Number of data points
+  int Npoints=0;
+
   //File name
   std::string file_name;
 
   //arrays
-  std::vector<double> m, S;
+  std::vector<double> m, S, rho, GPE, U, KE, Etot;
 
   //functions
-  void write_binary(std::ofstream& file);
-  void read_binary(std::ifstream& file);
+  //void write_binary(std::ofstream& file);
+  //void read_binary(std::ifstream& file);
 
-  void write_ascii(std::ofstream& file);
-  void read_ascii(std::ifstream& file);
+  //void write_ascii(std::string file);
+  void read_ascii();
 
   double calc_S_flag1(double m);
   

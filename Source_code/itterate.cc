@@ -218,36 +218,36 @@ void itterate(planet& p, parameters& params)
 	      case 1: //If the profiles are given as M-S relations
 		{
 
-		  // XXXXXX
-		  // Currently forcing this function to test before read in
-		  if ((counter==1)&(counter_M==1)){
-		    p.thermo_profiles.resize(p.Nmaterial);
-		    p.thermo_profiles.at(0).m.resize(3,1.0);
-		    p.thermo_profiles.at(0).m[0]=0.0;
-		    p.thermo_profiles.at(0).m[1]=0.5;
-		    p.thermo_profiles.at(0).S.resize(3,5.0E3);
-		    p.thermo_profiles.at(0).S[0]=4.0E3;
-		    p.thermo_profiles.at(0).S[1]=7.0E3;
+		  // // XXXXXX
+		  // // Currently forcing this function to test before read in
+		  // if ((counter==1)&(counter_M==1)){
+		  //   p.thermo_profiles.resize(p.Nmaterial);
+		  //   p.thermo_profiles.at(0).m.resize(3,1.0);
+		  //   p.thermo_profiles.at(0).m[0]=0.0;
+		  //   p.thermo_profiles.at(0).m[1]=0.5;
+		  //   p.thermo_profiles.at(0).S.resize(3,5.0E3);
+		  //   p.thermo_profiles.at(0).S[0]=4.0E3;
+		  //   p.thermo_profiles.at(0).S[1]=7.0E3;
 
 
-		    p.thermo_profiles.at(1).m.resize(3,1.0);
-		    p.thermo_profiles.at(1).m[0]=0.0;
-		    p.thermo_profiles.at(1).m[1]=0.5;
-		    p.thermo_profiles.at(1).S.resize(3,1.5E3);
+		  //   p.thermo_profiles.at(1).m.resize(3,1.0);
+		  //   p.thermo_profiles.at(1).m[0]=0.0;
+		  //   p.thermo_profiles.at(1).m[1]=0.5;
+		  //   p.thermo_profiles.at(1).S.resize(3,1.5E3);
 
-		    if (kk==0){
-		      std::string GEOS_fo_fname="/Users/vq21447/Dropbox/Research/Code_repository/EOS/Gadget_EOS_forsterite.txt";
-		      p.materials[0].flag_EOS=2;
-		      p.materials[0].read_EOSfile(GEOS_fo_fname, "");
-		    }
-		    else {
-		      std::string GEOS_Fe_fname="/Users/vq21447/Dropbox/Research/Code_repository/EOS/Gadget_Fe_EOS.txt";
-		      p.materials[1].flag_EOS=2;
-		      p.materials[1].read_EOSfile(GEOS_Fe_fname, "");
-		    }
-		  }
+		  //   if (kk==0){
+		  //     std::string GEOS_fo_fname="/Users/vq21447/Dropbox/Research/Code_repository/EOS/Gadget_EOS_forsterite.txt";
+		  //     p.materials[0].flag_EOS=2;
+		  //     p.materials[0].read_EOSfile(GEOS_fo_fname, "");
+		  //   }
+		  //   else {
+		  //     std::string GEOS_Fe_fname="/Users/vq21447/Dropbox/Research/Code_repository/EOS/Gadget_Fe_EOS.txt";
+		  //     p.materials[1].flag_EOS=2;
+		  //     p.materials[1].read_EOSfile(GEOS_Fe_fname, "");
+		  //   }
+		  // }
 
-		  //XXXXXXX
+		  // //XXXXXXX
 
 		  
 		  var_in_rhocalc[0]="p";

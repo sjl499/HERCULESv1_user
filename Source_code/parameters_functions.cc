@@ -52,6 +52,7 @@ void parameters::write_binary(std::ofstream& file)
 //Function to read parameters from binary
 void parameters::read_binary(std::ifstream& file)
 {
+  
   //set string length
   int string_length = 200;
   char temp_char[string_length+1];

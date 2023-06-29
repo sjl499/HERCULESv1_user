@@ -225,6 +225,7 @@ void read_input(planet& p, parameters& param)
 	parser_get_opt_param_string(iparams, "Output:run_name_base",temp_char,"HERCULES");
 	param.run_name_base=std::string(temp_char);
 	param.flag_naming=parser_get_opt_param_int(iparams, "Output:flag_naming",1);
+	param.flag_output_format=parser_get_opt_param_int(iparams, "Output:flag_output_format",1);
 	parser_get_opt_param_string(iparams, "Output:output_dir",temp_char,"Output");
 	std::string temp_str = std::string(temp_char);
 	param.output_dir=temp_str;
@@ -256,6 +257,7 @@ void read_input(planet& p, parameters& param)
 	param.flag_start=parser_get_opt_param_int(iparams, "Initialization:flag_start",0);
 	parser_get_opt_param_string(iparams, "Initialization:start_file",temp_char,"");
 	param.start_file=std::string(temp_char);
+	param.flag_format_start_file=parser_get_opt_param_int(iparams, "Initialization:flag_format_start_file",1);
 	p.aspect=parser_get_opt_param_double(iparams, "Initialization:aspect_init",1.0);
 	
 

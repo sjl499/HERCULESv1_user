@@ -13,8 +13,8 @@ class parameters
   int flag_version=1;
   int flag_subversion=0;
   //Version of input file
-  int flag_input_version=1;
-  std::string input_file="HERCULES_input.txt";
+  int flag_input_version=2;
+  std::string input_file="HERCULES_input.yml";
 
   //How much runtime information to print out
   int flag_verbosity=0;
@@ -23,6 +23,9 @@ class parameters
   std::string run_name_base;
   int flag_naming=1;
   std::string run_name;
+
+  //format used for output
+  int flag_output_format=1;
 
   //Output directory
   std::string output_dir="Output/";
@@ -40,7 +43,7 @@ class parameters
   double dxi;
 
   //flags for different parts of the code
-  int flag_start;
+  int flag_start, flag_format_start_file=1;
   std::string start_file;
   int flag_Mconc, flag_Lconc, flag_iter_print;
 

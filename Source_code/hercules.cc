@@ -253,7 +253,7 @@ int main(int argc, char **argv)
 	      p.calc_Mout();
 	      p.calc_Lout();
 	      p.calc_Js();
-	      write_binary_structure(p, param, "final");
+	      write_binary_structure(p, param, "final", param.flag_output_format);
 
 	      //And record where that is
 	      fname_temp=param.output_dir+param.run_name+"_final";
@@ -297,8 +297,10 @@ int main(int argc, char **argv)
 	      }
 	      std::exit(1);
 	    }
-	    param_temp.read_binary(file_temp2);
-	    p.read_binary(file_temp2);
+	    int temp;
+	    file_temp2.read ((char*)&temp, sizeof (int));
+	    param_temp.read_binary(file_temp2, param.flag_output_format);
+	    p.read_binary(file_temp2, param.flag_output_format);
 	    file_temp2.close();
 
 	    //Just to be sure precompute the various parameters

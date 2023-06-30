@@ -17,7 +17,7 @@ void itterate(planet& p, parameters& params)
   if (params.flag_run_mode==0){
     std::ostringstream temp_ostring;
     temp_ostring << 0;
-    write_binary_structure(p, params, temp_ostring.str());
+    write_binary_structure(p, params, temp_ostring.str(), params.flag_output_format);
   }
 
   //set up the column headings for main itteration
@@ -569,7 +569,7 @@ void itterate(planet& p, parameters& params)
       //Print out file
       std::ostringstream temp_ostring;
       temp_ostring<<counter; 
-      write_binary_structure(p, params, temp_ostring.str()); 
+      write_binary_structure(p, params, temp_ostring.str(), params.flag_output_format); 
     }
     
     }
@@ -580,7 +580,7 @@ void itterate(planet& p, parameters& params)
     p.calc_Lout();
     p.calc_Js();
     std::string temp_name="final";
-    write_binary_structure(p, params, temp_name);
+    write_binary_structure(p, params, temp_name, params.flag_output_format);
   }
 
 

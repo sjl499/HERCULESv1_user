@@ -7,7 +7,7 @@ Functions for the class structure for the parameters for the HERCULES code
 
 ///////////////////////////////////////////////////////////////
 //Function to write parameters to binary
-void parameters::write_binary(std::ofstream& file)
+void parameters::write_binary(std::ofstream& file, int flag_file_format)
 {
   //Set standard string length in characters
   int string_length=200;
@@ -50,7 +50,7 @@ void parameters::write_binary(std::ofstream& file)
 
 ///////////////////////////////////////////////////////////////
 //Function to read parameters from binary
-void parameters::read_binary(std::ifstream& file)
+void parameters::read_binary(std::ifstream& file, int flag_file_format)
 {
   
   //set string length

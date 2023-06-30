@@ -70,7 +70,7 @@ void initialisation(planet& p, parameters& param)
     //Create new planet and paramter file to read in file
     planet read_p;
     parameters read_param;
-    read_binary_structure(read_p, read_param, param.start_file);
+    read_binary_structure(read_p, read_param, param.start_file, param.flag_format_start_file);
 
     //Test to see if the number of layers and mu are the same
     if ((read_p.Nlayer==p.Nlayer) && (read_p.Nmu==p.Nmu)){

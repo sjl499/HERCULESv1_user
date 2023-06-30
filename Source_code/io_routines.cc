@@ -553,7 +553,7 @@ void read_input(planet& p, parameters& param)
 
 ////////////////////////////////////////////////////////////////////
 /* Function to write the structure to a binary file that can be read in to plotting routines or in as a restart file */
-void write_binary_structure(planet& p, parameters& params, std::string fileID )
+void write_binary_structure(planet& p, parameters& params, std::string fileID, int flag_file_format)
 {
   //Define standard file name
   
@@ -561,12 +561,18 @@ void write_binary_structure(planet& p, parameters& params, std::string fileID )
   //Open the file
   std::ofstream file;
   file.open (params.output_dir+params.run_name+"_"+fileID, std::ios::out | std::ios::binary);
+
+  //Write the output format (not if using original output format)
+  if (flag_file_format!=0){
+    file.write ((char*)&params.flag_output_format, sizeof (int));
+  }
+    
   
-  //Write the 'heaader' information
-  params.write_binary(file);
+  //Write the 'header' information
+  params.write_binary(file, params.flag_output_format);
 
   //Write the structure (note some things not printed)
-  p.write_binary(file);
+  p.write_binary(file, params.flag_output_format);
   
   file.close();
   
@@ -574,7 +580,7 @@ void write_binary_structure(planet& p, parameters& params, std::string fileID )
 
 ////////////////////////////////////////////////////////////////////
 /* Function to read a structure from a binary file */
-void read_binary_structure(planet& p, parameters& params, std::string file_name )
+void read_binary_structure(planet& p, parameters& params, std::string file_name, int flag_file_format)
 {
   
   //Open the file
@@ -586,12 +592,22 @@ void read_binary_structure(planet& p, parameters& params, std::string file_name 
     std::cerr << "Input binary start file unreadable" << std::endl;
     std::exit(1);
   }
+
+  //if the flag_file_format is !=0 then get the input type from the file itself
+  if (flag_file_format!=0){
+    int temp;
+    file.read ((char*)&temp, sizeof (int));
+    if ((temp!=flag_file_format)&&(params.flag_verbosity!=0)){
+      std::cout << "\t File format type specified is not the same as selected file. Using file-specified format." << std::endl;
+    }
+    flag_file_format=temp;
+  }
   
   //read the parameters
-  params.read_binary(file);
+  params.read_binary(file, flag_file_format);
 
   //read the planet
-  p.read_binary(file);
+  p.read_binary(file, flag_file_format);
   
   file.close();
   

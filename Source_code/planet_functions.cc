@@ -437,7 +437,7 @@ void planet::calc_Mint_material()
 
 ///////////////////////////////////////////////////////////////
 //Function to write planer to binary
-void planet::write_binary(std::ofstream& file)
+void planet::write_binary(std::ofstream& file, int flag_file_format)
 {
   //write out the size constraining parameters
   file.write ((char*)&Nmu, sizeof (int));
@@ -485,7 +485,7 @@ void planet::write_binary(std::ofstream& file)
 
 ///////////////////////////////////////////////////////////////
 //Function to read planet from binary
-void planet::read_binary(std::ifstream& file)
+void planet::read_binary(std::ifstream& file, int flag_file_format)
 {
   //read in the size defining parameters
   file.read ((char*)&Nmu, sizeof (int));

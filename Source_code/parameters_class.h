@@ -54,6 +54,8 @@ class parameters
   int flag_run_mode=0;
   int Ndiv_Xstep;
   double Xstep, Xfinal;
+  int flag_array_toll=0; //whether to use a different tollerance for array before the step size is decreased
+  double toll_array, xi_toll_array; //tollerance for array calculation before step size is decreased
   
   //Rotational profile properties
   std::vector<double> omega_param;

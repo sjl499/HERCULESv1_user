@@ -156,6 +156,8 @@ int main(int argc, char **argv)
   int count_run_mode=0;
   parameters param_temp;
   bool test=1;
+  double toll_final=param.toll, xi_toll_final=param.xi_toll;
+  
   switch(param.flag_run_mode)
     {
     case 0: //Find a single equilibrium structure
@@ -170,6 +172,12 @@ int main(int argc, char **argv)
       }
     case 1: case 2://Run an array of AM or mass (including finding the CoRoL)
       {
+	//If selected, use the array tollerances for the first steps of the array calculation before step division
+	if (param.flag_array_toll==1){
+	  param.toll=param.toll_array;
+	  param.xi_toll=param.xi_toll_array;
+	}
+	
 	if (param.flag_verbosity!=0){
 	  switch(param.flag_run_mode)
 	    {
@@ -187,12 +195,12 @@ int main(int argc, char **argv)
 	  std::cout << "Itteration \t AM [L_EM] \t Mass [M_Earth] \t Ndiv_Xstep" << std::endl;
 	}
 	    
-	//Loop until you either reach the final X or run out of X subdivistions
+	//Loop until you either reach the final X or run out of X subdivisions
 	while(test) {
     
 	  count_run_mode+=1;
 	  if (param.flag_verbosity!=0){
-	    std::cout << count_run_mode <<  "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Mtot_tar/CONST::MEarth << "\t" << Ndiv_Xstep << std::endl;
+	    std::cout << "Grid #" << count_run_mode <<  "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Mtot_tar/CONST::MEarth << "\t" << Ndiv_Xstep << std::endl;
 	  }
 
 	  //Use try catch to allow for errors
@@ -250,7 +258,7 @@ int main(int argc, char **argv)
 	      //And record where that is
 	      fname_temp=param.output_dir+param.run_name+"_final";
 
-	      //And step up the AM
+	      //And step up the AM/mass
 	      switch(param.flag_run_mode)
 		{
 		case 1:
@@ -312,24 +320,40 @@ int main(int argc, char **argv)
 	    //Reduce the AM step and try again
 	    Ndiv_Xstep+=1;
 	    Xstep=Xstep/2.0;
-	    switch(param.flag_run_mode)
-	      {
-	      case 1:
+
+	    //If selected, now make the tollerance that desired for final structure
+	    if ((param.flag_array_toll==1)&(Ndiv_Xstep==1)){
+	      if (param.flag_verbosity!=0){
+		std::cout << "\t \t Changing to final tollerances" << std::endl;
+	      }
+	      param.toll=toll_final;
+	      param.xi_toll=xi_toll_final;
+
+	    }
+	    //Otherwise, go ahead and reduce the AM step and 
+	    else{
+
+	      
+	    
+	      switch(param.flag_run_mode)
 		{
-		  p.Ltot_tar=Xlast_success+Xstep;
-		  break;
-		}
-	      case 2:
-		{
-		  for(int i=0; i<p.Nmaterial; i++){
-		    p.M_materials[i]=p.M_materials[i]*(Xlast_success+Xstep)/Xlast_success;
+		case 1:
+		  {
+		    p.Ltot_tar=Xlast_success+Xstep;
+		    break;
 		  }
-		  p.Mtot_tar=Xlast_success+Xstep;
+		case 2:
+		  {
+		    for(int i=0; i<p.Nmaterial; i++){
+		      p.M_materials[i]=p.M_materials[i]*(Xlast_success)/Xlast_success;
+		    }
+		    p.Mtot_tar=Xlast_success+Xstep;
 		  
 		 
-		  break;
+		    break;
+		  }
 		}
-	      }
+	    }
 		    
 
 	  }

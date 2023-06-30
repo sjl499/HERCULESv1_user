@@ -29,7 +29,7 @@ double thermo_profile::calc_S_flag1(double mi)
 //Function to read in an ascii file containing the specified 
 void thermo_profile::read_ascii()
 {
-  std::cout << "Thermo profile read started " << flag_type << std::endl;
+  //std::cout << "Thermo profile read started " << flag_type << std::endl;
   
   //Read in the thermo profile file
   std::ifstream pro_file(file_name.c_str());

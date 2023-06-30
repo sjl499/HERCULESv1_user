@@ -5,12 +5,12 @@
 Main: #Parameters that govern the run
       flag_version:	2	#Version of HERCULES
 	flag_subversion:0	#Subversion for HERCULES
-	flag_run_mode:	0     #Run mode: 0: single structure; 1: AM array; 2: M array
+	flag_run_mode:	1     #Run mode: 0: single structure; 1: AM array; 2: M array
 	
 
 Initialization: #
-	flag_start:	0	#Start flag (0=spheroids, 1=restart file)
-	start_file:	binary_HERCULES_output_file	  #Name of start file (flag_start=1)
+	flag_start:	1	#Start flag (0=spheroids, 1=restart file)
+	start_file:	Output/Testing_new_input_L1.5_N50_Nm200_k12_f021_p10_l0.92_0.1_2_final	  #Name of start file (flag_start=1)
 	flag_format_start_file: 0			  #What output format is the start file in (read automattically for 1 onwards)
 	aspect_init:	0.9				  #Initial aspect ratio (for flag_start=0)
 	material_amax_init:	[3E7,3.5E6] 		  #Initial max equatorial radius for layers (outside in) (for flag_start=0)
@@ -46,11 +46,14 @@ Planet:
 	kmax:		12	       #Maximum degree to consider
 	Nmu:		200	       #Number of angular points to calculate
 	omega_rot:	0.0E-4	       #Rotation rate (for flag_Lconc=0)
-	Ltot:		3.53E34	       #Total angular momentum of body (for flag_Lconc=1)
+	Ltot:		5.25E34	       #Total angular momentum of body (for flag_Lconc=1)
 	pmin:		1E6	       #Outer layer pressure
 	
 Planet_array_calc: #Parameters for either varying AM or mass array (relevant variable is labelled X)
-	Xfinal:	5E34	#Final AM/Mass
+	Xfinal:	10E34	#Final AM/Mass
 	Xstep:	3.5E33	#Step in AM/Mass
 	Ndiv_Xstep:	2     #Number of times to decrease the step if a run fails or CoRoL found
+	flag_array_toll:	1     #Whether to use a reduced tollerance until step division begins
+	toll_array:	1E-4	#Tollerance to use until step division begins
+	xi_toll_array:	1E-6	#Xi toll to use until step division begins
 	

@@ -412,6 +412,9 @@ void read_input(planet& p, parameters& param)
 	param.Xfinal=parser_get_opt_param_double(iparams, "Planet_array_calc:Xfinal",0.0);
 	param.Xstep=parser_get_opt_param_double(iparams, "Planet_array_calc:Xstep",0.0);
 	param.Ndiv_Xstep=parser_get_opt_param_int(iparams, "Planet_array_calc:Ndiv_Xstep",5);
+	param.flag_array_toll=parser_get_opt_param_int(iparams, "Planet_array_calc:flag_array_toll",0);
+	param.toll_array=parser_get_opt_param_double(iparams, "Planet_array_calc:toll_array",param.toll);
+	param.xi_toll_array=parser_get_opt_param_double(iparams, "Planet_array_calc:xi_toll_array",param.xi_toll);
 
 	
       

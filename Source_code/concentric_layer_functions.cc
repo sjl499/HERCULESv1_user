@@ -333,7 +333,7 @@ std::vector<double> concentric_layer::calc_K(std::vector< std::vector<double> >&
 
 ///////////////////////////////////////////////////////////////
 //Function to write planer to binary
-void concentric_layer::write_binary(std::ofstream& file)
+void concentric_layer::write_binary(std::ofstream& file, int flag_file_format)
 {
   //write out the size constraining parameters
   file.write ((char*)&Nmu, sizeof (int));
@@ -361,7 +361,7 @@ void concentric_layer::write_binary(std::ofstream& file)
 
 ///////////////////////////////////////////////////////////////
 //Function to read planet from binary
-void concentric_layer::read_binary(std::ifstream& file)
+void concentric_layer::read_binary(std::ifstream& file, int flag_file_format)
 {
   //read in the size defining parameters
   file.read ((char*)&Nmu, sizeof (int));

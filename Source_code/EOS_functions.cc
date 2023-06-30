@@ -619,7 +619,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 
 ///////////////////////////////////////////////////////////////
 //Function to write the name of the EOS file
-void EOS::write_binary(std::ofstream& file)
+void EOS::write_binary(std::ofstream& file, int flag_file_format)
 {
   //Set standard string length in characters
   int string_length=200;
@@ -637,7 +637,7 @@ void EOS::write_binary(std::ofstream& file)
 
 ///////////////////////////////////////////////////////////////
 //Function to read EOS from binary
-void EOS::read_binary(std::ifstream& file)
+void EOS::read_binary(std::ifstream& file, int flag_file_format)
 {
   //set string length
   int string_length = 200;

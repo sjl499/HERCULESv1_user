@@ -22,8 +22,8 @@ class thermo_profile
   std::vector<double> m, S, rho, GPE, U, KE, Etot;
 
   //functions
-  //void write_binary(std::ofstream& file);
-  //void read_binary(std::ifstream& file);
+  void write_binary(std::ofstream& file, int flag_file_format);
+  void read_binary(std::ifstream& file, int flag_file_format);
 
   //void write_ascii(std::string file);
   void read_ascii();

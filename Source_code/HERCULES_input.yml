@@ -10,7 +10,7 @@ Main: #Parameters that govern the run
 
 Initialization: #
 	flag_start:	1	#Start flag (0=spheroids, 1=restart file)
-	start_file:	Output/Testing_new_input_L1.5_N50_Nm200_k12_f021_p10_l0.92_0.1_2_final	  #Name of start file (flag_start=1)
+	start_file:	Output/Testing_new_input_L1.4_N50_Nm200_k12_f021_p10_l0.92_0.1_2_final	  #Name of start file (flag_start=1)
 	flag_format_start_file: 0			  #What output format is the start file in (read automattically for 1 onwards)
 	aspect_init:	0.9				  #Initial aspect ratio (for flag_start=0)
 	material_amax_init:	[3E7,3.5E6] 		  #Initial max equatorial radius for layers (outside in) (for flag_start=0)
@@ -18,7 +18,7 @@ Initialization: #
 Output:
 	run_name_base:	Testing_new_input	#Name trunk to identify output files 
 	flag_naming:	1			#Flag for how to name output files
-	flag_output_format:	0		#Flag for the output format (see user manual)
+	flag_output_format:	1		#Flag for the output format (see user manual)
 	output_dir:	Output			#Directory for output
 	flag_iter_print:0			#Whether to plot each itteration of the itteration routine or just initial and final
 

@@ -98,3 +98,20 @@ void thermo_profile::read_ascii()
 
   return;
 }
+
+
+////////////////////////////////////////////////////
+//Function to write out a thermo profile structure to binary
+void thermo_profile::write_binary(std::ofstream& file, int flag_file_format)
+{
+  std::cout << "NEED TO INCLUDE thermo_profile::write_binary" << std::endl;
+  return;
+}
+
+////////////////////////////////////////////////////
+//Function to read in a thermo profile structure from binary
+void thermo_profile::read_binary(std::ifstream& file, int flag_file_format)
+{
+  std::cout << "NEED TO INCLUDE thermo_profile::read_binary" << std::endl;
+  return;
+}

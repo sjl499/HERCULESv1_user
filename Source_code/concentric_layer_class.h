@@ -47,8 +47,8 @@ class concentric_layer
   std::vector<double> calc_N(std::vector< std::vector<double> >& Plegendre, double mu_r, std::vector<double>::iterator& mu_r_pos, int& mu_r_ind, double xi_cal);
   std::vector<double> calc_K(std::vector< std::vector<double> >& Plegendre, double mu_r, std::vector<double>::iterator& mu_r_pos, int& mu_r_ind, double xi_cal);
 
-  void write_binary(std::ofstream& file);
-  void read_binary(std::ifstream& file);
+  void write_binary(std::ofstream& file, int flag_file_format);
+  void read_binary(std::ifstream& file, int flag_file_format);
 
 };
 

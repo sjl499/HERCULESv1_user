@@ -439,46 +439,99 @@ void planet::calc_Mint_material()
 //Function to write planer to binary
 void planet::write_binary(std::ofstream& file, int flag_file_format)
 {
-  //write out the size constraining parameters
-  file.write ((char*)&Nmu, sizeof (int));
-  file.write ((char*)&Nlayer, sizeof (int));
-  file.write ((char*)&Nmaterial, sizeof (int));
-  file.write ((char*)&kmax, sizeof (int));
+  if (flag_file_format==1){
+    //write out the size constraining parameters
+    file.write ((char*)&Nmu, sizeof (int));
+    file.write ((char*)&Nlayer, sizeof (int));
+    file.write ((char*)&Nmaterial, sizeof (int));
+    file.write ((char*)&kmax, sizeof (int));
 
-  //write single parameter values
-  file.write ((char*)&Mtot, sizeof(double));
-  file.write ((char*)&Ltot, sizeof(double));
-  file.write ((char*)&omega_rot, sizeof(double));
-  file.write ((char*)&pmin, sizeof(double));
-  file.write ((char*)&amax, sizeof(double));
-  file.write ((char*)&aspect, sizeof(double));
-  file.write ((char*)&ref_rho, sizeof(double));
-  file.write ((char*)&Mtot_tar, sizeof(double));
-  file.write ((char*)&Ltot_tar, sizeof(double));
-  file.write ((char*)&Ucore, sizeof(double));
-  file.write ((char*)&pcore, sizeof(double));
+    //write single parameter values
+    file.write ((char*)&Mtot, sizeof(double));
+    file.write ((char*)&Ltot, sizeof(double));
+    file.write ((char*)&omega_rot, sizeof(double));
+    file.write ((char*)&pmin, sizeof(double));
+    file.write ((char*)&amax, sizeof(double));
+    file.write ((char*)&aspect, sizeof(double));
+    file.write ((char*)&ref_rho, sizeof(double));
+    file.write ((char*)&Mtot_tar, sizeof(double));
+    file.write ((char*)&Ltot_tar, sizeof(double));
+    file.write ((char*)&Ucore, sizeof(double));
+    file.write ((char*)&pcore, sizeof(double));
 
-  //write the vectors
-  file.write (reinterpret_cast<const char*>(&real_rho[0]), Nlayer*sizeof (real_rho[0]));
-  file.write (reinterpret_cast<const char*>(&press[0]), Nlayer*sizeof (press[0]));
-  file.write (reinterpret_cast<const char*>(&dpdr[0]), Nlayer*sizeof(dpdr[0]));
-  file.write (reinterpret_cast<const char*>(&mu[0]), Nmu*sizeof(mu[0]));
-  file.write (reinterpret_cast<const char*>(&Ulayers[0]), Nlayer*sizeof(Ulayers[0]));
-  file.write (reinterpret_cast<const char*>(&flag_material[0]), Nlayer*sizeof(flag_material[0]));
-  file.write (reinterpret_cast<const char*>(&M_materials[0]), Nmaterial*sizeof(M_materials[0]));
-  file.write (reinterpret_cast<const char*>(&Mout[0]), Nlayer*sizeof(Mout[0]));
-  file.write (reinterpret_cast<const char*>(&Lout[0]), Nlayer*sizeof(Lout[0]));
-  file.write (reinterpret_cast<const char*>(&Js[0]), (kmax+1)*sizeof(Js[0]));
+    //write the vectors
+    file.write (reinterpret_cast<const char*>(&real_rho[0]), Nlayer*sizeof (real_rho[0]));
+    file.write (reinterpret_cast<const char*>(&press[0]), Nlayer*sizeof (press[0]));
+    file.write (reinterpret_cast<const char*>(&dpdr[0]), Nlayer*sizeof(dpdr[0]));
+    file.write (reinterpret_cast<const char*>(&mu[0]), Nmu*sizeof(mu[0]));
+    file.write (reinterpret_cast<const char*>(&Ulayers[0]), Nlayer*sizeof(Ulayers[0]));
+    file.write (reinterpret_cast<const char*>(&Mint_material[0]), Nlayer*sizeof(Mint_material[0]));
+    file.write (reinterpret_cast<const char*>(&flag_material[0]), Nlayer*sizeof(flag_material[0]));
+    file.write (reinterpret_cast<const char*>(&M_materials[0]), Nmaterial*sizeof(M_materials[0]));
+    file.write (reinterpret_cast<const char*>(&material_lay[0]), Nlayer*sizeof(material_lay[0]));
+    file.write (reinterpret_cast<const char*>(&Mout[0]), Nlayer*sizeof(Mout[0]));
+    file.write (reinterpret_cast<const char*>(&Lout[0]), Nlayer*sizeof(Lout[0]));
+    file.write (reinterpret_cast<const char*>(&Js[0]), (kmax+1)*sizeof(Js[0]));
 
-  //loop over all the layers and print
-  for (int count=0; count<Nlayer; ++count){
-    layers[count].write_binary(file);
+    //loop over all the layers and print
+    for (int count=0; count<Nlayer; ++count){
+      layers[count].write_binary(file, flag_file_format);
+    }
+
+    //loop over all the material and print the input files
+    for (int count=0; count<Nmaterial; ++count){
+      materials[count].write_binary(file, flag_file_format);
+    }
+
+    //loop over all the material and print the thermal profile details if used
+    for (int count=0; count<Nmaterial; ++count){
+      thermo_profiles[count].write_binary(file, flag_file_format);
+    }
   }
+  else{
+    //write out the size constraining parameters
+    file.write ((char*)&Nmu, sizeof (int));
+    file.write ((char*)&Nlayer, sizeof (int));
+    file.write ((char*)&Nmaterial, sizeof (int));
+    file.write ((char*)&kmax, sizeof (int));
 
-  //loop over all the material and print the input files
-  for (int count=0; count<Nmaterial; ++count){
-    materials[count].write_binary(file);
+    //write single parameter values
+    file.write ((char*)&Mtot, sizeof(double));
+    file.write ((char*)&Ltot, sizeof(double));
+    file.write ((char*)&omega_rot, sizeof(double));
+    file.write ((char*)&pmin, sizeof(double));
+    file.write ((char*)&amax, sizeof(double));
+    file.write ((char*)&aspect, sizeof(double));
+    file.write ((char*)&ref_rho, sizeof(double));
+    file.write ((char*)&Mtot_tar, sizeof(double));
+    file.write ((char*)&Ltot_tar, sizeof(double));
+    file.write ((char*)&Ucore, sizeof(double));
+    file.write ((char*)&pcore, sizeof(double));
+
+    //write the vectors
+    file.write (reinterpret_cast<const char*>(&real_rho[0]), Nlayer*sizeof (real_rho[0]));
+    file.write (reinterpret_cast<const char*>(&press[0]), Nlayer*sizeof (press[0]));
+    file.write (reinterpret_cast<const char*>(&dpdr[0]), Nlayer*sizeof(dpdr[0]));
+    file.write (reinterpret_cast<const char*>(&mu[0]), Nmu*sizeof(mu[0]));
+    file.write (reinterpret_cast<const char*>(&Ulayers[0]), Nlayer*sizeof(Ulayers[0]));
+    file.write (reinterpret_cast<const char*>(&flag_material[0]), Nlayer*sizeof(flag_material[0]));
+    file.write (reinterpret_cast<const char*>(&M_materials[0]), Nmaterial*sizeof(M_materials[0]));
+    file.write (reinterpret_cast<const char*>(&Mout[0]), Nlayer*sizeof(Mout[0]));
+    file.write (reinterpret_cast<const char*>(&Lout[0]), Nlayer*sizeof(Lout[0]));
+    file.write (reinterpret_cast<const char*>(&Js[0]), (kmax+1)*sizeof(Js[0]));
+
+    //loop over all the layers and print
+    for (int count=0; count<Nlayer; ++count){
+      layers[count].write_binary(file, 0);
+    }
+
+    //loop over all the material and print the input files
+    for (int count=0; count<Nmaterial; ++count){
+      materials[count].write_binary(file, 0);
+    }
+
   }
+  
 }
 
 
@@ -487,69 +540,145 @@ void planet::write_binary(std::ofstream& file, int flag_file_format)
 //Function to read planet from binary
 void planet::read_binary(std::ifstream& file, int flag_file_format)
 {
-  //read in the size defining parameters
-  file.read ((char*)&Nmu, sizeof (int));
-  file.read ((char*)&Nlayer, sizeof (int));
-  file.read ((char*)&Nmaterial, sizeof (int));
-  file.read ((char*)&kmax, sizeof (int));
+  if (flag_file_format==1){
+    //read in the size defining parameters
+    file.read ((char*)&Nmu, sizeof (int));
+    file.read ((char*)&Nlayer, sizeof (int));
+    file.read ((char*)&Nmaterial, sizeof (int));
+    file.read ((char*)&kmax, sizeof (int));
 
-  //read single parameter values
-  file.read ((char*)&Mtot, sizeof(double));
-  file.read ((char*)&Ltot, sizeof(double));
-  file.read ((char*)&omega_rot, sizeof(double));
-  file.read ((char*)&pmin, sizeof(double));
-  file.read ((char*)&amax, sizeof(double));
-  file.read ((char*)&aspect, sizeof(double));
-  file.read ((char*)&ref_rho, sizeof(double));
-  file.read ((char*)&Mtot_tar, sizeof(double));
-  file.read ((char*)&Ltot_tar, sizeof(double));
-  file.read ((char*)&Ucore, sizeof(double));
-  file.read ((char*)&pcore, sizeof(double));
+    //read single parameter values
+    file.read ((char*)&Mtot, sizeof(double));
+    file.read ((char*)&Ltot, sizeof(double));
+    file.read ((char*)&omega_rot, sizeof(double));
+    file.read ((char*)&pmin, sizeof(double));
+    file.read ((char*)&amax, sizeof(double));
+    file.read ((char*)&aspect, sizeof(double));
+    file.read ((char*)&ref_rho, sizeof(double));
+    file.read ((char*)&Mtot_tar, sizeof(double));
+    file.read ((char*)&Ltot_tar, sizeof(double));
+    file.read ((char*)&Ucore, sizeof(double));
+    file.read ((char*)&pcore, sizeof(double));
 
   
- //resize and read the vectors
-  real_rho.resize(Nlayer);
-  file.read (reinterpret_cast<char*>(&real_rho[0]), Nlayer*sizeof(double)); 
-  press.resize(Nlayer);
-  file.read (reinterpret_cast<char*>(&press[0]), Nlayer*sizeof(double));
-  dpdr.resize(Nlayer);
-  file.read (reinterpret_cast<char*>(&dpdr[0]), Nlayer*sizeof(double));
-  mu.resize(Nmu);
-  file.read (reinterpret_cast<char*>(&mu[0]), Nmu*sizeof(double));
-  Ulayers.resize(Nlayer);
-  file.read (reinterpret_cast<char*>(&Ulayers[0]), Nlayer*sizeof(double));
-  Mint_material.resize(Nlayer);
-  flag_material.resize(Nlayer);
-  file.read (reinterpret_cast<char*>(&flag_material[0]), Nlayer*sizeof(int));
-  M_materials.resize(Nmaterial);
-  file.read (reinterpret_cast<char*>(&M_materials[0]), Nmaterial*sizeof(double));
-  Mout.resize(Nlayer);
-  file.read (reinterpret_cast<char*>(&Mout[0]), Nlayer*sizeof(double));
-  Lout.resize(Nlayer);
-  file.read (reinterpret_cast<char*>(&Lout[0]), Nlayer*sizeof(double));
-  Js.resize(kmax+1);
-  file.read (reinterpret_cast<char*>(&Js[0]), (kmax+1)*sizeof(double));
+    //resize and read the vectors
+    real_rho.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&real_rho[0]), Nlayer*sizeof(double)); 
+    press.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&press[0]), Nlayer*sizeof(double));
+    dpdr.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&dpdr[0]), Nlayer*sizeof(double));
+    mu.resize(Nmu);
+    file.read (reinterpret_cast<char*>(&mu[0]), Nmu*sizeof(double));
+    Ulayers.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&Ulayers[0]), Nlayer*sizeof(double));
+    Mint_material.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&Mint_material[0]), Nlayer*sizeof(double));
+    flag_material.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&flag_material[0]), Nlayer*sizeof(int));
+    M_materials.resize(Nmaterial);
+    file.read (reinterpret_cast<char*>(&M_materials[0]), Nmaterial*sizeof(double));
+    material_lay.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&material_lay[0]), Nlayer*sizeof(int));
+    Mout.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&Mout[0]), Nlayer*sizeof(double));
+    Lout.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&Lout[0]), Nlayer*sizeof(double));
+    Js.resize(kmax+1);
+    file.read (reinterpret_cast<char*>(&Js[0]), (kmax+1)*sizeof(double));
 
 
-  //loop over all the layers and read
-  layers.resize(Nlayer);
-  for (int count=0; count<Nlayer; ++count){
-    layers[count].read_binary(file);
+    //loop over all the layers and read
+    layers.resize(Nlayer);
+    for (int count=0; count<Nlayer; ++count){
+      layers[count].read_binary(file, flag_file_format);
+    }
+
+    //loop over all the material and read the input files
+    materials.resize(Nmaterial);
+    for (int count=0; count<Nmaterial; ++count){
+      materials[count].read_binary(file, flag_file_format);
+    }
+
+    //loop over all the material and read the input files
+    thermo_profiles.resize(Nmaterial);
+    for (int count=0; count<Nmaterial; ++count){
+      thermo_profiles[count].read_binary(file, flag_file_format);
+    }
+
+    //define the length of the Plegendre
+    Plegendre.resize(kmax+1);
+    for (int k=0; k<(kmax+1); ++k){
+      Plegendre[k].resize(Nmu);
+    }
+
+    //calculate the parameters that are not read in
+    calc_Mint_material();
   }
+  else {
+    //read in the size defining parameters
+    file.read ((char*)&Nmu, sizeof (int));
+    file.read ((char*)&Nlayer, sizeof (int));
+    file.read ((char*)&Nmaterial, sizeof (int));
+    file.read ((char*)&kmax, sizeof (int));
 
-  //loop over all the material and read the input files
-  materials.resize(Nmaterial);
-  for (int count=0; count<Nmaterial; ++count){
-    materials[count].read_binary(file);
+    //read single parameter values
+    file.read ((char*)&Mtot, sizeof(double));
+    file.read ((char*)&Ltot, sizeof(double));
+    file.read ((char*)&omega_rot, sizeof(double));
+    file.read ((char*)&pmin, sizeof(double));
+    file.read ((char*)&amax, sizeof(double));
+    file.read ((char*)&aspect, sizeof(double));
+    file.read ((char*)&ref_rho, sizeof(double));
+    file.read ((char*)&Mtot_tar, sizeof(double));
+    file.read ((char*)&Ltot_tar, sizeof(double));
+    file.read ((char*)&Ucore, sizeof(double));
+    file.read ((char*)&pcore, sizeof(double));
+
+  
+    //resize and read the vectors
+    real_rho.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&real_rho[0]), Nlayer*sizeof(double)); 
+    press.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&press[0]), Nlayer*sizeof(double));
+    dpdr.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&dpdr[0]), Nlayer*sizeof(double));
+    mu.resize(Nmu);
+    file.read (reinterpret_cast<char*>(&mu[0]), Nmu*sizeof(double));
+    Ulayers.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&Ulayers[0]), Nlayer*sizeof(double));
+    Mint_material.resize(Nlayer);
+    flag_material.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&flag_material[0]), Nlayer*sizeof(int));
+    M_materials.resize(Nmaterial);
+    file.read (reinterpret_cast<char*>(&M_materials[0]), Nmaterial*sizeof(double));
+    Mout.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&Mout[0]), Nlayer*sizeof(double));
+    Lout.resize(Nlayer);
+    file.read (reinterpret_cast<char*>(&Lout[0]), Nlayer*sizeof(double));
+    Js.resize(kmax+1);
+    file.read (reinterpret_cast<char*>(&Js[0]), (kmax+1)*sizeof(double));
+
+    //loop over all the layers and read
+    layers.resize(Nlayer);
+    for (int count=0; count<Nlayer; ++count){
+      layers[count].read_binary(file, flag_file_format);
+    }
+
+    //loop over all the material and read the input files
+    materials.resize(Nmaterial);
+    for (int count=0; count<Nmaterial; ++count){
+      materials[count].read_binary(file, flag_file_format);
+    }
+
+    //define the length of the Plegendre
+    Plegendre.resize(kmax+1);
+    for (int k=0; k<(kmax+1); ++k){
+      Plegendre[k].resize(Nmu);
+    }
+
+    //calculate the parameters that are not read in
+    calc_Mint_material();
   }
-
-  //define the length of the Plegendre
-  Plegendre.resize(kmax+1);
-  for (int k=0; k<(kmax+1); ++k){
-    Plegendre[k].resize(Nmu);
-  }
-
-  //calculate the parameters that are not read in
-  calc_Mint_material();
   
 }

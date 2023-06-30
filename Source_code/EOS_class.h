@@ -39,8 +39,8 @@ public:
   //Functions
   void read_EOSfile(std::string std_file_name, std::string ext_file_name);
 
-  void write_binary(std::ofstream& file);
-  void read_binary(std::ifstream& file);
+  void write_binary(std::ofstream& file, int flag_file_format);
+  void read_binary(std::ifstream& file, int flag_file_format);
 
   std::vector<double> calc_var(std::vector<double> var, std::vector<std::string> var_in, std::vector<std::string> var_out);
 };

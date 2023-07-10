@@ -150,16 +150,16 @@ void initialisation(planet& p, parameters& param)
     std::exit(1);
   }
 
-  std::cout << "Counter " << p.Nlayer  << std::endl;
+  //std::cout << "Counter " << p.Nlayer  << std::endl;
 
   for (int count=0; count<p.Nlayer; ++count){
-    std::cout << "Classic " << count << std::endl;
+    //std::cout << "Classic " << count << std::endl;
     p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
-    std::cout << "Timber " << count << std::endl;
+    //std::cout << "Timber " << count << std::endl;
     p.Ulayers[count]+=p.calc_Q(p.layers[count].a, 0, count);
-    std::cout << "Lacing" << std::endl;
+    //std::cout << "Lacing" << std::endl;
   }
-  std::cout << "Sled" << std::endl;
+  //std::cout << "Sled" << std::endl;
   if (param.flag_verbosity!=0){
     std::cout << "\t Initialisation complete" <<std::endl;
   }

@@ -191,7 +191,7 @@ void itterate(planet& p, parameters& params)
 	  //Do seperately for each layer to allow layers to have different thermal profiles
 	  int Ntemp=0;
 	  for (int kk=0; kk<p.Nmaterial; ++kk){
-	    switch(params.flag_thermo_profile[kk])
+	    switch(p.thermo_profiles[kk].flag_type)
 	      {
 	      case 0://If the thermal profile is given as a rho-p relation as the EOS
 		{

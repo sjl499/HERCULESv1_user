@@ -29,6 +29,9 @@ class thermo_profile
   void read_ascii();
 
   double calc_S_flag1(double m);
+
+  //thermo_profile();
+  //~thermo_profile();
   
 
 };

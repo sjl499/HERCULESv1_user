@@ -8,6 +8,13 @@ Function for the class structure for an EOS for the HERCULES code
 //include read/write files
 #include <fstream>
 
+// //Constructor and destructor
+// EOS::EOS(){
+// }
+
+// EOS::~EOS(){
+// }
+
 
 ////////////////////////////////////////////////////////////
 /*Function to read in an EOS file and process the data 
@@ -613,6 +620,9 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
   
   //Close the file
   std_EOSfile.close();
+  if (flag_ext=1){
+    ext_EOSfile.close();
+  }
   
 }
 
@@ -621,16 +631,32 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 //Function to write the name of the EOS file
 void EOS::write_binary(std::ofstream& file, int flag_file_format)
 {
-  //Set standard string length in characters
-  int string_length=200;
-  char temp_char[string_length];
 
-  std::string temp_string=std_fname;
-  temp_string.insert(temp_string.end(), string_length - temp_string.size(), ' ');
-  std::strcpy(temp_char, temp_string.c_str());
-  file.write (temp_char, string_length*sizeof(char));
+  if (flag_file_format==1){
+    size_t size;
 
-  file.write ((char*)&EOS_type, sizeof(int));
+    size=std_fname.size();
+    file.write((char*)&size, sizeof(size));
+    file.write ((char*)&std_fname[0], size);
+
+    file.write ((char*)&EOS_type, sizeof(int));
+
+  }
+  else {
+  
+    //Set standard string length in characters
+    int string_length=200;
+    char temp_char[string_length];
+  
+
+    std::string temp_string=std_fname;
+    temp_string.insert(temp_string.end(), string_length - temp_string.size(), ' ');
+    std::strcpy(temp_char, temp_string.c_str());
+    file.write (temp_char, string_length*sizeof(char));
+
+    file.write ((char*)&EOS_type, sizeof(int));
+
+  }
 }
 
 
@@ -639,17 +665,32 @@ void EOS::write_binary(std::ofstream& file, int flag_file_format)
 //Function to read EOS from binary
 void EOS::read_binary(std::ifstream& file, int flag_file_format)
 {
-  //set string length
-  int string_length = 200;
-  char temp_char[string_length+1];
-  temp_char[string_length]=0; //this stops the string from reading beyond char
+  if (flag_file_format==1){
+    size_t size;
 
-  file.read(temp_char, string_length*sizeof(char));
-  std::string temp_string=temp_char;
-  temp_string.erase(remove_if(temp_string.begin(), temp_string.end(), isspace), temp_string.end()); //remove white space
-  std_fname=temp_string;
+    
+    file.read((char*)&size, sizeof(size));
+    std_fname.resize(size);
+    file.read ((char*)&std_fname[0], size);
 
-  file.read ((char*)&EOS_type, sizeof(int));
+    file.read ((char*)&EOS_type, sizeof(int));
+
+  }
+  else {
+  
+    //set string length
+    int string_length = 200;
+    char temp_char[string_length+1];
+    temp_char[string_length]=0; //this stops the string from reading beyond char
+
+    file.read(temp_char, string_length*sizeof(char));
+    std::string temp_string=temp_char;
+    temp_string.erase(remove_if(temp_string.begin(), temp_string.end(), isspace), temp_string.end()); //remove white space
+    std_fname=temp_string;
+
+    file.read ((char*)&EOS_type, sizeof(int));
+
+  }
   
 }
 

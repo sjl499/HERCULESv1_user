@@ -206,6 +206,7 @@ void read_input(planet& p, parameters& param)
 	int *temp_int_arr;
 	int temp_flag_found=0;
 	double *temp_dbl_arr;
+	std::string temp_str;
 	
 	//Initialize the parser structure
 	struct input_params *iparams =
@@ -227,13 +228,54 @@ void read_input(planet& p, parameters& param)
 	param.flag_naming=parser_get_opt_param_int(iparams, "Output:flag_naming",1);
 	param.flag_output_format=parser_get_opt_param_int(iparams, "Output:flag_output_format",1);
 	parser_get_opt_param_string(iparams, "Output:output_dir",temp_char,"Output");
-	std::string temp_str = std::string(temp_char);
+	temp_str = std::string(temp_char);
 	param.output_dir=temp_str;
 	if (param.output_dir.back()!=std::string("/").back()){ //Make sure the last character is a /
 	  param.output_dir.append("/");
 	}
 	param.flag_iter_print=parser_get_opt_param_int(iparams, "Output:flag_iter_print",0);
+	
+	//Read in the thermo output flags and allocate
+	std::string defalt="None";
+	parser_get_opt_param_string(iparams, "Output:thermo_var_output",temp_char,"None");
+	temp_str=std::string(temp_char);
+	
+	if (temp_char!=defalt){
+	  temp_str.erase(0, 1);
+	  temp_str.erase(temp_str.length()-1, temp_str.length());
+	  std::cout<< temp_str << std::endl;
+	  // std::string token = temp_str.substr(0, temp_str.find(","));
 
+	  size_t pos = 0;
+	  std::string token;
+	  std::string delimiter=",";
+	  std::string::iterator end_pos;
+	  int count=0;
+	  pos = temp_str.find(delimiter);
+	  while ((pos=temp_str.find(delimiter)) != std::string::npos) {
+	    param.thermo_var_output.resize(param.thermo_var_output.size()+1);
+	    token = temp_str.substr(0, pos);
+	    token.erase(std::remove_if(token.begin(), token.end(), isspace), token.end());
+	    param.thermo_var_output[count]=token;
+	    temp_str.erase(0, pos + delimiter.length());
+	    ++count;
+	  }
+	  param.thermo_var_output.resize(param.thermo_var_output.size()+1);
+	  temp_str.erase(std::remove_if(temp_str.begin(), temp_str.end(), isspace), temp_str.end());
+	  param.thermo_var_output[count]=temp_str;
+
+	  // std::cout << "Did it work" << std::endl;
+	  // for (int count=0;count<param.thermo_var_output.size();++count){
+	  //   std::cout << param.thermo_var_output[count] << std::endl;
+	  // }
+	
+	}
+	else {
+	  param.thermo_var_output.resize(1);
+	  param.thermo_var_output[0]=defalt;
+	}
+
+	
 	//Iteration options
 	param.nint_max=parser_get_opt_param_int(iparams, "Iteration:nint_max",100);
 	param.toll=parser_get_opt_param_double(iparams, "Iteration:toll",1E-10);
@@ -343,18 +385,17 @@ void read_input(planet& p, parameters& param)
 	}
 	
 	// Thermal profile flags
+	p.thermo_profiles.resize(p.Nmaterial);
 	temp_int_arr=(int *)malloc(p.Nmaterial * sizeof(int));
 	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:flag_thermo_profile", p.Nmaterial,temp_int_arr);
-	param.flag_thermo_profile.resize(p.Nmaterial);
 	if (temp_flag_found==1){
-	  
 	  for (int i=0;i<p.Nmaterial; i++){
-	    param.flag_thermo_profile[i]=temp_int_arr[i];
+	    p.thermo_profiles.at(i).flag_type=temp_int_arr[i];
 	  }
 	}
 	else {
 	  for (int i=0;i<p.Nmaterial; i++){
-	    param.flag_thermo_profile[i]=0;
+	    p.thermo_profiles.at(i).flag_type=0;
 	  }
 	}
 	
@@ -365,10 +406,9 @@ void read_input(planet& p, parameters& param)
 	  matrix[i]=new char[1000];
 	}
 	temp_flag_found=parser_get_opt_param_string_array(iparams,"Planet:thermo_profile_files",&p.Nmaterial,&matrix,p.Nmaterial,&temp_def);
-	p.thermo_profiles.resize(p.Nmaterial);
+	
 	if (temp_flag_found==1){
 	  for (int i=0;i<p.Nmaterial; i++){
-	    p.thermo_profiles.at(i).flag_type=param.flag_thermo_profile[i]; //set type
 	    p.thermo_profiles.at(i).file_name=std::string(matrix[i]); //set file
 	    p.thermo_profiles.at(i).read_ascii();
 	  }
@@ -422,6 +462,13 @@ void read_input(planet& p, parameters& param)
 	if (param.flag_verbosity!=0){
 	  std::cout << "\t Input file read successful" <<std::endl;
 	}
+	delete[] iparams;
+	delete[] temp_char;
+	delete[] temp_def;
+	delete[] matrix;
+	delete[] temp_int_arr;
+	delete[] temp_dbl_arr;
+	
 	
 
 	break;
@@ -572,7 +619,7 @@ void write_binary_structure(planet& p, parameters& params, std::string fileID, i
   params.write_binary(file, params.flag_output_format);
 
   //Write the structure (note some things not printed)
-  p.write_binary(file, params.flag_output_format);
+  p.write_binary(file, params.flag_output_format,params.thermo_var_output);
   
   file.close();
   
@@ -601,14 +648,32 @@ void read_binary_structure(planet& p, parameters& params, std::string file_name,
       std::cout << "\t File format type specified is not the same as selected file. Using file-specified format." << std::endl;
     }
     flag_file_format=temp;
+    std::cout << "flag format " << flag_file_format << std::endl;
   }
+  
   
   //read the parameters
   params.read_binary(file, flag_file_format);
+  std::cout<<"Params read" << std::endl;
 
-  //read the planet
-  p.read_binary(file, flag_file_format);
-  
+  //Allocate some parameters that don't exist in some read options
+  if (flag_file_format==0){
+    params.thermo_var_output.resize(1);
+    params.thermo_var_output[0]="None";
+  }
+
+  std::cout << "ready to read planet " << std::endl;
+  // //read the planet
+  p.read_binary(file, flag_file_format, params.thermo_var_output);
+
+    
   file.close();
+  //p.~planet();
+  //params.~parameters();
+
+  std::cout << "planet read " << p.pcore << " " << p.materials[0].EOS_type << std::endl;
+
+
+  std::cout <<"file closed " << std::endl;
   
 }

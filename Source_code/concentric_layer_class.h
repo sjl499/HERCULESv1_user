@@ -50,6 +50,9 @@ class concentric_layer
   void write_binary(std::ofstream& file, int flag_file_format);
   void read_binary(std::ifstream& file, int flag_file_format);
 
+  //concentric_layer();
+  //~concentric_layer();
+
 };
 
 

@@ -12,6 +12,8 @@ public:
   //Name of input file
   std::string std_fname; //Used for most EOS
   std::string ext_fname; //Used for when additional EOS parameters are needed
+
+  //std::string EOS_file_header=""; //Records the header for the material file
  
 
   //type of EOS
@@ -43,6 +45,10 @@ public:
   void read_binary(std::ifstream& file, int flag_file_format);
 
   std::vector<double> calc_var(std::vector<double> var, std::vector<std::string> var_in, std::vector<std::string> var_out);
+
+  //EOS();
+  //~EOS();
+  
 };
 
 #endif

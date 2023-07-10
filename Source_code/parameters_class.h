@@ -22,10 +22,11 @@ class parameters
   //run name and run nameing flag for output file
   std::string run_name_base;
   int flag_naming=1;
-  std::string run_name;
+  std::string run_name="";
 
   //format used for output
   int flag_output_format=1;
+  std::vector<std::string> thermo_var_output;
 
   //Output directory
   std::string output_dir="Output/";
@@ -47,8 +48,8 @@ class parameters
   std::string start_file;
   int flag_Mconc, flag_Lconc, flag_iter_print;
 
-  std::vector<int> flag_thermo_profile;
-  std::vector<std::string> thermo_profile_files;
+  // std::vector<int> flag_thermo_profile;
+  // std::vector<std::string> thermo_profile_files;
 
   //Run mode flag (0: single planet; 1: Increasing AM, 2: Increasing mass)
   int flag_run_mode=0;
@@ -63,7 +64,10 @@ class parameters
   //functions
   void write_binary(std::ofstream& file, int flag_file_format);
   void read_binary(std::ifstream& file, int flag_file_format);
+
   
+  //parameters();
+  //~parameters();
 
 };
 

@@ -5,6 +5,19 @@ Function for the planet class in HERCULES
 
 #include "header.h"
 
+//Constuctor and desctructor
+       //planet::planet(){
+       //}
+// planet::~planet(){
+//   for (int count=0;count<Nlayer;++count){
+//     layers[count].~concentric_layer();
+//   }
+//   for (int count=0;count<Nmaterial;++count){
+//     materials[count].~EOS();
+//     thermo_profiles[count].~thermo_profile();
+//   }
+// }
+
 ////////////////////////////////////////////////////
 //Function to precompute the array of Legendre polynomials
 void planet::precalc_Plegendre()
@@ -197,21 +210,22 @@ void planet::initialise_ellipsoids(parameters& params)
 //Function to calculate the gravitational potential at a single point
 double planet::calc_V(double calc_r, int ind_mu)
 {
+  
   //Initialise the potential
   double V=0.0;
   //loop over all the layers and test which regime 
   for (int i=0; i<Nlayer; ++i){
     if (calc_r>=layers[i].a){
-      V+=layers[i].calc_VRegIV(Plegendre, calc_r, ind_mu );
       //std::cout << "RegIV" << std::endl;
+      V+=layers[i].calc_VRegIV(Plegendre, calc_r, ind_mu );
     }
     else if (calc_r<=layers[i].b){
-      V+=layers[i].calc_VRegI(Plegendre, calc_r, ind_mu );
       //std::cout << "RegI" << std::endl;
+      V+=layers[i].calc_VRegI(Plegendre, calc_r, ind_mu );
     }
     else {
-      V+=layers[i].calc_VRegII(Plegendre, calc_r, ind_mu);
       //std::cout << "RegII" << std::endl;
+      V+=layers[i].calc_VRegII(Plegendre, calc_r, ind_mu);
     }
   }
 
@@ -437,7 +451,7 @@ void planet::calc_Mint_material()
 
 ///////////////////////////////////////////////////////////////
 //Function to write planer to binary
-void planet::write_binary(std::ofstream& file, int flag_file_format)
+void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector<std::string> thermo_var_output)
 {
   if (flag_file_format==1){
     //write out the size constraining parameters
@@ -487,6 +501,102 @@ void planet::write_binary(std::ofstream& file, int flag_file_format)
     for (int count=0; count<Nmaterial; ++count){
       thermo_profiles[count].write_binary(file, flag_file_format);
     }
+
+    //Find what other thermodynamic parameters need to be printed
+    int write_var=0;
+    std::vector<double> var=std::vector<double>(2,0.0);
+    std::vector<std::string> var_in=std::vector<std::string>(2,"");
+    std::vector<std::string> var_out=std::vector<std::string>(1,"");
+    double ans=0.0;
+    
+    //Temperature
+    for (int count=0; count<thermo_var_output.size(); ++count){
+      if ((thermo_var_output[count]=="T")||(thermo_var_output[count]=="t")||
+	  (thermo_var_output[count]=="temperature")||(thermo_var_output[count]=="Temperature")||
+	  (thermo_var_output[count]=="temp")||(thermo_var_output[count]=="Temp")){
+	write_var=1;
+      }
+      else {
+	write_var=0;
+      }
+    }
+    if (write_var==1){
+      var_in[0]="p";
+      var_in[1]="rho";
+      var_out[0]="T";
+	
+      for (int count=0; count<Nlayer; ++count){
+	var[0]=press[count];
+	var[1]=real_rho[count];
+	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
+	file.write ((char*)&ans, sizeof (double));
+      }
+      //and the core values
+      var[0]=pcore;
+      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
+      file.write ((char*)&ans, sizeof (double));
+      
+    }
+
+    //Entropy
+    for (int count=0; count<thermo_var_output.size(); ++count){
+      if ((thermo_var_output[count]=="S")||(thermo_var_output[count]=="s")||
+	  (thermo_var_output[count]=="entropy")||(thermo_var_output[count]=="Entropy")){
+	write_var=1;
+      }
+      else {
+	write_var=0;
+      }
+    }
+    if (write_var==1){
+      var_in[0]="p";
+      var_in[1]="rho";
+      var_out[0]="S";
+	
+      for (int count=0; count<Nlayer; ++count){
+	var[0]=press[count];
+	var[1]=real_rho[count];
+	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
+	file.write ((char*)&ans, sizeof (double));
+      }
+      //and the core values
+      var[0]=pcore;
+      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
+      file.write ((char*)&ans, sizeof (double));
+      
+    }
+
+
+    //Internal energy
+    for (int count=0; count<thermo_var_output.size(); ++count){
+      if ((thermo_var_output[count]=="U")||(thermo_var_output[count]=="u")||
+	  (thermo_var_output[count]=="E")||(thermo_var_output[count]=="e")||
+	  (thermo_var_output[count]=="internal energy")||(thermo_var_output[count]=="Inernal energy")){
+	write_var=1;
+      }
+      else {
+	write_var=0;
+      }
+    }
+    if (write_var==1){
+      var_in[0]="p";
+      var_in[1]="rho";
+      var_out[0]="E";
+	
+      for (int count=0; count<Nlayer; ++count){
+	var[0]=press[count];
+	var[1]=real_rho[count];
+	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
+	file.write ((char*)&ans, sizeof (double));
+      }
+      //and the core values
+      var[0]=pcore;
+      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
+      file.write ((char*)&ans, sizeof (double));
+      
+    }
+
+    
   }
   else{
     //write out the size constraining parameters
@@ -531,6 +641,8 @@ void planet::write_binary(std::ofstream& file, int flag_file_format)
     }
 
   }
+
+  return;
   
 }
 
@@ -538,8 +650,9 @@ void planet::write_binary(std::ofstream& file, int flag_file_format)
 
 ///////////////////////////////////////////////////////////////
 //Function to read planet from binary
-void planet::read_binary(std::ifstream& file, int flag_file_format)
+void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<std::string> thermo_var_output)
 {
+  std::cout << "In the planet function" << std::endl;
   if (flag_file_format==1){
     //read in the size defining parameters
     file.read ((char*)&Nmu, sizeof (int));
@@ -561,7 +674,7 @@ void planet::read_binary(std::ifstream& file, int flag_file_format)
     file.read ((char*)&pcore, sizeof(double));
 
   
-    //resize and read the vectors
+    // //resize and read the vectors
     real_rho.resize(Nlayer);
     file.read (reinterpret_cast<char*>(&real_rho[0]), Nlayer*sizeof(double)); 
     press.resize(Nlayer);
@@ -600,11 +713,82 @@ void planet::read_binary(std::ifstream& file, int flag_file_format)
       materials[count].read_binary(file, flag_file_format);
     }
 
-    //loop over all the material and read the input files
+    //Loop over all the thermal profiles
     thermo_profiles.resize(Nmaterial);
     for (int count=0; count<Nmaterial; ++count){
       thermo_profiles[count].read_binary(file, flag_file_format);
     }
+
+    std::cout<<"reached the start of thermal profiles " << thermo_var_output[0] << std::endl;
+
+    //loop to 'read' the thermal properties. These are not recorded here
+    //Find what other thermodynamic parameters need to be printed
+    int write_var=0;
+    double ans=0.0;
+    
+    //Temperature
+    for (int count=0; count<thermo_var_output.size(); ++count){
+      if ((thermo_var_output[count]=="T")||(thermo_var_output[count]=="t")||
+	  (thermo_var_output[count]=="temperature")||(thermo_var_output[count]=="Temperature")||
+	  (thermo_var_output[count]=="temp")||(thermo_var_output[count]=="Temp")){
+	write_var=1;
+      }
+      else {
+	write_var=0;
+      }
+    }
+    if (write_var==1){
+      for (int count=0; count<Nlayer; ++count){
+	file.read ((char*)&ans, sizeof (double));
+      }
+      //and the core values
+      file.read ((char*)&ans, sizeof (double));
+      
+    }
+
+    std::cout<<"Mouse " <<  write_var << std::endl;
+
+    //Entropy
+    for (int count=0; count<thermo_var_output.size(); ++count){
+      if ((thermo_var_output[count]=="S")||(thermo_var_output[count]=="s")||
+	  (thermo_var_output[count]=="entropy")||(thermo_var_output[count]=="Entropy")){
+	write_var=1;
+      }
+      else {
+	write_var=0;
+      }
+    }
+    if (write_var==1){
+      for (int count=0; count<Nlayer; ++count){
+	file.read ((char*)&ans, sizeof (double));
+      }
+      //and the core values
+      file.read ((char*)&ans, sizeof (double));
+    }
+
+    std::cout<<"Moose " <<  write_var << std::endl;
+
+
+    //Internal energy
+    for (int count=0; count<thermo_var_output.size(); ++count){
+      if ((thermo_var_output[count]=="U")||(thermo_var_output[count]=="u")||
+	  (thermo_var_output[count]=="E")||(thermo_var_output[count]=="e")||
+	  (thermo_var_output[count]=="internal energy")||(thermo_var_output[count]=="Inernal energy")){
+	write_var=1;
+      }
+      else {
+	write_var=0;
+      }
+    }
+    if (write_var==1){
+      for (int count=0; count<Nlayer; ++count){
+	file.read ((char*)&ans, sizeof (double));
+      }
+      //and the core values
+      file.read ((char*)&ans, sizeof (double));
+    }
+
+    std::cout<<"Fred " <<  write_var << std::endl;
 
     //define the length of the Plegendre
     Plegendre.resize(kmax+1);
@@ -614,6 +798,8 @@ void planet::read_binary(std::ifstream& file, int flag_file_format)
 
     //calculate the parameters that are not read in
     calc_Mint_material();
+
+    std::cout<<"We are family " << Mtot << std::endl;
   }
   else {
     //read in the size defining parameters
@@ -634,7 +820,6 @@ void planet::read_binary(std::ifstream& file, int flag_file_format)
     file.read ((char*)&Ltot_tar, sizeof(double));
     file.read ((char*)&Ucore, sizeof(double));
     file.read ((char*)&pcore, sizeof(double));
-
   
     //resize and read the vectors
     real_rho.resize(Nlayer);
@@ -680,5 +865,7 @@ void planet::read_binary(std::ifstream& file, int flag_file_format)
     //calculate the parameters that are not read in
     calc_Mint_material();
   }
+
+  return;
   
 }

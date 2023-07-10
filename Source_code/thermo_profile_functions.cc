@@ -5,6 +5,16 @@ Function for the thermo_profile in HERCULES
 
 #include "header.h"
 
+// /////constuctor
+// thermo_profile::thermo_profile()
+// {
+// }
+
+// /////destructor
+// thermo_profile::~thermo_profile()
+// {
+// }
+
 ////////////////////////////////////////////////////
 //Function to calculate the S at a given mass fraction of the material
 double thermo_profile::calc_S_flag1(double mi)
@@ -51,9 +61,18 @@ void thermo_profile::read_ascii()
 	  //std::cout << i << "\t" << value << std::endl;
 	}
 
+	m.resize(0);
+	S.resize(0);
+	rho.resize(0);
+	GPE.resize(0);
+	U.resize(0);
+	KE.resize(0);
+	Etot.resize(0);
+	int count=-1;
 	//Loop over each line and extract the values
 	while (std::getline (pro_file, value))
 	  {
+	    ++count;
 	    std::stringstream ss(value);
 	    //std::cout  << "New set"  << std::endl;
 	    //std::cout  << value << std::endl;
@@ -89,13 +108,13 @@ void thermo_profile::read_ascii()
     
 	  //Find length of arrays
 	  Npoints=rho.size();
+	  
 
-	  return;
 
 	}
     }
  
-
+  pro_file.close();
   return;
 }
 
@@ -104,7 +123,23 @@ void thermo_profile::read_ascii()
 //Function to write out a thermo profile structure to binary
 void thermo_profile::write_binary(std::ofstream& file, int flag_file_format)
 {
-  std::cout << "NEED TO INCLUDE thermo_profile::write_binary" << std::endl;
+  //Variable for determining string length
+  size_t size;
+  
+  switch (flag_file_format)
+    {
+    case 1:
+      {
+	file.write ((char*)&flag_type, sizeof(int));
+	file.write ((char*)&Npoints, sizeof(int));
+
+	size=file_name.size();
+	file.write ((char*)&size, sizeof(size)); //print the size of the string first for readin
+	file.write ((char*)&file_name[0], size);
+
+      }
+    }
+
   return;
 }
 
@@ -112,6 +147,22 @@ void thermo_profile::write_binary(std::ofstream& file, int flag_file_format)
 //Function to read in a thermo profile structure from binary
 void thermo_profile::read_binary(std::ifstream& file, int flag_file_format)
 {
-  std::cout << "NEED TO INCLUDE thermo_profile::read_binary" << std::endl;
+  //Variable for determining string length
+  size_t size;
+  
+  switch (flag_file_format)
+    {
+    case 1:
+      {
+	file.read ((char*)&flag_type, sizeof(int));
+	file.read ((char*)&Npoints, sizeof(int));
+
+	file.read ((char*)&size, sizeof(size));
+	file_name.resize(size);
+	file.read ((char*)&file_name[0], size);
+
+      }
+    }
+
   return;
 }

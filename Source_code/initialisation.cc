@@ -5,6 +5,7 @@ Function that sets up the HERCULES model before itteration
 
 #include "header.h"
 
+
 void initialisation(planet& p, parameters& param)
 {
   if (param.flag_verbosity!=0){
@@ -64,13 +65,28 @@ void initialisation(planet& p, parameters& param)
   else if (param.flag_start==1){
     // Print the initialisation
     if (param.flag_verbosity!=0){
-      std::cout << "\t Initialisation by reading start file " << param.start_file <<  std::endl;
+      std::cout << "\t Initialisation by reading start file " << param.start_file <<  " - format flag " << param.flag_format_start_file << std::endl;
     }
 
+    
     //Create new planet and paramter file to read in file
     planet read_p;
     parameters read_param;
-    read_binary_structure(read_p, read_param, param.start_file, param.flag_format_start_file);
+    std::string temp_str=param.start_file;
+    int temp_int=param.flag_format_start_file;
+    read_binary_structure(read_p, read_param, temp_str, temp_int);
+
+    // std::cout << "Hmmm " << std::endl;
+    
+    // read_param.~parameters();
+    // std::cout << "Hmmm " << std::endl;
+
+    // read_p.~planet();
+    // std::cout << "Hmmm " << std::endl;
+
+    std::cout<< "Henry " << read_p.Nlayer << " " << read_param.thermo_var_output[0] <<std::endl;
+    std::cout << &read_p << " " << &p << std::endl;
+    std::cout << &read_param << " " << &param << std::endl;
 
     //Test to see if the number of layers and mu are the same
     if ((read_p.Nlayer==p.Nlayer) && (read_p.Nmu==p.Nmu)){
@@ -83,11 +99,14 @@ void initialisation(planet& p, parameters& param)
       p.dpdr=read_p.dpdr;
       p.mu=read_p.mu;
 
-
       //for the layers assign the whole layer and correct kmax
-      p.layers=read_p.layers;
       for (int count=0; count<p.Nlayer; ++count){
 	p.layers[count].kmax=p.kmax;
+	p.layers[count]=read_p.layers[count];
+	if (&p.layers[count]==&read_p.layers[count]){
+	  std::cout<<"matching location" << std::endl;
+	}
+	
       }
 
       //now precompute the various parameters
@@ -104,8 +123,14 @@ void initialisation(planet& p, parameters& param)
 	p.layers[count].calc_Js(p.Plegendre);
       }
 
+      std::cout << "Lobster " << p.layers.at(p.Nlayer-1).kmax << std::endl;
+
       p.calc_Mtot();
+
+      std::cout << "Carbs " << p.Mtot << std::endl;
       p.calc_Ltot();
+
+      std::cout << "Crabs " << p.Ltot << std::endl;
       
 
     }
@@ -125,10 +150,16 @@ void initialisation(planet& p, parameters& param)
     std::exit(1);
   }
 
+  std::cout << "Counter " << p.Nlayer  << std::endl;
+
   for (int count=0; count<p.Nlayer; ++count){
+    std::cout << "Classic " << count << std::endl;
     p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
+    std::cout << "Timber " << count << std::endl;
     p.Ulayers[count]+=p.calc_Q(p.layers[count].a, 0, count);
+    std::cout << "Lacing" << std::endl;
   }
+  std::cout << "Sled" << std::endl;
   if (param.flag_verbosity!=0){
     std::cout << "\t Initialisation complete" <<std::endl;
   }

@@ -9,6 +9,9 @@ Class structure for a planet for the HERCULES code
 class planet 
 {
  public:
+  //planet();
+  //~planet();
+  
   //Number of mu points, number of layers, number of different materials
   int Nmu, Nlayer, Nmaterial;
   //max legendre degree to calculate to
@@ -66,8 +69,10 @@ class planet
   void calc_Js();
   void calc_Mint_material();
   
-  void write_binary(std::ofstream& file, int flag_file_format);
-  void read_binary(std::ifstream& file, int flag_file_format);
+  void write_binary(std::ofstream& file, int flag_file_format, std::vector<std::string> thermo_var_output);
+  void read_binary(std::ifstream& file, int flag_file_format, std::vector<std::string> thermo_var_output);
+
+
   
 };
 

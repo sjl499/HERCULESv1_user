@@ -300,7 +300,7 @@ int main(int argc, char **argv)
 	    int temp;
 	    file_temp2.read ((char*)&temp, sizeof(int));
 	    param_temp.read_binary(file_temp2, temp);
-	    p.read_binary(file_temp2, temp);
+	    p.read_binary(file_temp2, temp, param_temp.thermo_var_output);
 	    file_temp2.close();
 
 	    //Just to be sure precompute the various parameters

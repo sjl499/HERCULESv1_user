@@ -150,27 +150,20 @@ void parameters::read_binary(std::ifstream& file, int flag_file_format)
     file.read ((char*)&size, sizeof(size));
     input_file.resize(size);
     file.read ((char*)&input_file[0], size);
-    std::cout << "input file " << input_file <<  std::endl;
 
     file.read ((char*)&flag_verbosity, sizeof(int));
-    std::cout << flag_verbosity << std::endl;
     
     file.read ((char*)&size, sizeof(size));
     run_name_base.resize(size);
     file.read ((char*)&run_name_base[0], size);
     file.read ((char*)&flag_naming, sizeof(int));
 
-    std::cout << "Run name base " <<run_name_base << std::endl;
-
     file.read ((char*)&size, sizeof(size));
     run_name.resize(size);
     
     file.read ((char*)&run_name[0], size);
-    std::cout << "Run name " << run_name << std::endl;
 
     file.read ((char*)&flag_output_format, sizeof(int));
-
-    std::cout << flag_output_format << std::endl;
 
     file.read ((char*)&var_int, sizeof(int));
     thermo_var_output.resize(var_int);
@@ -178,13 +171,11 @@ void parameters::read_binary(std::ifstream& file, int flag_file_format)
       file.read ((char*)&size, sizeof(size));
       thermo_var_output[count].resize(size);
       file.read((char*)&thermo_var_output[count][0], size);
-      std::cout << count << " " << thermo_var_output[count] << std::endl;
     }
 
     file.read ((char*)&size, sizeof(size));
     output_dir.resize(size);
     file.read ((char*)&output_dir[0], size);
-    std::cout << output_dir << std::endl;
     
     // various parameters
     file.read((char*)&nint_max, sizeof(int));
@@ -201,7 +192,6 @@ void parameters::read_binary(std::ifstream& file, int flag_file_format)
     file.read((char*)&size, sizeof(size));
     start_file.resize(size);
     file.read((char*)&start_file[0], size);
-    std::cout << start_file << std::endl;
   
     //other flags
     file.read((char*)&flag_Mconc, sizeof(int));
@@ -225,9 +215,9 @@ void parameters::read_binary(std::ifstream& file, int flag_file_format)
     // }
     file.read (reinterpret_cast<char*>(&omega_param[0]), 3*sizeof(double));
 
-    for (int i=0;i<3;++i){
-      std::cout << omega_param[i] << std::endl;
-    }
+    // for (int i=0;i<3;++i){
+    //   std::cout << omega_param[i] << std::endl;
+    // }
     
   }
   else{
@@ -236,8 +226,6 @@ void parameters::read_binary(std::ifstream& file, int flag_file_format)
     std::string temp_string=temp_char;
     temp_string.erase(remove_if(temp_string.begin(), temp_string.end(), isspace), temp_string.end()); //remove white space
     run_name=temp_string;
-
-    std::cout << "fox " << run_name << std::endl;
   
     //various parameters
     file.read((char*)&nint_max, sizeof(int));
@@ -248,8 +236,6 @@ void parameters::read_binary(std::ifstream& file, int flag_file_format)
   
     //flags
     file.read((char*)&flag_start, sizeof(int));
-
-    std::cout << "bridget " << run_name << std::endl;
   
     //start file
     file.read(temp_char, string_length*sizeof(char));
@@ -261,8 +247,6 @@ void parameters::read_binary(std::ifstream& file, int flag_file_format)
     file.read((char*)&flag_Mconc, sizeof(int));
     file.read((char*)&flag_Lconc, sizeof(int));
     file.read((char*)&flag_iter_print, sizeof(int));
-
-    std::cout << "fox " << flag_iter_print << std::endl;
 
     //rotational profile parameters
     omega_param.resize(3);

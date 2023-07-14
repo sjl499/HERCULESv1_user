@@ -68,6 +68,19 @@ int main()
 
   std::cout << var_in[0] << " " << var_in[1] << "\t" << var_out[0] << " " << var_out[1]
 	    << "\t" << var[0] << " " << var[1] <<"\t" << output[0] << " " << output[1] << std::endl;
+
+  var[0]=output[1];
+  //var[1]=var[1];
+  var_in[0]="rho";
+  var_in[1]="p";
+  var_out[0]="T";
+  var_out[1]="S";
+
+  output=GEOS.calc_var(var, var_in, var_out);
+
+  std::cout << var_in[0] << " " << var_in[1] << "\t" << var_out[0] << " " << var_out[1]
+	    << "\t" << var[0] << " " << var[1] <<"\t" << output[0] << " " << output[1] << std::endl;
+  
   
 
   std::cout<< "Back to main" << std::endl;

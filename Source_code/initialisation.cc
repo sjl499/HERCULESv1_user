@@ -14,8 +14,6 @@ void initialisation(planet& p, parameters& param)
   //Read in the input data from the input file
   //This also reads in the EOS data
   read_input(p, param);
-
-  //std::cout <<param.flag_start << "\t" << param.flag_verbosity << std::endl;
   
   //Initialise the planet depending on start flag
   ////////////////////////////////////////////////////////////////////////
@@ -74,19 +72,9 @@ void initialisation(planet& p, parameters& param)
     parameters read_param;
     std::string temp_str=param.start_file;
     int temp_int=param.flag_format_start_file;
+    read_param.flag_verbosity=1*param.flag_verbosity; //set verbosity
     read_binary_structure(read_p, read_param, temp_str, temp_int);
 
-    // std::cout << "Hmmm " << std::endl;
-    
-    // read_param.~parameters();
-    // std::cout << "Hmmm " << std::endl;
-
-    // read_p.~planet();
-    // std::cout << "Hmmm " << std::endl;
-
-    std::cout<< "Henry " << read_p.Nlayer << " " << read_param.thermo_var_output[0] <<std::endl;
-    std::cout << &read_p << " " << &p << std::endl;
-    std::cout << &read_param << " " << &param << std::endl;
 
     //Test to see if the number of layers and mu are the same
     if ((read_p.Nlayer==p.Nlayer) && (read_p.Nmu==p.Nmu)){
@@ -103,10 +91,6 @@ void initialisation(planet& p, parameters& param)
       for (int count=0; count<p.Nlayer; ++count){
 	p.layers[count].kmax=p.kmax;
 	p.layers[count]=read_p.layers[count];
-	if (&p.layers[count]==&read_p.layers[count]){
-	  std::cout<<"matching location" << std::endl;
-	}
-	
       }
 
       //now precompute the various parameters
@@ -123,14 +107,8 @@ void initialisation(planet& p, parameters& param)
 	p.layers[count].calc_Js(p.Plegendre);
       }
 
-      std::cout << "Lobster " << p.layers.at(p.Nlayer-1).kmax << std::endl;
-
       p.calc_Mtot();
-
-      std::cout << "Carbs " << p.Mtot << std::endl;
       p.calc_Ltot();
-
-      std::cout << "Crabs " << p.Ltot << std::endl;
       
 
     }

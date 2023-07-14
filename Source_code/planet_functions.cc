@@ -502,6 +502,7 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       thermo_profiles[count].write_binary(file, flag_file_format);
     }
 
+
     //Find what other thermodynamic parameters need to be printed
     int write_var=0;
     std::vector<double> var=std::vector<double>(2,0.0);
@@ -511,15 +512,17 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
     
     //Temperature
     for (int count=0; count<thermo_var_output.size(); ++count){
-      if ((thermo_var_output[count]=="T")||(thermo_var_output[count]=="t")||
+      if ((thermo_var_output[count]==std::string("T"))||(thermo_var_output[count]=="t")||
 	  (thermo_var_output[count]=="temperature")||(thermo_var_output[count]=="Temperature")||
 	  (thermo_var_output[count]=="temp")||(thermo_var_output[count]=="Temp")){
 	write_var=1;
+	break;
       }
       else {
 	write_var=0;
       }
     }
+
     if (write_var==1){
       var_in[0]="p";
       var_in[1]="rho";
@@ -543,6 +546,7 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       if ((thermo_var_output[count]=="S")||(thermo_var_output[count]=="s")||
 	  (thermo_var_output[count]=="entropy")||(thermo_var_output[count]=="Entropy")){
 	write_var=1;
+	break;
       }
       else {
 	write_var=0;
@@ -573,6 +577,7 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
 	  (thermo_var_output[count]=="E")||(thermo_var_output[count]=="e")||
 	  (thermo_var_output[count]=="internal energy")||(thermo_var_output[count]=="Inernal energy")){
 	write_var=1;
+	break;
       }
       else {
 	write_var=0;
@@ -652,7 +657,7 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
 //Function to read planet from binary
 void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<std::string> thermo_var_output)
 {
-  std::cout << "In the planet function" << std::endl;
+
   if (flag_file_format==1){
     //read in the size defining parameters
     file.read ((char*)&Nmu, sizeof (int));
@@ -719,8 +724,6 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
       thermo_profiles[count].read_binary(file, flag_file_format);
     }
 
-    std::cout<<"reached the start of thermal profiles " << thermo_var_output[0] << std::endl;
-
     //loop to 'read' the thermal properties. These are not recorded here
     //Find what other thermodynamic parameters need to be printed
     int write_var=0;
@@ -732,6 +735,7 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
 	  (thermo_var_output[count]=="temperature")||(thermo_var_output[count]=="Temperature")||
 	  (thermo_var_output[count]=="temp")||(thermo_var_output[count]=="Temp")){
 	write_var=1;
+	break;
       }
       else {
 	write_var=0;
@@ -739,20 +743,19 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
     }
     if (write_var==1){
       for (int count=0; count<Nlayer; ++count){
-	file.read ((char*)&ans, sizeof (double));
+	file.read ((char*)&ans, sizeof(double));
       }
       //and the core values
-      file.read ((char*)&ans, sizeof (double));
+      file.read ((char*)&ans, sizeof(double));
       
     }
-
-    std::cout<<"Mouse " <<  write_var << std::endl;
 
     //Entropy
     for (int count=0; count<thermo_var_output.size(); ++count){
       if ((thermo_var_output[count]=="S")||(thermo_var_output[count]=="s")||
 	  (thermo_var_output[count]=="entropy")||(thermo_var_output[count]=="Entropy")){
 	write_var=1;
+	break;
       }
       else {
 	write_var=0;
@@ -765,8 +768,6 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
       //and the core values
       file.read ((char*)&ans, sizeof (double));
     }
-
-    std::cout<<"Moose " <<  write_var << std::endl;
 
 
     //Internal energy
@@ -775,6 +776,7 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
 	  (thermo_var_output[count]=="E")||(thermo_var_output[count]=="e")||
 	  (thermo_var_output[count]=="internal energy")||(thermo_var_output[count]=="Inernal energy")){
 	write_var=1;
+	break;
       }
       else {
 	write_var=0;
@@ -787,8 +789,6 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
       //and the core values
       file.read ((char*)&ans, sizeof (double));
     }
-
-    std::cout<<"Fred " <<  write_var << std::endl;
 
     //define the length of the Plegendre
     Plegendre.resize(kmax+1);
@@ -799,7 +799,6 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
     //calculate the parameters that are not read in
     calc_Mint_material();
 
-    std::cout<<"We are family " << Mtot << std::endl;
   }
   else {
     //read in the size defining parameters

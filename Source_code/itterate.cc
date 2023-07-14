@@ -17,6 +17,18 @@ void itterate(planet& p, parameters& params)
   if (params.flag_run_mode==0){
     std::ostringstream temp_ostring;
     temp_ostring << 0;
+    
+    //calculate the pressure 
+    p.press[0]=p.pmin;
+    for (int count=1; count<p.Nlayer; ++count){
+      p.press[count]=p.press[count-1]+p.real_rho[count-1]*(p.Ulayers[count]-p.Ulayers[count-1]);
+    }
+
+    //and find the core potential and pressure
+    p.Ucore=p.calc_V(0.0, 0);
+    p.pcore=p.press[p.Nlayer-1]+p.real_rho[p.Nlayer-1]*(p.Ucore-p.Ulayers[p.Nlayer-1]);
+
+    //write the structure
     write_binary_structure(p, params, temp_ostring.str(), params.flag_output_format);
   }
 
@@ -213,7 +225,7 @@ void itterate(planet& p, parameters& params)
 		  }
 
 		  Ntemp+=p.material_lay[kk];
-		  break;
+		  
 		}
 	      case 1: //If the profiles are given as M-S relations
 		{

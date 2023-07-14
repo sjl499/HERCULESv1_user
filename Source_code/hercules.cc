@@ -110,7 +110,7 @@ int main(int argc, char **argv)
     std::cout << "HERCULES is running" << std::endl;
     std::cout<< "Verbosity level:\t " << param.flag_verbosity << std::endl;
 
-    std::printf("Command line inputs \n");
+    std::printf("Other command line inputs \n");
     if (argc==flag_verbosity_input+1){
       std::cout << "\t None" << std::endl;
     }

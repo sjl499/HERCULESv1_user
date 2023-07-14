@@ -243,8 +243,6 @@ void read_input(planet& p, parameters& param)
 	if (temp_char!=defalt){
 	  temp_str.erase(0, 1);
 	  temp_str.erase(temp_str.length()-1, temp_str.length());
-	  std::cout<< temp_str << std::endl;
-	  // std::string token = temp_str.substr(0, temp_str.find(","));
 
 	  size_t pos = 0;
 	  std::string token;
@@ -301,7 +299,6 @@ void read_input(planet& p, parameters& param)
 	param.start_file=std::string(temp_char);
 	param.flag_format_start_file=parser_get_opt_param_int(iparams, "Initialization:flag_format_start_file",1);
 	p.aspect=parser_get_opt_param_double(iparams, "Initialization:aspect_init",1.0);
-	
 
 	//Planet options
 	//Number of layers and materials
@@ -645,35 +642,26 @@ void read_binary_structure(planet& p, parameters& params, std::string file_name,
     int temp;
     file.read ((char*)&temp, sizeof (int));
     if ((temp!=flag_file_format)&&(params.flag_verbosity!=0)){
-      std::cout << "\t File format type specified is not the same as selected file. Using file-specified format." << std::endl;
+      std::cout << "\t File format type specified is not the same as selected file. Using file-specified format: " << temp << std::endl;
     }
     flag_file_format=temp;
-    std::cout << "flag format " << flag_file_format << std::endl;
   }
   
   
   //read the parameters
   params.read_binary(file, flag_file_format);
-  std::cout<<"Params read" << std::endl;
 
   //Allocate some parameters that don't exist in some read options
   if (flag_file_format==0){
     params.thermo_var_output.resize(1);
     params.thermo_var_output[0]="None";
   }
-
-  std::cout << "ready to read planet " << std::endl;
+  
   // //read the planet
   p.read_binary(file, flag_file_format, params.thermo_var_output);
 
     
   file.close();
-  //p.~planet();
-  //params.~parameters();
 
-  std::cout << "planet read " << p.pcore << " " << p.materials[0].EOS_type << std::endl;
-
-
-  std::cout <<"file closed " << std::endl;
   
 }

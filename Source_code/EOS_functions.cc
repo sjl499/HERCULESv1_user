@@ -30,8 +30,6 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
   std_fname=std_file_name;
   ext_fname=ext_file_name;
 
-  //std::cout << std_fname << "\t" << ext_fname << std::endl;
-
   //Read in the standard file
   std::ifstream std_EOSfile(std_fname.c_str());
   if(!std_EOSfile.is_open()){
@@ -151,9 +149,6 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	parrT.resize(Ndata2, std::vector<double>(Ndata));
 	EarrT.resize(Ndata2, std::vector<double>(Ndata));
 	FarrT.resize(Ndata2, std::vector<double>(Ndata));
-
-
-	std::cout << "pub" << std::endl;
 
 
 	
@@ -376,7 +371,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
 	for (int i=0; i<Ndata2; i++) {
 	  for (int j=0; j<Ndata; j++) {
 	    std_EOSfile >> pread;
-	    parr[j][i]=pread/10.0;
+	    parr[j][i]=pread/10.;
 	  }
 	}
 	parrT=VecDoub::Mat2DRotate(parr);
@@ -620,7 +615,7 @@ void EOS::read_EOSfile(std::string std_file_name, std::string ext_file_name)
   
   //Close the file
   std_EOSfile.close();
-  if (flag_ext=1){
+  if (flag_ext==1){
     ext_EOSfile.close();
   }
   
@@ -926,6 +921,17 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	  Ei=var[1];
 	  flag_var=2;
 	}
+	//p-rho
+	else if ((var_in[0].compare("rho")==0)&(var_in[1].compare("p")==0)){
+	  rhoi=var[0];
+	  pi=var[1];
+	  flag_var=3;
+	}
+	else if ((var_in[0].compare("p")==0)&(var_in[1].compare("rho")==0)){
+	  pi=var[0];
+	  rhoi=var[1];
+	  flag_var=3;
+	}
 	else {
 	  std::cout << "Unknown variable request in EOS.calc_var for flag_EOS " << flag_EOS << std::endl;
 	  throw(-2);
@@ -995,13 +1001,53 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	      break;
 
 	    }
+	     
+	   ///////////////
+	  case 3: //p-rho
+	    {
+	      
+	      //find the indices for rho
+	      pos=std::lower_bound (rho.begin(), rho.end(), rhoi);
+	      ind1=std::distance(rho.begin(), pos);
+	      //std::cout << Ndata << "\t" << Ndata2 << "\t" << rho[ind1-1] << "\t" << rho[ind1] << "\t" << rho[ind1+1]  << "\t" << rhoi << std::endl;
+
+	      //now define the array of presure linearly interpolated between the rho points
+	      frac1=(rhoi-rho[ind1-1])/(rho[ind1]-rho[ind1-1]);
+	      temp_var_arr.resize(Ndata2);
+	      temp_arr.resize(Ndata2);
+	      temp_var_arr=VecDoub::ScalMultiply((1.0-frac1),parr[ind1-1]);
+	      temp_arr=VecDoub::ScalMultiply(frac1, parr[ind1]);
+	      temp_var_arr=VecDoub::VecAdd(temp_var_arr, temp_arr);
+
+	      
+	      //find the entropy points that correspond to this pressure
+	      //note we DO NOT pick up degenerate values
+	      pos=std::lower_bound(temp_var_arr.begin(), temp_var_arr.end(), pi);
+	      ind2=std::distance(temp_var_arr.begin(), pos);
+	      // std::cout << ind2 << "\t" << temp_var_arr[ind2-1] << "\t" << temp_var_arr[ind2] << "\t" << temp_var_arr[ind2+1]  << "\t" << pi << std::endl;
+
+	      // std::cout << parr[ind2-1][ind1] << "\t" << parr[ind2][ind1] << "\t" << parr[ind2+1][ind1]  << "\t" << pi << std::endl;
+	      // std::cout << parr[ind2-1][ind1-1] << "\t" << parr[ind2][ind1-1] << "\t" << parr[ind2+1][ind1-1]  << "\t" << pi << std::endl;
+
+	      //Now find the corresponding variables
+	      frac2=(pi-temp_var_arr[ind2-1])/(temp_var_arr[ind2]-temp_var_arr[ind2-1]);
+
+	      //entropy
+	      pos_str=find(var_out.begin(), var_out.end(), "S");
+	      if (pos_str!=var_out.end()){
+		ind_out=pos_str - var_out.begin();
+		output[ind_out]=S[ind2-1]*(1-frac2)+S[ind2]*frac2;
+	      }
+	      break;
+
+	    }
 	  }
 
 	//for cases 1 and 2 rho-S, X-S and rho-X now do interpolation for the other variables
 	switch(flag_var) 
 	  {
 
-	  case 0: case 1:
+	  case 0: case 1: case 3:
 	    {
 	      //pressure
 	      pos_str=find(var_out.begin(), var_out.end(), "p");

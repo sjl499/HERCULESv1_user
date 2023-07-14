@@ -2,7 +2,8 @@
 #The make file for developing new 
 
 #CFLAGS = -o3 -ansi -g -Wall -std=c++11 -I /Applications/C_libraries/boost_1_59_0
-CFLAGS = -o3 -ansi -g -Wall -std=c++11 #-I /usr/local/opt/boost/include 
+#CFLAGS = -o3 -ansi -g -Wall -std=c++11 #-I /usr/local/opt/boost/include
+CFLAGS = -o3 -ansi -g -Wall -std=c++11 -I /opt/homebrew/include 
 LIBS = -l stdc++ -lm 
 CXX = g++
 OBJECTS= test_EOS_functions.o EOS_functions.o vector_operators.o general_functions.o

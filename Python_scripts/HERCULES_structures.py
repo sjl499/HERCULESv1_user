@@ -15,8 +15,26 @@ import sys
 class HERCULES_parameters(object):
     ###################################################
     def __init__(self):
+        #Version of HERCULES
+        self.flag_version=1
+        self.flag_subversion=0
+        self.flag_input_version=2
+        self.input_file="HERCULES_input.yml"
+
+        #verbosity
+        self.flag_verbosity=0
+        
         #Run name
-        self.run_name="" 
+        self.run_name_base=""
+        self.flag_naming=1
+        self.run_name=""
+
+        #Format used for output
+        self.flag_output_format=1
+        self.thermo_var_ouput=[]
+
+        #Output directory
+        self.output_dir="Output/"
 
         #max itterations and tollerance
         self.nint_max=0
@@ -31,9 +49,20 @@ class HERCULES_parameters(object):
         #flags and their parameters
         self.flag_start=0
         self.start_file=""
+        self.flag_format_start_file=1
         self.flag_Mconc=0
         self.flag_Lconc=0
         self.flag_iter_print=0
+
+        #Run mode flag (0: single planet; 1: Increasing AM, 2: Increasing mass)
+        self.flag_run_mode=0
+        self.Ndiv_Xstep=0
+        self.Xstep=0.
+        self.Xfinal=0.
+        self.flag_array_toll=0 #whether to use a different tollerance for array before the step size is decreased
+        #tollerances for array calculation before step size is decreased
+        self.toll_array=0.
+        self.xi_toll_array=0. 
 
         #rotational profile properties
         self.omega_param=np.empty(3)
@@ -41,21 +70,87 @@ class HERCULES_parameters(object):
     ###################################################
     #function to read the parameters from a HERCULES output
     def read_binary(self, f):
-        self.run_name=f.read(200).rstrip()
-        self.nint_max=struct.unpack('i', f.read(4))[0]
-        self.toll=struct.unpack('d', f.read(8))[0]
 
-        self.xi_nint_max=struct.unpack('i', f.read(4))[0]
-        self.xi_toll=struct.unpack('d', f.read(8))[0]
-        self.dxi=struct.unpack('d', f.read(8))[0]
+        #Read in depends on type of file
+        if self.flag_output_format==1:
+            self.flag_version=struct.unpack('i', f.read(4))[0]
+            self.flag_subversion=struct.unpack('i', f.read(4))[0]
+            self.flag_input_version=struct.unpack('i', f.read(4))[0]
 
-        self.flag_start=struct.unpack('i', f.read(4))[0]
-        self.start_file=f.read(200).rstrip()
-        self.flag_Mconc=struct.unpack('i', f.read(4))[0]
-        self.flag_Lconc=struct.unpack('i', f.read(4))[0]
-        self.flag_iter_print=struct.unpack('i', f.read(4))[0]
+            temp=struct.unpack('i', f.read(4))[0]
+            temp2=struct.unpack('i', f.read(4))[0] #need to read and discard metadata for c++ size_t class (I think)
+            self.input_file=f.read(temp).decode('ascii')
 
-        self.omega_param=np.asarray(struct.unpack('3d', f.read(3*8)))
+            self.flag_verbosity=struct.unpack('i', f.read(4))[0]
+
+            temp=struct.unpack('i', f.read(4))[0]
+            temp2=struct.unpack('i', f.read(4))[0]
+            self.run_name_base=f.read(temp).decode('ascii')
+
+            self.flag_naming=struct.unpack('i', f.read(4))[0]
+
+            temp=struct.unpack('i', f.read(4))[0]
+            temp2=struct.unpack('i', f.read(4))[0]
+            self.run_name=f.read(temp).decode('ascii')
+
+            self.flag_output_format=struct.unpack('i', f.read(4))[0]
+
+            temp=struct.unpack('i', f.read(4))[0]
+            self.thermo_var_output=[""]*temp
+            for i in np.arange(temp):
+                temp=struct.unpack('i', f.read(4))[0]
+                temp2=struct.unpack('i', f.read(4))[0]
+                self.thermo_var_output[i]=f.read(temp).decode('ascii')
+
+            temp=struct.unpack('i', f.read(4))[0]
+            temp2=struct.unpack('i', f.read(4))[0]
+            self.output_dir=f.read(temp).decode('ascii')
+                
+            
+            self.nint_max=struct.unpack('i', f.read(4))[0]
+            self.toll=struct.unpack('d', f.read(8))[0]
+
+            self.xi_nint_max=struct.unpack('i', f.read(4))[0]
+            self.xi_toll=struct.unpack('d', f.read(8))[0]
+            self.dxi=struct.unpack('d', f.read(8))[0]
+            
+            self.flag_start=struct.unpack('i', f.read(4))[0]
+            self.flag_format_start_file=struct.unpack('i', f.read(4))[0]
+            
+            temp=struct.unpack('i', f.read(4))[0]
+            temp2=struct.unpack('i', f.read(4))[0]
+            self.start_file=f.read(temp).decode('ascii')
+            
+            self.flag_Mconc=struct.unpack('i', f.read(4))[0]
+            self.flag_Lconc=struct.unpack('i', f.read(4))[0]
+            self.flag_iter_print=struct.unpack('i', f.read(4))[0]
+
+            self.flag_run_mode=struct.unpack('i', f.read(4))[0]
+            self.Ndiv_Xstep=struct.unpack('i', f.read(4))[0]
+            self.Xstep=struct.unpack('d', f.read(8))[0]
+            self.Xfinal=struct.unpack('d', f.read(8))[0]
+            self.flag_toll_array=struct.unpack('i', f.read(4))[0]
+            self.toll_array=struct.unpack('d', f.read(8))[0]
+            self.xi_toll_array=struct.unpack('d', f.read(8))[0]
+
+            self.omega_param=np.asarray(struct.unpack('3d', f.read(3*8)))
+
+        else:
+            self.run_name=f.read(200).rstrip()
+            self.nint_max=struct.unpack('i', f.read(4))[0]
+            self.toll=struct.unpack('d', f.read(8))[0]
+
+            self.xi_nint_max=struct.unpack('i', f.read(4))[0]
+            self.xi_toll=struct.unpack('d', f.read(8))[0]
+            self.dxi=struct.unpack('d', f.read(8))[0]
+            
+            self.flag_start=struct.unpack('i', f.read(4))[0]
+            self.start_file=f.read(200).rstrip()
+            self.flag_Mconc=struct.unpack('i', f.read(4))[0]
+            self.flag_Lconc=struct.unpack('i', f.read(4))[0]
+            self.flag_iter_print=struct.unpack('i', f.read(4))[0]
+
+            self.omega_param=np.asarray(struct.unpack('3d', f.read(3*8)))
 
         
 ###############################################################
@@ -104,7 +199,9 @@ class HERCULES_planet(object):
         self.mu=np.empty(0)
 
         #Vector of material flags
+        self.Mint_material=np.empty(0)
         self.flag_material=np.empty(0)
+        self.material_lay=np.empty(0)
         
         #Vector of material masses
         self.M_materials=np.empty(0)
@@ -115,56 +212,153 @@ class HERCULES_planet(object):
         #array of materials
         self.materials=[]
 
+        #array of thermal profiles
+        self.thermo_profiles=[]
+
         #SJL 1/16
         #properties that we might want to know about planets
         self.pCMB=0.0
         self.pf_layer0=0.0
 
+        self.T=np.empty(0)
+        self.S=np.empty(0)
+        self.E=np.empty(0)
+
     ###################################################
     #function to read the structure from a HERCULES output
-    def read_binary(self, f):
+    def read_binary(self, f, flag_output_format, thermo_var_output):
+
+        if flag_output_format==1:
         #read ints
-        self.Nmu=struct.unpack('i', f.read(4))[0]
-        self.Nlayer=struct.unpack('i', f.read(4))[0]
-        self.Nmaterial=struct.unpack('i', f.read(4))[0]
-        self.kmax=struct.unpack('i', f.read(4))[0]
+            self.Nmu=struct.unpack('i', f.read(4))[0]
+            self.Nlayer=struct.unpack('i', f.read(4))[0]
+            self.Nmaterial=struct.unpack('i', f.read(4))[0]
+            self.kmax=struct.unpack('i', f.read(4))[0]
 
-        #read doubles
-        self.Mtot=struct.unpack('d', f.read(8))[0]
-        self.Ltot=struct.unpack('d', f.read(8))[0]
-        self.omega_rot=struct.unpack('d', f.read(8))[0]
-        self.pmin=struct.unpack('d', f.read(8))[0]
-        self.amax=struct.unpack('d', f.read(8))[0]
-        self.aspect=struct.unpack('d', f.read(8))[0]
-        self.ref_rho=struct.unpack('d', f.read(8))[0]
-        self.Mtot_tar=struct.unpack('d', f.read(8))[0]
-        self.Ltot_tar=struct.unpack('d', f.read(8))[0]
-        self.Ucore=struct.unpack('d', f.read(8))[0]
-        self.pcore=struct.unpack('d', f.read(8))[0]
+            #read doubles
+            self.Mtot=struct.unpack('d', f.read(8))[0]
+            self.Ltot=struct.unpack('d', f.read(8))[0]
+            self.omega_rot=struct.unpack('d', f.read(8))[0]
+            self.pmin=struct.unpack('d', f.read(8))[0]
+            self.amax=struct.unpack('d', f.read(8))[0]
+            self.aspect=struct.unpack('d', f.read(8))[0]
+            self.ref_rho=struct.unpack('d', f.read(8))[0]
+            self.Mtot_tar=struct.unpack('d', f.read(8))[0]
+            self.Ltot_tar=struct.unpack('d', f.read(8))[0]
+            self.Ucore=struct.unpack('d', f.read(8))[0]
+            self.pcore=struct.unpack('d', f.read(8))[0]
 
-        #read vectors
-        self.real_rho=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-        self.press=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-        self.dpdr=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-        self.mu=np.asarray(struct.unpack(str(self.Nmu)+'d', f.read(self.Nmu*8)))
-        self.Ulayers=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-        self.flag_material=np.asarray(struct.unpack(str(self.Nlayer)+'i', f.read(self.Nlayer*4)))
-        self.M_materials=np.asarray(struct.unpack(str(self.Nmaterial)+'d', f.read(self.Nmaterial*8)))
-        self.Mout=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-        self.Lout=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-        self.Js=np.asarray(struct.unpack(str(self.kmax+1)+'d', f.read((self.kmax+1)*8)))
-
-
-        #initialise layers and read in
-        for i in np.arange(0,self.Nlayer):
-            self.layers.append(HERCULES_concentric_layer())
-            self.layers[i].read_binary(f)
+            #read vectors
+            self.real_rho=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.press=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.dpdr=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.mu=np.asarray(struct.unpack(str(self.Nmu)+'d', f.read(self.Nmu*8)))
+            self.Ulayers=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.Mint_materials=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.flag_material=np.asarray(struct.unpack(str(self.Nlayer)+'i', f.read(self.Nlayer*4)))
+            self.M_materials=np.asarray(struct.unpack(str(self.Nmaterial)+'d', f.read(self.Nmaterial*8)))
+            self.material_lay=np.asarray(struct.unpack(str(self.Nmaterial)+'i', f.read(self.Nmaterial*4)))
+            self.Mout=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.Lout=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.Js=np.asarray(struct.unpack(str(self.kmax+1)+'d', f.read((self.kmax+1)*8)))
 
 
-        #initialise materials and read in
-        for i in np.arange(0,self.Nmaterial):
-            self.materials.append(HERCULES_EOS())
-            self.materials[i].read_binary(f)
+            #initialise layers and read in
+            for i in np.arange(0,self.Nlayer):
+                self.layers.append(HERCULES_concentric_layer())
+                self.layers[i].read_binary(f,flag_output_format)
+
+
+            #initialise materials and read in
+            for i in np.arange(0,self.Nmaterial):
+                self.materials.append(HERCULES_EOS())
+                self.materials[i].read_binary(f,flag_output_format)
+
+            #initialise thermal profiles and read in
+            for i in np.arange(0,self.Nmaterial):
+                self.thermo_profiles.append(HERCULES_thermal_profile())
+                self.thermo_profiles[i].read_binary(f, flag_output_format)
+
+            #Find out if there is any thermodynamic data to read in
+            #Temperature
+            for count in np.arange(np.size(thermo_var_output)):
+                if ((thermo_var_output[count]=="T")|(thermo_var_output[count]=="t")|\
+                    (thermo_var_output[count]=="temperature")|\
+                    (thermo_var_output[count]=="Temperature")|\
+                    (thermo_var_output[count]=="temp")|(thermo_var_output[count]=="Temp")):
+                    write_var=1
+                    self.T=np.asarray(struct.unpack(str(self.Nlayer+1)+'d', f.read((self.Nlayer+1)*8)))
+                    break
+                else:
+                    write_var=0
+
+            #Entropy
+            for count in np.arange(np.size(thermo_var_output)):
+                if ((thermo_var_output[count]=="S")|(thermo_var_output[count]=="s")|\
+                    (thermo_var_output[count]=="entropy")|(thermo_var_output[count]=="Entropy")):
+                    write_var=1
+                    self.S=np.asarray(struct.unpack(str(self.Nlayer+1)+'d', f.read((self.Nlayer+1)*8)))
+                    break
+                else:
+                    write_var=0
+
+            #Internal energy
+            for count in np.arange(np.size(thermo_var_output)):
+                if ((thermo_var_output[count]=="U")|(thermo_var_output[count]=="u")|\
+                    (thermo_var_output[count]=="E")|(thermo_var_output[count]=="e")|\
+                    (thermo_var_output[count]=="internal energy")|\
+                    (thermo_var_output[count]=="Inernal energy")):
+                    write_var=1
+                    self.E=np.asarray(struct.unpack(str(self.Nlayer+1)+'d', f.read((self.Nlayer+1)*8)))
+                    break
+                else:
+                    write_var=0
+                    
+            else:
+                
+                #read ints
+                self.Nmu=struct.unpack('i', f.read(4))[0]
+                self.Nlayer=struct.unpack('i', f.read(4))[0]
+                self.Nmaterial=struct.unpack('i', f.read(4))[0]
+                self.kmax=struct.unpack('i', f.read(4))[0]
+
+                #read doubles
+                self.Mtot=struct.unpack('d', f.read(8))[0]
+                self.Ltot=struct.unpack('d', f.read(8))[0]
+                self.omega_rot=struct.unpack('d', f.read(8))[0]
+                self.pmin=struct.unpack('d', f.read(8))[0]
+                self.amax=struct.unpack('d', f.read(8))[0]
+                self.aspect=struct.unpack('d', f.read(8))[0]
+                self.ref_rho=struct.unpack('d', f.read(8))[0]
+                self.Mtot_tar=struct.unpack('d', f.read(8))[0]
+                self.Ltot_tar=struct.unpack('d', f.read(8))[0]
+                self.Ucore=struct.unpack('d', f.read(8))[0]
+                self.pcore=struct.unpack('d', f.read(8))[0]
+
+                #read vectors
+                self.real_rho=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+                self.press=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+                self.dpdr=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+                self.mu=np.asarray(struct.unpack(str(self.Nmu)+'d', f.read(self.Nmu*8)))
+                self.Ulayers=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+                self.flag_material=np.asarray(struct.unpack(str(self.Nlayer)+'i', f.read(self.Nlayer*4)))
+                self.M_materials=np.asarray(struct.unpack(str(self.Nmaterial)+'d', f.read(self.Nmaterial*8)))
+                self.Mout=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+                self.Lout=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+                self.Js=np.asarray(struct.unpack(str(self.kmax+1)+'d', f.read((self.kmax+1)*8)))
+
+
+                #initialise layers and read in
+                for i in np.arange(0,self.Nlayer):
+                    self.layers.append(HERCULES_concentric_layer())
+                    self.layers[i].read_binary(f)
+
+
+                #initialise materials and read in
+                for i in np.arange(0,self.Nmaterial):
+                    self.materials.append(HERCULES_EOS())
+                    self.materials[i].read_binary(f)
+
 
     ###################################################
     #function to calculate CMB pressure assuming the core is the lowest layer
@@ -233,7 +427,8 @@ class HERCULES_concentric_layer(object):
         self.Js=np.empty(0)
 
     ###################################################
-    def read_binary(self, f):
+    def read_binary(self, f,flag_output_format):
+        
         #read ints
         self.Nmu=struct.unpack('i', f.read(4))[0]
         self.kmax=struct.unpack('i', f.read(4))[0]
@@ -264,9 +459,88 @@ class HERCULES_EOS(object):
         self.fname=""
         self.EOS_type=0
 
+        #For newer versions
+        self.std_fname=""
+        self.ext_fname=""
+        self.flag_EOS=0
+        self.flag_ext=0
+        self.flag_interp=0
+        self.rho_interp_pmin=3E3
+
+        self.Ndata=0
+        self.Ndata2=0
+
 
     ###################################################
-    def read_binary(self, f):
-        self.fname=f.read(200).rstrip()
-        self.EOS_type=struct.unpack('i', f.read(4))[0]
-        
+    def read_binary(self, f, flag_file_format):
+
+        if flag_file_format==1:
+            temp=struct.unpack('i', f.read(4))[0]
+            temp2=struct.unpack('i', f.read(4))[0]
+            self.std_fname=f.read(temp).decode('ascii')
+
+            temp=struct.unpack('i', f.read(4))[0]
+            temp2=struct.unpack('i', f.read(4))[0]
+            if temp!=0:
+                temp2=struct.unpack('i', f.read(4))[0]
+                self.ext_fname=f.read(temp).decode('ascii')
+            else:
+                self.ext_fname=""
+            
+            self.EOS_type=struct.unpack('i', f.read(4))[0]
+            
+            self.flag_EOS=struct.unpack('i', f.read(4))[0]
+            self.flag_ext=struct.unpack('i', f.read(4))[0]
+            self.flag_interp=struct.unpack('i', f.read(4))[0]
+            self.rho_interp_min=struct.unpack('d', f.read(8))[0]
+
+            self.Ndata=struct.unpack('i', f.read(4))[0]
+            self.Ndata2=struct.unpack('i', f.read(4))[0]
+
+        else:
+            self.fname=f.read(200).rstrip()
+            self.EOS_type=struct.unpack('i', f.read(4))[0]
+
+
+###############################################################
+###############################################################
+###############################################################
+#Concentric layer structure from HERCULES
+class HERCULES_thermal_profile(object):
+    ###################################################
+    def __init__(self):
+
+        #Type of profile
+        flag_type=0;
+
+        #Number of data points
+        Npoints=0;
+
+        #File name
+        file_name="";
+
+        #arrays
+        m=np.empty(0)
+        S=np.empty(0)
+        rho=np.empty(0)
+        GPE=np.empty(0)
+        U=np.empty(0)
+        KE=np.empty(0)
+        Etot=np.empty(0)
+
+    ###################################################
+    def read_binary(self, f, flag_file_format):
+
+        if flag_file_format==1:
+
+            self.flag_type=struct.unpack('i', f.read(4))[0]
+            self.Npoints=struct.unpack('i', f.read(4))[0]
+
+            temp=struct.unpack('i', f.read(4))[0]
+            temp2=struct.unpack('i', f.read(4))[0]
+            self.file_name=f.read(temp).decode('ascii')
+
+
+        else:
+            ValueError("Incorrect file format input option")
+                

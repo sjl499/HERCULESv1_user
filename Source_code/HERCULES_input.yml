@@ -2,47 +2,48 @@
 #Revised input file for HERCULES based on adapted YAML files from SWIFT
 #All units are in base SI
 
-Main: #Parameters that govern the run
-      	flag_version:	2	#Version of HERCULES
-	flag_subversion:0	#Subversion for HERCULES
+Main:
+	flag_version:	2	#Version of HERCULES
+	flag_subversion:	0	#Subversion for HERCULES
 	flag_run_mode:	0     #Run mode: 0: single structure; 1: AM array; 2: M array
 	
 
 Initialization: #
-	flag_start:	0	#Start flag (0=spheroids, 1=restart file)
-	start_file:	Output/Testing_new_input_L1_N50_Nm200_k12_f121_p10_l0.92_0.1_2_final	  #Name of start file (flag_start=1)
+	flag_start:	1	#Start flag (0=spheroids, 1=restart file)
+	start_file: 	Output/Testing_new_input_L0_N65_Nm200_k12_f121_p10_l0.92_0.1_2_final
+	#start_file:	Output/Testing_new_input_L1_N50_Nm200_k12_f121_p10_l0.92_0.1_2_final	  #Name of start file (flag_start=1)
 	#start_file:	Output/Testing_new_input_L1.00857_N50_Nm200_k12_f021_p10_l0.92_0.1_2_final
 	#start_file:	Output/Going to Ibitha_final
-	flag_format_start_file:	0			  #What output format is the start file in (read automattically for 1 onwards)
+	flag_format_start_file:	1			  #What output format is the start file in (read automattically for 1 onwards)
 	aspect_init:	0.99				  #Initial aspect ratio (for flag_start=0)
 	material_amax_init:	[3.5E7,3E6] 		  #Initial max equatorial radius for layers (outside in) (for flag_start=0)
 
 Output:
 	run_name_base:	Testing_new_input	#Name trunk to identify output files 
 	flag_naming:	1			#Flag for how to name output files
-	flag_output_format:	0		#Flag for the output format (see user manual)
+	flag_output_format:	1		#Flag for the output format (see user manual)
 	output_dir:	Output			#Directory for output
 	flag_iter_print: 0			#Whether to plot each itteration of the itteration routine or just initial and final
-	thermo_var_output:	[T, S]		#additional thermodynamic parameters to include in output files
+	thermo_var_output:	[T, S, E]		#additional thermodynamic parameters to include in output files
 
 Iteration:
 	nint_max:	200	#Maximum number of itterations for mass/AM itteration
-	toll:		1E-5	#1E-8 Tollerance for stopping of the itteration
+	toll:		1E-8	#1E-8 Tollerance for stopping of the itteration
 	xi_nint_max:	200	#Maximum number of itterations for xi
-	xi_toll:	1E-6	#1E-10 Tollerance for xi itteration
+	xi_toll:	1E-10	#1E-10 Tollerance for xi itteration
 	dxi:		1E-2	#Change in xi for calculating dQdxi
 	flag_Mconc:	2	#Mass conservation flag (0=constant density, 1=density scaling, 2=radius scaling)
 	flag_Lconc:	1	#AM conservation flag (0=constant omega, 1=conserve)
 	omega_param:	[0.92,0.1,2.0]		 #Flag for setting non-uniform rotation. DEPRECIATED V1.1
 
 Planet:
-	Nlayers:	50	#Number of layers in model
+	Nlayers:	65	#Number of layers in model
 	Nmaterial:	2	#Number of materials in model
-	material_lay:	[45,5]	#Number of layers for each material (outside in).
-	material_flag_EOS:	[0,0]	#Form of EOS used for each layers (outside in). 0=rho-p profile; 1: tabulated EOS SESAME rho-T; 2: tabulated EOS GADGET rho-S, 3: Tabulated EOS in the style of Senft & Stewart 2008 water table [SESAME with p, E, S and c as variables] 
-	EOS_files_std:	[HERCULES_EOS_forsterite_S6.00c_lin.txt, HERCULES_EOS_Fe_S1.50c_lin.txt]	 #EOS files
+	material_lay:	[45,20]	#Number of layers for each material (outside in).
+	material_flag_EOS:	[2,2]	#Form of EOS used for each layers (outside in). 0=rho-p profile; 1: tabulated EOS SESAME rho-T; 2: tabulated EOS GADGET rho-S, 3: Tabulated EOS in the style of Senft & Stewart 2008 water table [SESAME with p, E, S and c as variables] 
+	#EOS_files_std:	[HERCULES_EOS_forsterite_S6.00c_lin.txt, HERCULES_EOS_Fe_S1.50c_lin.txt]	 #EOS files
 	#EOS_files_ext:	[HERCULES_EOS_forsterite_S6.00c_lin.txt, HERCULES_EOS_Fe_S1.50c_lin.txt]	 #EOS extended files if needed
-	#EOS_files_std:	[../../Bristol_planetary_code_repository/EOS/SJL_scripts_07_2022/Gadget_Fe_EOS.txt, ../../Bristol_planetary_code_repository/EOS/SJL_scripts_07_2022/Gadget_EOS_forsterite.txt]
+	EOS_files_std:	[../../Bristol_planetary_code_repository/EOS/SJL_scripts_07_2022/Gadget_EOS_forsterite.txt,../../Bristol_planetary_code_repository/EOS/SJL_scripts_07_2022/Gadget_Fe_EOS.txt]
 	flag_thermo_profile:					 [1,1]					 #Form of thermo profile (0: rho-p, 1: M-S relation)
 	thermo_profile_files:					 [snapshot_1128_iptlecg_mantle_entropy-mass_density_energy.csv, snapshot_1128_iptlecg_core_entropy-mass_density_energy.csv]				 #Thermo profile files
 	Mass:		[4.1729748E24, 1.81499E24]		 #Mass of each of the materials

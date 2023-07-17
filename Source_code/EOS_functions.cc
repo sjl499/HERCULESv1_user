@@ -634,7 +634,21 @@ void EOS::write_binary(std::ofstream& file, int flag_file_format)
     file.write((char*)&size, sizeof(size));
     file.write ((char*)&std_fname[0], size);
 
+    size=ext_fname.size();
+    file.write((char*)&size, sizeof(size));
+    if (size!=0){
+      file.write ((char*)&ext_fname[0], size);
+    }
+    
     file.write ((char*)&EOS_type, sizeof(int));
+
+    file.write ((char*)&flag_EOS, sizeof(int));
+    file.write ((char*)&flag_ext, sizeof(int));
+    file.write ((char*)&flag_interp, sizeof(int));
+    file.write ((char*)&rho_interp_min, sizeof(double));
+
+    file.write ((char*)&Ndata, sizeof(int));
+    file.write ((char*)&Ndata2, sizeof(int));
 
   }
   else {
@@ -668,7 +682,22 @@ void EOS::read_binary(std::ifstream& file, int flag_file_format)
     std_fname.resize(size);
     file.read ((char*)&std_fname[0], size);
 
+    file.read((char*)&size, sizeof(size));
+    if (size!=0){
+      ext_fname.resize(size);
+      file.read ((char*)&ext_fname[0], size);
+    }
+
     file.read ((char*)&EOS_type, sizeof(int));
+
+    file.read ((char*)&flag_EOS, sizeof(int));
+    file.read ((char*)&flag_ext, sizeof(int));
+    file.read ((char*)&flag_interp, sizeof(int));
+    file.read ((char*)&rho_interp_min, sizeof(double));
+
+    file.read ((char*)&Ndata, sizeof(int));
+    file.read ((char*)&Ndata2, sizeof(int));
+
 
   }
   else {

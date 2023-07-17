@@ -75,6 +75,8 @@ void initialisation(planet& p, parameters& param)
     read_param.flag_verbosity=1*param.flag_verbosity; //set verbosity
     read_binary_structure(read_p, read_param, temp_str, temp_int);
 
+    //std::cout << param.flag_version << "\t" << read_param.flag_version << std::endl;
+
 
     //Test to see if the number of layers and mu are the same
     if ((read_p.Nlayer==p.Nlayer) && (read_p.Nmu==p.Nmu)){

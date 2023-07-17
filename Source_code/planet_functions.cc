@@ -482,7 +482,7 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
     file.write (reinterpret_cast<const char*>(&Mint_material[0]), Nlayer*sizeof(Mint_material[0]));
     file.write (reinterpret_cast<const char*>(&flag_material[0]), Nlayer*sizeof(flag_material[0]));
     file.write (reinterpret_cast<const char*>(&M_materials[0]), Nmaterial*sizeof(M_materials[0]));
-    file.write (reinterpret_cast<const char*>(&material_lay[0]), Nlayer*sizeof(material_lay[0]));
+    file.write (reinterpret_cast<const char*>(&material_lay[0]), Nmaterial*sizeof(material_lay[0]));
     file.write (reinterpret_cast<const char*>(&Mout[0]), Nlayer*sizeof(Mout[0]));
     file.write (reinterpret_cast<const char*>(&Lout[0]), Nlayer*sizeof(Lout[0]));
     file.write (reinterpret_cast<const char*>(&Js[0]), (kmax+1)*sizeof(Js[0]));
@@ -536,6 +536,7 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       }
       //and the core values
       var[0]=pcore;
+      var[1]=real_rho[Nlayer-1];
       ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
       file.write ((char*)&ans, sizeof (double));
       
@@ -565,9 +566,9 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       }
       //and the core values
       var[0]=pcore;
+      var[1]=real_rho[Nlayer-1];
       ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
       file.write ((char*)&ans, sizeof (double));
-      
     }
 
 
@@ -596,6 +597,7 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       }
       //and the core values
       var[0]=pcore;
+      var[1]=real_rho[Nlayer-1];
       ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
       file.write ((char*)&ans, sizeof (double));
       
@@ -697,7 +699,7 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
     M_materials.resize(Nmaterial);
     file.read (reinterpret_cast<char*>(&M_materials[0]), Nmaterial*sizeof(double));
     material_lay.resize(Nlayer);
-    file.read (reinterpret_cast<char*>(&material_lay[0]), Nlayer*sizeof(int));
+    file.read (reinterpret_cast<char*>(&material_lay[0]), Nmaterial*sizeof(int));
     Mout.resize(Nlayer);
     file.read (reinterpret_cast<char*>(&Mout[0]), Nlayer*sizeof(double));
     Lout.resize(Nlayer);

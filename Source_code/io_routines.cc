@@ -220,6 +220,7 @@ void read_input(planet& p, parameters& param)
 	param.flag_version=parser_get_opt_param_int(iparams, "Main:flag_version",1);
 	param.flag_subversion=parser_get_opt_param_int(iparams, "Main:flag_subversion",0);
 	param.flag_run_mode=parser_get_opt_param_int(iparams, "Main:flag_run_mode",0);
+	//std::cout << "input file readin " << param.flag_version << "\t" << param.flag_subversion << "\t" << param.flag_run_mode << std::endl;
 	
 
 	//Output options

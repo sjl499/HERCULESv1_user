@@ -159,8 +159,7 @@ void parameters::read_binary(std::ifstream& file, int flag_file_format)
     file.read ((char*)&flag_naming, sizeof(int));
 
     file.read ((char*)&size, sizeof(size));
-    run_name.resize(size);
-    
+    run_name.resize(size);    
     file.read ((char*)&run_name[0], size);
 
     file.read ((char*)&flag_output_format, sizeof(int));

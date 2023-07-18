@@ -10,6 +10,7 @@ Source_code/Output/*
 Source_code/hercules
 Source_code/test_EOS
 Source_code/Makefile_user
+Source_code/HERCULES_input_user.yml
 
 #do not store the latex generated files, just the pdf and core codes
 Manual/HERCULES_users_manual.log

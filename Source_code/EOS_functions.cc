@@ -725,7 +725,7 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 
   double rhoi, pi, Ti, Si, ci, cvi, Fi, Ei;
   double frac1, frac2, temp1, temp2;
-  std::vector<double> output=std::vector<double>(var_out.size(),std::nan(0));
+  std::vector<double> output=std::vector<double>(var_out.size(),std::nan("1"));
   std::vector<double>::iterator pos;
   std::vector<std::string>::iterator pos_str;
   int flag_var, ind, ind1, ind2, ind_out;

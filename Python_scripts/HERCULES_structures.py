@@ -31,7 +31,7 @@ class HERCULES_parameters(object):
 
         #Format used for output
         self.flag_output_format=1
-        self.thermo_var_ouput=[]
+        self.thermo_var_output=[]
 
         #Output directory
         self.output_dir="Output/"
@@ -287,7 +287,7 @@ class HERCULES_planet(object):
                     (thermo_var_output[count]=="Temperature")|\
                     (thermo_var_output[count]=="temp")|(thermo_var_output[count]=="Temp")):
                     write_var=1
-                    self.T=np.asarray(struct.unpack(str(self.Nlayer+1)+'d', f.read((self.Nlayer+1)*8)))
+                    self.T=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read((self.Nlayer)*8)))
                     break
                 else:
                     write_var=0
@@ -297,7 +297,7 @@ class HERCULES_planet(object):
                 if ((thermo_var_output[count]=="S")|(thermo_var_output[count]=="s")|\
                     (thermo_var_output[count]=="entropy")|(thermo_var_output[count]=="Entropy")):
                     write_var=1
-                    self.S=np.asarray(struct.unpack(str(self.Nlayer+1)+'d', f.read((self.Nlayer+1)*8)))
+                    self.S=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read((self.Nlayer)*8)))
                     break
                 else:
                     write_var=0
@@ -309,7 +309,7 @@ class HERCULES_planet(object):
                     (thermo_var_output[count]=="internal energy")|\
                     (thermo_var_output[count]=="Inernal energy")):
                     write_var=1
-                    self.E=np.asarray(struct.unpack(str(self.Nlayer+1)+'d', f.read((self.Nlayer+1)*8)))
+                    self.E=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read((self.Nlayer)*8)))
                     break
                 else:
                     write_var=0

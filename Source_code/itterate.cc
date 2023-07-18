@@ -266,10 +266,11 @@ void itterate(planet& p, parameters& params)
 		  var_in_rhocalc[1]="S";
 
 		  p.calc_Mint_material();
-
 		  if (kk==(p.Nmaterial-1)){
-		    for (int count=Ntemp; count<Ntemp+p.Nlayer; ++count){
+		    for (int count=Ntemp; count<Ntemp+p.material_lay[kk]-1; ++count){
+		      
 		      var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
+		      
 		      if (p.flag_material[count]==p.flag_material[count+1]){
 			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+p.Mint_material[count+1]));
 		      }
@@ -278,24 +279,28 @@ void itterate(planet& p, parameters& params)
 		      }
 		      p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
 		    }
-		
-		  }
-		  else {
-		    for (int count=Ntemp; count<Ntemp+p.Nlayer-1; ++count){
-		      var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
-		      if (p.flag_material[count]==p.flag_material[count+1]){
-			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+p.Mint_material[count+1]));
-		      }
-		      else {
-			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+1.0));
-		      }
-		      p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
-		    }
-		
+
 		    var_rhocalc[0]=0.5*(p.press[p.Nlayer-1]+p.pcore);
 		    var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[p.Nlayer-1]).calc_S_flag1(0.5*(p.Mint_material[p.Nlayer-1]+1.0));
 		    p.real_rho[p.Nlayer-1]=p.materials.at(p.flag_material[p.Nlayer-1]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		
 		  }
+		  else {
+		    for (int count=Ntemp; count<Ntemp+p.material_lay[kk]; ++count){
+		      var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
+		      if (p.flag_material[count]==p.flag_material[count+1]){
+			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+p.Mint_material[count+1]));
+		      }
+		      else {
+			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+1.0));
+		      }
+		      p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		    }
+		
+		    
+		  }
+
+		  Ntemp+=p.material_lay[kk];
 
 		}
 	      }
@@ -306,6 +311,7 @@ void itterate(planet& p, parameters& params)
 	  for (int count=1; count<p.Nlayer; ++count){
 	    p.layers[count].rho=p.real_rho[count]-p.real_rho[count-1];
 	  }
+
 	  
 	  ////////////////////////////////////////////////////////////////////////////////////
 	  //4a) Mass conservation by scaling density

@@ -23,10 +23,19 @@ double thermo_profile::calc_S_flag1(double mi)
   std::vector<double>::iterator pos;
   int ind;
   
-  pos=std::lower_bound (m.begin(), m.end(), mi);
+  pos=std::upper_bound (m.begin(), m.end(), mi);
   ind=std::distance(m.begin(), pos);
 
-  Si=S[ind-1]+(mi-m[ind-1])*(S[ind]-S[ind-1])/(m[ind] - m[ind-1]);
+  if (ind>=Npoints-1){
+    Si=S[Npoints-1];
+  }
+  else if (ind<=0){
+    Si=S[0];
+  }
+  else {
+
+    Si=S[ind-1]+(mi-m[ind-1])*(S[ind]-S[ind-1])/(m[ind] - m[ind-1]);
+  }
 
   //std::cout << ind  << "\t" <<S[ind-1] <<"\t" << (S[ind])  << "\t" << Si  << "\t" <<mi  << "\t" << m[ind-1]  << "\t" << m[ind] <<  std::endl;
 
@@ -79,6 +88,7 @@ void thermo_profile::read_ascii()
 	    std::getline (ss, value, ',');
 	    //std::cout  << value << std::endl;
 	    m.push_back(std::stod(value));
+	    
 
 	    std::getline (ss, value, ',');
 	    //std::cout  << value << std::endl;
@@ -108,7 +118,17 @@ void thermo_profile::read_ascii()
     
 	  //Find length of arrays
 	  Npoints=rho.size();
-	  
+
+	  std::vector<double> temp_vec;
+	  temp_vec=VecDoub::ScalMultiply(-1,m);
+	  m=VecDoub::ScalAdd(1,temp_vec); //Temporary? fix to ensure the reference is right between Ileana's profiles and HERCULES
+	  std::reverse(m.begin(), m.end());
+	  std::reverse(S.begin(), S.end());
+	  std::reverse(rho.begin(), rho.end());
+	  std::reverse(GPE.begin(), GPE.end());
+	  std::reverse(U.begin(), U.end());
+	  std::reverse(KE.begin(), KE.end());
+	  std::reverse(Etot.begin(), Etot.end());
 
 
 	}

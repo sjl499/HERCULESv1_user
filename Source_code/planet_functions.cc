@@ -102,6 +102,7 @@ void planet::initialise_ellipsoids(parameters& params)
     }
     Mtot=temp_M;
   }
+  
   else if (params.flag_Mconc==1 || params.flag_Mconc==2){
     //Assign the density of layers depending on the mass of each material layer
     //Note in this section M is a proxy for volume
@@ -528,14 +529,14 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       var_in[1]="rho";
       var_out[0]="T";
 	
-      for (int count=0; count<Nlayer; ++count){
-	var[0]=press[count];
+      for (int count=0; count<Nlayer-1; ++count){
+	var[0]=0.5*(press[count]+press[count+1]);
 	var[1]=real_rho[count];
 	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
 	file.write ((char*)&ans, sizeof (double));
       }
-      //and the core values
-      var[0]=pcore;
+      //last layer values
+      var[0]=0.5*(press[Nlayer-1]+pcore);
       var[1]=real_rho[Nlayer-1];
       ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
       file.write ((char*)&ans, sizeof (double));
@@ -558,14 +559,14 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       var_in[1]="rho";
       var_out[0]="S";
 	
-      for (int count=0; count<Nlayer; ++count){
-	var[0]=press[count];
+      for (int count=0; count<Nlayer-1; ++count){
+	var[0]=0.5*(press[count]+press[count+1]);
 	var[1]=real_rho[count];
 	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
 	file.write ((char*)&ans, sizeof (double));
       }
       //and the core values
-      var[0]=pcore;
+      var[0]=0.5*(press[Nlayer-1]+pcore);
       var[1]=real_rho[Nlayer-1];
       ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
       file.write ((char*)&ans, sizeof (double));
@@ -589,14 +590,14 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       var_in[1]="rho";
       var_out[0]="E";
 	
-      for (int count=0; count<Nlayer; ++count){
-	var[0]=press[count];
+      for (int count=0; count<Nlayer-1; ++count){
+	var[0]=0.5*(press[count]+press[count+1]);
 	var[1]=real_rho[count];
 	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
 	file.write ((char*)&ans, sizeof (double));
       }
       //and the core values
-      var[0]=pcore;
+      var[0]=0.5*(press[Nlayer-1]+pcore);
       var[1]=real_rho[Nlayer-1];
       ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
       file.write ((char*)&ans, sizeof (double));
@@ -744,7 +745,7 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
       }
     }
     if (write_var==1){
-      for (int count=0; count<Nlayer; ++count){
+      for (int count=0; count<Nlayer-1; ++count){
 	file.read ((char*)&ans, sizeof(double));
       }
       //and the core values
@@ -764,7 +765,7 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
       }
     }
     if (write_var==1){
-      for (int count=0; count<Nlayer; ++count){
+      for (int count=0; count<Nlayer-1; ++count){
 	file.read ((char*)&ans, sizeof (double));
       }
       //and the core values
@@ -785,7 +786,7 @@ void planet::read_binary(std::ifstream& file, int flag_file_format, std::vector<
       }
     }
     if (write_var==1){
-      for (int count=0; count<Nlayer; ++count){
+      for (int count=0; count<Nlayer-1; ++count){
 	file.read ((char*)&ans, sizeof (double));
       }
       //and the core values

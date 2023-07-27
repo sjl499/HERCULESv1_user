@@ -5,11 +5,11 @@
 Main:
     flag_version:    2    #Version of HERCULES
     flag_subversion:    0    #Subversion for HERCULES
-    flag_run_mode:    0    #Run mode: 0: single structure; 1: AM array; 2: M array
+    flag_run_mode:    1    #Run mode: 0: single structure; 1: AM array; 2: M array
 
 Initialization:
     flag_start:    0    #Start flag (0=spheroids, 1=restart file)
-    #start_file:     Output/Testing_new_input_L0_N65_Nm200_k12_f121_p10_l0.92_0.1_2_final    #Name of start file (flag_start=1)
+    start_file:     Output/Testing_new_input_L0_N65_Nm200_k12_f021_p10_l0.92_0.1_2_final    #Name of start file (flag_start=1)
     flag_format_start_file:    1    #What output format is the start file in (read automattically for 1 onwards)
     aspect_init:    0.95    #Initial aspect ratio (for flag_start=0)
     material_amax_init:    [8E6,4E6]    #Initial max equatorial radius for layers (outside in) (for flag_start=0)
@@ -24,18 +24,18 @@ Output:
 
 Iteration:
     nint_max:    200    #Maximum number of itterations for mass/AM itteration
-    toll:        1E-6    #1E-8 Tollerance for stopping of the itteration
+    toll:        1E-8    #1E-8 Tollerance for stopping of the itteration
     xi_nint_max:    200    #Maximum number of itterations for xi
-    xi_toll:    1E-8    #1E-10 Tollerance for xi itteration
+    xi_toll:    1E-10    #1E-10 Tollerance for xi itteration
     dxi:        1E-2    #Change in xi for calculating dQdxi
     flag_Mconc:    2    #Mass conservation flag (0=constant density, 1=density scaling, 2=radius scaling)
     flag_Lconc:    1    #AM conservation flag (0=constant omega, 1=conserve)
     omega_param:    [0.92,0.1,2.0]         #Flag for setting non-uniform rotation. DEPRECIATED V1.1
 
 Planet:
-    Nlayers:    65    #Number of layers in model
+    Nlayers:    30    #Number of layers in model
     Nmaterial:    2    #Number of materials in model
-    material_lay:    [45,20]    #Number of layers for each material (outside in).
+    material_lay:    [20,10]    #Number of layers for each material (outside in).
     material_flag_EOS:    [2,2]    #Form of EOS used for each layers (outside in). 0=rho-p profile; 1: tabulated EOS SESAME rho-T; 2: tabulated EOS GADGET rho-S, 3: Tabulated EOS in the style of Senft & Stewart 2008 water table [SESAME with p, E, S and c as variables] 
     #EOS_files_std:    [HERCULES_EOS_forsterite_S6.00c_lin.txt, HERCULES_EOS_Fe_S1.50c_lin.txt]     #EOS files
     #EOS_files_ext:    [HERCULES_EOS_forsterite_S6.00c_lin.txt, HERCULES_EOS_Fe_S1.50c_lin.txt]     #EOS extended files if needed
@@ -51,9 +51,9 @@ Planet:
     pmin:        1E6           #Outer layer pressure
     
 Planet_array_calc: #Parameters for either varying AM or mass array (relevant variable is labelled X)
-    Xfinal:    10E34    #Final AM/Mass
+    Xfinal:    10.E34    #Final AM/Mass
     Xstep:    3.5E33    #Step in AM/Mass
-    Ndiv_Xstep:    2     #Number of times to decrease the step if a run fails or CoRoL found
+    Ndiv_Xstep:    1     #Number of times to decrease the step if a run fails or CoRoL found
     flag_array_toll:    1     #Whether to use a reduced tollerance until step division begins
     toll_array:    1E-4    #Tollerance to use until step division begins
     xi_toll_array:    1E-6    #Xi toll to use until step division begins

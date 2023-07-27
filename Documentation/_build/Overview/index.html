@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Overview &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,11 +12,10 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
         <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
         <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -109,7 +108,7 @@
            <div itemprop="articleBody">
              
   <section id="overview">
-<span id="id1"></span><h1>Overview<a class="headerlink" href="#overview" title="Permalink to this heading"></a></h1>
+<span id="id1"></span><h1>Overview<a class="headerlink" href="#overview" title="Permalink to this headline"></a></h1>
 <p>HERCULES - short for Highly Eccentric Rotating Concentric <em>U</em> (potential) Layers Equilibrium Structure - is a code designed to find the equilibrium structure of fluid planets, including bodies that are rotating rapidly.
 This code was originally developed to understand the corotation limit (CoRoL) <span id="id2">[<a class="reference internal" href="../Theory/bib.html#id2296" title="Simon J. Lock and Sarah T. Stewart. The structure of terrestrial bodies: Impact heating, corotation limits, and synestias. Journal of Geophysical Research: Planets, 122(5):950–982, 2017. doi:10.1002/2016JE005239.">Lock and Stewart, 2017</a>]</span> and the origin of the Moon <span id="id3">[<a class="reference internal" href="../Theory/bib.html#id2295" title="Simon J. Lock, Sarah T. Stewart, Michail I. Petaev, Zoë Leinhardt, Mia T. Mace, Stein B. Jacobsen, and Matija Ćuk. The origin of the Moon within a terrestrial synestia. Journal of Geophysical Research: Planets, 123(4):910–951, 2018. doi:10.1002/2017JE005333.">Lock <em>et al.</em>, 2018</a>]</span>, but can be used for a wide range of studies where the equilibrium structure of a planet is important.</p>
 <p>The code is based on a theoretical framework originally developed for studying the structure of giant planets <span id="id4">[<a class="reference internal" href="../Theory/bib.html#id1268" title="W. B. Hubbard. High-precision Maclaurin-based models of rotating liquid planets. The Astrophysical Journal, 756(1):L15, 2012. doi:10.1088/2041-8205/756/1/L15.">Hubbard, 2012</a>, <a class="reference internal" href="../Theory/bib.html#id1915" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">Hubbard, 2013</a>]</span>, but extended to overcome the problems of numerical convergence in modeling highly oblate bodies <span id="id5">[<a class="reference internal" href="../Theory/bib.html#id1365" title="W.B. Hubbard, G. Schubert, D. Kong, and K. Zhang. On the convergence of the theory of figures. Icarus, 242:138–141, 2014. doi:10.1016/j.icarus.2014.08.014.">Hubbard <em>et al.</em>, 2014</a>, <a class="reference internal" href="../Theory/bib.html#id1394" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">Kong <em>et al.</em>, 2013</a>]</span>.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Theoretical background &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,11 +12,10 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
         <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
         <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
         <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -114,7 +113,7 @@
            <div itemprop="articleBody">
              
   <section id="theoretical-background">
-<h1>Theoretical background<a class="headerlink" href="#theoretical-background" title="Permalink to this heading"></a></h1>
+<h1>Theoretical background<a class="headerlink" href="#theoretical-background" title="Permalink to this headline"></a></h1>
 <p>The development of the theoretical basis for models such as HERCULES was largely done in preparation for the interpretation of results from the <em>Juno</em> mission.
 <span id="id1">[<a class="reference internal" href="bib.html#id1268" title="W. B. Hubbard. High-precision Maclaurin-based models of rotating liquid planets. The Astrophysical Journal, 756(1):L15, 2012. doi:10.1088/2041-8205/756/1/L15.">Hubbard, 2012</a>]</span> developed a technique for calculating the potential due to a single, constant density, spheroid as an expansion in Legendre polynomials as an alternative to using a small parameter expansion.
 Later, <span id="id2">[<a class="reference internal" href="bib.html#id1915" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">Hubbard, 2013</a>]</span> built on this technique to describe the gravitational potential field from a series of nested concentric spheroids.
@@ -122,7 +121,7 @@ Later, <span id="id2">[<a class="reference internal" href="bib.html#id1915" titl
 This concentric Maclaurin spheroid (CMS) model allowed for the calculation of the gravitational moments of a body to a high degree of precision, sufficient for interpreting the <em>Juno</em> mission data.</p>
 <p>However, <span id="id4">[<a class="reference internal" href="bib.html#id1394" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">Kong <em>et al.</em>, 2013</a>]</span> demonstrated that the <span id="id5">[<a class="reference internal" href="bib.html#id1268" title="W. B. Hubbard. High-precision Maclaurin-based models of rotating liquid planets. The Astrophysical Journal, 756(1):L15, 2012. doi:10.1088/2041-8205/756/1/L15.">Hubbard, 2012</a>]</span> model did not correctly calculate the potential for radii between the semi-major and semi-minor axis of an ellipsoid, and the series expansion used by <span id="id6">[<a class="reference internal" href="bib.html#id1268" title="W. B. Hubbard. High-precision Maclaurin-based models of rotating liquid planets. The Astrophysical Journal, 756(1):L15, 2012. doi:10.1088/2041-8205/756/1/L15.">Hubbard, 2012</a>]</span> does not converge for planets with <span class="math notranslate nohighlight">\(\ell&gt;1\)</span>, where <span class="math notranslate nohighlight">\(l\)</span> is defined by</p>
 <div class="math notranslate nohighlight" id="equation-temp346s98f7">
-<span class="eqno">(1)<a class="headerlink" href="#equation-temp346s98f7" title="Permalink to this equation"></a></span>\[\ell^2 = \frac{a^2}{b^2} -1 \, ,\]</div>
+<span class="eqno">(4)<a class="headerlink" href="#equation-temp346s98f7" title="Permalink to this equation"></a></span>\[\ell^2 = \frac{a^2}{b^2} -1 \, ,\]</div>
 <p>and <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are the equatorial and polar radius respectively <span id="id7">[<a class="reference internal" href="bib.html#id1365" title="W.B. Hubbard, G. Schubert, D. Kong, and K. Zhang. On the convergence of the theory of figures. Icarus, 242:138–141, 2014. doi:10.1016/j.icarus.2014.08.014.">Hubbard <em>et al.</em>, 2014</a>]</span>.
 For Jupiter, the error in <span id="id8">[<a class="reference internal" href="bib.html#id1268" title="W. B. Hubbard. High-precision Maclaurin-based models of rotating liquid planets. The Astrophysical Journal, 756(1):L15, 2012. doi:10.1088/2041-8205/756/1/L15.">Hubbard, 2012</a>]</span> is not significant as Jupiter is only moderately oblate <span id="id9">[<a class="reference internal" href="bib.html#id1365" title="W.B. Hubbard, G. Schubert, D. Kong, and K. Zhang. On the convergence of the theory of figures. Icarus, 242:138–141, 2014. doi:10.1016/j.icarus.2014.08.014.">Hubbard <em>et al.</em>, 2014</a>]</span>. But, for more rapidly rotating planets, the error in Hubbard’s method is a significant issue.</p>
 <p>We have used the work of <span id="id10">[<a class="reference internal" href="bib.html#id1394" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">Kong <em>et al.</em>, 2013</a>]</span> to develop a concentric spheroid model for planets that is stable for high rotation rates.

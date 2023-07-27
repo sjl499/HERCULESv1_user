@@ -22,10 +22,10 @@ In this section, we outline the implementation of the iterative scheme in HERCUL
    In this documentation we use a number of different terms to describe features of the planetary structure.
    Here we attempt to clarify the meaning of each of these.
 
-   **structure**:
+   **structure:**
    We use the term structure to describe the whole body/planet that is being calculated.
 
-   **spheroid** or **concentric spheroid**:
+   **spheroid** or **concentric spheroid:**
    This refers to one of the nested, concentric spheroids of density :math:`\delta\rho_i` that make up a planet in HERCULES. We use this term to refer to the whole spheroid.
 
    **layer** or **concentric layer:**

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1: From output file &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,11 +12,11 @@
     <script src="../../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
         <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
         <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -114,8 +114,15 @@
            <div itemprop="articleBody">
              
   <section id="from-output-file">
-<h1>1: From output file<a class="headerlink" href="#from-output-file" title="Permalink to this heading"></a></h1>
-<p>Some</p>
+<h1>1: From output file<a class="headerlink" href="#from-output-file" title="Permalink to this headline"></a></h1>
+<p>The structure can also be initialized by reading in a HERCULES binary output file whose file location is given in the input file.
+This is done in the <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> function.
+The shape, thermodynamic properties and rotational state of the structure are set to be the same as the given start file. <span class="math notranslate nohighlight">\(k_{\rm max}\)</span>, material EOSs, target mass and AM, <span class="math notranslate nohighlight">\(p_{\rm min}\)</span>, and run parameters are all maintained from the original input file.
+The properties of the planet are then recalculated within the code to ensure consistency.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At present, the body in the start file is required to have the same <span class="math notranslate nohighlight">\(N_{\rm lay}\)</span>, <span class="math notranslate nohighlight">\(N_{\rm mat}\)</span>, <span class="math notranslate nohighlight">\(N_{\rm lay}^{\rm mat}\)</span> and <span class="math notranslate nohighlight">\(N_{\mu}\)</span> as defined in the input file for the present run.</p>
+</div>
 </section>
 
 

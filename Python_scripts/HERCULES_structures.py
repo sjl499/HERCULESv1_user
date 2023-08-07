@@ -314,50 +314,50 @@ class HERCULES_planet(object):
                 else:
                     write_var=0
                     
-            else:
-                
-                #read ints
-                self.Nmu=struct.unpack('i', f.read(4))[0]
-                self.Nlayer=struct.unpack('i', f.read(4))[0]
-                self.Nmaterial=struct.unpack('i', f.read(4))[0]
-                self.kmax=struct.unpack('i', f.read(4))[0]
+        else:
 
-                #read doubles
-                self.Mtot=struct.unpack('d', f.read(8))[0]
-                self.Ltot=struct.unpack('d', f.read(8))[0]
-                self.omega_rot=struct.unpack('d', f.read(8))[0]
-                self.pmin=struct.unpack('d', f.read(8))[0]
-                self.amax=struct.unpack('d', f.read(8))[0]
-                self.aspect=struct.unpack('d', f.read(8))[0]
-                self.ref_rho=struct.unpack('d', f.read(8))[0]
-                self.Mtot_tar=struct.unpack('d', f.read(8))[0]
-                self.Ltot_tar=struct.unpack('d', f.read(8))[0]
-                self.Ucore=struct.unpack('d', f.read(8))[0]
-                self.pcore=struct.unpack('d', f.read(8))[0]
+            #read ints
+            self.Nmu=struct.unpack('i', f.read(4))[0]
+            self.Nlayer=struct.unpack('i', f.read(4))[0]
+            self.Nmaterial=struct.unpack('i', f.read(4))[0]
+            self.kmax=struct.unpack('i', f.read(4))[0]
 
-                #read vectors
-                self.real_rho=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-                self.press=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-                self.dpdr=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-                self.mu=np.asarray(struct.unpack(str(self.Nmu)+'d', f.read(self.Nmu*8)))
-                self.Ulayers=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-                self.flag_material=np.asarray(struct.unpack(str(self.Nlayer)+'i', f.read(self.Nlayer*4)))
-                self.M_materials=np.asarray(struct.unpack(str(self.Nmaterial)+'d', f.read(self.Nmaterial*8)))
-                self.Mout=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-                self.Lout=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
-                self.Js=np.asarray(struct.unpack(str(self.kmax+1)+'d', f.read((self.kmax+1)*8)))
+            #read doubles
+            self.Mtot=struct.unpack('d', f.read(8))[0]
+            self.Ltot=struct.unpack('d', f.read(8))[0]
+            self.omega_rot=struct.unpack('d', f.read(8))[0]
+            self.pmin=struct.unpack('d', f.read(8))[0]
+            self.amax=struct.unpack('d', f.read(8))[0]
+            self.aspect=struct.unpack('d', f.read(8))[0]
+            self.ref_rho=struct.unpack('d', f.read(8))[0]
+            self.Mtot_tar=struct.unpack('d', f.read(8))[0]
+            self.Ltot_tar=struct.unpack('d', f.read(8))[0]
+            self.Ucore=struct.unpack('d', f.read(8))[0]
+            self.pcore=struct.unpack('d', f.read(8))[0]
 
-
-                #initialise layers and read in
-                for i in np.arange(0,self.Nlayer):
-                    self.layers.append(HERCULES_concentric_layer())
-                    self.layers[i].read_binary(f)
+            #read vectors
+            self.real_rho=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.press=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.dpdr=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.mu=np.asarray(struct.unpack(str(self.Nmu)+'d', f.read(self.Nmu*8)))
+            self.Ulayers=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.flag_material=np.asarray(struct.unpack(str(self.Nlayer)+'i', f.read(self.Nlayer*4)))
+            self.M_materials=np.asarray(struct.unpack(str(self.Nmaterial)+'d', f.read(self.Nmaterial*8)))
+            self.Mout=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.Lout=np.asarray(struct.unpack(str(self.Nlayer)+'d', f.read(self.Nlayer*8)))
+            self.Js=np.asarray(struct.unpack(str(self.kmax+1)+'d', f.read((self.kmax+1)*8)))
 
 
-                #initialise materials and read in
-                for i in np.arange(0,self.Nmaterial):
-                    self.materials.append(HERCULES_EOS())
-                    self.materials[i].read_binary(f)
+            #initialise layers and read in
+            for i in np.arange(0,self.Nlayer):
+                self.layers.append(HERCULES_concentric_layer())
+                self.layers[i].read_binary(f)
+
+
+            #initialise materials and read in
+            for i in np.arange(0,self.Nmaterial):
+                self.materials.append(HERCULES_EOS())
+                self.materials[i].read_binary(f)
 
 
     ###################################################

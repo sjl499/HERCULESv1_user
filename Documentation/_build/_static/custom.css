@@ -1,1 +1,23 @@
-/* This file intentionally left blank. */
+/*
+ * custom.css
+ * ~~~~~~~~~
+ *
+ * Sphinx stylesheet -- additional options.
+ *
+ *
+ */
+
+/*@import 'css/theme.css';*/
+
+.eqno {
+    float: right !important;
+}
+
+.wy-table-responsive table td, .wy-table-responsive table th {
+    white-space: inherit;
+}
+
+
+.red {
+    color:green;
+}

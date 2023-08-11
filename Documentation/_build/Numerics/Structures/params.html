@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Parameters &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,10 +12,12 @@
     <script src="../../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
         <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
         <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -46,8 +48,10 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/input.html">Input options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Output format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
@@ -58,16 +62,17 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass conservation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Calculation of potential due to single constant-density spheroid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Converge/index.html">Calculation of potential due to single constant-density spheroid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../differentiation.html">Numerical differentiation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../vector_math.html">C++ std::vector operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other numerical functions</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Class objects</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Parameters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="planet.html">Planet</a></li>
@@ -79,9 +84,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../Tools/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
 <ul>
@@ -116,8 +123,187 @@
            <div itemprop="articleBody">
              
   <section id="parameters">
-<h1>Parameters<a class="headerlink" href="#parameters" title="Permalink to this headline"></a></h1>
-<p>Some words</p>
+<span id="hug-sec-param-class"></span><h1>Parameters<a class="headerlink" href="#parameters" title="Permalink to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">parameters</span></code> class is used to store the parameters for an individual code run.
+The variables and functions in the <code class="docutils literal notranslate"><span class="pre">parameters</span></code> class are given in Table <a class="reference internal" href="#hug-tab-parameters-class"><span class="std std-ref">Parameter class</span></a>.</p>
+<span id="hug-tab-parameters-class"></span><table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">Parameter class</span><a class="headerlink" href="#id1" title="Permalink to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Symbol</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="4"><p>Variables</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_version</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td></td>
+<td><p>Version of Hercules used in calculation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_subversion</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td></td>
+<td><p>Subversion of Hercules used in calculation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_input_version</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td></td>
+<td><p>Flag specifying the format of the input file used.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
+<td><p><strong>str</strong></p></td>
+<td></td>
+<td><p>Name of input file for simulation run.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_verbosity</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td></td>
+<td><p>Flag for how verbose the command line output from the code should be (0: silent to 3: full output)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run_name_base</span></code></p></td>
+<td><p><strong>str</strong></p></td>
+<td></td>
+<td><p>Base name for the run_name used in some naming routines.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_naming</span></code></p></td>
+<td><p><strong>str</strong></p></td>
+<td></td>
+<td><p>Flag for the naming routine used for naming output files</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run_name</span></code></p></td>
+<td><p><strong>str</strong></p></td>
+<td></td>
+<td><p>Name of the code run (in v1 limited to 80 characters)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_output_format</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td></td>
+<td><p>The format of the output file(s) produced by the code</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_dir</span></code></p></td>
+<td><p><strong>str</strong></p></td>
+<td></td>
+<td><p>Directory to put output files</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nint_max</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(n_{\rm int}\)</span></p></td>
+<td><p>Maximum number of iterations for the main iteration and mass/AM control iteration.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">toll</span></code></p></td>
+<td><p><strong>double</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\chi_{\rm toll}\)</span></p></td>
+<td><p>Desired value of the convergence criterion for both the main iteration and the mass and AM iteration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xi_nint_max</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(n_{\rm int}^{\xi}\)</span></p></td>
+<td><p>Maximum number of iterations for shape iteration.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xi_toll</span></code></p></td>
+<td><p><strong>double</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span></p></td>
+<td><p>Desired value of convergence criterion for the shape iteration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dxi</span></code></p></td>
+<td><p><strong>double</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\delta \xi\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\xi\)</span> step used to calculate the <span class="math notranslate nohighlight">\(\mathrm{d}U/\mathrm{d}\xi\)</span> used in shape iteration.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_start</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{F}_{\rm start}\)</span></p></td>
+<td><p>Flag for how to initiate the structure. See Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_format_start_file</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td></td>
+<td><p>The format of the start file passed to HERCULES</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start_file</span></code></p></td>
+<td><p><strong>str</strong></p></td>
+<td></td>
+<td><p>File to use in some initialization routines. See Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_Mconc</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{F}_{\rm Mconc}\)</span></p></td>
+<td><p>Flag for mass control option. See Section <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_Lconc</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{F}_{\rm Lconc}\)</span></p></td>
+<td><p>Flag for AM control option. See Section <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_iter_print</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{F}_{\rm print}\)</span></p></td>
+<td><p>Flag for whether to print an output file on every iteration. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_run_mode</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td></td>
+<td><p>Run mode flag (0: single planet; 1: array of AM, 2: array of mass)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ndiv_Xstep</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td></td>
+<td><p>Number of times to reduce the step used in calculating an array of AM or mass</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Xstep</span></code></p></td>
+<td><p><strong>double</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta X\)</span></p></td>
+<td><p>Initial step sized used in calculating an array of AM or mass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Xfinal</span></code></p></td>
+<td><p><strong>double</strong></p></td>
+<td></td>
+<td><p>Final value of AM or mass to calculate in AM or mass array</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_array_toll</span></code></p></td>
+<td><p><strong>int</strong></p></td>
+<td></td>
+<td><p>Flag as to use different tollerances (<code class="docutils literal notranslate"><span class="pre">toll_array</span></code>, <code class="docutils literal notranslate"><span class="pre">xi_toll_array</span></code>) for initial AM or mass array calculations (1) or not (0)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">toll_array</span></code></p></td>
+<td><p><strong>double</strong></p></td>
+<td></td>
+<td><p>Desired value of the convergence criterion when calculating initial AM or mass arrays, for both the main iteration and the mass and AM iteration.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xi_toll</span></code></p></td>
+<td><p><strong>double</strong></p></td>
+<td></td>
+<td><p>Desired value of convergence criterion for the shape iteration when calculating initial AM or mass arrays.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="4"><p>Vectors</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thermo_var_output</span></code></p></td>
+<td><p><strong>vector&lt;str&gt;</strong></p></td>
+<td></td>
+<td><p>Array of strings (or <code class="docutils literal notranslate"><span class="pre">None</span></code>) giving the thermodynamic variables to be output.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">omega_param</span></code></p></td>
+<td><p><strong>vector&lt;double&gt;</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\lambda_i\)</span></p></td>
+<td><p>Depreciated after v1. Parameters for angular velocity profile used in some AM control options. See Section <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td colspan="4"><p>Functions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_binary</span></code></p></td>
+<td><p><strong>void</strong></p></td>
+<td></td>
+<td><p>Function to write out the parameter class to a binary file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_binary</span></code></p></td>
+<td><p><strong>void</strong></p></td>
+<td></td>
+<td><p>Function to read in a parameter class from a binary file.</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 
 

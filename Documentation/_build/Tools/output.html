@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Output files &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Python analysis package" href="Python/index.html" />
+    <link rel="prev" title="Known issues" href="../Numerics/known_issues.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/input.html">Input options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Custom/index.html">Other numerical functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Structures/index.html">Class objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/File_structure/index.html">Code structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Output files</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/Tools/output.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="output-files">
+<span id="hug-sec-output"></span><h1>Output files<a class="headerlink" href="#output-files" title="Permalink to this heading"></a></h1>
+<p>The intial, final, and/or intermediate HERCULES structures can be output as bespoke binary planetary structure files. This file contains metadata about the run and the properties of the body e.g., the position of all the surface points, the thermodynamic properties of all the layers, etc. Each of the class structures in the code (Section <a class="reference internal" href="../Numerics/Structures/index.html#hug-sec-structures"><span class="std std-ref">Class objects</span></a>) have <code class="docutils literal notranslate"><span class="pre">write_binary</span></code> and <code class="docutils literal notranslate"><span class="pre">read_binary</span></code> structures which are used to read and write these file.</p>
+<p>The structure of the output file changes markedly between v1 (output format 0) and later versions. There is therefore an input parameter, <code class="docutils literal notranslate"><span class="pre">Output:flag_output_format</span></code>, that determines what format the code should output in. There is a corresponding parameter, <code class="docutils literal notranslate"><span class="pre">Initialization:flag_format_start_file</span></code>, that can be used to specify the format of a file if the code is starting from a previously calculated structure (i.e., <code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> is 1), but this is identified automatically from output format 1 onwards. Both default to the most recent output format.</p>
+<p>There are a number of options for how the filenames of output files are constructed, and it is straightforward to add more conventions to the <code class="docutils literal notranslate"><span class="pre">read_input</span></code> function in <code class="docutils literal notranslate"><span class="pre">io_routines.cc</span></code>.</p>
+<blockquote>
+<div><p>0: The file name is taken as that given in the parameter file as <code class="docutils literal notranslate"><span class="pre">Output:run_name_base</span></code>.</p>
+<p>1: The file name includes the key parameters of the run as follows <span class="math notranslate nohighlight">\({\color[rgb]{0.598, 0.195, 0.776}L_{\rm tot}}\)</span>. <span class="darkorchid">fish</span></p>
+<blockquote>
+<div><p><span class="darkorchid">run_name_base</span> _L <span class="math notranslate nohighlight">\({\color[rgb]{0.598, 0.195, 0.776}L_{\rm tot}^{\rm tar}}\)</span> _N <span class="math notranslate nohighlight">\({\color[rgb]{0.598, 0.195, 0.776} N_{\rm lay}}\)</span> _Nm <span class="math notranslate nohighlight">\({\color[rgb]{0.598, 0.195, 0.776}N_{\mu}}\)</span> _k <span class="math notranslate nohighlight">\({\color[rgb]{0.598, 0.195, 0.776}k_{\rm max}}\)</span> _f <span class="math notranslate nohighlight">\({\color[rgb]{0.598, 0.195, 0.776}\mathcal{F}_{\rm start} \mathcal{F}_{\rm Mconc} \mathcal{F}_{\rm Lconc}}\)</span> _p <span class="math notranslate nohighlight">\({\color[rgb]{0.598, 0.195, 0.776}p {\rm [bar]}}\)</span> _l <span class="math notranslate nohighlight">\({\color[rgb]{0.598, 0.195, 0.776}\Omega_0}\)</span> _ <span class="math notranslate nohighlight">\({\color[rgb]{0.598, 0.195, 0.776}\Omega_1}\)</span> _ <span class="math notranslate nohighlight">\({\color[rgb]{0.598, 0.195, 0.776}\Omega_2}\)</span></p>
+<p>where the <span class="darkorchid">purple items</span> are obtained from the parameters of the run.</p>
+</div></blockquote>
+</div></blockquote>
+<p>In all cases the itteration number, or <code class="docutils literal notranslate"><span class="pre">final</span></code> for the converged structure, is appended to the file name. When calculating mass of AM arrays (Section <a class="reference internal" href="../Numerics/planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>), the mass of AM is additionally appended.</p>
+<p>The output files are written to a directory <code class="docutils literal notranslate"><span class="pre">Output</span></code> in the run directory or in a directory specified in the parameter file as <code class="docutils literal notranslate"><span class="pre">Output:output_dir</span></code>. The output directory must be created before running the code.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Numerics/known_issues.html" class="btn btn-neutral float-left" title="Known issues" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Python/index.html" class="btn btn-neutral float-right" title="Python analysis package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

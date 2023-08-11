@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Acquiring HERCULES &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,14 +12,15 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Input options" href="input.html" />
+    <link rel="next" title="Compilation" href="compiling.html" />
     <link rel="prev" title="Overview" href="index.html" /> 
 </head>
 
@@ -46,8 +47,10 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Overview</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running the code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="input.html">Input options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="output.html">Output format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="citing.html">Citing HERCULES</a></li>
@@ -58,23 +61,26 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/index.html">Numerical implementation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Input/index.html">Parameter file</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Setup/index.html">Planet model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/shape.html">Iteration to find the shape</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/EOS/index.html">Equations of state (EOS)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Thermal_pro/index.html">Thermal profile options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/Mass_conc/index.html">Mass conservation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/AM_conc/index.html">Calculation of potential due to single constant-density spheroid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/Converge/index.html">Calculation of potential due to single constant-density spheroid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Integrals/index.html">Integrated quantities</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/differentiation.html">Numerical differentiation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/vector_math.html">C++ std::vector operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Custom/index.html">Other numerical functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Structures/index.html">Class objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/File_structure/index.html">Code structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/known_issues.html">Known issues</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Tools/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Internal/index.html">Internally computed derived values</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
 <ul>
@@ -108,7 +114,7 @@
            <div itemprop="articleBody">
              
   <section id="acquiring-hercules">
-<h1>Acquiring HERCULES<a class="headerlink" href="#acquiring-hercules" title="Permalink to this headline"></a></h1>
+<h1>Acquiring HERCULES<a class="headerlink" href="#acquiring-hercules" title="Permalink to this heading"></a></h1>
 <p>HERCULES is an open-acces code made available through a GNU General Public License v3, which allows for unrestricted use, copying, and development of the code. We encourage everyone to make use of any and all aspects of the code that they wnt!</p>
 <p>The most recent robust release of HERCULES can be acquired through a <a class="reference external" href="https://github.com/sjl499/HERCULESv1_user/">GitHub repository</a> and releases used in publications should be archived on <a class="reference external" href="https://zenodo.org/">Zenodo</a>. There is also a forked development repository for HERCULES, access to which is available on request from <a class="reference external" href="https://sjl499.github.io/">Simon Lock</a>, which contains more experimental features and updates to the code which have not necesseraly been fully tested. Any developments used in publications should be pushed to the publice version of HERCULES.</p>
 </section>
@@ -118,7 +124,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="index.html" class="btn btn-neutral float-left" title="Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="input.html" class="btn btn-neutral float-right" title="Input options" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="compiling.html" class="btn btn-neutral float-right" title="Compilation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

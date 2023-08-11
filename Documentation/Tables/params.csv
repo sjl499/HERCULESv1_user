@@ -1,0 +1,5 @@
+Name, Symbol, Description
+Variables, , 
+``run_name``, , Name of the code run (in v1 limited to 80 characters)
+``nint_max``, :math:`n_{\rm int}`, Maximum number of iterations for the main iteration and mass/AM control iteration.
+``toll``, :math:`\chi_{\rm toll}`, Desired value of the convergence criterion for both the main iteration and the mass and AM iteration. 

@@ -1,7 +1,2 @@
-.. Description of the python analysis package that accompanies HERCULES
+.. Analysis tools
    
-
-Python analysis package
-=========================================================================================================
-   
-Some words

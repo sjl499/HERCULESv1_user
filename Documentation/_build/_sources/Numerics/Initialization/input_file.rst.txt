@@ -1,7 +1,7 @@
 .. Description of the initialization routine from an existing output file
    
 
-1: From output file
+From output file
 =========================================================================================================
    
 
@@ -12,6 +12,5 @@ The properties of the planet are then recalculated within the code to ensure con
 
 .. note::
    At present, the body in the start file is required to have the same :math:`N_{\rm lay}`, :math:`N_{\rm mat}`, :math:`N_{\rm lay}^{\rm mat}` and :math:`N_{\mu}` as defined in the input file for the present run.
-
 
 

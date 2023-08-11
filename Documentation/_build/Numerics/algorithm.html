@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Outline of algorithm &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,15 +12,16 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
         <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Planet model" href="Setup/index.html" />
+    <link rel="next" title="Parameter file" href="Input/index.html" />
     <link rel="prev" title="Numerical implementation" href="index.html" /> 
 </head>
 
@@ -47,8 +48,10 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/running.html">Running the code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/input.html">Input options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Overview/output.html">Output format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/citing.html">Citing HERCULES</a></li>
@@ -59,23 +62,26 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Numerical implementation</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Input/index.html">Parameter file</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Setup/index.html">Planet model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html">Iteration to find the shape</a></li>
 <li class="toctree-l1"><a class="reference internal" href="EOS/index.html">Equations of state (EOS)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Thermal_pro/index.html">Thermal profile options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Mass_conc/index.html">Mass conservation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="AM_conc/index.html">Calculation of potential due to single constant-density spheroid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Converge/index.html">Calculation of potential due to single constant-density spheroid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Integrals/index.html">Integrated quantities</a></li>
-<li class="toctree-l1"><a class="reference internal" href="differentiation.html">Numerical differentiation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="vector_math.html">C++ std::vector operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Custom/index.html">Other numerical functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Structures/index.html">Class objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="File_structure/index.html">Code structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="known_issues.html">Known issues</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Tools/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Internal/index.html">Internally computed derived values</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
 <ul>
@@ -109,8 +115,8 @@
            <div itemprop="articleBody">
              
   <section id="outline-of-algorithm">
-<h1>Outline of algorithm<a class="headerlink" href="#outline-of-algorithm" title="Permalink to this headline"></a></h1>
-<p id="secnumalgo">Finding the equilibrium planetary structure in HERCULES is divided into a number of steps, outlined below and in <a class="reference internal" href="#hug-fig-algorythm"><span class="std std-numref">Fig. 1</span></a>.</p>
+<span id="secnumalgo"></span><h1>Outline of algorithm<a class="headerlink" href="#outline-of-algorithm" title="Permalink to this heading"></a></h1>
+<p>Finding the equilibrium planetary structure in HERCULES is divided into a number of steps, outlined below and in <a class="reference internal" href="#hug-fig-algorythm"><span class="std std-numref">Fig. 1</span></a>.</p>
 <ol class="arabic">
 <li><p><strong>Initialization</strong>: This section reads in the input files and initializes the structure before the iteration routine begins. The root for this section is the <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> function.</p>
 <blockquote>
@@ -123,11 +129,25 @@
 </li>
 <li><p><strong>Iteration:</strong> The main body of the code is a single iteration to find the equilibrium structure with two nested iterations for calculating the shape of each of the spheroids and controlling the mass and AM of the body. A schematic of the iteration is given in Figure~ref{HUG:fig:algorythm} and we will describe the main steps below. The root for the iteration section of the code is the function <code class="docutils literal notranslate"><span class="pre">iterate</span></code>.</p>
 <blockquote>
-<div><ol class="arabic simple">
-<li><p><strong>Shape iteration:</strong> The shape of the equipotential surfaces, corresponding to the potential at the equator of each of the spheroids from the previous iteration/initialization, is found. A Newton-Raphson method is used to find the <span class="math notranslate nohighlight">\(\xi_i\)</span> point corresponding to the solution for Equation <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(27)</a> at each <span class="math notranslate nohighlight">\(\mu_i\)</span> point on each surface (see Section~ref{HUG:sec:shape}). The gradient of the function given in Equation <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(27)</a> is determined numerically, calculating the potential at <span class="math notranslate nohighlight">\(\xi\)</span> points separated by <span class="math notranslate nohighlight">\(\delta \xi\)</span> to calculate the gradient of the function given in XXXXXXXX. This process is repeated for all the surface points. The structure of the body is kept constant throughout this process and only updated in the next step.</p></li>
-<li><p><strong>Update planetary structure:</strong> The structure of the planet is changed so that the surface of the spheroids correspond to the equipotential surfaces calculated in the shape iteration. By definition, changing the shape of the spheroids changes the equipotential surfaces, but over several iterations the shape of the structure will converge. The structure-specific precomputed integrals are recalculated (Section~ref{HUG:sec:precalc}) along with the mass, AM, gravitational moments and moments of inertia for each spheroid and the total potential at the equator of each spheroid.</p></li>
-<li><p><strong>Mass and AM control iteration:</strong> Routines for controlling the mass and AM are applied (see Sections~ref{HUG:sec:Mconc} and ref{HUG:sec:AMconc}). The AM control routine is performed after the mass control routine. After each, if properties of the structure have changed, the relevant properties and precomputed integrals are recalculated. The routines are looped over until a convergence criteria is met (see Section~ref{HUG:sec:convergence}). Both control routines are performed in each iteration.</p></li>
-<li><p><strong>Access convergence:</strong> The final step is to access whether the convergence criterion for the whole iteration has been met (see Section~ref{HUG:sec:convergence}). The previous three steps are repeated until either the convergence criteria are met or a maximum number of iterations is reached.</p></li>
+<div><ol class="arabic">
+<li><p><strong>Shape iteration:</strong> The shape of the equipotential surfaces, corresponding to the potential at the equator of each of the spheroids from the previous iteration/initialization, is found. A Newton-Raphson method is used to find the <span class="math notranslate nohighlight">\(\xi_i\)</span> point corresponding to the solution for Equation <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(95)</a> at each <span class="math notranslate nohighlight">\(\mu_i\)</span> point on each surface (see Section~ref{HUG:sec:shape}). The gradient of the function given in Equation <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(95)</a> is determined numerically, calculating the potential at <span class="math notranslate nohighlight">\(\xi\)</span> points separated by <span class="math notranslate nohighlight">\(\delta \xi\)</span> to calculate the gradient of the function given in XXXXXXXX. This process is repeated for all the surface points. The structure of the body is kept constant throughout this process and only updated in the next step.</p></li>
+<li><p><strong>Update shape:</strong> The structure of the planet is changed so that the surface of the spheroids correspond to the equipotential surfaces calculated in the shape iteration (see <a class="reference internal" href="shape.html#hug-sec-shape"><span class="std std-ref">Iteration to find the shape</span></a>). By definition, changing the shape of the spheroids changes the equipotential surfaces, but over several iterations the shape of the structure will converge. The structure-specific precomputed integrals are recalculated (Section~ref{HUG:sec:precalc}) along with the mass, AM, gravitational moments and moments of inertia for each spheroid and the total potential at the equator of each spheroid.</p></li>
+<li><p><strong>Mass and AM control iteration:</strong> Routines for controlling the mass and AM are applied (see Sections~ref{HUG:sec:Mconc} and ref{HUG:sec:AMconc}). The AM control routine is performed after the mass control routine. After each, if properties of the structure have changed, the relevant properties and precomputed integrals are recalculated. The routines are looped over until the fractional change in the core pressure is less than a given value, <span class="math notranslate nohighlight">\(\chi_{\rm toll}\)</span>, i.e.,</p>
+<div class="math notranslate nohighlight" id="equation-tempsgdlk34t87">
+<span class="eqno">(1)<a class="headerlink" href="#equation-tempsgdlk34t87" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \left | p_{\rm core}^n - p_{\rm core}^{n-1} \right | &lt; \chi_{\rm toll} \,.
+        \end{align}\]</div>
+<p>Note that <span class="math notranslate nohighlight">\(\chi_{\rm toll}\)</span> is the same value used for the main iteration. Both control routines are performed in each iteration.</p>
+</li>
+<li><p><strong>Access convergence:</strong> The final step is to access whether the convergence criterion for the whole iteration has been met. The previous three steps are repeated until either the convergence criteria are met or a maximum number of iterations is reached. The tollerance, <span class="math notranslate nohighlight">\(\chi_{\rm toll}\)</span>, used to determine convergence of each of the points on the surface of each spheroid:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-tempdkfghs242">
+<span class="eqno">(2)<a class="headerlink" href="#equation-tempdkfghs242" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \left | \frac{ \sum_{i=0}^{N_{\rm lay}} \left [ U^n(a_i^n, 0) - U^{n-1}(a_i^{n-1}, 0)\right ] }{N_{\rm lay} U^n(a_0^n, 0)} \right | &lt; \chi_{\rm toll} \,,
+        \end{align}\]</div>
+</div></blockquote>
+<p>where <span class="math notranslate nohighlight">\(n\)</span> indicates the current iteration and <span class="math notranslate nohighlight">\(\chi_{\rm toll}\)</span> is given in the input file as <code class="docutils literal notranslate"><span class="pre">Iteration:toll</span></code>.</p>
+</li>
 </ol>
 </div></blockquote>
 </li>
@@ -146,7 +166,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="index.html" class="btn btn-neutral float-left" title="Numerical implementation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="Setup/index.html" class="btn btn-neutral float-right" title="Planet model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="Input/index.html" class="btn btn-neutral float-right" title="Parameter file" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

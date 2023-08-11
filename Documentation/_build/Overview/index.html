@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Overview &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,10 +12,11 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -46,8 +47,10 @@
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running the code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="input.html">Input options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="output.html">Output format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="citing.html">Citing HERCULES</a></li>
@@ -58,23 +61,26 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/index.html">Numerical implementation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Input/index.html">Parameter file</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Setup/index.html">Planet model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/shape.html">Iteration to find the shape</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/EOS/index.html">Equations of state (EOS)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Thermal_pro/index.html">Thermal profile options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/Mass_conc/index.html">Mass conservation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/AM_conc/index.html">Calculation of potential due to single constant-density spheroid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/Converge/index.html">Calculation of potential due to single constant-density spheroid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Integrals/index.html">Integrated quantities</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/differentiation.html">Numerical differentiation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/vector_math.html">C++ std::vector operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Custom/index.html">Other numerical functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Structures/index.html">Class objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/File_structure/index.html">Code structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/known_issues.html">Known issues</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Tools/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Internal/index.html">Internally computed derived values</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
 <ul>
@@ -108,22 +114,11 @@
            <div itemprop="articleBody">
              
   <section id="overview">
-<span id="id1"></span><h1>Overview<a class="headerlink" href="#overview" title="Permalink to this headline"></a></h1>
-<p>HERCULES - short for Highly Eccentric Rotating Concentric <em>U</em> (potential) Layers Equilibrium Structure - is a code designed to find the equilibrium structure of fluid planets, including bodies that are rotating rapidly.
-This code was originally developed to understand the corotation limit (CoRoL) <span id="id2">[<a class="reference internal" href="../Theory/bib.html#id2296" title="Simon J. Lock and Sarah T. Stewart. The structure of terrestrial bodies: Impact heating, corotation limits, and synestias. Journal of Geophysical Research: Planets, 122(5):950–982, 2017. doi:10.1002/2016JE005239.">Lock and Stewart, 2017</a>]</span> and the origin of the Moon <span id="id3">[<a class="reference internal" href="../Theory/bib.html#id2295" title="Simon J. Lock, Sarah T. Stewart, Michail I. Petaev, Zoë Leinhardt, Mia T. Mace, Stein B. Jacobsen, and Matija Ćuk. The origin of the Moon within a terrestrial synestia. Journal of Geophysical Research: Planets, 123(4):910–951, 2018. doi:10.1002/2017JE005333.">Lock <em>et al.</em>, 2018</a>]</span>, but can be used for a wide range of studies where the equilibrium structure of a planet is important.</p>
-<p>The code is based on a theoretical framework originally developed for studying the structure of giant planets <span id="id4">[<a class="reference internal" href="../Theory/bib.html#id1268" title="W. B. Hubbard. High-precision Maclaurin-based models of rotating liquid planets. The Astrophysical Journal, 756(1):L15, 2012. doi:10.1088/2041-8205/756/1/L15.">Hubbard, 2012</a>, <a class="reference internal" href="../Theory/bib.html#id1915" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">Hubbard, 2013</a>]</span>, but extended to overcome the problems of numerical convergence in modeling highly oblate bodies <span id="id5">[<a class="reference internal" href="../Theory/bib.html#id1365" title="W.B. Hubbard, G. Schubert, D. Kong, and K. Zhang. On the convergence of the theory of figures. Icarus, 242:138–141, 2014. doi:10.1016/j.icarus.2014.08.014.">Hubbard <em>et al.</em>, 2014</a>, <a class="reference internal" href="../Theory/bib.html#id1394" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">Kong <em>et al.</em>, 2013</a>]</span>.
-A planet is modeled as a series of concentric, constant-density spheroids.
+<span id="id1"></span><h1>Overview<a class="headerlink" href="#overview" title="Permalink to this heading"></a></h1>
+<p>A planet is modeled as a series of concentric, constant-density spheroids.
 The gravitational potential due to each of these spheroids can be calculated and summed to give the total potential at any point within or without the body.
 The shape of each of the spheroids is altered iteratively until the surface of each of the spheroids is an equipotential surface.
 The code can also iterate to conserve the mass of a number of material layers and the total angular momentum of the structure. HERCULES can use realistic equations of state (EOS) to calculate thermodynamically consistent structures.</p>
-<p>HERCULES cannot reach the level of accuracy in the gravitational moments needed for modern orbital mission data, but it has the advantage of being able to deal with many layered structures at a large range of rotation rates.
-It can also conserve mass and angular momentum, which is needed when modeling planets without an accurate determination of radius.
-The code is efficient, allowing for rapid exploration of phase space.</p>
-<p>This user guide contains the <a class="reference internal" href="../Theory/index.html#sectheory"><span class="std std-ref">theoretical background</span></a> for the codeand a description of its <a class="reference internal" href="../Numerics/algorithm.html#secnumalgo"><span class="std std-ref">numerical implementation</span></a>. Sections~ref{HUG:sec:structures} and ref{HUG:sec:file_structure} describe the structure of the code, Section~ref{HUG:sec:input} outlines the input file, Section~ref{HUG:sec:run} gives instructions as to how to run the code, and the output files are described in Section~ref{HUG:sec:output}.
-Notes on compiling HERCULES are given in Section~ref{HUG:sec:compiling}.
-We also include performance and accuracy tests (Section~ref{HUG:sec:testing}).
-The standard release of HERCULES includes scripts for the analysis of the output produced by the code and a simple tutorial for first-time users, the details of which are given in Sections~ref{HUG:sec:scripts} and ref{HUG:sec:tutorial}.
-Finally, notes on the different versions of HERCULES, including a list of known issues with the code, are given in Section~ref{HUG:sec:versions} and a list of published papers using HERCULES is given in Section~ref{HUG:sec:papers}.</p>
 </section>
 
 

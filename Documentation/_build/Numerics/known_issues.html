@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Known issues &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,14 +12,15 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Python analysis package" href="../Tools/index.html" />
+    <link rel="next" title="Output files" href="../Tools/output.html" />
     <link rel="prev" title="Code structure" href="File_structure/index.html" /> 
 </head>
 
@@ -46,8 +47,10 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/running.html">Running the code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/input.html">Input options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Overview/output.html">Output format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/citing.html">Citing HERCULES</a></li>
@@ -58,23 +61,26 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Numerical implementation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Input/index.html">Parameter file</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Setup/index.html">Planet model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html">Iteration to find the shape</a></li>
 <li class="toctree-l1"><a class="reference internal" href="EOS/index.html">Equations of state (EOS)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Thermal_pro/index.html">Thermal profile options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Mass_conc/index.html">Mass conservation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="AM_conc/index.html">Calculation of potential due to single constant-density spheroid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Converge/index.html">Calculation of potential due to single constant-density spheroid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Integrals/index.html">Integrated quantities</a></li>
-<li class="toctree-l1"><a class="reference internal" href="differentiation.html">Numerical differentiation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="vector_math.html">C++ std::vector operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Custom/index.html">Other numerical functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Structures/index.html">Class objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="File_structure/index.html">Code structure</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Known issues</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Tools/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Internal/index.html">Internally computed derived values</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
 <ul>
@@ -108,7 +114,7 @@
            <div itemprop="articleBody">
              
   <section id="known-issues">
-<h1>Known issues<a class="headerlink" href="#known-issues" title="Permalink to this headline"></a></h1>
+<h1>Known issues<a class="headerlink" href="#known-issues" title="Permalink to this heading"></a></h1>
 <p>If you find an error in either the code or this documentation, please report them to <a class="reference external" href="https://sjl499.github.io/">Simon J. Lock</a> or via the public or development GitHub repository  url{<a class="reference external" href="https://github.com/sjl499/HERCULESv1_user">https://github.com/sjl499/HERCULESv1_user</a>}.
 We are keen to make the code and this manual as understandable and usable as possible so if you are confused about anything please get in touch. An incomplete list of known issues is below</p>
 </section>
@@ -118,7 +124,7 @@ We are keen to make the code and this manual as understandable and usable as pos
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="File_structure/index.html" class="btn btn-neutral float-left" title="Code structure" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../Tools/index.html" class="btn btn-neutral float-right" title="Python analysis package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../Tools/output.html" class="btn btn-neutral float-right" title="Output files" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

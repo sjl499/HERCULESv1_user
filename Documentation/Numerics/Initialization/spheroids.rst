@@ -1,7 +1,7 @@
 .. Description of the initialization routine for constant density spheroids
    
 
-0: Equal-density spheroids
+Equal-density spheroids
 =========================================================================================================
    
 This procedure (in ``planet.initialise_ellipsoids`` called from ``initialisation``) initializes the structure as nested Maclaurin spheroids.

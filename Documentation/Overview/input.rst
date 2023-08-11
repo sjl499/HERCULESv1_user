@@ -1,7 +1,9 @@
-.. Potential for single spheroid
-   Part of theory
+.. Input format and options
+
+.. _HUG-sec-input_quick:
    
 
+   
 Input options
 =========================================================================================================
    

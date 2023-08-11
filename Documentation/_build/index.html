@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Welcome to HERCULES: Highly Eccentric Rotating Concentric U Layers Equilibrium Structure’s documentation! &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,10 +12,11 @@
     <script src="_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
         <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
         <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -45,8 +46,10 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/running.html">Running the code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/input.html">Input options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Overview/output.html">Output format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/citing.html">Citing HERCULES</a></li>
@@ -57,23 +60,26 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/index.html">Numerical implementation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Input/index.html">Parameter file</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Setup/index.html">Planet model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/shape.html">Iteration to find the shape</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/EOS/index.html">Equations of state (EOS)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Thermal_pro/index.html">Thermal profile options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/Mass_conc/index.html">Mass conservation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/AM_conc/index.html">Calculation of potential due to single constant-density spheroid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/Converge/index.html">Calculation of potential due to single constant-density spheroid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Integrals/index.html">Integrated quantities</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/differentiation.html">Numerical differentiation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/vector_math.html">C++ std::vector operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Custom/index.html">Other numerical functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Structures/index.html">Class objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/File_structure/index.html">Code structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/known_issues.html">Known issues</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Tools/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tools/Internal/index.html">Internally computed derived values</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
 <ul>
@@ -107,9 +113,9 @@
            <div itemprop="articleBody">
              
   <section id="welcome-to-hercules-highly-eccentric-rotating-concentric-u-layers-equilibrium-structure-s-documentation">
-<h1>Welcome to HERCULES: Highly Eccentric Rotating Concentric U Layers Equilibrium Structure’s documentation!<a class="headerlink" href="#welcome-to-hercules-highly-eccentric-rotating-concentric-u-layers-equilibrium-structure-s-documentation" title="Permalink to this headline"></a></h1>
+<h1>Welcome to HERCULES: Highly Eccentric Rotating Concentric U Layers Equilibrium Structure’s documentation!<a class="headerlink" href="#welcome-to-hercules-highly-eccentric-rotating-concentric-u-layers-equilibrium-structure-s-documentation" title="Permalink to this heading"></a></h1>
 <p>HERCULES - short for Highly Eccentric Rotating Concentric <em>U</em> (potential) Layers Equilibrium Structure - is a code designed to find the equilibrium structure of fluid planets, including bodies that are rotating rapidly.
-This code was originally developed to understand the corotation limit (CoRoL) <span id="id1">[<a class="reference internal" href="Theory/bib.html#id2296" title="Simon J. Lock and Sarah T. Stewart. The structure of terrestrial bodies: Impact heating, corotation limits, and synestias. Journal of Geophysical Research: Planets, 122(5):950–982, 2017. doi:10.1002/2016JE005239.">Lock and Stewart, 2017</a>]</span> and the origin of the Moon <span id="id2">[<a class="reference internal" href="Theory/bib.html#id2295" title="Simon J. Lock, Sarah T. Stewart, Michail I. Petaev, Zoë Leinhardt, Mia T. Mace, Stein B. Jacobsen, and Matija Ćuk. The origin of the Moon within a terrestrial synestia. Journal of Geophysical Research: Planets, 123(4):910–951, 2018. doi:10.1002/2017JE005333.">Lock <em>et al.</em>, 2018</a>]</span>, but can be used for a wide range of studies where the equilibrium structure of a planet is important.</p>
+This code was originally developed to understand the corotation limit (CoRoL) <span id="id1">[<a class="reference internal" href="Theory/bib.html#id2297" title="Simon J. Lock and Sarah T. Stewart. The structure of terrestrial bodies: Impact heating, corotation limits, and synestias. Journal of Geophysical Research: Planets, 122(5):950–982, 2017. doi:10.1002/2016JE005239.">Lock and Stewart, 2017</a>]</span> and the origin of the Moon <span id="id2">[<a class="reference internal" href="Theory/bib.html#id2296" title="Simon J. Lock, Sarah T. Stewart, Michail I. Petaev, Zoë Leinhardt, Mia T. Mace, Stein B. Jacobsen, and Matija Ćuk. The origin of the Moon within a terrestrial synestia. Journal of Geophysical Research: Planets, 123(4):910–951, 2018. doi:10.1002/2017JE005333.">Lock <em>et al.</em>, 2018</a>]</span>, but can be used for a wide range of studies where the equilibrium structure of a planet is important.</p>
 <p>HERCULES cannot reach the level of accuracy in the gravitational moments needed for modern orbital mission data, but it has the advantage of being able to deal with many layered structures at a large range of rotation rates.
 It can also conserve mass and angular momentum, which is needed when modeling planets without an accurate determination of radius.
 The code is efficient, allowing for rapid exploration of phase space.</p>
@@ -123,8 +129,10 @@ Finally, notes on the different versions of HERCULES, including a list of known 
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/running.html">Running the code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/input.html">Input options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Overview/output.html">Output format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/Testing/index.html">Code performance</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Overview/Testing/convergence.html">Parameter sensitivity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Overview/Testing/speed.html">Runtime scaling</a></li>
@@ -145,44 +153,53 @@ Finally, notes on the different versions of HERCULES, including a list of known 
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/index.html">Numerical implementation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/algorithm.html">Outline of algorithm</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/Setup/index.html">Planet model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/Initialization/index.html">Initialization</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/Initialization/spheroids.html">0: Equal-density spheroids</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/Initialization/input_file.html">1: From output file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Input/index.html">Parameter file</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Input/v1_input.html">HERCULES v1 Input format</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Initialization/index.html">Initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Initialization/spheroids.html">Equal-density spheroids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Initialization/input_file.html">From output file</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/shape.html">Iteration to find the shape</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/EOS/index.html">Equations of state (EOS)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/EOS/rhop.html">0: Fixed $rho$-$p$ relationship</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/EOS/SESAME.html">1: Standard SESAME ($rho$-$T$)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/EOS/GADGET.html">2: Standard GADGET-2 ($p$-$S$)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/EOS/SS08.html">3: Senft &amp; Stewart 2008 modified SESAME</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/EOS/pcalc.html">Calculation of pressure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/EOS/rhop.html">Fixed <span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(p\)</span> relationship</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/EOS/SESAME.html">Standard SESAME (<span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(T\)</span>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/EOS/GADGET.html">Standard GADGET-2 (<span class="math notranslate nohighlight">\(p\)</span>-<span class="math notranslate nohighlight">\(S\)</span>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/EOS/SS08.html">Senft &amp; Stewart 2008 modified SESAME</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Thermal_pro/index.html">Thermal profile options</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/Thermal_pro/rhop.html">0: Fixed $rho$-$p$ relation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/Thermal_pro/kleine23_MS.html">1: Mass fraction - entropy relation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Thermal_pro/rhop.html">Fixed <span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(p\)</span> relation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Thermal_pro/kleine23_MS.html">Mass - entropy relation</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/Mass_conc/index.html">Mass conservation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/Mass_conc/const_rho.html">0: No mass conservation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/Mass_conc/rho_scal.html">1: Density scaling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/Mass_conc/rad_scal.html">2: Radius scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Mass_conc/index.html">Mass control options</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Mass_conc/const_rho.html">Constant density spheroids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Mass_conc/rho_scal.html">Density scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Mass_conc/rad_scal.html">Radius/volume scaling</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/AM_conc/index.html">Calculation of potential due to single constant-density spheroid</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/AM_conc/const_omg.html">0: Constant rotation rate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/AM_conc/conserve.html">1: Varying rotation rate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/AM_conc/index.html">Rotation control options</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/AM_conc/const_omg.html">Constant rotation rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/AM_conc/conserve.html">Angular momentum conservation</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/Converge/index.html">Calculation of potential due to single constant-density spheroid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Integrals/index.html">Integrated quantities</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/Integrals/N.html">$N_{i,j}$</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/Integrals/K.html">$K_{i,j}$</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Numerics/Integrals/J.html">Gravitational moments, $J_{i,j}$</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Integrals/N.html"><span class="math notranslate nohighlight">\(N_{i,j}(\xi,\mu_r)\)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Integrals/K.html"><span class="math notranslate nohighlight">\(K_{i,j}\)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Integrals/J.html">Gravitational moments, <span class="math notranslate nohighlight">\(J_{i,j}\)</span></a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/differentiation.html">Numerical differentiation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/vector_math.html">C++ std::vector operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Custom/index.html">Other numerical functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Custom/differentiation.html">Custom differentiation routine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Numerics/Custom/vector_math.html">C++ std::vector operations</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Structures/index.html">Class objects</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Numerics/Structures/params.html">Parameters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Numerics/Structures/planet.html">Planet</a></li>
@@ -196,9 +213,15 @@ Finally, notes on the different versions of HERCULES, including a list of known 
 </ul>
 </div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Tools/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tools/Internal/index.html">Internally computed derived values</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Tools/Internal/Mout.html">Radial mass distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Tools/Internal/AMout.html">Radial angular momentum distribution</a></li>
+</ul>
+</li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
@@ -215,7 +238,7 @@ Finally, notes on the different versions of HERCULES, including a list of known 
 </div>
 </section>
 <section id="indices-and-tables">
-<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Permalink to this headline"></a></h1>
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Permalink to this heading"></a></h1>
 <ul class="simple">
 <li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
 <li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>

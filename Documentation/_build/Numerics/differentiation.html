@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Numerical differentiation &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+  <title>Custom differentiation routines &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
       <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
@@ -12,15 +12,17 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="C++ std::vector operations" href="vector_math.html" />
-    <link rel="prev" title="Gravitational moments, $J_{i,j}$" href="Integrals/J.html" /> 
+    <link rel="prev" title="Gravitational moments, \(J_{i,j}\)" href="Integrals/J.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -60,13 +62,14 @@
 <li class="toctree-l1"><a class="reference internal" href="algorithm.html">Outline of algorithm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Setup/index.html">Planet model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html">Iteration to find the shape</a></li>
 <li class="toctree-l1"><a class="reference internal" href="EOS/index.html">Equations of state (EOS)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Thermal_pro/index.html">Thermal profile options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Mass_conc/index.html">Mass conservation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="AM_conc/index.html">Calculation of potential due to single constant-density spheroid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Converge/index.html">Calculation of potential due to single constant-density spheroid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Integrals/index.html">Integrated quantities</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Numerical differentiation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Custom differentiation routines</a></li>
 <li class="toctree-l1"><a class="reference internal" href="vector_math.html">C++ std::vector operations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Structures/index.html">Class objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="File_structure/index.html">Code structure</a></li>
@@ -74,7 +77,8 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tools</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Tools/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Internal/index.html">Internally computed derived values</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
 <ul>
@@ -97,7 +101,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Numerical differentiation</li>
+      <li class="breadcrumb-item active">Custom differentiation routines</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/Numerics/differentiation.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -107,16 +111,35 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="numerical-differentiation">
-<h1>Numerical differentiation<a class="headerlink" href="#numerical-differentiation" title="Permalink to this headline"></a></h1>
-<p>Some words</p>
+  <section id="custom-differentiation-routines">
+<h1>Custom differentiation routines<a class="headerlink" href="#custom-differentiation-routines" title="Permalink to this heading"></a></h1>
+<p>The standard expressions for numerical differentiation break down when the space between points is uneven.
+Fortunately, it is still possible to make an expression for the derivative that is accurate up to second order.
+I have not found a reference for this expression so I give the derivation here for future reference.
+Starting from the Taylor expansion of a function at a point:</p>
+<div class="math notranslate nohighlight" id="equation-temp349qusfkma">
+<span class="eqno">(60)<a class="headerlink" href="#equation-temp349qusfkma" title="Permalink to this equation"></a></span>\[        \begin{align}
+        f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(x) + O(h^3) \,,
+        \end{align}\]</div>
+<p>we use the expansion at two separate points to write</p>
+<div class="math notranslate nohighlight" id="equation-temp398ruolskaf">
+<span class="eqno">(61)<a class="headerlink" href="#equation-temp398ruolskaf" title="Permalink to this equation"></a></span>\[        \begin{align}
+        h_2^2 f(x+h_1)-h_1^2 f(x+h_2)=h_2^2 f(x)- h_1^2 f(x) + h_1 h_2^2 f'(x) - h_2 h_1^2 f'(x)  + O(h_i^3) \,.
+        \end{align}\]</div>
+<p>This can be rearranged to give</p>
+<div class="math notranslate nohighlight" id="equation-temp359uasjfm">
+<span class="eqno">(62)<a class="headerlink" href="#equation-temp359uasjfm" title="Permalink to this equation"></a></span>\[        \begin{align}
+        f'(x)=\frac{ h_2^2 [ f(x+h_1)-f(x) ] + h_1^2 [f(x) - f(x+h_2) ]}{h_1 h_2 (h_2-h_1)} \,.
+        \end{align}\]</div>
+<p>This expression reduces to the normal centered difference, backward and forward difference formulae with the correct choice of <span class="math notranslate nohighlight">\(h_1\)</span> and <span class="math notranslate nohighlight">\(h_2\)</span>.
+We use this expression in HERCULES to find the pressure gradient, as the spacing of the surfaces of the spheroids can be unequal.</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="Integrals/J.html" class="btn btn-neutral float-left" title="Gravitational moments, $J_{i,j}$" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Integrals/J.html" class="btn btn-neutral float-left" title="Gravitational moments, \(J_{i,j}\)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="vector_math.html" class="btn btn-neutral float-right" title="C++ std::vector operations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

@@ -1,11 +1,12 @@
 .. Outline of algorithm
    
 
+.. _SecNumAlgo:
+
+   
 Outline of algorithm
 =========================================================================================================
 
-.. _SecNumAlgo:
- 
 
 Finding the equilibrium planetary structure in HERCULES is divided into a number of steps, outlined below and in :numref:`HUG-fig-algorythm`.
 
@@ -20,9 +21,27 @@ Finding the equilibrium planetary structure in HERCULES is divided into a number
 
     #. **Shape iteration:** The shape of the equipotential surfaces, corresponding to the potential at the equator of each of the spheroids from the previous iteration/initialization, is found. A Newton-Raphson method is used to find the :math:`\xi_i` point corresponding to the solution for Equation :eq:`HUG-eqn-all_start` at each :math:`\mu_i` point on each surface (see Section~\ref{HUG:sec:shape}). The gradient of the function given in Equation :eq:`HUG-eqn-all_start` is determined numerically, calculating the potential at :math:`\xi` points separated by :math:`\delta \xi` to calculate the gradient of the function given in XXXXXXXX. This process is repeated for all the surface points. The structure of the body is kept constant throughout this process and only updated in the next step.
 
-    #. **Update planetary structure:** The structure of the planet is changed so that the surface of the spheroids correspond to the equipotential surfaces calculated in the shape iteration. By definition, changing the shape of the spheroids changes the equipotential surfaces, but over several iterations the shape of the structure will converge. The structure-specific precomputed integrals are recalculated (Section~\ref{HUG:sec:precalc}) along with the mass, AM, gravitational moments and moments of inertia for each spheroid and the total potential at the equator of each spheroid. 
-    #. **Mass and AM control iteration:** Routines for controlling the mass and AM are applied (see Sections~\ref{HUG:sec:Mconc} and \ref{HUG:sec:AMconc}). The AM control routine is performed after the mass control routine. After each, if properties of the structure have changed, the relevant properties and precomputed integrals are recalculated. The routines are looped over until a convergence criteria is met (see Section~\ref{HUG:sec:convergence}). Both control routines are performed in each iteration.
-    #. **Access convergence:** The final step is to access whether the convergence criterion for the whole iteration has been met (see Section~\ref{HUG:sec:convergence}). The previous three steps are repeated until either the convergence criteria are met or a maximum number of iterations is reached.
+    #. **Update shape:** The structure of the planet is changed so that the surface of the spheroids correspond to the equipotential surfaces calculated in the shape iteration (see :ref:`Hug-sec-shape`). By definition, changing the shape of the spheroids changes the equipotential surfaces, but over several iterations the shape of the structure will converge. The structure-specific precomputed integrals are recalculated (Section~\ref{HUG:sec:precalc}) along with the mass, AM, gravitational moments and moments of inertia for each spheroid and the total potential at the equator of each spheroid. 
+    #. **Mass and AM control iteration:** Routines for controlling the mass and AM are applied (see Sections~\ref{HUG:sec:Mconc} and \ref{HUG:sec:AMconc}). The AM control routine is performed after the mass control routine. After each, if properties of the structure have changed, the relevant properties and precomputed integrals are recalculated. The routines are looped over until the fractional change in the core pressure is less than a given value, :math:`\chi_{\rm toll}`, i.e.,
+
+       .. math::
+	  :label: tempsgdlk34t87
+		  
+		  \begin{align}
+		  \left | p_{\rm core}^n - p_{\rm core}^{n-1} \right | < \chi_{\rm toll} \,.
+		  \end{align}
+
+       Note that :math:`\chi_{\rm toll}` is the same value used for the main iteration. Both control routines are performed in each iteration.
+    #. **Access convergence:** The final step is to access whether the convergence criterion for the whole iteration has been met. The previous three steps are repeated until either the convergence criteria are met or a maximum number of iterations is reached. The tollerance, :math:`\chi_{\rm toll}`, used to determine convergence of each of the points on the surface of each spheroid:
+
+        .. math::
+            :label: tempdkfghs242
+	       
+		    \begin{align}
+		    \left | \frac{ \sum_{i=0}^{N_{\rm lay}} \left [ U^n(a_i^n, 0) - U^{n-1}(a_i^{n-1}, 0)\right ] }{N_{\rm lay} U^n(a_0^n, 0)} \right | < \chi_{\rm toll} \,,
+		    \end{align}
+
+       where :math:`n` indicates the current iteration and :math:`\chi_{\rm toll}` is given in the input file as ``Iteration:toll``.
        
 #. **Output:** The final structure is output to a binary file. A file containing the initial structure is also output at the end of the initialization step, and additional files can be output at the end of each full iteration.
 

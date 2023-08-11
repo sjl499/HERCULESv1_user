@@ -121,7 +121,7 @@ with
    \end{align}
 
 .. math::
-   :label: HUG:eqn:Ni0
+   :label: HUG-eqn-Ni0
    
    \begin{align}
    & \begin{aligned}

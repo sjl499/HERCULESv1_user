@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Code structure &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,10 +12,12 @@
     <script src="../../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
         <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
         <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -46,8 +48,10 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/input.html">Input options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Output format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
@@ -58,23 +62,26 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass conservation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Calculation of potential due to single constant-density spheroid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Converge/index.html">Calculation of potential due to single constant-density spheroid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../differentiation.html">Numerical differentiation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../vector_math.html">C++ std::vector operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other numerical functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Structures/index.html">Class objects</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Code structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../Tools/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
 <ul>
@@ -108,8 +115,350 @@
            <div itemprop="articleBody">
              
   <section id="code-structure">
-<h1>Code structure<a class="headerlink" href="#code-structure" title="Permalink to this headline"></a></h1>
-<p>Some words</p>
+<span id="ug-sec-file-structure"></span><h1>Code structure<a class="headerlink" href="#code-structure" title="Permalink to this heading"></a></h1>
+<p>The code for HERCULES is split between several files.
+The table below outlines the contents of each of these files for easy reference.</p>
+<span id="hug-tab-files"></span><table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 8 </span><span class="caption-text">HERCULES file structure.</span><a class="headerlink" href="#id2" title="Permalink to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>File name</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">concentric_layer_class.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer</span></code> class. For description see Section <a class="reference internal" href="../Structures/layer.html#hug-sec-layer-class"><span class="std std-ref">Concentric layer</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">concentric_layer_functions.cc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_I</span></code></p></td>
+<td><p>Function to calculate the moments of inertia, <span class="math notranslate nohighlight">\(I_i\)</span>, of the spheroid.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_Mbar</span></code></p></td>
+<td><p>Function to calculate <span class="math notranslate nohighlight">\(\bar{M}_i\)</span> for the spheroid.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_M</span></code></p></td>
+<td><p>Function to calculate <span class="math notranslate nohighlight">\(M_i\)</span> for the spheroid. Requires the calculation of <span class="math notranslate nohighlight">\(\bar{M}_i\)</span> before being called.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.precalc_Nbar</span></code></p></td>
+<td><p>Function to precalculate <code class="docutils literal notranslate"><span class="pre">Nbar_mu</span></code>  and <code class="docutils literal notranslate"><span class="pre">Nbar_integrand</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.precalc_Kbar</span></code></p></td>
+<td><p>Function to precalculate <code class="docutils literal notranslate"><span class="pre">Kbar_mu</span></code>  and <code class="docutils literal notranslate"><span class="pre">Kbar_integrand</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_Pbar</span></code></p></td>
+<td><p>Function to calculate <span class="math notranslate nohighlight">\(\bar{P}_{2k}(\mu_r)\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_Js</span></code></p></td>
+<td><p>Function to calculate <span class="math notranslate nohighlight">\(\bar{J}_{i,2k}\)</span> for the spheroid.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_VRegI</span></code></p></td>
+<td><p>Function to calculate the gravitational potential for a point in Regime I. Requires calling <code class="docutils literal notranslate"><span class="pre">precalc_Nbar</span></code>, <code class="docutils literal notranslate"><span class="pre">precalc_Kbar</span></code>, <code class="docutils literal notranslate"><span class="pre">calc_Mbar</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_Js</span></code> before being called.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_VRegII</span></code></p></td>
+<td><p>Function to calculate the gravitational potential for a point in Regime II or III. Requires calling <code class="docutils literal notranslate"><span class="pre">precalc_Nbar</span></code>, <code class="docutils literal notranslate"><span class="pre">precalc_Kbar</span></code>, <code class="docutils literal notranslate"><span class="pre">calc_Mbar</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_Js</span></code> before being called.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_VRegIV</span></code></p></td>
+<td><p>Function to calculate the gravitational potential for a point in Regime IV. Requires calling <code class="docutils literal notranslate"><span class="pre">precalc_Nbar</span></code>, <code class="docutils literal notranslate"><span class="pre">precalc_Kbar</span></code>, <code class="docutils literal notranslate"><span class="pre">calc_Mbar</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_Js</span></code> before being called.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_mu_r</span></code></p></td>
+<td><p>Function to calculate <span class="math notranslate nohighlight">\(\mu_r\)</span> for a given point for this spheroid.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_N</span></code></p></td>
+<td><p>Function to calculate <span class="math notranslate nohighlight">\(N_{i,2k} (\tilde{\xi}_i (\mu), \mu)\)</span>. Requires calling <code class="docutils literal notranslate"><span class="pre">precalc_Nbar</span></code> before being called.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_K</span></code></p></td>
+<td><p>Function to calculate <span class="math notranslate nohighlight">\(K_{i,2k} (\tilde{\xi}_i (\mu), \mu)\)</span>. Requires calling <code class="docutils literal notranslate"><span class="pre">precalc_Kbar</span></code> before being called.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.write_binary</span></code></p></td>
+<td><p>Function to write out a layer to a binary file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">concentric_layer.read_binary</span></code></p></td>
+<td><p>Function to read in a layer from a binary output file.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">constants.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CONST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CONST</span></code> namespace. Used to store values not used in standard C++ libraries.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">EOS_class.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EOS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EOS</span></code> class. For description see Section <a class="reference internal" href="../Structures/material.html#hug-sec-eos-class"><span class="std std-ref">EOS/material class</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">EOS_functions.cc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EOS.read_EOSfile</span></code></p></td>
+<td><p>Read in a HERCULES EOS file into the <code class="docutils literal notranslate"><span class="pre">EOS</span></code> class.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EOS.write_binary</span></code></p></td>
+<td><p>Function to write out a layer to a binary output file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EOS.read_binary</span></code></p></td>
+<td><p>Function to read in a layer from a binary output file.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EOS.calc_rho</span></code></p></td>
+<td><p>Calculate the density from a given pressure point by interpolating the EOS points.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">general_functions.h</span></code></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">integrate</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">general_functions.cc</span></code></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">integrate</span></code></p></td>
+<td><p>Function to integrate an array with equally spaced points between two given elements. Uses the most accurate method available for the number of points: Bode’s rule; Simpson’s ‘3/8’ths rule; Simpson’s rule; or the extended Simpson’s rule <span id="id1">[<a class="reference internal" href="../../Theory/bib.html#id743" title="Eric Ziegel, William Press, Brian Flannery, Saul Teukolsky, and William Vetterling. Numerical Recipes: The Art of Scientific Computing. Cambridge University Press, 3rd edition, 2007. ISBN 0521431085. doi:10.2307/1269484.">Ziegel <em>et al.</em>, 2007</a>]</span>.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">header.h</span></code></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">initialization</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">itterate</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">hercules.cc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">main</span></code></p></td>
+<td><p>Root for HERCULES. Initializes the data structures, calls both <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> and <code class="docutils literal notranslate"><span class="pre">itterate</span></code> and deals with the timing of the code.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">initialisation.cc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">initialisation</span></code></p></td>
+<td><p>Function that orchestrates the initialization of the structure depending on the start flag (see Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">io_routines.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">read_input</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">write_binary_structure</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">read_binary_structure</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">io_routines.cc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">read_input</span></code></p></td>
+<td><p>Read the HERCULES input file (see Section <a class="reference internal" href="../Input/index.html#hug-sec-input"><span class="std std-ref">Parameter file</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">write_binary_structure</span></code></p></td>
+<td><p>Writes the structure out to a binary output file. This function relies on the class specific <code class="docutils literal notranslate"><span class="pre">write_binary</span></code> functions.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">read_binary_structure</span></code></p></td>
+<td><p>Read in a structure from a binary output file. This function relies on the class specific <code class="docutils literal notranslate"><span class="pre">read_binary</span></code> functions.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">itterate.cc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">itterate</span></code></p></td>
+<td><p>Function that orchestrates the iteration section of the code. This includes the shape (see Section <a class="reference internal" href="../shape.html#hug-sec-shape"><span class="std std-ref">Iteration to find the shape</span></a>) and mass/AM control iterations (see Sections <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a> and <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">parameters_class.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">parameters</span></code></p></td>
+<td><p>For description of class see Section <a class="reference internal" href="../Structures/params.html#hug-sec-param-class"><span class="std std-ref">Parameters</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">parameters_functions.cc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">parameters.write_binary</span></code></p></td>
+<td><p>Function to write out the <code class="docutils literal notranslate"><span class="pre">parameter</span></code> class to a binary output file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">parameters.read_binary</span></code></p></td>
+<td><p>Function to read in a <code class="docutils literal notranslate"><span class="pre">parameter</span></code> class from a binary output file.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">planet_class.h</span></code></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet</span></code></p></td>
+<td><p>For description of class see Section <a class="reference internal" href="../Structures/planet.html#hug-sec-planet-class"><span class="std std-ref">Planet</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">planet_functions.cc</span></code></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.precalc_Plegendre</span></code></p></td>
+<td><p>Function to precalculate the Legendre polynomials.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.initialise_ellipsoids</span></code></p></td>
+<td><p>Initialization routine for constant density ellipsoids.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.calc_V</span></code></p></td>
+<td><p>Function to calculate the gravitational potential at a point. Requires calculation of <span class="math notranslate nohighlight">\(\bar{M}_i\)</span>, <span class="math notranslate nohighlight">\(\bar{N}_{i,2k} (\tilde{\xi}_i (\mu_j), \mu_j)\)</span>, <span class="math notranslate nohighlight">\(\bar{K}_{i,2k} (\tilde{\xi}_i (\mu_j), \mu_j)\)</span>, <span class="math notranslate nohighlight">\(\bar{P}_{2k}\)</span> and <span class="math notranslate nohighlight">\(\bar{J}_{i,2k}\)</span> for each spheroid (<code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_M</span></code>, <code class="docutils literal notranslate"><span class="pre">concentric_layer.precalc_Nbar</span></code>, <code class="docutils literal notranslate"><span class="pre">concentric_layer.precalc_Kbar</span></code> and <code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_Js</span></code>) before being called.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.calc_Q</span></code></p></td>
+<td><p>Function to calculate the rotational potential at a point.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.calc_X</span></code></p></td>
+<td><p>Function to calculate <span class="math notranslate nohighlight">\(U(r, \mu)-U(a_i, 0)\)</span> for the shape iteration. Requires calculation of <span class="math notranslate nohighlight">\(U(a_i, 0)\)</span> before being called.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.calc_Mtot</span></code></p></td>
+<td><p>Function to calculate the present mass of the body. Requires calculation of <span class="math notranslate nohighlight">\(M_i\)</span> for each spheroid (<code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_M</span></code>) before being called.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.calc_Ltot</span></code></p></td>
+<td><p>Function to calculate the total AM of the body. Requires calculation of <span class="math notranslate nohighlight">\(I_i\)</span> for each spheroid (<code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_I</span></code>) before being called.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.calc_Mout</span></code></p></td>
+<td><p>Function to calculate <span class="math notranslate nohighlight">\(M_{\rm out}^i\)</span> for each spheroid. Requires calculation of <span class="math notranslate nohighlight">\(M_i\)</span> for each spheroid (<code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_M</span></code>) before being called.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.calc_Lout</span></code></p></td>
+<td><p>Function to calculate <span class="math notranslate nohighlight">\(L_{\rm out}^i\)</span> for each spheroid. Requires calculation of <span class="math notranslate nohighlight">\(I_i\)</span> for each spheroid (<code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_I</span></code>) before being called.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.calc_Js</span></code></p></td>
+<td><p>Function to calculate the gravitational moments, <span class="math notranslate nohighlight">\(J_{2k}\)</span>, for the whole body. Requires calculation of <span class="math notranslate nohighlight">\(J_{i, 2k}\)</span> for each spheroid (<code class="docutils literal notranslate"><span class="pre">concentric_layer.calc_Js</span></code>) before being called.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.write_binary</span></code></p></td>
+<td><p>Function to write out the structure to a binary output file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">planet.read_binary</span></code></p></td>
+<td><p>Function to read in a structure from a binary output file.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">vector_operations.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecMultiply</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecDivide</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.ScalMultiply</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecExp</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecSum</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecPow</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecAdd</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecSubtract</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecExponent</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.ScalAdd</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecGrad2</span></code></p></td>
+<td><p>See below.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p><code class="docutils literal notranslate"><span class="pre">vector_operations.cc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecMultiply</span></code></p></td>
+<td><p>A function to multiply two vectors of doubles element-wise.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecDivide</span></code></p></td>
+<td><p>A function to divide two vectors of doubles element-wise.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.ScalMultiply</span></code></p></td>
+<td><p>A function to multiply all the elements in a vector of doubles by a single scalar.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecExp</span></code></p></td>
+<td><p>A function to take the exponential of a vector of doubles element wise i.e. <span class="math notranslate nohighlight">\(e^{x_i}\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecSum</span></code></p></td>
+<td><p>A function to sum an array of doubles.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecPow</span></code></p></td>
+<td><p>A function to take the elements of a vector of doubles to a given power (<span class="math notranslate nohighlight">\(\alpha\)</span>), i.e., <span class="math notranslate nohighlight">\(x_i^{\alpha}\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecAdd</span></code></p></td>
+<td><p>A function to add two vectors of doubles element-wise.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecSubtract</span></code></p></td>
+<td><p>A function to subtract one vector of doubles from another element-wise.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecExponent</span></code></p></td>
+<td><p>A function to take a vector of doubles and put each element as the exponent of a constant to create a new vector of doubles i.e. <span class="math notranslate nohighlight">\(c^{x_i}\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.ScalAdd</span></code></p></td>
+<td><p>Add a scalar to each element of a vector of doubles.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub.VecGrad2</span></code></p></td>
+<td><p>Take the gradient of an unevenly spaced vector of doubles to second order in <span class="math notranslate nohighlight">\(\mathrm{d}x\)</span>.</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 
 

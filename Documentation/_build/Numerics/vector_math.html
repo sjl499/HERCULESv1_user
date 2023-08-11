@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" >
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>C++ std::vector operations &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
@@ -12,15 +12,16 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
         <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Class objects" href="Structures/index.html" />
-    <link rel="prev" title="Numerical differentiation" href="differentiation.html" /> 
+    <link rel="prev" title="Custom differentiation routines" href="differentiation.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -60,13 +61,14 @@
 <li class="toctree-l1"><a class="reference internal" href="algorithm.html">Outline of algorithm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Setup/index.html">Planet model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html">Iteration to find the shape</a></li>
 <li class="toctree-l1"><a class="reference internal" href="EOS/index.html">Equations of state (EOS)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Thermal_pro/index.html">Thermal profile options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Mass_conc/index.html">Mass conservation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="AM_conc/index.html">Calculation of potential due to single constant-density spheroid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Converge/index.html">Calculation of potential due to single constant-density spheroid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Integrals/index.html">Integrated quantities</a></li>
-<li class="toctree-l1"><a class="reference internal" href="differentiation.html">Numerical differentiation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="differentiation.html">Custom differentiation routines</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">C++ std::vector operations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Structures/index.html">Class objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="File_structure/index.html">Code structure</a></li>
@@ -74,7 +76,8 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tools</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Tools/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Internal/index.html">Internally computed derived values</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
 <ul>
@@ -108,7 +111,7 @@
            <div itemprop="articleBody">
              
   <section id="c-std-vector-operations">
-<h1>C++ std::vector operations<a class="headerlink" href="#c-std-vector-operations" title="Permalink to this headline"></a></h1>
+<h1>C++ std::vector operations<a class="headerlink" href="#c-std-vector-operations" title="Permalink to this heading"></a></h1>
 <p>Some words</p>
 </section>
 
@@ -116,7 +119,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="differentiation.html" class="btn btn-neutral float-left" title="Numerical differentiation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="differentiation.html" class="btn btn-neutral float-left" title="Custom differentiation routines" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="Structures/index.html" class="btn btn-neutral float-right" title="Class objects" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

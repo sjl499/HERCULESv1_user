@@ -1,7 +1,7 @@
-.. Functions for conducting manipulation of vectors
+.. Description of the python analysis package that accompanies HERCULES
    
 
-C++ std::vector operations
+Python analysis package
 =========================================================================================================
-   
-Some words
+
+Some text

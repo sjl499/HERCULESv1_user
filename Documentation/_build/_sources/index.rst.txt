@@ -3,6 +3,8 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
+.. role:: red
+
 Welcome to HERCULES: Highly Eccentric Rotating Concentric U Layers Equilibrium Structure's documentation!
 =========================================================================================================
 
@@ -27,6 +29,8 @@ Finally, notes on the different versions of HERCULES, including a list of known 
 
    Overview/index
    Overview/acquiring
+   Overview/compiling
+   Overview/running
    Overview/input
    Overview/output
    Overview/Testing/index
@@ -42,16 +46,17 @@ Finally, notes on the different versions of HERCULES, including a list of known 
 
    Numerics/index
    Numerics/algorithm
+   Numerics/Input/index
    Numerics/Setup/index
    Numerics/Initialization/index
+   Numerics/shape
    Numerics/EOS/index
    Numerics/Thermal_pro/index
    Numerics/Mass_conc/index
    Numerics/AM_conc/index
-   Numerics/Converge/index
+   Numerics/planet_arrays
    Numerics/Integrals/index
-   Numerics/differentiation
-   Numerics/vector_math
+   Numerics/Custom/index
    Numerics/Structures/index
    Numerics/File_structure/index
    Numerics/known_issues
@@ -61,9 +66,12 @@ Finally, notes on the different versions of HERCULES, including a list of known 
    
 .. toctree::
    :maxdepth: 2
-   :caption: Tools
+   :caption: Analysis
 
-   Tools/index
+   Tools/output.rst
+   Tools/Python/index.rst
+   Tools/Internal/index.rst
+   
 
 
 .. toctree::

@@ -16,7 +16,7 @@ There are a number of options for how the filenames of output files are construc
 
    0: The file name is taken as that given in the parameter file as ``Output:run_name_base``. 
    
-   1: The file name includes the key parameters of the run as follows :math:`{\color[rgb]{0.598, 0.195, 0.776}L_{\rm tot}}`. :darkorchid:`fish`
+   1: The file name includes the key parameters of the run as follows
    
       :darkorchid:`run_name_base` _L :math:`{\color[rgb]{0.598, 0.195, 0.776}L_{\rm tot}^{\rm tar}}` _N :math:`{\color[rgb]{0.598, 0.195, 0.776} N_{\rm lay}}` _Nm :math:`{\color[rgb]{0.598, 0.195, 0.776}N_{\mu}}` _k :math:`{\color[rgb]{0.598, 0.195, 0.776}k_{\rm max}}` _f :math:`{\color[rgb]{0.598, 0.195, 0.776}\mathcal{F}_{\rm start} \mathcal{F}_{\rm Mconc} \mathcal{F}_{\rm Lconc}}` _p :math:`{\color[rgb]{0.598, 0.195, 0.776}p {\rm [bar]}}` _l :math:`{\color[rgb]{0.598, 0.195, 0.776}\Omega_0}` _ :math:`{\color[rgb]{0.598, 0.195, 0.776}\Omega_1}` _ :math:`{\color[rgb]{0.598, 0.195, 0.776}\Omega_2}`
 

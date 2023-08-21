@@ -1,7 +1,6 @@
 .. Potential for single spheroid
    Part of theory
    
-=========================================================================================================
 Potential due to single constant-density spheroid
 =========================================================================================================
 
@@ -43,11 +42,11 @@ Additionally, the expressions given here assume that the radius of the surface o
    \- Schematic of the four regimes for calculating the potential of a constant density spheroid, see text for details. Black solid line shows a cross section through the spheroid, with the rotation axis vertical. The equatorial radius, :math:`a`, and polar radius, :math:`b`, are labeled. The point at which the potential is being evaluated, :math:`(r,\mu)`, is marked by the point at the end of the dashed line. The dashed circle indicates the locus of all other points with a radius :math:`r` from the origin, O. The points on the spheroid where the radius of the surface is equal to :math:`r`, i.e. :math:`\tilde{r}(\mu)` where :math:`\mu=\pm \mu_r`, are labelled A and B.
 
 
-_________________________________________________
+.. _HUG-sec-R1:
+
 Regime I: :math:`r\leq b`
-_________________________________________________
-..
-   \label{HUG:sec:R1}
+________________________________________________
+
 
 The first regime is that for calculating the potential at a point within the spheroid, where the volume interior to the radius :math:`r` is all within the spheroid. 
 This case was considered by :cite:t:`Hubbard2013` but we rederive it here.
@@ -154,11 +153,10 @@ and
 The notation used here is similar to :cite:t:`Kong2013`, but not exactly the same. :cite:t:`Kong2013` use :math:`\xi_0=r/a` (which we denote :math:`\xi`) and use :math:`\xi(\mu)` to denote the normalized radius at a point on the surface for which we have used :math:`\tilde{\xi}(\mu')`.
 We feel that the notation used in :cite:t:`Kong2013` is confusing when considering multiple spheroids and so have adopted this new notation for clarity.
 
-__________________________________________________
+.. _HUG-sec-R2:
+
 Regime II: interior point with :math:`b<r<a`
 __________________________________________________
-..
-   \label{HUG:sec:R2}
 
 This case is the same as that considered by :cite:t:`Kong2013`, but with the point at which the potential is being calculated within the body.
 However, the location of the evaluation point relative to the surface does not change the expression for the potential in this regime and
@@ -227,20 +225,21 @@ In dealing with single Maclaurin spheroids, :cite:t:`Kong2013` could assume that
 
 For a general surface this is not the case and we find :math:`\mu_r` for each potential surface numerically.
 
-______________________________________________________________
+.. _HUG-sec-R3:
+
 Regime III: exterior point with :math:`b<r<a`
 ______________________________________________________________
-..
-   \label{HUG:sec:R3}
+
 
 This is the exact case that was considered by :cite:t:`Kong2013`.
 The expression in Equation :eq:`HUG-eqn-RegII` for the potential applies and :math:`\Phi^{III}(r,\mu)=\Phi^{II}(r,\mu)`.
 
-______________________________________________________________
+
+.. _HUG-sec-R4:
+
 Regime IV: :math:`r\geq a`
 ______________________________________________________________
-..
-   \label{HUG:sec:R4}
+
 
 This regime was considered previously by :cite:t:`Hubbard2012` and :cite:t:`Kong2013`.
 Since all the mass of the spheroid is interior to the evaluation point we need only consider a single term

@@ -4,75 +4,167 @@
 
 EOS/material class
 =========================================================================================================
-   
 
-
-The ``EOS`` class contains the information needed for a material EOS in HERCULES.
-The variables and functions in the ``EOS`` class are given below.
-
-
-
-
-.. Use this for html. May need to use the below for latex
 .. _HUG-tab-EOS_class:
-.. table:: EOS/material class
-   :widths: auto
 
+.. cpp:class:: EOS
 
-   =============================  =============================  =======================================================  =========================================================================================================
-   Name                           Type                           Symbol                                                   Description                                                                                             
-   =============================  =============================  =======================================================  =========================================================================================================
-                            Variables
-   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   Contains the information needed for a material EOS in HERCULES.
    
-   ``std_fname``                   **str**                                                                                Name and location of EOS file used. If more than one SESAME file are provided this is the standard format file.
-   ``ext_fname``                   **str**                                                                                Name and location of an extended output SESAME EOS file if needed.
-   ``flag_EOS``                    **int**                                                                                Flag as to which EOS option to use (see Section :ref:`HUG-sec-EOS`).
-   ``flag_ext``                    **int**                                                                                Flag as to whether an extended EOS is provided 
-   ``EOS_type``                    **int**                                                                                Flag for the type of EOS used. See Sections :ref:`HUG-sec-thermo` and :ref:`HUG-sec-EOS_files`.
-   ``flag_interp``                 **int**                                                                                Flag to determine which routine to use to interpolate between EOS points. Used in some EOS options.
-   ``rho_interp_min``              **int**                                                                                Density cutoff between different interpolation routines, used in some EOS options
-   ``Ndata``                       **int**                                                                                Number of EOS points in primary direction of EOS.
-   ``Ndata2``                      **int**                                                                                If used in EOS, number of EOS points in secondary direction. 
+   .. cpp:var:: std::string std_fname
+		
+	Name and location of EOS file used. If more than one SESAME file are provided this is the standard format file.
+	
+   .. cpp:var:: std::string ext_fname
 
-                              Vectors
-   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	Name and location of an extended output SESAME EOS file if needed.
+	
+   .. cpp:var:: int flag_EOS
 
-   ``p``                           **vec<double>**                :math:`p`                                                Pressure for EOS points for 1D EOSs. 
-   ``rho``                         **vec<double>**                :math:`\rho`                                             Density for EOS points for 1D EOSs. 
-   ``T``                           **vec<double>**                :math:`T`                                                Temperature for EOS points for 1D EOSs. 
-   ``S``                           **vec<double>**                :math:`S`                                                Entropy for EOS points for 1D EOSs.
-   ``parr``                        **vec<vec<double>>**                                                                    Pressure array for 2D EOS. 
-   ``rhoarr``                      **vec<vec<double>>**                                                                    Density array for 2D EOS. 
-   ``Tarr``                        **vec<vec<double>>**                                                                    Temperature array for 2D EOS. 
-   ``Sarr``                        **vec<vec<double>>**                                                                    Entropy array for 2D EOS.
-   ``Earr``                        **vec<vec<double>>**                                                                    Internal energy array for 2D EOS. 
-   ``carr``                        **vec<vec<double>>**                                                                    Sound speed for 2D EOS. 
-   ``Farr``                        **vec<vec<double>>**                                                                    Helmholtz free energy array for 2D EOS. 
-   ``cvarr``                       **vec<vec<double>>**                                                                    Heat capacity array for 2D EOS.
-   ``KPAflag_arr``                 **vec<vec<int>>**                                                                       Array of KPA flags for some 2D EOS. 
-   ``MDQflag_arr``                 **vec<vec<int>>**                                                                       Array of MDQ flags for some 2D EOS.
-   ``parrT``                       **vec<vec<double>>**                                                                    Transpose of pressure array for 2D EOS. 
-   ``rhoarrT``                     **vec<vec<double>>**                                                                    Transpose of density array for 2D EOS. 
-   ``TarrT``                       **vec<vec<double>>**                                                                    Transpose of temperature array for 2D EOS. 
-   ``SarrT``                       **vec<vec<double>>**                                                                    Transpose of entropy array for 2D EOS.
-   ``EarrT``                       **vec<vec<double>>**                                                                    Transpose of internal energy array for 2D EOS. 
-   ``carrT``                       **vec<vec<double>>**                                                                    Transpose of sound speed for 2D EOS. 
-   ``FarrT``                       **vec<vec<double>>**                                                                    Transpose of Helmholtz free energy array for 2D EOS. 
-   ``cvarrT``                      **vec<vec<double>>**                                                                    Transpose of heat capacity array for 2D EOS.
-   ``KPAflag_arrT``                **vec<vec<int>>**                                                                       Transpose of array of KPA flags for some 2D EOS. 
-   ``MDQflag_arrT``                **vec<vec<int>>**                                                                       Transpose of array of MDQ flags for some 2D EOS.
+	Flag as to which EOS option to use (see Section :ref:`HUG-sec-EOS`).
+	
+   .. cpp:var:: int flag_ext
 
-                              Functions
-   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	Flag as to whether an extended EOS is provided
+	
+   .. cpp:var:: int EOS_type
 
-   ``read_EOSfile``                **void**                                                                                Read in a HERCULES EOS file into the ``EOS`` structure. 
-   ``write_binary``                **void**                                                                                Function to write out a layer to a binary file. See Section :ref:`HUG-sec-output`. 
-   ``read_binary``                 **void**                                                                                Function to read in an EOS from a binary output file.
-   ``calc_var``                    **vec<double>**                                                                         Calculate thermodynamics properties from other properties
+	Flag for the type of EOS used. See Sections :ref:`HUG-sec-thermo` and :ref:`HUG-sec-EOS_files`.
+	
+   .. cpp:var:: int flag_interp
 
-   =============================  =============================  =======================================================  =========================================================================================================
+	Flag to determine which routine to use to interpolate between EOS points. Used in some EOS options.
+	
+   .. cpp:var:: double rho_interp_min
 
+	Density cutoff between different interpolation routines, used in some EOS options
+
+   .. cpp:var:: int Ndata
+
+	Number of EOS points in primary direction of EOS.
+	
+   .. cpp:var:: int Ndata2
+
+	If used in EOS, number of EOS points in secondary direction. 
+
+   .. cpp:var:: std::vector<double> p
+
+	Pressure for EOS points for 1D EOSs. 
+
+	Symbol in theory: :math:`p`                                                
+   .. cpp:var:: std::vector<double> rho
+
+	Density for EOS points for 1D EOSs. 
+
+	Symbol in theory: :math:`\rho`                                             
+   .. cpp:var:: std::vector<double> T
+
+	Temperature for EOS points for 1D EOSs. 
+
+	Symbol in theory: :math:`T`
+	
+   .. cpp:var:: std::vector<double> S
+
+	Entropy for EOS points for 1D EOSs.
+
+	Symbol in theory: :math:`S`
+        
+   .. cpp:var:: std::vector< std::vector<double> > parr
+
+	Pressure array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > rhoarr
+
+	Density array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > Tarr
+
+	Temperature array for 2D EOS. 
+
+   .. cpp:var:: std::vector< std::vector<double> > Sarr
+
+	Entropy array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > Earr
+
+	Internal energy array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > carr
+
+	Sound speed for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > Farr
+
+	Helmholtz free energy array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > cvarr
+
+	Heat capacity array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<int> > KPAflag_arr
+
+	Array of KPA flags for some 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<int> > MDQflag_arr
+
+	Array of MDQ flags for some 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > parrT
+
+	Transpose of pressure array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > rhoarrT
+
+	Transpose of density array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > TarrT
+
+	Transpose of temperature array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > SarrT
+
+	Transpose of entropy array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > EarrT
+
+	Transpose of internal energy array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > carrT
+
+	Transpose of sound speed for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > FarrT
+
+	Transpose of Helmholtz free energy array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<double> > cvarrT
+
+	Transpose of heat capacity array for 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<int> > KPAflag_arrT
+
+	Transpose of array of KPA flags for some 2D EOS.
+	
+   .. cpp:var:: std::vector< std::vector<int> > MDQflag_arrT
+
+	Transpose of array of MDQ flags for some 2D EOS.
+
+
+   .. cpp:function:: read_EOSfile(std::string std_file_name, std::string ext_file_name)
+
+	Read in a HERCULES EOS file into the :cpp:struct:`EOS` structure.
+	
+   .. cpp:function:: write_binary(std::ofstream& file, int flag_file_format)
+
+	Function to write out a layer to a binary file. See Section :ref:`HUG-sec-output`.
+	
+   .. cpp:function:: read_binary(std::ifstream& file, int flag_file_format)
+
+	Function to read in an EOS from a binary output file.
+	
+   .. cpp:function:: calc_var(std::vector<double> var, std::vector<std::string> var_in, std::vector<std::string> var_out)
+
+	Calculate thermodynamics properties from other properties
 
 
 

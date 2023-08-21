@@ -8,101 +8,163 @@ Parameters
 =========================================================================================================
 
 
-The ``parameters`` class is used to store the parameters for an individual code run. 
-The variables and functions in the ``parameters`` class are given in Table :ref:`HUG-tab-parameters_class`.
 
-.. Use this for html. May need to use the below for latex
 .. _HUG-tab-parameters_class:
-.. table:: Parameter class
-   :widths: auto
 
 
-   =============================  =====================  ===================================  =========================================================================================================
-   Name                           Type                   Symbol                               Description                                                                                             
-   =============================  =====================  ===================================  =========================================================================================================
-                            Variables
-   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-   ``flag_version``               **int**                                                       Version of Hercules used in calculation.
+.. cpp:class:: parameters
+	       
+   Class to store the parameters for an individual code run. 
 
-   ``flag_subversion``            **int**                                                       Subversion of Hercules used in calculation.
 
-   ``flag_input_version``         **int**                                                       Flag specifying the format of the input file used.
+   .. cpp:var:: int flag_version
 
-   ``input_file``                 **str**                                                       Name of input file for simulation run.
+	Version of Hercules used in calculation.
 
-   ``flag_verbosity``             **int**                                                       Flag for how verbose the command line output from the code should be (0: silent to 3: full output)
+   .. cpp:var:: int flag_subversion
 
-   ``run_name_base``              **str**                                                       Base name for the run_name used in some naming routines.
+	Subversion of Hercules used in calculation.
 
-   ``flag_naming``                **str**                                                       Flag for the naming routine used for naming output files
+   .. cpp:var:: int flag_input_version
+
+	Flag specifying the format of the input file used.
+
+   .. cpp:var:: std::string input_file
+
+	Name of input file for simulation run.
+
+   .. cpp:var:: int flag_verbosity
+
+	Flag for how verbose the command line output from the code should be (0: silent to 3: full output)
+
+   .. cpp:var:: std::string run_name_base
+
+	Base name for the run_name used in some naming routines.
+
+   .. cpp:var:: int flag_naming
+
+	Flag for the naming routine used for naming output files
    
-   ``run_name``                   **str**                                                       Name of the code run (in v1 limited to 80 characters)
+   .. cpp:var:: std::string run_name
 
-   ``flag_output_format``         **int**                                                       The format of the output file(s) produced by the code
+	Name of the code run (in v1 limited to 80 characters)
 
-   ``output_dir``                 **str**                                                       Directory to put output files
+   .. cpp:var:: int flag_output_format
+
+	The format of the output file(s) produced by the code
+
+   .. cpp:var:: std::string output_dir
+
+	Directory to put output files
    
-   ``nint_max``                   **int**                  :math:`n_{\rm int}`                  Maximum number of iterations for the main iteration and mass/AM control iteration.
+   .. cpp:var:: int nint_max
+
+	Maximum number of iterations for the main iteration and mass/AM control iteration.
+
+	Symbol in theory: :math:`n_{\rm int}`                  
    
-   ``toll``                       **double**               :math:`\chi_{\rm toll}`              Desired value of the convergence criterion for both the main iteration and the mass and AM iteration.
+   .. cpp:var:: double toll
 
-   ``xi_nint_max``                **int**                  :math:`n_{\rm int}^{\xi}`            Maximum number of iterations for shape iteration.
+	Desired value of the convergence criterion for both the main iteration and the mass and AM iteration.
+
+	Symbol in theory: :math:`\chi_{\rm toll}`              
+
+   .. cpp:var:: int xi_nint_max
+
+	Maximum number of iterations for shape iteration.
+
+	Symbol in theory: :math:`n_{\rm int}^{\xi}`           
    
-   ``xi_toll``                    **double**               :math:`\chi_{\rm toll}^{\xi}`        Desired value of convergence criterion for the shape iteration.
+   .. cpp:var:: double xi_toll
+
+	Desired value of convergence criterion for the shape iteration.
+
+	Symbol in theory: :math:`\chi_{\rm toll}^{\xi}`        
    
-   ``dxi``                        **double**               :math:`\delta \xi`                   :math:`\xi` step used to calculate the :math:`\mathrm{d}U/\mathrm{d}\xi` used in shape iteration.
+   .. cpp:var:: double dxi
+
+	:math:`\xi` step used to calculate the :math:`\mathrm{d}U/\mathrm{d}\xi` used in shape iteration.
+
+	Symbol in theory: :math:`\delta \xi`                   
    
-   ``flag_start``                 **int**                  :math:`\mathcal{F}_{\rm start}`      Flag for how to initiate the structure. See Section :ref:`HUG-sec-init`.
+   .. cpp:var:: std::string flag_start
 
-   ``flag_format_start_file``     **int**                                                       The format of the start file passed to HERCULES
+	Flag for how to initiate the structure. See Section :ref:`HUG-sec-init`.
+
+	Symbol in theory: :math:`\mathcal{F}_{\rm start}`      
+
+   .. cpp:var:: int flag_format_start_file
+
+	The format of the start file passed to HERCULES
    
-   ``start_file``                 **str**                                                       File to use in some initialization routines. See Section :ref:`HUG-sec-init`.
+   .. cpp:var:: std::string start_file
+
+	File to use in some initialization routines. See Section :ref:`HUG-sec-init`.
    
-   ``flag_Mconc``                 **int**                  :math:`\mathcal{F}_{\rm Mconc}`      Flag for mass control option. See Section :ref:`HUG-sec-Mconc`.
+   .. cpp:var:: int flag_Mconc
+
+	Flag for mass control option. See Section :ref:`HUG-sec-Mconc`.
+
+	Symbol in theory: :math:`\mathcal{F}_{\rm Mconc}`      
    
-   ``flag_Lconc``                 **int**                  :math:`\mathcal{F}_{\rm Lconc}`      Flag for AM control option. See Section :ref:`HUG-sec-AMconc`.
+   .. cpp:var:: int flag_Lconc
+
+	Flag for AM control option. See Section :ref:`HUG-sec-AMconc`.
+
+	Symbol in theory: :math:`\mathcal{F}_{\rm Lconc}`      
    
-   ``flag_iter_print``            **int**                  :math:`\mathcal{F}_{\rm print}`      Flag for whether to print an output file on every iteration. See Section :ref:`HUG-sec-output`.
+   .. cpp:var:: int flag_iter_print
 
-   ``flag_run_mode``              **int**                                                       Run mode flag (0: single planet; 1: array of AM, 2: array of mass)
+	Flag for whether to print an output file on every iteration. See Section :ref:`HUG-sec-output`.
 
-   ``Ndiv_Xstep``                 **int**                                                       Number of times to reduce the step used in calculating an array of AM or mass
+	Symbol in theory: :math:`\mathcal{F}_{\rm print}`      
 
-   ``Xstep``                      **double**               :math:`\Delta X`                     Initial step sized used in calculating an array of AM or mass
+   .. cpp:var:: int flag_run_mode
 
-   ``Xfinal``                     **double**                                                    Final value of AM or mass to calculate in AM or mass array
+	Run mode flag (0: single planet; 1: array of AM, 2: array of mass)
 
-   ``flag_array_toll``            **int**                                                       Flag as to use different tollerances (``toll_array``, ``xi_toll_array``) for initial AM or mass array calculations (1) or not (0)
+   .. cpp:var:: int Ndiv_Xstep
 
-   ``toll_array``                 **double**                                                    Desired value of the convergence criterion when calculating initial AM or mass arrays, for both the main iteration and the mass and AM iteration.
+	Number of times to reduce the step used in calculating an array of AM or mass
 
-   ``xi_toll``                    **double**                                                    Desired value of convergence criterion for the shape iteration when calculating initial AM or mass arrays.
+   .. cpp:var:: double Xstep
+
+	Initial step sized used in calculating an array of AM or mass
+
+	Symbol in theory: :math:`\Delta X`                     
+
+   .. cpp:var:: double Xfinal
+
+	Final value of AM or mass to calculate in AM or mass array
+
+   .. cpp:var:: int flag_array_toll
+
+	Flag as to use different tollerances (:cpp:var:`parameters::toll_array`, :cpp:var:`parameters::xi_toll_array`) for initial AM or mass array calculations (1) or not (0)
+
+   .. cpp:var:: double toll_array
+
+	Desired value of the convergence criterion when calculating initial AM or mass arrays, for both the main iteration and the mass and AM iteration.
+
+   .. cpp:var:: double xi_toll_array
+
+	Desired value of convergence criterion for the shape iteration when calculating initial AM or mass arrays.
    
+
+   .. cpp:var:: std::vector< std::string > thermo_var_output
+
+	Array of strings (or :code:`None`) giving the thermodynamic variables to be output.
    
-                              Vectors
-   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   .. cpp:var:: std::vector< double > omega_param
 
-   ``thermo_var_output``          **vector<str>**                                               Array of strings (or ``None``) giving the thermodynamic variables to be output.
-   
-   ``omega_param``                **vector<double>**       :math:`\lambda_i`                    Depreciated after v1. Parameters for angular velocity profile used in some AM control options. See Section :ref:`HUG-sec-AMconc`.
+	Depreciated after v1. Parameters for angular velocity profile used in some AM control options. See Section :ref:`HUG-sec-AMconc`.
 
-   
-                              Functions
-   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	Symbol in theory: :math:`\lambda_i`                    
 
-   ``write_binary``               **void**                                                      Function to write out the parameter class to a binary file. See Section :ref:`HUG-sec-output`.
+   .. cpp:function:: void write_binary(std::ofstream& file, int flag_file_format)
 
-   ``read_binary``                **void**                                                      Function to read in a parameter class from a binary file.
+	Function to write out the parameter class to a binary file. See Section :ref:`HUG-sec-output`.
 
+   .. cpp:function:: void read_binary(std::ifstream& file, int flag_file_format)
 
-   =============================  =====================  ===================================  =========================================================================================================
+	Function to read in a parameter class from a binary file.
 
-
-..
-    .. tabularcolumns:: p{1cm} p{1cm} p{2cm}
-
-			.. _HUG-tab-parameters_class:
-			.. csv-table:: Lorem Ipsum
-				       :file: ../../Tables/params.csv
-					      :header-rows: 1
-							    :class: longtable

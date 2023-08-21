@@ -1,11 +1,10 @@
 .. Overview of the numerical implementation of the code
-   
+
+.. _HUG-sec-numerics:
 
 Numerical implementation
 =========================================================================================================
-   
-..
-   label{HUG:sec:numerics}
+ 
 
 HERCULES iteratively solves for the equilibrium structure of a planet, modeling the body as a series of constant density, nested spheroids.
 The code implements an algorithm to solve Equation :eq:`HUG-eqn-all_start` for a series of :math:`N_{\mu}` points on the surface of each spheroid, and uses the newly calculated equipotential surfaces to update the structure of the body. To make the iterative equation numerically tractable we truncate the series at a maximum spherical harmonic degree of :math:`2k=2k_{\rm max}`.

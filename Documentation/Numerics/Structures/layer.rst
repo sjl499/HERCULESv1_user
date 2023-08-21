@@ -7,65 +7,171 @@ Concentric layer
 =========================================================================================================
 
 
-The \texttt{concentric\_layer} class is used to store the parameters for each of the layers/spheroids in a planet and includes functions to calculate properties for a single layer/spheroid. The properties of the layer and spheroid that share an exterior surface are stored in the same structure. 
-The variables and functions in the \texttt{concentric\_layer} class are given in Table~\ref{HUG:tab:concentric_layer_class}.
+The :cpp:class:`concentric_layer` class is used to store the parameters for each of the layers/spheroids in a planet and includes functions to calculate properties for a single layer/spheroid. The properties of the layer and spheroid that share an exterior surface are stored in the same structure. 
 
 
-.. Use this for html. May need to use the below for latex
 .. _HUG-tab-concentric_layer_class:
-.. table:: Concentric layer class
-   :widths: auto
 
+.. cpp:class:: concentric_layer
 
-   =============================  =============================  =======================================================  =========================================================================================================
-   Name                           Type                           Symbol                                                   Description                                                                                             
-   =============================  =============================  =======================================================  =========================================================================================================
-                            Variables
-   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-   ``Nmu``                        **int**                        :math:`N_{\mu}`                                          Number of :math:`mu` points used to describe the surface of the spheroid. Same as in planet class. 
-   ``kmax``                       **int**                        :math:`k_{\rm max}`                                      Maximum value of `k` considered. :math:`2k_{\rm max}` is the maximum spherical harmonic degree included in the calculation. Same as in ``planet`` class. 
-   ``omega``                      **double**                     :math:`\omega_i`                                         Rotation rate of layer.  
-   ``rho``                        **double**                     :math:`\delta \rho_i`                                    Density of concentric spheroid. 
-   ``M``                          **double**                     :math:`M_i`                                              Mass of the concentric spheroid. 
-   ``V``                          **double**                     :math:`V_i`                                              Volume of the concentric spheroid. 
-   ``a``                          **double**                     :math:`a_i`                                              Equatorial radius of the spheroid. 
-   ``b``                          **double**                     :math:`b_i`                                              Polar radius of the spheroid. 
-   ``I``                          **double**                     :math:`I_i`                                              Moment of inertia of the spheroid. 
-   ``Mbar``                       **double**                     :math:`\bar{M}_i`                                        Precomputed integral for the spheroid. See Section :ref:`HUG-sec-precalc`. 
+   Class that contains the properties of a concentric layer/spheroid and functions for manipulating its properties.
 
+   .. cpp:var:: int Nmu
 
-                              Vectors
-   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	Number of :math:`mu` points used to describe the surface of the spheroid. Same as in planet class.
 
-   ``mu``                         **vec<double>**                :math:`\mu_j`                                            :math:`mu` for each of the points on the surface of the spheroid. 
-   ``xi``                         **vec<double>**                :math:`\tilde{\xi}_i (\mu_j)`                            Array of :math:`xi_i` for each :math:`mu_j` point. 
-   ``Js``                         **vec<double>**                :math:`J_{2k}`                                           The scaled gravitational moments for the spheroid. See Section :ref:`HUG-sec-Js`. 
-   ``Nbar_mu``                    **vec<vec<double>>**           :math:`\bar{N}_{i,2k} (\tilde{\xi}_i (\mu_j), \mu_j)`    Array of  :math:`\bar{N}_{i,2k}` for each of the surface points. 
-   ``Kbar_mu``                    **vec<vec<double>>**           :math:`\bar{K}_{i,2k} (\tilde{\xi}_i (\mu_j), \mu_j)`    Array of  :math:`\bar{K}_{i,2k}` for each of the surface points. 
-   ``Nbar_integrand``             **vec<vec<double>>**                                                                    Array of the integrand to calculate :math:`\bar{N}_{i,2k}` evaluated at each surface point.   
-   ``Kbar_integrand``             **vec<vec<double>>**                                                                    Array of the integrand to calculate :math:`\bar{K}_{i,2k}` evaluated at each surface point. 
-   
-                              Functions
-   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	Symbol in theory: :math:`N_{\mu}`
 
-   ``calc_I``                                                                                                             Function to calculate the moments of inertia, :math:`I_i`, of the spheroid. 
-   ``calc_Mbar``                                                                                                          Function to calculate :math:`\bar{M}_i` for the spheroid. 
-   ``calc_M``                                                                                                             Function to calculate :math:`M_i` for the spheroid. Requires the calculation of :math:`\bar{M}_i` before being called. 
-   ``calc_Js``                                                                                                            Function to calculate :math:`\bar{J}_{i,2k}` for the spheroid. 
-   ``precalc_Nbar``                                                                                                       Function to precalculate ``Nbar_mu``  and ``Nbar_integrand``. 
-   ``precalc_Kbar``                                                                                                       Function to precalculate ``Kbar_mu``  and ``Kbar_integrand``. 
-   ``calc_Pbar``                                                                                                          Function to calculate :math:`\bar{P}_{2k}(\mu_r)`. 
-   ``calc_VRegI``                                                                                                         Function to calculate the gravitational potential for a point in Regime I. Requires calling ``precalc_Nbar``, ``precalc_Kbar``, ``calc_Mbar`` and ``calc_Js`` before being called.  
-   ``calc_VRegII``                                                                                                        Function to calculate the gravitational potential for a point in Regime II or III. Requires calling ``precalc_Nbar``, ``precalc_Kbar``, ``calc_Mbar`` and ``calc_Js`` before being called.   
-   ``calc_VRegIV``                                                                                                        Function to calculate the gravitational potential for a point in Regime IV. Requires calling ``precalc_Nbar``, ``precalc_Kbar``, ``calc_Mbar`` and ``calc_Js`` before being called. 
-   ``calc_mu_r``                                                                                                          Function to calculate :math:`mu_r` for a given point for this spheroid. 
-   ``calc_N``                                                                                                             Function to calculate :math:`N_{i,2k} (\tilde{\xi}_i (\mu), \mu)`. Requires calling ``precalc_Nbar`` before being called. 
-   ``calc_K``                                                                                                             Function to calculate :math:`K_{i,2k} (\tilde{\xi}_i (\mu), \mu)`. Requires calling ``precalc_Kbar`` before being called. 
-   ``write_binary``                                                                                                       Function to write out a layer to a binary file. See Section :ref:`HUG-sec-output`. 
-   ``read_binary``                                                                                                        Function to read in a layer from a binary output file. 
+   .. cpp:var:: int kmax
+
+	Maximum value of `k` considered. :math:`2k_{\rm max}` is the maximum spherical harmonic degree included in the calculation. Same as in :cpp:class:`planet` class. 
+
+	Symbol in theory: :math:`k_{\rm max}`
+
+   .. cpp:var:: double omega
+
+	Rotation rate of layer.  
+
+	Symbol in theory: :math:`\omega_i`
+
+   .. cpp:var:: double rho
+
+	Density of concentric spheroid. 
+
+	Symbol in theory: :math:`\delta \rho_i`        
+
+   .. cpp:var:: double M
+
+	Mass of the concentric spheroid. 
+
+	Symbol in theory: :math:`M_i`   
+
+   .. cpp:var:: double V
+
+	Volume of the concentric spheroid. 
+
+	Symbol in theory: :math:`V_i`
+
+   .. cpp:var:: double a
+
+	Equatorial radius of the spheroid. 
+
+	Symbol in theory: :math:`a_i`
+
+   .. cpp:var:: double b
+
+	Polar radius of the spheroid. 
+
+	Symbol in theory: :math:`b_i`
+
+   .. cpp:var:: double I
+
+	Moment of inertia of the spheroid.   
+
+	Symbol in theory: :math:`I_i`
+
+   .. cpp:var:: double Mbar
+
+	Precomputed integral for the spheroid. See Section :ref:`HUG-sec-precalc`. 
+
+	Symbol in theory: :math:`\bar{M}_i`
+
+   .. cpp:var:: std::vector<double> mu
+
+	:math:`\mu` for each of the points on the surface of the spheroid. 
+
+	Symbol in theory: :math:`\mu_j`
+
+   .. cpp:var:: std::vector<double> xi
+
+	Array of :math:`\xi_i` for each :math:`\mu_j` point. 
+
+	Symbol in theory: :math:`\tilde{\xi}_i (\mu_j)`      
+
+   .. cpp:var:: std::vector<double> Js
+
+	The scaled gravitational moments for the spheroid. See Section :ref:`HUG-sec-Js`.
+
+	Symbol in theory: :math:`J_{2k}`
+
+   .. cpp:var:: std::vector< std::vector<double> > Nbar_mu
+
+	Array of  :math:`\bar{N}_{i,2k}` for each of the surface points. 
+
+	Symbol in theory: :math:`\bar{N}_{i,2k} (\tilde{\xi}_i (\mu_j), \mu_j)`
+
+   .. cpp:var:: std::vector< std::vector<double> > Kbar_mu
+
+	Array of  :math:`\bar{K}_{i,2k}` for each of the surface points. 
+
+	Symbol in theory: :math:`\bar{K}_{i,2k} (\tilde{\xi}_i (\mu_j), \mu_j)`
+
+   .. cpp:var:: std::vector< std::vector<double> > Nbar_integrand
+
+	Array of the integrand to calculate :math:`\bar{N}_{i,2k}` evaluated at each surface point.   
+
+   .. cpp:var:: std::vector< std::vector<double> > Kbar_integrand
+
+	Array of the integrand to calculate :math:`\bar{K}_{i,2k}` evaluated at each surface point.
+
+   .. cpp:function:: void calc_I(std::vector< std::vector<double> >& Plegendre)
+
+	Function to calculate the moments of inertia, :math:`I_i`, of the spheroid.
+
+   .. cpp:function:: void calc_Mbar(std::vector< std::vector<double> >& Plegendre)
+
+	Function to calculate :math:`\bar{M}_i` for the spheroid.
+	
+   .. cpp:function:: void calc_M()
+
+	Function to calculate :math:`M_i` for the spheroid. Requires the calculation of :math:`\bar{M}_i` before being called.
+	
+   .. cpp:function:: void calc_Js(std::vector< std::vector<double> >& Plegendre)
+
+	Function to calculate :math:`\bar{J}_{i,2k}` for the spheroid.
+	
+   .. cpp:function:: void precalc_Nbar(std::vector< std::vector<double> >& Plegendre)
+
+	Function to precalculate cpp:var:`concentric_layer::Nbar_mu`  and cpp:var:`concentric_layer::Nbar_integrand`.
+	
+   .. cpp:function:: void precalc_Kbar(std::vector< std::vector<double> >& Plegendre);
+
+	Function to precalculate cpp:var:`concentric_layer::Kbar_mu`  and cpp:var:`concentric_layer::Kbar_integrand`.
+	
+   .. cpp:function:: double calc_Pbar(int k, double mu_r)
+
+	Function to calculate :math:`\bar{P}_{2k}(\mu_r)`.
+	
+   .. cpp:function:: double calc_VRegI(std::vector< std::vector<double> >& Plegendre, double calc_r, int ind_mu)
+
+	Function to calculate the gravitational potential for a point in Regime I. Requires calling :cpp:func:`concentric_layer::precalc_Nbar`, :cpp:func:`concentric_layer::precalc_Kbar`, :cpp:func:`concentric_layer::calc_Mbar` and :cpp:func:`concentric_layer::calc_Js` before being called.
+	
+   .. cpp:function:: double calc_VRegII(std::vector< std::vector<double> >& Plegendre, double calc_r, int ind_mu)
+
+	Function to calculate the gravitational potential for a point in Regime II or III. Requires calling :cpp:func:`concentric_layer::precalc_Nbar`, :cpp:func:`concentric_layer::precalc_Kbar`, :cpp:func:`concentric_layer::calc_Mbar` and :cpp:func:`concentric_layer::calc_Js` before being called.
+	
+   .. cpp:function:: double calc_VRegIV(std::vector< std::vector<double> >& Plegendre, double calc_r, int ind_mu)
+      
+	Function to calculate the gravitational potential for a point in Regime IV. Requires calling :cpp:func:`concentric_layer::precalc_Nbar`, :cpp:func:`concentric_layer::precalc_Kbar`, :cpp:func:`concentric_layer::calc_Mbar` and :cpp:func:`concentric_layer::calc_Js` before being called.
+	
+   .. cpp:function::  double calc_mu_r(double xi_calc, std::vector<double>::iterator& mu_r_pos, int& mu_r_ind)
+
+	Function to calculate :math:`mu_r` for a given point for this spheroid.
+	
+   .. cpp:function:: std::vector<double> calc_N(std::vector< std::vector<double> >& Plegendre, double mu_r, std::vector<double>::iterator& mu_r_pos, int& mu_r_ind, double xi_cal)
+
+	Function to calculate :math:`N_{i,2k} (\tilde{\xi}_i (\mu), \mu)`. Requires calling :cpp:func:`concentric_layer::precalc_Nbar` before being called.
+	
+   .. cpp:function:: std::vector<double> calc_K(std::vector< std::vector<double> >& Plegendre, double mu_r, std::vector<double>::iterator& mu_r_pos, int& mu_r_ind, double xi_cal)
+
+	Function to calculate :math:`K_{i,2k} (\tilde{\xi}_i (\mu), \mu)`. Requires calling :cpp:func:`concentric_layer::precalc_Kbar` before being called.
+	
+   .. cpp:function:: void write_binary(std::ofstream& file, int flag_file_format)
+
+	Function to write out a layer to a binary file. See Section :ref:`HUG-sec-output`.
+	
+   .. cpp:function:: void read_binary(std::ifstream& file, int flag_file_format)
+
+	Function to read in a layer from a binary output file. 
   
-   =============================  =============================  =======================================================  =========================================================================================================
-
-
-
 

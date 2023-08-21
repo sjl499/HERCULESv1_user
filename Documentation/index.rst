@@ -3,8 +3,6 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-.. role:: red
-
 Welcome to HERCULES: Highly Eccentric Rotating Concentric U Layers Equilibrium Structure's documentation!
 =========================================================================================================
 

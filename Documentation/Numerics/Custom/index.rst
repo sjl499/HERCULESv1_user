@@ -1,6 +1,6 @@
 .. Details of some custom numerical implementations
 
-Other numerical functions
+Other fuctions and namespaces
 ============================================================
 
 
@@ -13,4 +13,5 @@ This section contains miscellaneous notes about the numerical implementation of 
 
    differentiation
    vector_math
+   integrate
 

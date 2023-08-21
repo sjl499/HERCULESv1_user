@@ -26,5 +26,6 @@ Citations for analysis scripts
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
-Calculation of internal pressure :cite:`Lock2019pressure`
-Calculation of energy components :cite:`Lock2020`
+* Calculation of internal pressure :cite:`Lock2019pressure`
+
+* Calculation of energy components :cite:`Lock2020`

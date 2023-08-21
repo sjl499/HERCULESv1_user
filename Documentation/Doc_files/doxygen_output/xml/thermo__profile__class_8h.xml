@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="thermo__profile__class_8h" kind="file" language="C++">
+    <compoundname>thermo_profile_class.h</compoundname>
+    <includedby refid="header_8h" local="yes">HERCULES_development/Source_code/header.h</includedby>
+    <invincdepgraph>
+      <node id="3">
+        <label>HERCULES_development/Source_code/EOS_functions.cc</label>
+        <link refid="_e_o_s__functions_8cc"/>
+      </node>
+      <node id="4">
+        <label>HERCULES_development/Source_code/concentric_layer_functions.cc</label>
+        <link refid="concentric__layer__functions_8cc"/>
+      </node>
+      <node id="2">
+        <label>HERCULES_development/Source_code/header.h</label>
+        <link refid="header_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HERCULES_development/Source_code/hercules.cc</label>
+        <link refid="hercules_8cc"/>
+      </node>
+      <node id="6">
+        <label>HERCULES_development/Source_code/initialisation.cc</label>
+        <link refid="initialisation_8cc"/>
+      </node>
+      <node id="7">
+        <label>HERCULES_development/Source_code/io_routines.cc</label>
+        <link refid="io__routines_8cc"/>
+      </node>
+      <node id="8">
+        <label>HERCULES_development/Source_code/itterate.cc</label>
+        <link refid="itterate_8cc"/>
+      </node>
+      <node id="9">
+        <label>HERCULES_development/Source_code/parameters_functions.cc</label>
+        <link refid="parameters__functions_8cc"/>
+      </node>
+      <node id="10">
+        <label>HERCULES_development/Source_code/planet_functions.cc</label>
+        <link refid="planet__functions_8cc"/>
+      </node>
+      <node id="11">
+        <label>HERCULES_development/Source_code/test_EOS_functions.cc</label>
+        <link refid="test___e_o_s__functions_8cc"/>
+      </node>
+      <node id="1">
+        <label>HERCULES_development/Source_code/thermo_profile_class.h</label>
+        <link refid="thermo__profile__class_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>HERCULES_development/Source_code/thermo_profile_functions.cc</label>
+        <link refid="thermo__profile__functions_8cc"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classthermo__profile" prot="public">thermo_profile</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//SJL:<sp/>9/22</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/><sp/>Class<sp/>structure<sp/>that<sp/>holds<sp/>information<sp/>about<sp/>the<sp/>thermo<sp/>profiles<sp/>in<sp/></highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>THERMO_PROFILE_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>THERMO_PROFILE_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="classthermo__profile" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classthermo__profile" kindref="compound">thermo_profile</ref></highlight></codeline>
+<codeline lineno="10"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//Type<sp/>of<sp/>profile</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13" refid="classthermo__profile_1ab938e0065a6affdd6724f2ef53b257de" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classthermo__profile_1ab938e0065a6affdd6724f2ef53b257de" kindref="member">flag_type</ref>=0;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//Number<sp/>of<sp/>data<sp/>points</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="classthermo__profile_1ae93acf41a9af4d371eef86e80a4f29c2" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classthermo__profile_1ae93acf41a9af4d371eef86e80a4f29c2" kindref="member">Npoints</ref>=0;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//File<sp/>name</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="classthermo__profile_1aba5aad3e681d46336c6def36a7117467" refkind="member"><highlight class="normal"><sp/><sp/>std::string<sp/><ref refid="classthermo__profile_1aba5aad3e681d46336c6def36a7117467" kindref="member">file_name</ref>;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//arrays</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22" refid="classthermo__profile_1a450a97655ca0c99baf5165e77022dd69" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;double&gt;<sp/><ref refid="classthermo__profile_1a990a215aab27e469f22325b140e79029" kindref="member">m</ref>,<sp/><ref refid="classthermo__profile_1a361e3e28939a2d56a7270aed7101b7b2" kindref="member">S</ref>,<sp/><ref refid="classthermo__profile_1a2c5316bbb75c977a1afc43e39598ff72" kindref="member">rho</ref>,<sp/><ref refid="classthermo__profile_1a27d0514368ac9239333fe5008c2b5996" kindref="member">GPE</ref>,<sp/><ref refid="classthermo__profile_1a7e39fad3b178bb45a519c6a9eff5de04" kindref="member">U</ref>,<sp/><ref refid="classthermo__profile_1a061b05610160fd6e38c86b84bfce60b5" kindref="member">KE</ref>,<sp/><ref refid="classthermo__profile_1a450a97655ca0c99baf5165e77022dd69" kindref="member">Etot</ref>;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//functions</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classthermo__profile_1aed525f888035d2c7bb89dc6672bb831a" kindref="member">write_binary</ref>(std::ofstream&amp;<sp/>file,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>flag_file_format);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classthermo__profile_1afe6c7bfb8d93888fa703fd175d46d6c2" kindref="member">read_binary</ref>(std::ifstream&amp;<sp/>file,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>flag_file_format);</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//void<sp/>write_ascii(std::string<sp/>file);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classthermo__profile_1ad34deaca18787d1cc30b2aa463b8b871" kindref="member">read_ascii</ref>();</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="classthermo__profile_1a8772abfbc7651b08c89afc8529aa984f" kindref="member">calc_S_flag1</ref>(</highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="classthermo__profile_1a990a215aab27e469f22325b140e79029" kindref="member">m</ref>);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//thermo_profile();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//~thermo_profile();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="HERCULES_development/Source_code/thermo_profile_class.h"/>
+  </compounddef>
+</doxygen>

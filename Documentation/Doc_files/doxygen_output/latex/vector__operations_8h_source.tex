@@ -1,0 +1,51 @@
+\doxysection{vector\+\_\+operations.\+h}
+\hypertarget{vector__operations_8h_source}{}\label{vector__operations_8h_source}\index{HERCULES\_development/Source\_code/vector\_operations.h@{HERCULES\_development/Source\_code/vector\_operations.h}}
+\mbox{\hyperlink{vector__operations_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//SJL\ 10/15}}
+\DoxyCodeLine{00002\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00003\ \textcolor{comment}{Header\ to\ the\ namespace\ for\ vector\ operatiions}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ VECNAMESPACES\_H}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ VECNAMESPACES\_H}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{comment}{//namespace\ for\ operating\ on\ vectors\ of\ doubles}}
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespace_vec_doub}{VecDoub}}\{}
+\DoxyCodeLine{00012\ \ \ }
+\DoxyCodeLine{00013\ \ \ \textcolor{comment}{//see\ vector\_operators.cc\ for\ details\ of\ functions}}
+\DoxyCodeLine{00014\ \ \ std::vector<double>\ \mbox{\hyperlink{namespace_vec_doub_a31870527c930800112f350d665f891d6}{VecMultiply}}(std::vector<double>\&\ v1,\ std::vector<double>\&\ v2);}
+\DoxyCodeLine{00015\ \ \ std::vector<double>\ \mbox{\hyperlink{namespace_vec_doub_ae1de7fb52101eb0c668a8d61e9ec41aa}{VecDivide}}(std::vector<double>\&\ v1,\ std::vector<double>\&\ v2);}
+\DoxyCodeLine{00016\ \ \ std::vector<double>\ \mbox{\hyperlink{namespace_vec_doub_afafae7268fb045fb4c6081307021e1f1}{ScalMultiply}}(\textcolor{keywordtype}{double}\ c1,\ std::vector<double>\&\ v1);}
+\DoxyCodeLine{00017\ \ \ std::vector<double>\ \mbox{\hyperlink{namespace_vec_doub_a7b98cd53d8d0dc94c5ba493816b60513}{VecExp}}(std::vector<double>\&\ v1);}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespace_vec_doub_a9f9bc987d948d79c602d94b4377137b9}{VecSum}}(std::vector<double>\&\ v1);}
+\DoxyCodeLine{00019\ \ \ std::vector<double>\ \mbox{\hyperlink{namespace_vec_doub_a1b45a7076413271878ea5126c2ebc47d}{VecPow}}(std::vector<double>\&\ v1,\ \textcolor{keywordtype}{double}\ c1);}
+\DoxyCodeLine{00020\ \ \ std::vector<double>\ \mbox{\hyperlink{namespace_vec_doub_acf4105a32484988ac6e43709ba991a0b}{VecAdd}}(std::vector<double>\&\ v1,\ std::vector<double>\&\ v2);}
+\DoxyCodeLine{00021\ \ \ std::vector<double>\ \mbox{\hyperlink{namespace_vec_doub_a4c3def6ad45f063874435f4dc0ba82fa}{VecSubtract}}(std::vector<double>\&\ v1,\ std::vector<double>\&\ v2);}
+\DoxyCodeLine{00022\ \ \ std::vector<double>\ \mbox{\hyperlink{namespace_vec_doub_a9f48c488c73c674268f51811b99b9aac}{VecExponent}}(\textcolor{keywordtype}{double}\ c1,\ std::vector<double>\&\ v1);}
+\DoxyCodeLine{00023\ \ \ std::vector<double>\ \mbox{\hyperlink{namespace_vec_doub_acf29334afd884f4c93f38e45aa34c87e}{ScalAdd}}(\textcolor{keywordtype}{double}\ c1,\ std::vector<double>\&\ v1);}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ std::vector<double>\ \mbox{\hyperlink{namespace_vec_doub_a87b3e35985a0fe872780b2667d5e6dda}{VecGrad2}}(std::vector<double>\&\ y,\ std::vector<double>\&\ x);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \textcolor{comment}{//Has\ to\ be\ defined\ here\ as\ it\ uses\ a\ template\ form}}
+\DoxyCodeLine{00028\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00029\ \ \ std::vector<std::vector<T>>\ \mbox{\hyperlink{namespace_vec_doub_a3193aa088476adfb0310979d1f0b7448}{Mat2DRotate}}(std::vector<std::vector<T>>\&\ M)}
+\DoxyCodeLine{00030\ \ \ \{}
+\DoxyCodeLine{00031\ \ \ \ \ std::vector<std::vector<T>>\ answer;}
+\DoxyCodeLine{00032\ \ \ \ \ answer.resize(M[0].size(),std::vector<T>(M.size(),0.0));}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i=0;\ i<M.size();\ i++)\{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j=0;\ j<M[0].size();\ j++)\{}
+\DoxyCodeLine{00036\ \ \ \ \ answer[j][i]=M[i][j];}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00038\ \ \ \ \ \}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordflow}{return}\ answer;}
+\DoxyCodeLine{00041\ \ \ \}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EOS/material class &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Thermal profile" href="thermal.html" />
+    <link rel="prev" title="Concentric layer" href="layer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/input.html">Input options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other fuctions and namespaces</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Class objects</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="params.html">Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="planet.html">Planet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layer.html">Concentric layer</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">EOS/material class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermal.html">Thermal profile</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Class objects</a></li>
+      <li class="breadcrumb-item active">EOS/material class</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/Numerics/Structures/material.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="eos-material-class">
+<span id="hug-sec-eos-class"></span><h1>EOS/material class<a class="headerlink" href="#eos-material-class" title="Permalink to this heading"></a></h1>
+<span class="target" id="hug-tab-eos-class"></span><dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv43EOS">
+<span id="_CPPv33EOS"></span><span id="_CPPv23EOS"></span><span id="EOS"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EOS</span></span></span><a class="headerlink" href="#_CPPv43EOS" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Contains the information needed for a material EOS in HERCULES.</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS9std_fnameE">
+<span id="_CPPv3N3EOS9std_fnameE"></span><span id="_CPPv2N3EOS9std_fnameE"></span><span id="EOS::std_fname__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">std_fname</span></span></span><a class="headerlink" href="#_CPPv4N3EOS9std_fnameE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Name and location of EOS file used. If more than one SESAME file are provided this is the standard format file.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS9ext_fnameE">
+<span id="_CPPv3N3EOS9ext_fnameE"></span><span id="_CPPv2N3EOS9ext_fnameE"></span><span id="EOS::ext_fname__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ext_fname</span></span></span><a class="headerlink" href="#_CPPv4N3EOS9ext_fnameE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Name and location of an extended output SESAME EOS file if needed.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS8flag_EOSE">
+<span id="_CPPv3N3EOS8flag_EOSE"></span><span id="_CPPv2N3EOS8flag_EOSE"></span><span id="EOS::flag_EOS__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_EOS</span></span></span><a class="headerlink" href="#_CPPv4N3EOS8flag_EOSE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag as to which EOS option to use (see Section <a class="reference internal" href="../EOS/index.html#hug-sec-eos"><span class="std std-ref">Equations of state (EOS)</span></a>).</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS8flag_extE">
+<span id="_CPPv3N3EOS8flag_extE"></span><span id="_CPPv2N3EOS8flag_extE"></span><span id="EOS::flag_ext__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_ext</span></span></span><a class="headerlink" href="#_CPPv4N3EOS8flag_extE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag as to whether an extended EOS is provided</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS8EOS_typeE">
+<span id="_CPPv3N3EOS8EOS_typeE"></span><span id="_CPPv2N3EOS8EOS_typeE"></span><span id="EOS::EOS_type__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EOS_type</span></span></span><a class="headerlink" href="#_CPPv4N3EOS8EOS_typeE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag for the type of EOS used. See Sections <a class="reference internal" href="../Thermal_pro/index.html#hug-sec-thermo"><span class="std std-ref">Thermal profile options</span></a> and <a class="reference internal" href="../EOS/rhop.html#hug-sec-eos-files"><span class="std std-ref">Fixed \rho-p relationship</span></a>.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS11flag_interpE">
+<span id="_CPPv3N3EOS11flag_interpE"></span><span id="_CPPv2N3EOS11flag_interpE"></span><span id="EOS::flag_interp__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_interp</span></span></span><a class="headerlink" href="#_CPPv4N3EOS11flag_interpE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag to determine which routine to use to interpolate between EOS points. Used in some EOS options.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS14rho_interp_minE">
+<span id="_CPPv3N3EOS14rho_interp_minE"></span><span id="_CPPv2N3EOS14rho_interp_minE"></span><span id="EOS::rho_interp_min__double"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rho_interp_min</span></span></span><a class="headerlink" href="#_CPPv4N3EOS14rho_interp_minE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Density cutoff between different interpolation routines, used in some EOS options</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS5NdataE">
+<span id="_CPPv3N3EOS5NdataE"></span><span id="_CPPv2N3EOS5NdataE"></span><span id="EOS::Ndata__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Ndata</span></span></span><a class="headerlink" href="#_CPPv4N3EOS5NdataE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Number of EOS points in primary direction of EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS6Ndata2E">
+<span id="_CPPv3N3EOS6Ndata2E"></span><span id="_CPPv2N3EOS6Ndata2E"></span><span id="EOS::Ndata2__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Ndata2</span></span></span><a class="headerlink" href="#_CPPv4N3EOS6Ndata2E" title="Permalink to this definition"></a><br /></dt>
+<dd><p>If used in EOS, number of EOS points in secondary direction.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS1pE">
+<span id="_CPPv3N3EOS1pE"></span><span id="_CPPv2N3EOS1pE"></span><span id="EOS::p__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">p</span></span></span><a class="headerlink" href="#_CPPv4N3EOS1pE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Pressure for EOS points for 1D EOSs.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(p\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS3rhoE">
+<span id="_CPPv3N3EOS3rhoE"></span><span id="_CPPv2N3EOS3rhoE"></span><span id="EOS::rho__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rho</span></span></span><a class="headerlink" href="#_CPPv4N3EOS3rhoE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Density for EOS points for 1D EOSs.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\rho\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS1TE">
+<span id="_CPPv3N3EOS1TE"></span><span id="_CPPv2N3EOS1TE"></span><span id="EOS::T__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><a class="headerlink" href="#_CPPv4N3EOS1TE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Temperature for EOS points for 1D EOSs.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(T\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS1SE">
+<span id="_CPPv3N3EOS1SE"></span><span id="_CPPv2N3EOS1SE"></span><span id="EOS::S__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S</span></span></span><a class="headerlink" href="#_CPPv4N3EOS1SE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Entropy for EOS points for 1D EOSs.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(S\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS4parrE">
+<span id="_CPPv3N3EOS4parrE"></span><span id="_CPPv2N3EOS4parrE"></span><span id="EOS::parr__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parr</span></span></span><a class="headerlink" href="#_CPPv4N3EOS4parrE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Pressure array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS6rhoarrE">
+<span id="_CPPv3N3EOS6rhoarrE"></span><span id="_CPPv2N3EOS6rhoarrE"></span><span id="EOS::rhoarr__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rhoarr</span></span></span><a class="headerlink" href="#_CPPv4N3EOS6rhoarrE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Density array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS4TarrE">
+<span id="_CPPv3N3EOS4TarrE"></span><span id="_CPPv2N3EOS4TarrE"></span><span id="EOS::Tarr__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Tarr</span></span></span><a class="headerlink" href="#_CPPv4N3EOS4TarrE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Temperature array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS4SarrE">
+<span id="_CPPv3N3EOS4SarrE"></span><span id="_CPPv2N3EOS4SarrE"></span><span id="EOS::Sarr__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Sarr</span></span></span><a class="headerlink" href="#_CPPv4N3EOS4SarrE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Entropy array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS4EarrE">
+<span id="_CPPv3N3EOS4EarrE"></span><span id="_CPPv2N3EOS4EarrE"></span><span id="EOS::Earr__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Earr</span></span></span><a class="headerlink" href="#_CPPv4N3EOS4EarrE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Internal energy array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS4carrE">
+<span id="_CPPv3N3EOS4carrE"></span><span id="_CPPv2N3EOS4carrE"></span><span id="EOS::carr__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">carr</span></span></span><a class="headerlink" href="#_CPPv4N3EOS4carrE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sound speed for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS4FarrE">
+<span id="_CPPv3N3EOS4FarrE"></span><span id="_CPPv2N3EOS4FarrE"></span><span id="EOS::Farr__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Farr</span></span></span><a class="headerlink" href="#_CPPv4N3EOS4FarrE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Helmholtz free energy array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS5cvarrE">
+<span id="_CPPv3N3EOS5cvarrE"></span><span id="_CPPv2N3EOS5cvarrE"></span><span id="EOS::cvarr__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cvarr</span></span></span><a class="headerlink" href="#_CPPv4N3EOS5cvarrE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Heat capacity array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS11KPAflag_arrE">
+<span id="_CPPv3N3EOS11KPAflag_arrE"></span><span id="_CPPv2N3EOS11KPAflag_arrE"></span><span id="EOS::KPAflag_arr__std::vector:std::vector:i::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KPAflag_arr</span></span></span><a class="headerlink" href="#_CPPv4N3EOS11KPAflag_arrE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Array of KPA flags for some 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS11MDQflag_arrE">
+<span id="_CPPv3N3EOS11MDQflag_arrE"></span><span id="_CPPv2N3EOS11MDQflag_arrE"></span><span id="EOS::MDQflag_arr__std::vector:std::vector:i::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MDQflag_arr</span></span></span><a class="headerlink" href="#_CPPv4N3EOS11MDQflag_arrE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Array of MDQ flags for some 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS5parrTE">
+<span id="_CPPv3N3EOS5parrTE"></span><span id="_CPPv2N3EOS5parrTE"></span><span id="EOS::parrT__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parrT</span></span></span><a class="headerlink" href="#_CPPv4N3EOS5parrTE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Transpose of pressure array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS7rhoarrTE">
+<span id="_CPPv3N3EOS7rhoarrTE"></span><span id="_CPPv2N3EOS7rhoarrTE"></span><span id="EOS::rhoarrT__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rhoarrT</span></span></span><a class="headerlink" href="#_CPPv4N3EOS7rhoarrTE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Transpose of density array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS5TarrTE">
+<span id="_CPPv3N3EOS5TarrTE"></span><span id="_CPPv2N3EOS5TarrTE"></span><span id="EOS::TarrT__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TarrT</span></span></span><a class="headerlink" href="#_CPPv4N3EOS5TarrTE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Transpose of temperature array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS5SarrTE">
+<span id="_CPPv3N3EOS5SarrTE"></span><span id="_CPPv2N3EOS5SarrTE"></span><span id="EOS::SarrT__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SarrT</span></span></span><a class="headerlink" href="#_CPPv4N3EOS5SarrTE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Transpose of entropy array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS5EarrTE">
+<span id="_CPPv3N3EOS5EarrTE"></span><span id="_CPPv2N3EOS5EarrTE"></span><span id="EOS::EarrT__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EarrT</span></span></span><a class="headerlink" href="#_CPPv4N3EOS5EarrTE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Transpose of internal energy array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS5carrTE">
+<span id="_CPPv3N3EOS5carrTE"></span><span id="_CPPv2N3EOS5carrTE"></span><span id="EOS::carrT__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">carrT</span></span></span><a class="headerlink" href="#_CPPv4N3EOS5carrTE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Transpose of sound speed for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS5FarrTE">
+<span id="_CPPv3N3EOS5FarrTE"></span><span id="_CPPv2N3EOS5FarrTE"></span><span id="EOS::FarrT__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FarrT</span></span></span><a class="headerlink" href="#_CPPv4N3EOS5FarrTE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Transpose of Helmholtz free energy array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS6cvarrTE">
+<span id="_CPPv3N3EOS6cvarrTE"></span><span id="_CPPv2N3EOS6cvarrTE"></span><span id="EOS::cvarrT__std::vector:std::vector:double::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cvarrT</span></span></span><a class="headerlink" href="#_CPPv4N3EOS6cvarrTE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Transpose of heat capacity array for 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS12KPAflag_arrTE">
+<span id="_CPPv3N3EOS12KPAflag_arrTE"></span><span id="_CPPv2N3EOS12KPAflag_arrTE"></span><span id="EOS::KPAflag_arrT__std::vector:std::vector:i::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KPAflag_arrT</span></span></span><a class="headerlink" href="#_CPPv4N3EOS12KPAflag_arrTE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Transpose of array of KPA flags for some 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS12MDQflag_arrTE">
+<span id="_CPPv3N3EOS12MDQflag_arrTE"></span><span id="_CPPv2N3EOS12MDQflag_arrTE"></span><span id="EOS::MDQflag_arrT__std::vector:std::vector:i::"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MDQflag_arrT</span></span></span><a class="headerlink" href="#_CPPv4N3EOS12MDQflag_arrTE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Transpose of array of MDQ flags for some 2D EOS.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS12read_EOSfileENSt6stringENSt6stringE">
+<span id="_CPPv3N3EOS12read_EOSfileENSt6stringENSt6stringE"></span><span id="_CPPv2N3EOS12read_EOSfileENSt6stringENSt6stringE"></span><span id="EOS::read_EOSfile__ss.ss"></span><span class="sig-name descname"><span class="n"><span class="pre">read_EOSfile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">std_file_name</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ext_file_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3EOS12read_EOSfileENSt6stringENSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Read in a HERCULES EOS file into the <a class="reference internal" href="#_CPPv43EOS" title="EOS"><code class="xref cpp cpp-struct docutils literal notranslate"><span class="pre">EOS</span></code></a> structure.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS12write_binaryERNSt8ofstreamEi">
+<span id="_CPPv3N3EOS12write_binaryERNSt8ofstreamEi"></span><span id="_CPPv2N3EOS12write_binaryERNSt8ofstreamEi"></span><span id="EOS::write_binary__std::ofstreamR.i"></span><span class="sig-name descname"><span class="n"><span class="pre">write_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ofstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3EOS12write_binaryERNSt8ofstreamEi" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Function to write out a layer to a binary file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS11read_binaryERNSt8ifstreamEi">
+<span id="_CPPv3N3EOS11read_binaryERNSt8ifstreamEi"></span><span id="_CPPv2N3EOS11read_binaryERNSt8ifstreamEi"></span><span id="EOS::read_binary__std::ifstreamR.i"></span><span class="sig-name descname"><span class="n"><span class="pre">read_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ifstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3EOS11read_binaryERNSt8ifstreamEi" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Function to read in an EOS from a binary output file.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3EOS8calc_varENSt6vectorIdEENSt6vectorINSt6stringEEENSt6vectorINSt6stringEEE">
+<span id="_CPPv3N3EOS8calc_varENSt6vectorIdEENSt6vectorINSt6stringEEENSt6vectorINSt6stringEEE"></span><span id="_CPPv2N3EOS8calc_varENSt6vectorIdEENSt6vectorINSt6stringEEENSt6vectorINSt6stringEEE"></span><span id="EOS::calc_var__std::vector:double:.std::vector:ss:.std::vector:ss:"></span><span class="sig-name descname"><span class="n"><span class="pre">calc_var</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">var</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">var_in</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">var_out</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3EOS8calc_varENSt6vectorIdEENSt6vectorINSt6stringEEENSt6vectorINSt6stringEEE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Calculate thermodynamics properties from other properties</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="layer.html" class="btn btn-neutral float-left" title="Concentric layer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="thermal.html" class="btn btn-neutral float-right" title="Thermal profile" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

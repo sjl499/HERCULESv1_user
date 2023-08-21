@@ -1,0 +1,817 @@
+\doxysection{HERCULES\+\_\+development/\+Source\+\_\+code/parser.h File Reference}
+\hypertarget{parser_8h}{}\label{parser_8h}\index{HERCULES\_development/Source\_code/parser.h@{HERCULES\_development/Source\_code/parser.h}}
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structparameter}{parameter}}
+\item 
+struct \mbox{\hyperlink{structsection}{section}}
+\item 
+struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{parser_8h_a8460eb6e8f315cc8b48795117fce1ca1}{PARSER\+\_\+\+MAX\+\_\+\+LINE\+\_\+\+SIZE}}~256
+\item 
+\#define \mbox{\hyperlink{parser_8h_a9e1dfcef16ad30d0c3a0fa619d13520d}{PARSER\+\_\+\+MAX\+\_\+\+NO\+\_\+\+OF\+\_\+\+PARAMS}}~600
+\item 
+\#define \mbox{\hyperlink{parser_8h_ab195367012b5ac2598eedae56e0b63a6}{PARSER\+\_\+\+MAX\+\_\+\+NO\+\_\+\+OF\+\_\+\+SECTIONS}}~64
+\item 
+\#define \mbox{\hyperlink{parser_8h_ac547cf1b0f15e27ca2c2ade69bc9cbfa}{error}}(s, ...)
+\item 
+\#define \mbox{\hyperlink{parser_8h_ab7a1af289e558448e89cbe0dd3f71b4e}{message}}(s, ...)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{parser_8h_a9b9dd0af203fd8f1e4c0735e63e6798d}{trim\+\_\+leading}} (char \texorpdfstring{$\ast$}{*}s)
+\begin{DoxyCompactList}\small\item\em trim leading white space from a string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{parser_8h_aa0cc5500bd6d332da3b6e3b5d8befc9a}{trim\+\_\+trailing}} (char \texorpdfstring{$\ast$}{*}s)
+\begin{DoxyCompactList}\small\item\em trim trailing white space from a string. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{parser_8h_a8f32b8f109ef26f1c92edab3614551c8}{trim\+\_\+both}} (char \texorpdfstring{$\ast$}{*}s)
+\begin{DoxyCompactList}\small\item\em trim leading and trailing white space from a string. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_a9d09ef3c9e7b68db62c75a1d905f2034}{parser\+\_\+init}} (const char \texorpdfstring{$\ast$}{*}file\+\_\+name, struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params)
+\begin{DoxyCompactList}\small\item\em Initialize the parser structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_a9fa3367be83a4b00e9862fd71d5d0316}{parser\+\_\+read\+\_\+file}} (const char \texorpdfstring{$\ast$}{*}file\+\_\+name, struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params)
+\begin{DoxyCompactList}\small\item\em Reads an input file and stores each parameter in a structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_a6206716c6a467746fc8d119c56b90ee1}{parser\+\_\+print\+\_\+params}} (const struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params)
+\begin{DoxyCompactList}\small\item\em Prints the contents of the parameter structure. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{parser_8h_a2cff50070edd9ec87c4d980ca324ee58}{parser\+\_\+does\+\_\+param\+\_\+exist}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Checks whether a parameter is currently present in the params structure. Do not use this function to test if a parameter exists, and then provide an optional value instead. That can be achieved using the parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+\+TYPE functions. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{parser_8h_acec6a1a7c59344e67a87f48449443a3d}{parser\+\_\+get\+\_\+param\+\_\+int}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Retrieve integer parameter from structure. \end{DoxyCompactList}\item 
+char \mbox{\hyperlink{parser_8h_a56870d9056a4b91576b4a713af66c1f1}{parser\+\_\+get\+\_\+param\+\_\+char}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Retrieve char parameter from structure. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{parser_8h_af81b9e29298f0077f129df339575c22a}{parser\+\_\+get\+\_\+param\+\_\+float}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Retrieve float parameter from structure. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{parser_8h_ac4181b77a99ca947bd3507f14a2b25ae}{parser\+\_\+get\+\_\+param\+\_\+double}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Retrieve double parameter from structure. \end{DoxyCompactList}\item 
+long long \mbox{\hyperlink{parser_8h_a062963d0bdd6218f928b6e0390f4a60f}{parser\+\_\+get\+\_\+param\+\_\+longlong}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Retrieve long long parameter from structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_ac8d96b56173cff459f7a96fb5b58fbeb}{parser\+\_\+get\+\_\+param\+\_\+string}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, char \texorpdfstring{$\ast$}{*}ret\+Param)
+\begin{DoxyCompactList}\small\item\em Retrieve string parameter from structure. \end{DoxyCompactList}\item 
+char \mbox{\hyperlink{parser_8h_a5f409ed27869ba87e09950d64ebe162c}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+char}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, char def)
+\begin{DoxyCompactList}\small\item\em Retrieve optional char parameter from structure. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{parser_8h_ac86ea789c5dd075361b4d1ecf61ecf94}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+int}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int def)
+\begin{DoxyCompactList}\small\item\em Retrieve optional integer parameter from structure. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{parser_8h_a1ee3636a17f559f6f42c49ae0094a26f}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+float}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, float def)
+\begin{DoxyCompactList}\small\item\em Retrieve optional float parameter from structure. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{parser_8h_a361cbd4e3ff694a4a947675760e3973b}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+double}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, double def)
+\begin{DoxyCompactList}\small\item\em Retrieve optional double parameter from structure. \end{DoxyCompactList}\item 
+long long \mbox{\hyperlink{parser_8h_acd15b9d5b8d687fedaa2c9461bd96a18}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+longlong}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, long long def)
+\begin{DoxyCompactList}\small\item\em Retrieve optional long long parameter from structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_a147548ed6be68b1ce1734dcec76fe9ea}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+string}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, char \texorpdfstring{$\ast$}{*}ret\+Param, const char \texorpdfstring{$\ast$}{*}def)
+\begin{DoxyCompactList}\small\item\em Retrieve string parameter from structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_aa63c8dc846efc9acc800d39a045a4569}{parser\+\_\+get\+\_\+param\+\_\+char\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int nval, char \texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve char array parameter from structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_a3bf4c22214ccce442d517c0028d57e82}{parser\+\_\+get\+\_\+param\+\_\+int\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int nval, int \texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve int array parameter from structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_a5eee70f1c4c63c5a6ec123a55a8d3cf8}{parser\+\_\+get\+\_\+param\+\_\+float\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int nval, float \texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve float array parameter from structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_a7ca06672ef59b936a5d04132278a147b}{parser\+\_\+get\+\_\+param\+\_\+double\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int nval, double \texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve double array parameter from structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_aaa30d9b26f4f59d4f0c6fe7f9ce02dfd}{parser\+\_\+get\+\_\+param\+\_\+longlong\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int nval, long long \texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve long long array parameter from structure. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{parser_8h_a3ffb97987214837b1de8e0908ad6efb7}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+char\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int nval, char \texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve optional char array parameter from structure. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{parser_8h_a3c6a41dfbb9fd3d140f6fdd3c39a563b}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+int\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int nval, int \texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve optional int array parameter from structure. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{parser_8h_a791b732b47f51f50bb53251edd02f741}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+float\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int nval, float \texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve optional float array parameter from structure. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{parser_8h_ad713de47b807a3d728d9675bc07645ee}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+double\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int nval, double \texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve optional double array parameter from structure. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{parser_8h_ac41f4b79ab19f32f728426dc04a38a06}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+longlong\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int nval, long long \texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve optional long long array parameter from structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_affa43ba002ca318db19d754ab984c0f8}{parser\+\_\+get\+\_\+param\+\_\+string\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int \texorpdfstring{$\ast$}{*}nval, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Retrieve string array parameter from structure. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{parser_8h_afcc6caac8065090473e60408acc79518}{parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+string\+\_\+array}} (struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}params, const char \texorpdfstring{$\ast$}{*}name, int \texorpdfstring{$\ast$}{*}nval, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}values, int ndef, const char \texorpdfstring{$\ast$}{*}def\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Retrieve optional string array parameter from structure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{parser_8h_a047c002c0f0197974285afdfca567403}{parser\+\_\+free\+\_\+param\+\_\+string\+\_\+array}} (int nval, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}values)
+\begin{DoxyCompactList}\small\item\em Free string array allocated by parser\+\_\+get\+\_\+param\+\_\+string\+\_\+array. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{parser_8h_ac547cf1b0f15e27ca2c2ade69bc9cbfa}\label{parser_8h_ac547cf1b0f15e27ca2c2ade69bc9cbfa} 
+\index{parser.h@{parser.h}!error@{error}}
+\index{error@{error}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{error}{error}}
+{\footnotesize\ttfamily \#define error(\begin{DoxyParamCaption}\item[{}]{s,  }\item[{}]{... }\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ (\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ fflush(stdout);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ fprintf(stderr,\ \textcolor{stringliteral}{"{}\%s\ \%s:\%s():\%i:\ "{}}\ s\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}},\ \textcolor{stringliteral}{"{}"{}},\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \_\_FILE\_\_,\ \_\_FUNCTION\_\_,\ \_\_LINE\_\_,\ \#\#\_\_VA\_ARGS\_\_);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \})}
+
+\end{DoxyCode}
+\Hypertarget{parser_8h_ab7a1af289e558448e89cbe0dd3f71b4e}\label{parser_8h_ab7a1af289e558448e89cbe0dd3f71b4e} 
+\index{parser.h@{parser.h}!message@{message}}
+\index{message@{message}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{message}{message}}
+{\footnotesize\ttfamily \#define message(\begin{DoxyParamCaption}\item[{}]{s,  }\item[{}]{... }\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ (\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ printf(\textcolor{stringliteral}{"{}\%s\ \%s:\ "{}}\ s\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}},\ \textcolor{stringliteral}{"{}"{}},\ \_\_FUNCTION\_\_,\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \#\#\_\_VA\_ARGS\_\_);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \})}
+
+\end{DoxyCode}
+\Hypertarget{parser_8h_a8460eb6e8f315cc8b48795117fce1ca1}\label{parser_8h_a8460eb6e8f315cc8b48795117fce1ca1} 
+\index{parser.h@{parser.h}!PARSER\_MAX\_LINE\_SIZE@{PARSER\_MAX\_LINE\_SIZE}}
+\index{PARSER\_MAX\_LINE\_SIZE@{PARSER\_MAX\_LINE\_SIZE}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{PARSER\_MAX\_LINE\_SIZE}{PARSER\_MAX\_LINE\_SIZE}}
+{\footnotesize\ttfamily \#define PARSER\+\_\+\+MAX\+\_\+\+LINE\+\_\+\+SIZE~256}
+
+\Hypertarget{parser_8h_a9e1dfcef16ad30d0c3a0fa619d13520d}\label{parser_8h_a9e1dfcef16ad30d0c3a0fa619d13520d} 
+\index{parser.h@{parser.h}!PARSER\_MAX\_NO\_OF\_PARAMS@{PARSER\_MAX\_NO\_OF\_PARAMS}}
+\index{PARSER\_MAX\_NO\_OF\_PARAMS@{PARSER\_MAX\_NO\_OF\_PARAMS}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{PARSER\_MAX\_NO\_OF\_PARAMS}{PARSER\_MAX\_NO\_OF\_PARAMS}}
+{\footnotesize\ttfamily \#define PARSER\+\_\+\+MAX\+\_\+\+NO\+\_\+\+OF\+\_\+\+PARAMS~600}
+
+\Hypertarget{parser_8h_ab195367012b5ac2598eedae56e0b63a6}\label{parser_8h_ab195367012b5ac2598eedae56e0b63a6} 
+\index{parser.h@{parser.h}!PARSER\_MAX\_NO\_OF\_SECTIONS@{PARSER\_MAX\_NO\_OF\_SECTIONS}}
+\index{PARSER\_MAX\_NO\_OF\_SECTIONS@{PARSER\_MAX\_NO\_OF\_SECTIONS}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{PARSER\_MAX\_NO\_OF\_SECTIONS}{PARSER\_MAX\_NO\_OF\_SECTIONS}}
+{\footnotesize\ttfamily \#define PARSER\+\_\+\+MAX\+\_\+\+NO\+\_\+\+OF\+\_\+\+SECTIONS~64}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{parser_8h_a2cff50070edd9ec87c4d980ca324ee58}\label{parser_8h_a2cff50070edd9ec87c4d980ca324ee58} 
+\index{parser.h@{parser.h}!parser\_does\_param\_exist@{parser\_does\_param\_exist}}
+\index{parser\_does\_param\_exist@{parser\_does\_param\_exist}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_does\_param\_exist()}{parser\_does\_param\_exist()}}
+{\footnotesize\ttfamily int parser\+\_\+does\+\_\+param\+\_\+exist (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Checks whether a parameter is currently present in the params structure. Do not use this function to test if a parameter exists, and then provide an optional value instead. That can be achieved using the parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+\+TYPE functions. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Whether or not the parameter exists as a boolean. 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a047c002c0f0197974285afdfca567403}\label{parser_8h_a047c002c0f0197974285afdfca567403} 
+\index{parser.h@{parser.h}!parser\_free\_param\_string\_array@{parser\_free\_param\_string\_array}}
+\index{parser\_free\_param\_string\_array@{parser\_free\_param\_string\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_free\_param\_string\_array()}{parser\_free\_param\_string\_array()}}
+{\footnotesize\ttfamily void parser\+\_\+free\+\_\+param\+\_\+string\+\_\+array (\begin{DoxyParamCaption}\item[{int}]{nval,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Free string array allocated by parser\+\_\+get\+\_\+param\+\_\+string\+\_\+array. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nval} & number of strings returned. \\
+\hline
+{\em values} & pointer to the returned values. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_a5f409ed27869ba87e09950d64ebe162c}\label{parser_8h_a5f409ed27869ba87e09950d64ebe162c} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_char@{parser\_get\_opt\_param\_char}}
+\index{parser\_get\_opt\_param\_char@{parser\_get\_opt\_param\_char}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_char()}{parser\_get\_opt\_param\_char()}}
+{\footnotesize\ttfamily char parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+char (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{char}]{def }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional char parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em def} & Default value of the parameter of not found. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the parameter found 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a3ffb97987214837b1de8e0908ad6efb7}\label{parser_8h_a3ffb97987214837b1de8e0908ad6efb7} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_char\_array@{parser\_get\_opt\_param\_char\_array}}
+\index{parser\_get\_opt\_param\_char\_array@{parser\_get\_opt\_param\_char\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_char\_array()}{parser\_get\_opt\_param\_char\_array()}}
+{\footnotesize\ttfamily int parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+char\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{nval,  }\item[{char \texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional char array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values expected. \\
+\hline
+{\em values} & Values of the parameter found, of size at least nvals. If the parameter is not found these values will be returned unmodified, so should be set to the default values. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+whether the parameter has been found. 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a361cbd4e3ff694a4a947675760e3973b}\label{parser_8h_a361cbd4e3ff694a4a947675760e3973b} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_double@{parser\_get\_opt\_param\_double}}
+\index{parser\_get\_opt\_param\_double@{parser\_get\_opt\_param\_double}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_double()}{parser\_get\_opt\_param\_double()}}
+{\footnotesize\ttfamily double parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+double (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{double}]{def }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional double parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em def} & Default value of the parameter of not found. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the parameter found 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_ad713de47b807a3d728d9675bc07645ee}\label{parser_8h_ad713de47b807a3d728d9675bc07645ee} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_double\_array@{parser\_get\_opt\_param\_double\_array}}
+\index{parser\_get\_opt\_param\_double\_array@{parser\_get\_opt\_param\_double\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_double\_array()}{parser\_get\_opt\_param\_double\_array()}}
+{\footnotesize\ttfamily int parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+double\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{nval,  }\item[{double \texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional double array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values expected. \\
+\hline
+{\em values} & Values of the parameter found, of size at least nvals. If the parameter is not found these values will be returned unmodified, so should be set to the default values. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+whether the parameter has been found. 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a1ee3636a17f559f6f42c49ae0094a26f}\label{parser_8h_a1ee3636a17f559f6f42c49ae0094a26f} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_float@{parser\_get\_opt\_param\_float}}
+\index{parser\_get\_opt\_param\_float@{parser\_get\_opt\_param\_float}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_float()}{parser\_get\_opt\_param\_float()}}
+{\footnotesize\ttfamily float parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+float (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{float}]{def }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional float parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em def} & Default value of the parameter of not found. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the parameter found 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a791b732b47f51f50bb53251edd02f741}\label{parser_8h_a791b732b47f51f50bb53251edd02f741} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_float\_array@{parser\_get\_opt\_param\_float\_array}}
+\index{parser\_get\_opt\_param\_float\_array@{parser\_get\_opt\_param\_float\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_float\_array()}{parser\_get\_opt\_param\_float\_array()}}
+{\footnotesize\ttfamily int parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+float\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{nval,  }\item[{float \texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional float array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values expected. \\
+\hline
+{\em values} & Values of the parameter found, of size at least nvals. If the parameter is not found these values will be returned unmodified, so should be set to the default values. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+whether the parameter has been found. 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_ac86ea789c5dd075361b4d1ecf61ecf94}\label{parser_8h_ac86ea789c5dd075361b4d1ecf61ecf94} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_int@{parser\_get\_opt\_param\_int}}
+\index{parser\_get\_opt\_param\_int@{parser\_get\_opt\_param\_int}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_int()}{parser\_get\_opt\_param\_int()}}
+{\footnotesize\ttfamily int parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+int (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{def }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional integer parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em def} & Default value of the parameter of not found. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the parameter found 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a3c6a41dfbb9fd3d140f6fdd3c39a563b}\label{parser_8h_a3c6a41dfbb9fd3d140f6fdd3c39a563b} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_int\_array@{parser\_get\_opt\_param\_int\_array}}
+\index{parser\_get\_opt\_param\_int\_array@{parser\_get\_opt\_param\_int\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_int\_array()}{parser\_get\_opt\_param\_int\_array()}}
+{\footnotesize\ttfamily int parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+int\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{nval,  }\item[{int \texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional int array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values expected. \\
+\hline
+{\em values} & Values of the parameter found, of size at least nvals. If the parameter is not found these values will be returned unmodified, so should be set to the default values. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+whether the parameter has been found. 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_acd15b9d5b8d687fedaa2c9461bd96a18}\label{parser_8h_acd15b9d5b8d687fedaa2c9461bd96a18} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_longlong@{parser\_get\_opt\_param\_longlong}}
+\index{parser\_get\_opt\_param\_longlong@{parser\_get\_opt\_param\_longlong}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_longlong()}{parser\_get\_opt\_param\_longlong()}}
+{\footnotesize\ttfamily long long parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+longlong (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{long long}]{def }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional long long parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em def} & Default value of the parameter of not found. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the parameter found 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_ac41f4b79ab19f32f728426dc04a38a06}\label{parser_8h_ac41f4b79ab19f32f728426dc04a38a06} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_longlong\_array@{parser\_get\_opt\_param\_longlong\_array}}
+\index{parser\_get\_opt\_param\_longlong\_array@{parser\_get\_opt\_param\_longlong\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_longlong\_array()}{parser\_get\_opt\_param\_longlong\_array()}}
+{\footnotesize\ttfamily int parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+longlong\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{nval,  }\item[{long long \texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional long long array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values expected. \\
+\hline
+{\em values} & Values of the parameter found, of size at least nvals. If the parameter is not found these values will be returned unmodified, so should be set to the default values. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+whether the parameter has been found. 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a147548ed6be68b1ce1734dcec76fe9ea}\label{parser_8h_a147548ed6be68b1ce1734dcec76fe9ea} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_string@{parser\_get\_opt\_param\_string}}
+\index{parser\_get\_opt\_param\_string@{parser\_get\_opt\_param\_string}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_string()}{parser\_get\_opt\_param\_string()}}
+{\footnotesize\ttfamily void parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+string (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{char \texorpdfstring{$\ast$}{*}}]{ret\+Param,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{def }\end{DoxyParamCaption})}
+
+
+
+Retrieve string parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em def} & Default value of the parameter of not found. \\
+\hline
+{\em ret\+Param} & (return) Value of the parameter found \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_afcc6caac8065090473e60408acc79518}\label{parser_8h_afcc6caac8065090473e60408acc79518} 
+\index{parser.h@{parser.h}!parser\_get\_opt\_param\_string\_array@{parser\_get\_opt\_param\_string\_array}}
+\index{parser\_get\_opt\_param\_string\_array@{parser\_get\_opt\_param\_string\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_opt\_param\_string\_array()}{parser\_get\_opt\_param\_string\_array()}}
+{\footnotesize\ttfamily int parser\+\_\+get\+\_\+opt\+\_\+param\+\_\+string\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int \texorpdfstring{$\ast$}{*}}]{nval,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{values,  }\item[{int}]{ndef,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{def\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Retrieve optional string array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values located. \\
+\hline
+{\em values} & pointer to an array of \mbox{[}nval\mbox{]} pointers to the strings. Note this must be freed by a call to parser\+\_\+free\+\_\+param\+\_\+string\+\_\+array when no longer required. \\
+\hline
+{\em ndef} & the number of default values. \\
+\hline
+{\em def} & the default values as an array of pointers to strings. Note copied to values if used. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+whether the parameter was found or not. 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a56870d9056a4b91576b4a713af66c1f1}\label{parser_8h_a56870d9056a4b91576b4a713af66c1f1} 
+\index{parser.h@{parser.h}!parser\_get\_param\_char@{parser\_get\_param\_char}}
+\index{parser\_get\_param\_char@{parser\_get\_param\_char}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_char()}{parser\_get\_param\_char()}}
+{\footnotesize\ttfamily char parser\+\_\+get\+\_\+param\+\_\+char (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Retrieve char parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the parameter found 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_aa63c8dc846efc9acc800d39a045a4569}\label{parser_8h_aa63c8dc846efc9acc800d39a045a4569} 
+\index{parser.h@{parser.h}!parser\_get\_param\_char\_array@{parser\_get\_param\_char\_array}}
+\index{parser\_get\_param\_char\_array@{parser\_get\_param\_char\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_char\_array()}{parser\_get\_param\_char\_array()}}
+{\footnotesize\ttfamily void parser\+\_\+get\+\_\+param\+\_\+char\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{nval,  }\item[{char \texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve char array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values expected. \\
+\hline
+{\em values} & Values of the parameter found, of size at least nvals. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_ac4181b77a99ca947bd3507f14a2b25ae}\label{parser_8h_ac4181b77a99ca947bd3507f14a2b25ae} 
+\index{parser.h@{parser.h}!parser\_get\_param\_double@{parser\_get\_param\_double}}
+\index{parser\_get\_param\_double@{parser\_get\_param\_double}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_double()}{parser\_get\_param\_double()}}
+{\footnotesize\ttfamily double parser\+\_\+get\+\_\+param\+\_\+double (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Retrieve double parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the parameter found 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a7ca06672ef59b936a5d04132278a147b}\label{parser_8h_a7ca06672ef59b936a5d04132278a147b} 
+\index{parser.h@{parser.h}!parser\_get\_param\_double\_array@{parser\_get\_param\_double\_array}}
+\index{parser\_get\_param\_double\_array@{parser\_get\_param\_double\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_double\_array()}{parser\_get\_param\_double\_array()}}
+{\footnotesize\ttfamily void parser\+\_\+get\+\_\+param\+\_\+double\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{nval,  }\item[{double \texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve double array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values expected. \\
+\hline
+{\em values} & Values of the parameter found, of size at least nvals. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_af81b9e29298f0077f129df339575c22a}\label{parser_8h_af81b9e29298f0077f129df339575c22a} 
+\index{parser.h@{parser.h}!parser\_get\_param\_float@{parser\_get\_param\_float}}
+\index{parser\_get\_param\_float@{parser\_get\_param\_float}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_float()}{parser\_get\_param\_float()}}
+{\footnotesize\ttfamily float parser\+\_\+get\+\_\+param\+\_\+float (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Retrieve float parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the parameter found 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a5eee70f1c4c63c5a6ec123a55a8d3cf8}\label{parser_8h_a5eee70f1c4c63c5a6ec123a55a8d3cf8} 
+\index{parser.h@{parser.h}!parser\_get\_param\_float\_array@{parser\_get\_param\_float\_array}}
+\index{parser\_get\_param\_float\_array@{parser\_get\_param\_float\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_float\_array()}{parser\_get\_param\_float\_array()}}
+{\footnotesize\ttfamily void parser\+\_\+get\+\_\+param\+\_\+float\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{nval,  }\item[{float \texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve float array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values expected. \\
+\hline
+{\em values} & Values of the parameter found, of size at least nvals. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_acec6a1a7c59344e67a87f48449443a3d}\label{parser_8h_acec6a1a7c59344e67a87f48449443a3d} 
+\index{parser.h@{parser.h}!parser\_get\_param\_int@{parser\_get\_param\_int}}
+\index{parser\_get\_param\_int@{parser\_get\_param\_int}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_int()}{parser\_get\_param\_int()}}
+{\footnotesize\ttfamily int parser\+\_\+get\+\_\+param\+\_\+int (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Retrieve integer parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the parameter found 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a3bf4c22214ccce442d517c0028d57e82}\label{parser_8h_a3bf4c22214ccce442d517c0028d57e82} 
+\index{parser.h@{parser.h}!parser\_get\_param\_int\_array@{parser\_get\_param\_int\_array}}
+\index{parser\_get\_param\_int\_array@{parser\_get\_param\_int\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_int\_array()}{parser\_get\_param\_int\_array()}}
+{\footnotesize\ttfamily void parser\+\_\+get\+\_\+param\+\_\+int\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{nval,  }\item[{int \texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve int array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values expected. \\
+\hline
+{\em values} & Values of the parameter found, of size at least nvals. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_a062963d0bdd6218f928b6e0390f4a60f}\label{parser_8h_a062963d0bdd6218f928b6e0390f4a60f} 
+\index{parser.h@{parser.h}!parser\_get\_param\_longlong@{parser\_get\_param\_longlong}}
+\index{parser\_get\_param\_longlong@{parser\_get\_param\_longlong}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_longlong()}{parser\_get\_param\_longlong()}}
+{\footnotesize\ttfamily long long parser\+\_\+get\+\_\+param\+\_\+longlong (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Retrieve long long parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Value of the parameter found 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_aaa30d9b26f4f59d4f0c6fe7f9ce02dfd}\label{parser_8h_aaa30d9b26f4f59d4f0c6fe7f9ce02dfd} 
+\index{parser.h@{parser.h}!parser\_get\_param\_longlong\_array@{parser\_get\_param\_longlong\_array}}
+\index{parser\_get\_param\_longlong\_array@{parser\_get\_param\_longlong\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_longlong\_array()}{parser\_get\_param\_longlong\_array()}}
+{\footnotesize\ttfamily void parser\+\_\+get\+\_\+param\+\_\+longlong\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{nval,  }\item[{long long \texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve long long array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values expected. \\
+\hline
+{\em values} & Values of the parameter found, of size at least nvals. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_ac8d96b56173cff459f7a96fb5b58fbeb}\label{parser_8h_ac8d96b56173cff459f7a96fb5b58fbeb} 
+\index{parser.h@{parser.h}!parser\_get\_param\_string@{parser\_get\_param\_string}}
+\index{parser\_get\_param\_string@{parser\_get\_param\_string}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_string()}{parser\_get\_param\_string()}}
+{\footnotesize\ttfamily void parser\+\_\+get\+\_\+param\+\_\+string (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{char \texorpdfstring{$\ast$}{*}}]{ret\+Param }\end{DoxyParamCaption})}
+
+
+
+Retrieve string parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em ret\+Param} & (return) Value of the parameter found \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_affa43ba002ca318db19d754ab984c0f8}\label{parser_8h_affa43ba002ca318db19d754ab984c0f8} 
+\index{parser.h@{parser.h}!parser\_get\_param\_string\_array@{parser\_get\_param\_string\_array}}
+\index{parser\_get\_param\_string\_array@{parser\_get\_param\_string\_array}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_get\_param\_string\_array()}{parser\_get\_param\_string\_array()}}
+{\footnotesize\ttfamily void parser\+\_\+get\+\_\+param\+\_\+string\+\_\+array (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int \texorpdfstring{$\ast$}{*}}]{nval,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{values }\end{DoxyParamCaption})}
+
+
+
+Retrieve string array parameter from structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+{\em name} & Name of the parameter to be found \\
+\hline
+{\em nval} & number of values located. \\
+\hline
+{\em values} & pointer to an array of \mbox{[}nval\mbox{]} pointers to the strings. Note this must be freed by a call to parser\+\_\+free\+\_\+param\+\_\+string\+\_\+array when no longer required. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_a9d09ef3c9e7b68db62c75a1d905f2034}\label{parser_8h_a9d09ef3c9e7b68db62c75a1d905f2034} 
+\index{parser.h@{parser.h}!parser\_init@{parser\_init}}
+\index{parser\_init@{parser\_init}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_init()}{parser\_init()}}
+{\footnotesize\ttfamily void parser\+\_\+init (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{file\+\_\+name,  }\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params }\end{DoxyParamCaption})}
+
+
+
+Initialize the parser structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em file\+\_\+name} & Name of file to be read \\
+\hline
+{\em params} & Structure to be populated from file \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_a6206716c6a467746fc8d119c56b90ee1}\label{parser_8h_a6206716c6a467746fc8d119c56b90ee1} 
+\index{parser.h@{parser.h}!parser\_print\_params@{parser\_print\_params}}
+\index{parser\_print\_params@{parser\_print\_params}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_print\_params()}{parser\_print\_params()}}
+{\footnotesize\ttfamily void parser\+\_\+print\+\_\+params (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params }\end{DoxyParamCaption})}
+
+
+
+Prints the contents of the parameter structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & Structure that holds the parameters \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_a9fa3367be83a4b00e9862fd71d5d0316}\label{parser_8h_a9fa3367be83a4b00e9862fd71d5d0316} 
+\index{parser.h@{parser.h}!parser\_read\_file@{parser\_read\_file}}
+\index{parser\_read\_file@{parser\_read\_file}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{parser\_read\_file()}{parser\_read\_file()}}
+{\footnotesize\ttfamily void parser\+\_\+read\+\_\+file (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{file\+\_\+name,  }\item[{struct \mbox{\hyperlink{structinput__params}{input\+\_\+params}} \texorpdfstring{$\ast$}{*}}]{params }\end{DoxyParamCaption})}
+
+
+
+Reads an input file and stores each parameter in a structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em file\+\_\+name} & Name of file to be read \\
+\hline
+{\em params} & Structure to be populated from file \\
+\hline
+\end{DoxyParams}
+\Hypertarget{parser_8h_a8f32b8f109ef26f1c92edab3614551c8}\label{parser_8h_a8f32b8f109ef26f1c92edab3614551c8} 
+\index{parser.h@{parser.h}!trim\_both@{trim\_both}}
+\index{trim\_both@{trim\_both}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{trim\_both()}{trim\_both()}}
+{\footnotesize\ttfamily char \texorpdfstring{$\ast$}{*} trim\+\_\+both (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{s }\end{DoxyParamCaption})}
+
+
+
+trim leading and trailing white space from a string. 
+
+Can modify the string by adding a NULL to the end.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & the string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the result. 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_a9b9dd0af203fd8f1e4c0735e63e6798d}\label{parser_8h_a9b9dd0af203fd8f1e4c0735e63e6798d} 
+\index{parser.h@{parser.h}!trim\_leading@{trim\_leading}}
+\index{trim\_leading@{trim\_leading}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{trim\_leading()}{trim\_leading()}}
+{\footnotesize\ttfamily char \texorpdfstring{$\ast$}{*} trim\+\_\+leading (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{s }\end{DoxyParamCaption})}
+
+
+
+trim leading white space from a string. 
+
+Returns pointer to first character.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & the string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the result. 
+\end{DoxyReturn}
+\Hypertarget{parser_8h_aa0cc5500bd6d332da3b6e3b5d8befc9a}\label{parser_8h_aa0cc5500bd6d332da3b6e3b5d8befc9a} 
+\index{parser.h@{parser.h}!trim\_trailing@{trim\_trailing}}
+\index{trim\_trailing@{trim\_trailing}!parser.h@{parser.h}}
+\doxysubsubsection{\texorpdfstring{trim\_trailing()}{trim\_trailing()}}
+{\footnotesize\ttfamily char \texorpdfstring{$\ast$}{*} trim\+\_\+trailing (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{s }\end{DoxyParamCaption})}
+
+
+
+trim trailing white space from a string. 
+
+Modifies the string by adding a NULL to the end.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & the string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the result. 
+\end{DoxyReturn}

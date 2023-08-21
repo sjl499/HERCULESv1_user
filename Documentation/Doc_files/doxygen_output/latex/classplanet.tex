@@ -1,0 +1,376 @@
+\doxysection{planet Class Reference}
+\hypertarget{classplanet}{}\label{classplanet}\index{planet@{planet}}
+
+
+{\ttfamily \#include $<$planet\+\_\+class.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classplanet_a27eab11634d46e9c218fdd841d24ccfc}{precalc\+\_\+\+Plegendre}} ()
+\item 
+void \mbox{\hyperlink{classplanet_afcead91f5c7623922a7d597f23590276}{initialise\+\_\+ellipsoids}} (\mbox{\hyperlink{classparameters}{parameters}} \&params)
+\item 
+double \mbox{\hyperlink{classplanet_a8d62b6658b87dd6a91afa930d693c2e4}{calc\+\_\+V}} (double calc\+\_\+r, int ind\+\_\+mu)
+\item 
+double \mbox{\hyperlink{classplanet_add4a0bd12e92ca48eb0bc3812ce71b00}{calc\+\_\+Q}} (double calc\+\_\+r, int ind\+\_\+mu, int ind\+\_\+layer)
+\item 
+double \mbox{\hyperlink{classplanet_a077eca9713ab459f33d6963ff18c5390}{calc\+\_\+X}} (double calc\+\_\+r, int ind\+\_\+mu, int ind\+\_\+layer)
+\item 
+void \mbox{\hyperlink{classplanet_a12eb00a90a67676b88fe36fc70585217}{calc\+\_\+\+Mtot}} ()
+\item 
+void \mbox{\hyperlink{classplanet_a418f2bf2c56d6b897e18a8350ebebd6a}{calc\+\_\+\+Ltot}} ()
+\item 
+void \mbox{\hyperlink{classplanet_ac05b041bf1122b99f589a1bf06b7b9e1}{calc\+\_\+\+Mout}} ()
+\item 
+void \mbox{\hyperlink{classplanet_a7345b93b8ce1f900a59c2557bfe5ece5}{calc\+\_\+\+Lout}} ()
+\item 
+void \mbox{\hyperlink{classplanet_a2b6a10444e1d2087f239df31b13f3e29}{calc\+\_\+\+Js}} ()
+\item 
+void \mbox{\hyperlink{classplanet_a5d5ff91e2b15183fab7a11a101e17e46}{calc\+\_\+\+Mint\+\_\+material}} ()
+\item 
+void \mbox{\hyperlink{classplanet_a71ddc8a354f28335c71c9007fd7b32c0}{write\+\_\+binary}} (std\+::ofstream \&file, int flag\+\_\+file\+\_\+format, std\+::vector$<$ std\+::string $>$ thermo\+\_\+var\+\_\+output)
+\item 
+void \mbox{\hyperlink{classplanet_a361a81ff6ddf0491ca887e506f3dc3c0}{read\+\_\+binary}} (std\+::ifstream \&file, int flag\+\_\+file\+\_\+format, std\+::vector$<$ std\+::string $>$ thermo\+\_\+var\+\_\+output)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classplanet_a3ad16682d8f556064e6eee6d1f985dcc}{Nmu}}
+\item 
+int \mbox{\hyperlink{classplanet_a2e15dc4be44f9da3d645addb370ef02b}{Nlayer}}
+\item 
+int \mbox{\hyperlink{classplanet_ac7025a4731737446fb287eef5dcfa10f}{Nmaterial}}
+\item 
+int \mbox{\hyperlink{classplanet_a74194b1fd5d00199be5d738b775b6d7b}{kmax}}
+\item 
+double \mbox{\hyperlink{classplanet_a6b613853e1d6c9a3ceeb7e21553134f1}{Mtot}}
+\item 
+double \mbox{\hyperlink{classplanet_abaf66d97dc5062d4735852676733fb8c}{Ltot}}
+\item 
+double \mbox{\hyperlink{classplanet_a19b840d9688d55dcc282a3179069667b}{omega\+\_\+rot}}
+\item 
+double \mbox{\hyperlink{classplanet_a2a843e8b1e5387874a3b8b26b3ac3f6f}{pmin}}
+\item 
+double \mbox{\hyperlink{classplanet_a81ffd38f7717a35531384f1931e33ac4}{amax}}
+\item 
+double \mbox{\hyperlink{classplanet_a758c57480bd2cb06d445865f936ae4ce}{aspect}}
+\item 
+double \mbox{\hyperlink{classplanet_a2db7bcdf227e41b4904e7759e8f2c868}{ref\+\_\+rho}}
+\item 
+double \mbox{\hyperlink{classplanet_a4c2dd266123f3734d8fcb6f6711c83cf}{Mtot\+\_\+tar}}
+\item 
+double \mbox{\hyperlink{classplanet_aec6d524307d4288577bba32e1f58a655}{Ltot\+\_\+tar}}
+\item 
+double \mbox{\hyperlink{classplanet_a596a7a7a52e08c4979cf949a2a62cf3c}{Ucore}}
+\item 
+double \mbox{\hyperlink{classplanet_a248db2f8741590cb838601001d70237d}{pcore}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classplanet_a20f6bc453e859129d81bd975ef1cfe4f}{real\+\_\+rho}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classplanet_ac2949429d73ed091e6d9f77c2cc6ca51}{press}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classplanet_a0208180be3d5a6ddf298e9577d865c0b}{dpdr}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classplanet_a55e9ca3ed3a0d98e5cb1b866d2f5dfef}{mu}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classplanet_a4cdc14d8cdba0a5dac294a06b9ba25a3}{Ulayers}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classplanet_a78091aad833b1e6011c3a054f0b63d98}{Mint\+\_\+material}}
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{classplanet_a204942827b3661a59eabfc5d67866ae7}{flag\+\_\+material}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classplanet_ab4b9cf0f7b6be108a7418089d9899aca}{M\+\_\+materials}}
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{classplanet_acbc1fd7519a5a2f06f4a3b0f4cd345e0}{material\+\_\+lay}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classconcentric__layer}{concentric\+\_\+layer}} $>$ \mbox{\hyperlink{classplanet_a532e1ce81b3af4daa3fa1d5a617f3e18}{layers}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{class_e_o_s}{EOS}} $>$ \mbox{\hyperlink{classplanet_ad99c051543471140ea9ac58d5c2af70a}{materials}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classthermo__profile}{thermo\+\_\+profile}} $>$ \mbox{\hyperlink{classplanet_a61c4286c07204f0c70dc5266d66d2864}{thermo\+\_\+profiles}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{classplanet_aa161e9cf916e971dff327b0ab01088c6}{Plegendre}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classplanet_a2523a73dc4c7c1f28ff23a1861bd7516}{Mout}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classplanet_a7033a08999ca9984a6d60fac86c694ed}{Lout}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classplanet_a9ac14801cec213dc599f611bfacb95c1}{Js}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classplanet_a2b6a10444e1d2087f239df31b13f3e29}\label{classplanet_a2b6a10444e1d2087f239df31b13f3e29} 
+\index{planet@{planet}!calc\_Js@{calc\_Js}}
+\index{calc\_Js@{calc\_Js}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{calc\_Js()}{calc\_Js()}}
+{\footnotesize\ttfamily void planet\+::calc\+\_\+\+Js (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_a7345b93b8ce1f900a59c2557bfe5ece5}\label{classplanet_a7345b93b8ce1f900a59c2557bfe5ece5} 
+\index{planet@{planet}!calc\_Lout@{calc\_Lout}}
+\index{calc\_Lout@{calc\_Lout}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{calc\_Lout()}{calc\_Lout()}}
+{\footnotesize\ttfamily void planet\+::calc\+\_\+\+Lout (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_a418f2bf2c56d6b897e18a8350ebebd6a}\label{classplanet_a418f2bf2c56d6b897e18a8350ebebd6a} 
+\index{planet@{planet}!calc\_Ltot@{calc\_Ltot}}
+\index{calc\_Ltot@{calc\_Ltot}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{calc\_Ltot()}{calc\_Ltot()}}
+{\footnotesize\ttfamily void planet\+::calc\+\_\+\+Ltot (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_a5d5ff91e2b15183fab7a11a101e17e46}\label{classplanet_a5d5ff91e2b15183fab7a11a101e17e46} 
+\index{planet@{planet}!calc\_Mint\_material@{calc\_Mint\_material}}
+\index{calc\_Mint\_material@{calc\_Mint\_material}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{calc\_Mint\_material()}{calc\_Mint\_material()}}
+{\footnotesize\ttfamily void planet\+::calc\+\_\+\+Mint\+\_\+material (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_ac05b041bf1122b99f589a1bf06b7b9e1}\label{classplanet_ac05b041bf1122b99f589a1bf06b7b9e1} 
+\index{planet@{planet}!calc\_Mout@{calc\_Mout}}
+\index{calc\_Mout@{calc\_Mout}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{calc\_Mout()}{calc\_Mout()}}
+{\footnotesize\ttfamily void planet\+::calc\+\_\+\+Mout (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_a12eb00a90a67676b88fe36fc70585217}\label{classplanet_a12eb00a90a67676b88fe36fc70585217} 
+\index{planet@{planet}!calc\_Mtot@{calc\_Mtot}}
+\index{calc\_Mtot@{calc\_Mtot}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{calc\_Mtot()}{calc\_Mtot()}}
+{\footnotesize\ttfamily void planet\+::calc\+\_\+\+Mtot (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_add4a0bd12e92ca48eb0bc3812ce71b00}\label{classplanet_add4a0bd12e92ca48eb0bc3812ce71b00} 
+\index{planet@{planet}!calc\_Q@{calc\_Q}}
+\index{calc\_Q@{calc\_Q}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{calc\_Q()}{calc\_Q()}}
+{\footnotesize\ttfamily double planet\+::calc\+\_\+Q (\begin{DoxyParamCaption}\item[{double}]{calc\+\_\+r,  }\item[{int}]{ind\+\_\+mu,  }\item[{int}]{ind\+\_\+layer }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_a8d62b6658b87dd6a91afa930d693c2e4}\label{classplanet_a8d62b6658b87dd6a91afa930d693c2e4} 
+\index{planet@{planet}!calc\_V@{calc\_V}}
+\index{calc\_V@{calc\_V}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{calc\_V()}{calc\_V()}}
+{\footnotesize\ttfamily double planet\+::calc\+\_\+V (\begin{DoxyParamCaption}\item[{double}]{calc\+\_\+r,  }\item[{int}]{ind\+\_\+mu }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_a077eca9713ab459f33d6963ff18c5390}\label{classplanet_a077eca9713ab459f33d6963ff18c5390} 
+\index{planet@{planet}!calc\_X@{calc\_X}}
+\index{calc\_X@{calc\_X}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{calc\_X()}{calc\_X()}}
+{\footnotesize\ttfamily double planet\+::calc\+\_\+X (\begin{DoxyParamCaption}\item[{double}]{calc\+\_\+r,  }\item[{int}]{ind\+\_\+mu,  }\item[{int}]{ind\+\_\+layer }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_afcead91f5c7623922a7d597f23590276}\label{classplanet_afcead91f5c7623922a7d597f23590276} 
+\index{planet@{planet}!initialise\_ellipsoids@{initialise\_ellipsoids}}
+\index{initialise\_ellipsoids@{initialise\_ellipsoids}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{initialise\_ellipsoids()}{initialise\_ellipsoids()}}
+{\footnotesize\ttfamily void planet\+::initialise\+\_\+ellipsoids (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classparameters}{parameters}} \&}]{params }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_a27eab11634d46e9c218fdd841d24ccfc}\label{classplanet_a27eab11634d46e9c218fdd841d24ccfc} 
+\index{planet@{planet}!precalc\_Plegendre@{precalc\_Plegendre}}
+\index{precalc\_Plegendre@{precalc\_Plegendre}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{precalc\_Plegendre()}{precalc\_Plegendre()}}
+{\footnotesize\ttfamily void planet\+::precalc\+\_\+\+Plegendre (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_a361a81ff6ddf0491ca887e506f3dc3c0}\label{classplanet_a361a81ff6ddf0491ca887e506f3dc3c0} 
+\index{planet@{planet}!read\_binary@{read\_binary}}
+\index{read\_binary@{read\_binary}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{read\_binary()}{read\_binary()}}
+{\footnotesize\ttfamily void planet\+::read\+\_\+binary (\begin{DoxyParamCaption}\item[{std\+::ifstream \&}]{file,  }\item[{int}]{flag\+\_\+file\+\_\+format,  }\item[{std\+::vector$<$ std\+::string $>$}]{thermo\+\_\+var\+\_\+output }\end{DoxyParamCaption})}
+
+\Hypertarget{classplanet_a71ddc8a354f28335c71c9007fd7b32c0}\label{classplanet_a71ddc8a354f28335c71c9007fd7b32c0} 
+\index{planet@{planet}!write\_binary@{write\_binary}}
+\index{write\_binary@{write\_binary}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{write\_binary()}{write\_binary()}}
+{\footnotesize\ttfamily void planet\+::write\+\_\+binary (\begin{DoxyParamCaption}\item[{std\+::ofstream \&}]{file,  }\item[{int}]{flag\+\_\+file\+\_\+format,  }\item[{std\+::vector$<$ std\+::string $>$}]{thermo\+\_\+var\+\_\+output }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classplanet_a81ffd38f7717a35531384f1931e33ac4}\label{classplanet_a81ffd38f7717a35531384f1931e33ac4} 
+\index{planet@{planet}!amax@{amax}}
+\index{amax@{amax}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{amax}{amax}}
+{\footnotesize\ttfamily double planet\+::amax}
+
+\Hypertarget{classplanet_a758c57480bd2cb06d445865f936ae4ce}\label{classplanet_a758c57480bd2cb06d445865f936ae4ce} 
+\index{planet@{planet}!aspect@{aspect}}
+\index{aspect@{aspect}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{aspect}{aspect}}
+{\footnotesize\ttfamily double planet\+::aspect}
+
+\Hypertarget{classplanet_a0208180be3d5a6ddf298e9577d865c0b}\label{classplanet_a0208180be3d5a6ddf298e9577d865c0b} 
+\index{planet@{planet}!dpdr@{dpdr}}
+\index{dpdr@{dpdr}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{dpdr}{dpdr}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ planet\+::dpdr}
+
+\Hypertarget{classplanet_a204942827b3661a59eabfc5d67866ae7}\label{classplanet_a204942827b3661a59eabfc5d67866ae7} 
+\index{planet@{planet}!flag\_material@{flag\_material}}
+\index{flag\_material@{flag\_material}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{flag\_material}{flag\_material}}
+{\footnotesize\ttfamily std\+::vector$<$int$>$ planet\+::flag\+\_\+material}
+
+\Hypertarget{classplanet_a9ac14801cec213dc599f611bfacb95c1}\label{classplanet_a9ac14801cec213dc599f611bfacb95c1} 
+\index{planet@{planet}!Js@{Js}}
+\index{Js@{Js}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Js}{Js}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ planet\+::\+Js}
+
+\Hypertarget{classplanet_a74194b1fd5d00199be5d738b775b6d7b}\label{classplanet_a74194b1fd5d00199be5d738b775b6d7b} 
+\index{planet@{planet}!kmax@{kmax}}
+\index{kmax@{kmax}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{kmax}{kmax}}
+{\footnotesize\ttfamily int planet\+::kmax}
+
+\Hypertarget{classplanet_a532e1ce81b3af4daa3fa1d5a617f3e18}\label{classplanet_a532e1ce81b3af4daa3fa1d5a617f3e18} 
+\index{planet@{planet}!layers@{layers}}
+\index{layers@{layers}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{layers}{layers}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{classconcentric__layer}{concentric\+\_\+layer}}$>$ planet\+::layers}
+
+\Hypertarget{classplanet_a7033a08999ca9984a6d60fac86c694ed}\label{classplanet_a7033a08999ca9984a6d60fac86c694ed} 
+\index{planet@{planet}!Lout@{Lout}}
+\index{Lout@{Lout}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Lout}{Lout}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ planet\+::\+Lout}
+
+\Hypertarget{classplanet_abaf66d97dc5062d4735852676733fb8c}\label{classplanet_abaf66d97dc5062d4735852676733fb8c} 
+\index{planet@{planet}!Ltot@{Ltot}}
+\index{Ltot@{Ltot}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Ltot}{Ltot}}
+{\footnotesize\ttfamily double planet\+::\+Ltot}
+
+\Hypertarget{classplanet_aec6d524307d4288577bba32e1f58a655}\label{classplanet_aec6d524307d4288577bba32e1f58a655} 
+\index{planet@{planet}!Ltot\_tar@{Ltot\_tar}}
+\index{Ltot\_tar@{Ltot\_tar}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Ltot\_tar}{Ltot\_tar}}
+{\footnotesize\ttfamily double planet\+::\+Ltot\+\_\+tar}
+
+\Hypertarget{classplanet_ab4b9cf0f7b6be108a7418089d9899aca}\label{classplanet_ab4b9cf0f7b6be108a7418089d9899aca} 
+\index{planet@{planet}!M\_materials@{M\_materials}}
+\index{M\_materials@{M\_materials}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{M\_materials}{M\_materials}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ planet\+::\+M\+\_\+materials}
+
+\Hypertarget{classplanet_acbc1fd7519a5a2f06f4a3b0f4cd345e0}\label{classplanet_acbc1fd7519a5a2f06f4a3b0f4cd345e0} 
+\index{planet@{planet}!material\_lay@{material\_lay}}
+\index{material\_lay@{material\_lay}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{material\_lay}{material\_lay}}
+{\footnotesize\ttfamily std\+::vector$<$int$>$ planet\+::material\+\_\+lay}
+
+\Hypertarget{classplanet_ad99c051543471140ea9ac58d5c2af70a}\label{classplanet_ad99c051543471140ea9ac58d5c2af70a} 
+\index{planet@{planet}!materials@{materials}}
+\index{materials@{materials}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{materials}{materials}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{class_e_o_s}{EOS}}$>$ planet\+::materials}
+
+\Hypertarget{classplanet_a78091aad833b1e6011c3a054f0b63d98}\label{classplanet_a78091aad833b1e6011c3a054f0b63d98} 
+\index{planet@{planet}!Mint\_material@{Mint\_material}}
+\index{Mint\_material@{Mint\_material}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Mint\_material}{Mint\_material}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ planet\+::\+Mint\+\_\+material}
+
+\Hypertarget{classplanet_a2523a73dc4c7c1f28ff23a1861bd7516}\label{classplanet_a2523a73dc4c7c1f28ff23a1861bd7516} 
+\index{planet@{planet}!Mout@{Mout}}
+\index{Mout@{Mout}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Mout}{Mout}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ planet\+::\+Mout}
+
+\Hypertarget{classplanet_a6b613853e1d6c9a3ceeb7e21553134f1}\label{classplanet_a6b613853e1d6c9a3ceeb7e21553134f1} 
+\index{planet@{planet}!Mtot@{Mtot}}
+\index{Mtot@{Mtot}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Mtot}{Mtot}}
+{\footnotesize\ttfamily double planet\+::\+Mtot}
+
+\Hypertarget{classplanet_a4c2dd266123f3734d8fcb6f6711c83cf}\label{classplanet_a4c2dd266123f3734d8fcb6f6711c83cf} 
+\index{planet@{planet}!Mtot\_tar@{Mtot\_tar}}
+\index{Mtot\_tar@{Mtot\_tar}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Mtot\_tar}{Mtot\_tar}}
+{\footnotesize\ttfamily double planet\+::\+Mtot\+\_\+tar}
+
+\Hypertarget{classplanet_a55e9ca3ed3a0d98e5cb1b866d2f5dfef}\label{classplanet_a55e9ca3ed3a0d98e5cb1b866d2f5dfef} 
+\index{planet@{planet}!mu@{mu}}
+\index{mu@{mu}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{mu}{mu}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ planet\+::mu}
+
+\Hypertarget{classplanet_a2e15dc4be44f9da3d645addb370ef02b}\label{classplanet_a2e15dc4be44f9da3d645addb370ef02b} 
+\index{planet@{planet}!Nlayer@{Nlayer}}
+\index{Nlayer@{Nlayer}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Nlayer}{Nlayer}}
+{\footnotesize\ttfamily int planet\+::\+Nlayer}
+
+\Hypertarget{classplanet_ac7025a4731737446fb287eef5dcfa10f}\label{classplanet_ac7025a4731737446fb287eef5dcfa10f} 
+\index{planet@{planet}!Nmaterial@{Nmaterial}}
+\index{Nmaterial@{Nmaterial}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Nmaterial}{Nmaterial}}
+{\footnotesize\ttfamily int planet\+::\+Nmaterial}
+
+\Hypertarget{classplanet_a3ad16682d8f556064e6eee6d1f985dcc}\label{classplanet_a3ad16682d8f556064e6eee6d1f985dcc} 
+\index{planet@{planet}!Nmu@{Nmu}}
+\index{Nmu@{Nmu}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Nmu}{Nmu}}
+{\footnotesize\ttfamily int planet\+::\+Nmu}
+
+\Hypertarget{classplanet_a19b840d9688d55dcc282a3179069667b}\label{classplanet_a19b840d9688d55dcc282a3179069667b} 
+\index{planet@{planet}!omega\_rot@{omega\_rot}}
+\index{omega\_rot@{omega\_rot}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{omega\_rot}{omega\_rot}}
+{\footnotesize\ttfamily double planet\+::omega\+\_\+rot}
+
+\Hypertarget{classplanet_a248db2f8741590cb838601001d70237d}\label{classplanet_a248db2f8741590cb838601001d70237d} 
+\index{planet@{planet}!pcore@{pcore}}
+\index{pcore@{pcore}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{pcore}{pcore}}
+{\footnotesize\ttfamily double planet\+::pcore}
+
+\Hypertarget{classplanet_aa161e9cf916e971dff327b0ab01088c6}\label{classplanet_aa161e9cf916e971dff327b0ab01088c6} 
+\index{planet@{planet}!Plegendre@{Plegendre}}
+\index{Plegendre@{Plegendre}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Plegendre}{Plegendre}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ planet\+::\+Plegendre}
+
+\Hypertarget{classplanet_a2a843e8b1e5387874a3b8b26b3ac3f6f}\label{classplanet_a2a843e8b1e5387874a3b8b26b3ac3f6f} 
+\index{planet@{planet}!pmin@{pmin}}
+\index{pmin@{pmin}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{pmin}{pmin}}
+{\footnotesize\ttfamily double planet\+::pmin}
+
+\Hypertarget{classplanet_ac2949429d73ed091e6d9f77c2cc6ca51}\label{classplanet_ac2949429d73ed091e6d9f77c2cc6ca51} 
+\index{planet@{planet}!press@{press}}
+\index{press@{press}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{press}{press}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ planet\+::press}
+
+\Hypertarget{classplanet_a20f6bc453e859129d81bd975ef1cfe4f}\label{classplanet_a20f6bc453e859129d81bd975ef1cfe4f} 
+\index{planet@{planet}!real\_rho@{real\_rho}}
+\index{real\_rho@{real\_rho}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{real\_rho}{real\_rho}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ planet\+::real\+\_\+rho}
+
+\Hypertarget{classplanet_a2db7bcdf227e41b4904e7759e8f2c868}\label{classplanet_a2db7bcdf227e41b4904e7759e8f2c868} 
+\index{planet@{planet}!ref\_rho@{ref\_rho}}
+\index{ref\_rho@{ref\_rho}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{ref\_rho}{ref\_rho}}
+{\footnotesize\ttfamily double planet\+::ref\+\_\+rho}
+
+\Hypertarget{classplanet_a61c4286c07204f0c70dc5266d66d2864}\label{classplanet_a61c4286c07204f0c70dc5266d66d2864} 
+\index{planet@{planet}!thermo\_profiles@{thermo\_profiles}}
+\index{thermo\_profiles@{thermo\_profiles}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{thermo\_profiles}{thermo\_profiles}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{classthermo__profile}{thermo\+\_\+profile}}$>$ planet\+::thermo\+\_\+profiles}
+
+\Hypertarget{classplanet_a596a7a7a52e08c4979cf949a2a62cf3c}\label{classplanet_a596a7a7a52e08c4979cf949a2a62cf3c} 
+\index{planet@{planet}!Ucore@{Ucore}}
+\index{Ucore@{Ucore}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Ucore}{Ucore}}
+{\footnotesize\ttfamily double planet\+::\+Ucore}
+
+\Hypertarget{classplanet_a4cdc14d8cdba0a5dac294a06b9ba25a3}\label{classplanet_a4cdc14d8cdba0a5dac294a06b9ba25a3} 
+\index{planet@{planet}!Ulayers@{Ulayers}}
+\index{Ulayers@{Ulayers}!planet@{planet}}
+\doxysubsubsection{\texorpdfstring{Ulayers}{Ulayers}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ planet\+::\+Ulayers}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+HERCULES\+\_\+development/\+Source\+\_\+code/\mbox{\hyperlink{planet__class_8h}{planet\+\_\+class.\+h}}\item 
+HERCULES\+\_\+development/\+Source\+\_\+code/\mbox{\hyperlink{planet__functions_8cc}{planet\+\_\+functions.\+cc}}\end{DoxyCompactItemize}

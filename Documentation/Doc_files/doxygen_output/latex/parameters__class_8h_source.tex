@@ -1,0 +1,81 @@
+\doxysection{parameters\+\_\+class.\+h}
+\hypertarget{parameters__class_8h_source}{}\label{parameters__class_8h_source}\index{HERCULES\_development/Source\_code/parameters\_class.h@{HERCULES\_development/Source\_code/parameters\_class.h}}
+\mbox{\hyperlink{parameters__class_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//SJL:\ 10/15}}
+\DoxyCodeLine{00002\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00003\ \textcolor{comment}{Class\ structure\ for\ the\ parameters\ for\ the\ HERCULES\ code}}
+\DoxyCodeLine{00004\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ PARAMETERS\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ PARAMETERS\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classparameters}{parameters}}}
+\DoxyCodeLine{00010\ \{}
+\DoxyCodeLine{00011\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00012\ \ \ \textcolor{comment}{//Version\ of\ HERCULES}}
+\DoxyCodeLine{00013\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_a40e16b1a0c3091a51735ecfb4639db4e}{flag\_version}}=1;}
+\DoxyCodeLine{00014\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_a00b5e3dac1a0d92666505199239bd697}{flag\_subversion}}=0;}
+\DoxyCodeLine{00015\ \ \ \textcolor{comment}{//Version\ of\ input\ file}}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_a9ccb67911e76d6a274296e61780b5e82}{flag\_input\_version}}=2;}
+\DoxyCodeLine{00017\ \ \ std::string\ \mbox{\hyperlink{classparameters_a9f0502fe30f54de766a54aa41cf25c6a}{input\_file}}=\textcolor{stringliteral}{"{}HERCULES\_input.yml"{}};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \textcolor{comment}{//How\ much\ runtime\ information\ to\ print\ out}}
+\DoxyCodeLine{00020\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_ae1e84ca3b4f0887d02b65ca986068386}{flag\_verbosity}}=0;}
+\DoxyCodeLine{00021\ \ \ }
+\DoxyCodeLine{00022\ \ \ \textcolor{comment}{//run\ name\ and\ run\ nameing\ flag\ for\ output\ file}}
+\DoxyCodeLine{00023\ \ \ std::string\ \mbox{\hyperlink{classparameters_aaf65fc2e169eff54bc84fe622fa51a78}{run\_name\_base}};}
+\DoxyCodeLine{00024\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_af61d01aa1accce3019c21ef11ead62e5}{flag\_naming}}=1;}
+\DoxyCodeLine{00025\ \ \ std::string\ \mbox{\hyperlink{classparameters_a717605b9c68057a4abb34c3166c88cc1}{run\_name}}=\textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \textcolor{comment}{//format\ used\ for\ output}}
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_a8f88fe16502d5d955052c67a21fd4063}{flag\_output\_format}}=1;}
+\DoxyCodeLine{00029\ \ \ std::vector<std::string>\ \mbox{\hyperlink{classparameters_ab7449ddcc9413b78fe170da7d45408e1}{thermo\_var\_output}};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \textcolor{comment}{//Output\ directory}}
+\DoxyCodeLine{00032\ \ \ std::string\ \mbox{\hyperlink{classparameters_abf4ad99e44e2526399860c11e8c3be23}{output\_dir}}=\textcolor{stringliteral}{"{}Output/"{}};}
+\DoxyCodeLine{00033\ \ \ }
+\DoxyCodeLine{00034\ \ \ \textcolor{comment}{//max\ itterations\ of\ whole\ model\ itteration}}
+\DoxyCodeLine{00035\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_afc9afa28a9586d6dddea3c620c672de5}{nint\_max}};}
+\DoxyCodeLine{00036\ \ \ \textcolor{comment}{//tollerance\ for\ whole\ model\ itteration}}
+\DoxyCodeLine{00037\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classparameters_a33419c471a54a2bcc2ba43b7c5db13a9}{toll}};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \textcolor{comment}{//Max\ number\ of\ itterations\ for\ each\ xi\ point}}
+\DoxyCodeLine{00040\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_a5e092c2c7f3dbd9d0ee4a09ff32e253f}{xi\_nint\_max}};}
+\DoxyCodeLine{00041\ \ \ \textcolor{comment}{//tollerance\ as\ to\ when\ to\ stop\ itteration\ for\ xi}}
+\DoxyCodeLine{00042\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classparameters_af7ada62a1086a65348070d9e133ed015}{xi\_toll}};}
+\DoxyCodeLine{00043\ \ \ \textcolor{comment}{//Initial\ stepsize\ for\ dQdxi}}
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classparameters_a1099119bf7719970157b0622c748786a}{dxi}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \textcolor{comment}{//flags\ for\ different\ parts\ of\ the\ code}}
+\DoxyCodeLine{00047\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_a221973246f802653c9d8a9cdaedcce4b}{flag\_start}},\ \mbox{\hyperlink{classparameters_aaaa1508907530164762d480bd2145d03}{flag\_format\_start\_file}}=1;}
+\DoxyCodeLine{00048\ \ \ std::string\ \mbox{\hyperlink{classparameters_a75d8754d6af279bad151c9aeec7b710e}{start\_file}};}
+\DoxyCodeLine{00049\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_aaf06e06f31e84f1292dcc0f1f527b97b}{flag\_Mconc}},\ \mbox{\hyperlink{classparameters_af32d08110f9cf70c21e4ea751997a15b}{flag\_Lconc}},\ \mbox{\hyperlink{classparameters_a241ed966b39f70e5652daf43a6881e68}{flag\_iter\_print}};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \textcolor{comment}{//\ std::vector<int>\ flag\_thermo\_profile;}}
+\DoxyCodeLine{00052\ \ \ \textcolor{comment}{//\ std::vector<std::string>\ thermo\_profile\_files;}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \textcolor{comment}{//Run\ mode\ flag\ (0:\ single\ planet;\ 1:\ Increasing\ AM,\ 2:\ Increasing\ mass)}}
+\DoxyCodeLine{00055\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_a3e72be907a165a91a08da19514177c77}{flag\_run\_mode}}=0;}
+\DoxyCodeLine{00056\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_ad479f0da64a786c27e9643f94562990b}{Ndiv\_Xstep}};}
+\DoxyCodeLine{00057\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classparameters_ab76d377f4b34cfdb2dd3badbfd73c945}{Xstep}},\ \mbox{\hyperlink{classparameters_a7c461cbbc6a032550555427229b6e56d}{Xfinal}};}
+\DoxyCodeLine{00058\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classparameters_af4fc63913598d3fa4b2460ead76e00d8}{flag\_array\_toll}}=0;\ \textcolor{comment}{//whether\ to\ use\ a\ different\ tollerance\ for\ array\ before\ the\ step\ size\ is\ decreased}}
+\DoxyCodeLine{00059\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classparameters_ad085c73f47e3e6c6a1e9f96b58b60168}{toll\_array}},\ \mbox{\hyperlink{classparameters_a34590157234eaca3d01fddb2a4ce00ff}{xi\_toll\_array}};\ \textcolor{comment}{//tollerance\ for\ array\ calculation\ before\ step\ size\ is\ decreased}}
+\DoxyCodeLine{00060\ \ \ }
+\DoxyCodeLine{00061\ \ \ \textcolor{comment}{//Rotational\ profile\ properties}}
+\DoxyCodeLine{00062\ \ \ std::vector<double>\ \mbox{\hyperlink{classparameters_aa4a073f00896795c0d6327e451e4a768}{omega\_param}};}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \textcolor{comment}{//functions}}
+\DoxyCodeLine{00065\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classparameters_ac538bf29fa72ff89a64d8bb82ddd3be5}{write\_binary}}(std::ofstream\&\ file,\ \textcolor{keywordtype}{int}\ flag\_file\_format);}
+\DoxyCodeLine{00066\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classparameters_a50859b3b299f982b93a94caf4c3c53ff}{read\_binary}}(std::ifstream\&\ file,\ \textcolor{keywordtype}{int}\ flag\_file\_format);}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ }
+\DoxyCodeLine{00069\ \ \ \textcolor{comment}{//parameters();}}
+\DoxyCodeLine{00070\ \ \ \textcolor{comment}{//\string~parameters();}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \};}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

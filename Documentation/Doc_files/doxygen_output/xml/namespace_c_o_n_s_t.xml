@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespace_c_o_n_s_t" kind="namespace" language="C++">
+    <compoundname>CONST</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespace_c_o_n_s_t_1af43bec6cd46735b62f8981e2ff2f09ba" prot="public" static="no" mutable="no">
+        <type>const double</type>
+        <definition>const double CONST::G</definition>
+        <argsstring></argsstring>
+        <name>G</name>
+        <qualifiedname>CONST::G</qualifiedname>
+        <initializer>=6.67408E-11</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/constants.h" line="13" column="16" bodyfile="HERCULES_development/Source_code/constants.h" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_c_o_n_s_t_1a492e9c645d27ddac1d1f4bc433517f19" prot="public" static="no" mutable="no">
+        <type>const double</type>
+        <definition>const double CONST::LEM</definition>
+        <argsstring></argsstring>
+        <name>LEM</name>
+        <qualifiedname>CONST::LEM</qualifiedname>
+        <initializer>=3.5E34</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/constants.h" line="14" column="16" bodyfile="HERCULES_development/Source_code/constants.h" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_c_o_n_s_t_1a1d1112502bdd5f7268159792d0b4d10d" prot="public" static="no" mutable="no">
+        <type>const double</type>
+        <definition>const double CONST::MEarth</definition>
+        <argsstring></argsstring>
+        <name>MEarth</name>
+        <qualifiedname>CONST::MEarth</qualifiedname>
+        <initializer>=5.9722E24</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/constants.h" line="15" column="16" bodyfile="HERCULES_development/Source_code/constants.h" bodystart="15" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="HERCULES_development/Source_code/constants.h" line="11" column="1"/>
+  </compounddef>
+</doxygen>

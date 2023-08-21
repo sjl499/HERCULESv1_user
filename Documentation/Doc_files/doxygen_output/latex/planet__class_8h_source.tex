@@ -1,0 +1,85 @@
+\doxysection{planet\+\_\+class.\+h}
+\hypertarget{planet__class_8h_source}{}\label{planet__class_8h_source}\index{HERCULES\_development/Source\_code/planet\_class.h@{HERCULES\_development/Source\_code/planet\_class.h}}
+\mbox{\hyperlink{planet__class_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//SJL:\ 10/15}}
+\DoxyCodeLine{00002\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00003\ \textcolor{comment}{Class\ structure\ for\ a\ planet\ for\ the\ HERCULES\ code}}
+\DoxyCodeLine{00004\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ PLANET\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ PLANET\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classplanet}{planet}}\ }
+\DoxyCodeLine{00010\ \{}
+\DoxyCodeLine{00011\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00012\ \ \ \textcolor{comment}{//planet();}}
+\DoxyCodeLine{00013\ \ \ \textcolor{comment}{//\string~planet();}}
+\DoxyCodeLine{00014\ \ \ }
+\DoxyCodeLine{00015\ \ \ \textcolor{comment}{//Number\ of\ mu\ points,\ number\ of\ layers,\ number\ of\ different\ materials}}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classplanet_a3ad16682d8f556064e6eee6d1f985dcc}{Nmu}},\ \mbox{\hyperlink{classplanet_a2e15dc4be44f9da3d645addb370ef02b}{Nlayer}},\ \mbox{\hyperlink{classplanet_ac7025a4731737446fb287eef5dcfa10f}{Nmaterial}};}
+\DoxyCodeLine{00017\ \ \ \textcolor{comment}{//max\ legendre\ degree\ to\ calculate\ to}}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classplanet_a74194b1fd5d00199be5d738b775b6d7b}{kmax}};}
+\DoxyCodeLine{00019\ \ \ \textcolor{comment}{//mass,\ angular\ momentum\ of\ planet}}
+\DoxyCodeLine{00020\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classplanet_a6b613853e1d6c9a3ceeb7e21553134f1}{Mtot}},\ \mbox{\hyperlink{classplanet_abaf66d97dc5062d4735852676733fb8c}{Ltot}};}
+\DoxyCodeLine{00021\ \ \ \textcolor{comment}{//rotation\ rate\ of\ corotating\ region,\ pressure\ of\ outer\ layer}}
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classplanet_a19b840d9688d55dcc282a3179069667b}{omega\_rot}},\ \mbox{\hyperlink{classplanet_a2a843e8b1e5387874a3b8b26b3ac3f6f}{pmin}};}
+\DoxyCodeLine{00023\ \ \ \textcolor{comment}{//equatorial\ radius,\ aspect\ ratio\ (b/a)}}
+\DoxyCodeLine{00024\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classplanet_a81ffd38f7717a35531384f1931e33ac4}{amax}},\ \mbox{\hyperlink{classplanet_a758c57480bd2cb06d445865f936ae4ce}{aspect}};}
+\DoxyCodeLine{00025\ \ \ \textcolor{comment}{//Reference\ density\ for\ constant\ density\ layers}}
+\DoxyCodeLine{00026\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classplanet_a2db7bcdf227e41b4904e7759e8f2c868}{ref\_rho}};}
+\DoxyCodeLine{00027\ \ \ \textcolor{comment}{//Target\ mass\ and\ AM}}
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classplanet_a4c2dd266123f3734d8fcb6f6711c83cf}{Mtot\_tar}},\ \mbox{\hyperlink{classplanet_aec6d524307d4288577bba32e1f58a655}{Ltot\_tar}};}
+\DoxyCodeLine{00029\ \ \ \textcolor{comment}{//core\ properties}}
+\DoxyCodeLine{00030\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classplanet_a596a7a7a52e08c4979cf949a2a62cf3c}{Ucore}},\ \mbox{\hyperlink{classplanet_a248db2f8741590cb838601001d70237d}{pcore}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \textcolor{comment}{//Vector\ of\ the\ real\ density,\ pressure,\ dpdr\ of\ the\ layers,\ angles\ and\ potential\ layers}}
+\DoxyCodeLine{00033\ \ \ std::vector<double>\ \mbox{\hyperlink{classplanet_a20f6bc453e859129d81bd975ef1cfe4f}{real\_rho}},\ \mbox{\hyperlink{classplanet_ac2949429d73ed091e6d9f77c2cc6ca51}{press}},\ \mbox{\hyperlink{classplanet_a0208180be3d5a6ddf298e9577d865c0b}{dpdr}},\ \mbox{\hyperlink{classplanet_a55e9ca3ed3a0d98e5cb1b866d2f5dfef}{mu}},\ \mbox{\hyperlink{classplanet_a4cdc14d8cdba0a5dac294a06b9ba25a3}{Ulayers}};}
+\DoxyCodeLine{00034\ \ \ \textcolor{comment}{//Array\ of\ the\ integrated\ mass\ of\ the\ current\ material\ at\ the\ top\ of\ each\ layer}}
+\DoxyCodeLine{00035\ \ \ std::vector<double>\ \mbox{\hyperlink{classplanet_a78091aad833b1e6011c3a054f0b63d98}{Mint\_material}};}
+\DoxyCodeLine{00036\ \ \ \textcolor{comment}{//vector\ of\ flags\ for\ which\ layers\ are\ which\ materials}}
+\DoxyCodeLine{00037\ \ \ std::vector<int>\ \mbox{\hyperlink{classplanet_a204942827b3661a59eabfc5d67866ae7}{flag\_material}};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \textcolor{comment}{//Array\ of\ the\ masses\ of\ each\ of\ the\ materials}}
+\DoxyCodeLine{00040\ \ \ std::vector<double>\ \mbox{\hyperlink{classplanet_ab4b9cf0f7b6be108a7418089d9899aca}{M\_materials}};}
+\DoxyCodeLine{00041\ \ \ std::vector<int>\ \mbox{\hyperlink{classplanet_acbc1fd7519a5a2f06f4a3b0f4cd345e0}{material\_lay}};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \textcolor{comment}{//Vector\ containing\ all\ the\ layers}}
+\DoxyCodeLine{00044\ \ \ std::vector<concentric\_layer>\ \mbox{\hyperlink{classplanet_a532e1ce81b3af4daa3fa1d5a617f3e18}{layers}};}
+\DoxyCodeLine{00045\ \ \ \textcolor{comment}{//Array\ of\ the\ EOS\ for\ the\ different\ materials}}
+\DoxyCodeLine{00046\ \ \ std::vector<EOS>\ \mbox{\hyperlink{classplanet_ad99c051543471140ea9ac58d5c2af70a}{materials}};}
+\DoxyCodeLine{00047\ \ \ std::vector<thermo\_profile>\ \mbox{\hyperlink{classplanet_a61c4286c07204f0c70dc5266d66d2864}{thermo\_profiles}};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \textcolor{comment}{//Array\ of\ precomputed\ Legendre\ polynomials}}
+\DoxyCodeLine{00050\ \ \ std::vector<\ std::vector<double>\ >\ \mbox{\hyperlink{classplanet_aa161e9cf916e971dff327b0ab01088c6}{Plegendre}};}
+\DoxyCodeLine{00051\ \ \ }
+\DoxyCodeLine{00052\ \ \ \textcolor{comment}{//Array\ of\ the\ Mass\ and\ AM\ \ outside\ the\ equitorial\ radii\ of\ each\ layer}}
+\DoxyCodeLine{00053\ \ \ std::vector<double>\ \mbox{\hyperlink{classplanet_a2523a73dc4c7c1f28ff23a1861bd7516}{Mout}},\ \mbox{\hyperlink{classplanet_a7033a08999ca9984a6d60fac86c694ed}{Lout}};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \textcolor{comment}{//Array\ of\ the\ whole\ planet\ Jn's}}
+\DoxyCodeLine{00056\ \ \ std::vector<double>\ \mbox{\hyperlink{classplanet_a9ac14801cec213dc599f611bfacb95c1}{Js}};}
+\DoxyCodeLine{00057\ \ \ }
+\DoxyCodeLine{00059\ \ \ \textcolor{comment}{//functions}}
+\DoxyCodeLine{00060\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classplanet_a27eab11634d46e9c218fdd841d24ccfc}{precalc\_Plegendre}}();}
+\DoxyCodeLine{00061\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classplanet_afcead91f5c7623922a7d597f23590276}{initialise\_ellipsoids}}(\mbox{\hyperlink{classparameters}{parameters}}\&\ params);}
+\DoxyCodeLine{00062\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classplanet_a8d62b6658b87dd6a91afa930d693c2e4}{calc\_V}}(\textcolor{keywordtype}{double}\ calc\_r,\ \textcolor{keywordtype}{int}\ ind\_mu);}
+\DoxyCodeLine{00063\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classplanet_add4a0bd12e92ca48eb0bc3812ce71b00}{calc\_Q}}(\textcolor{keywordtype}{double}\ calc\_r,\ \textcolor{keywordtype}{int}\ ind\_mu,\ \textcolor{keywordtype}{int}\ ind\_layer);}
+\DoxyCodeLine{00064\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classplanet_a077eca9713ab459f33d6963ff18c5390}{calc\_X}}(\textcolor{keywordtype}{double}\ calc\_r,\ \textcolor{keywordtype}{int}\ ind\_mu,\ \textcolor{keywordtype}{int}\ ind\_layer);}
+\DoxyCodeLine{00065\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classplanet_a12eb00a90a67676b88fe36fc70585217}{calc\_Mtot}}();}
+\DoxyCodeLine{00066\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classplanet_a418f2bf2c56d6b897e18a8350ebebd6a}{calc\_Ltot}}();}
+\DoxyCodeLine{00067\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classplanet_ac05b041bf1122b99f589a1bf06b7b9e1}{calc\_Mout}}();}
+\DoxyCodeLine{00068\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classplanet_a7345b93b8ce1f900a59c2557bfe5ece5}{calc\_Lout}}();}
+\DoxyCodeLine{00069\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classplanet_a2b6a10444e1d2087f239df31b13f3e29}{calc\_Js}}();}
+\DoxyCodeLine{00070\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classplanet_a5d5ff91e2b15183fab7a11a101e17e46}{calc\_Mint\_material}}();}
+\DoxyCodeLine{00071\ \ \ }
+\DoxyCodeLine{00072\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classplanet_a71ddc8a354f28335c71c9007fd7b32c0}{write\_binary}}(std::ofstream\&\ file,\ \textcolor{keywordtype}{int}\ flag\_file\_format,\ std::vector<std::string>\ thermo\_var\_output);}
+\DoxyCodeLine{00073\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classplanet_a361a81ff6ddf0491ca887e506f3dc3c0}{read\_binary}}(std::ifstream\&\ file,\ \textcolor{keywordtype}{int}\ flag\_file\_format,\ std::vector<std::string>\ thermo\_var\_output);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ }
+\DoxyCodeLine{00077\ \};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

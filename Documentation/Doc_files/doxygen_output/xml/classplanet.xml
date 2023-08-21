@@ -1,0 +1,738 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classplanet" kind="class" language="C++" prot="public">
+    <compoundname>planet</compoundname>
+    <includes refid="planet__class_8h" local="no">planet_class.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classplanet_1a3ad16682d8f556064e6eee6d1f985dcc" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int planet::Nmu</definition>
+        <argsstring></argsstring>
+        <name>Nmu</name>
+        <qualifiedname>planet::Nmu</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="16" column="7" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a2e15dc4be44f9da3d645addb370ef02b" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int planet::Nlayer</definition>
+        <argsstring></argsstring>
+        <name>Nlayer</name>
+        <qualifiedname>planet::Nlayer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="16" column="11" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1ac7025a4731737446fb287eef5dcfa10f" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int planet::Nmaterial</definition>
+        <argsstring></argsstring>
+        <name>Nmaterial</name>
+        <qualifiedname>planet::Nmaterial</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="16" column="18" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a74194b1fd5d00199be5d738b775b6d7b" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int planet::kmax</definition>
+        <argsstring></argsstring>
+        <name>kmax</name>
+        <qualifiedname>planet::kmax</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="18" column="7" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a6b613853e1d6c9a3ceeb7e21553134f1" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::Mtot</definition>
+        <argsstring></argsstring>
+        <name>Mtot</name>
+        <qualifiedname>planet::Mtot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="20" column="10" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1abaf66d97dc5062d4735852676733fb8c" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::Ltot</definition>
+        <argsstring></argsstring>
+        <name>Ltot</name>
+        <qualifiedname>planet::Ltot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="20" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a19b840d9688d55dcc282a3179069667b" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::omega_rot</definition>
+        <argsstring></argsstring>
+        <name>omega_rot</name>
+        <qualifiedname>planet::omega_rot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="22" column="10" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a2a843e8b1e5387874a3b8b26b3ac3f6f" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::pmin</definition>
+        <argsstring></argsstring>
+        <name>pmin</name>
+        <qualifiedname>planet::pmin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="22" column="20" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a81ffd38f7717a35531384f1931e33ac4" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::amax</definition>
+        <argsstring></argsstring>
+        <name>amax</name>
+        <qualifiedname>planet::amax</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="24" column="10" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a758c57480bd2cb06d445865f936ae4ce" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::aspect</definition>
+        <argsstring></argsstring>
+        <name>aspect</name>
+        <qualifiedname>planet::aspect</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="24" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a2db7bcdf227e41b4904e7759e8f2c868" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::ref_rho</definition>
+        <argsstring></argsstring>
+        <name>ref_rho</name>
+        <qualifiedname>planet::ref_rho</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="26" column="10" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::Mtot_tar</definition>
+        <argsstring></argsstring>
+        <name>Mtot_tar</name>
+        <qualifiedname>planet::Mtot_tar</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="28" column="10" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1aec6d524307d4288577bba32e1f58a655" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::Ltot_tar</definition>
+        <argsstring></argsstring>
+        <name>Ltot_tar</name>
+        <qualifiedname>planet::Ltot_tar</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="28" column="19" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a596a7a7a52e08c4979cf949a2a62cf3c" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::Ucore</definition>
+        <argsstring></argsstring>
+        <name>Ucore</name>
+        <qualifiedname>planet::Ucore</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="30" column="10" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a248db2f8741590cb838601001d70237d" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double planet::pcore</definition>
+        <argsstring></argsstring>
+        <name>pcore</name>
+        <qualifiedname>planet::pcore</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="30" column="16" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a20f6bc453e859129d81bd975ef1cfe4f" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; planet::real_rho</definition>
+        <argsstring></argsstring>
+        <name>real_rho</name>
+        <qualifiedname>planet::real_rho</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="33" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1ac2949429d73ed091e6d9f77c2cc6ca51" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; planet::press</definition>
+        <argsstring></argsstring>
+        <name>press</name>
+        <qualifiedname>planet::press</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="33" column="24" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a0208180be3d5a6ddf298e9577d865c0b" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; planet::dpdr</definition>
+        <argsstring></argsstring>
+        <name>dpdr</name>
+        <qualifiedname>planet::dpdr</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="33" column="30" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a55e9ca3ed3a0d98e5cb1b866d2f5dfef" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; planet::mu</definition>
+        <argsstring></argsstring>
+        <name>mu</name>
+        <qualifiedname>planet::mu</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="33" column="35" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a4cdc14d8cdba0a5dac294a06b9ba25a3" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; planet::Ulayers</definition>
+        <argsstring></argsstring>
+        <name>Ulayers</name>
+        <qualifiedname>planet::Ulayers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="33" column="38" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a78091aad833b1e6011c3a054f0b63d98" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; planet::Mint_material</definition>
+        <argsstring></argsstring>
+        <name>Mint_material</name>
+        <qualifiedname>planet::Mint_material</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="35" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a204942827b3661a59eabfc5d67866ae7" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; planet::flag_material</definition>
+        <argsstring></argsstring>
+        <name>flag_material</name>
+        <qualifiedname>planet::flag_material</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="37" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1ab4b9cf0f7b6be108a7418089d9899aca" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; planet::M_materials</definition>
+        <argsstring></argsstring>
+        <name>M_materials</name>
+        <qualifiedname>planet::M_materials</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="40" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1acbc1fd7519a5a2f06f4a3b0f4cd345e0" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; planet::material_lay</definition>
+        <argsstring></argsstring>
+        <name>material_lay</name>
+        <qualifiedname>planet::material_lay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="41" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="classconcentric__layer" kindref="compound">concentric_layer</ref> &gt;</type>
+        <definition>std::vector&lt;concentric_layer&gt; planet::layers</definition>
+        <argsstring></argsstring>
+        <name>layers</name>
+        <qualifiedname>planet::layers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="44" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1ad99c051543471140ea9ac58d5c2af70a" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="class_e_o_s" kindref="compound">EOS</ref> &gt;</type>
+        <definition>std::vector&lt;EOS&gt; planet::materials</definition>
+        <argsstring></argsstring>
+        <name>materials</name>
+        <qualifiedname>planet::materials</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="46" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a61c4286c07204f0c70dc5266d66d2864" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="classthermo__profile" kindref="compound">thermo_profile</ref> &gt;</type>
+        <definition>std::vector&lt;thermo_profile&gt; planet::thermo_profiles</definition>
+        <argsstring></argsstring>
+        <name>thermo_profiles</name>
+        <qualifiedname>planet::thermo_profiles</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="47" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1aa161e9cf916e971dff327b0ab01088c6" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::vector&lt; double &gt; &gt;</type>
+        <definition>std::vector&lt; std::vector&lt;double&gt; &gt; planet::Plegendre</definition>
+        <argsstring></argsstring>
+        <name>Plegendre</name>
+        <qualifiedname>planet::Plegendre</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="50" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a2523a73dc4c7c1f28ff23a1861bd7516" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; planet::Mout</definition>
+        <argsstring></argsstring>
+        <name>Mout</name>
+        <qualifiedname>planet::Mout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="53" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a7033a08999ca9984a6d60fac86c694ed" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; planet::Lout</definition>
+        <argsstring></argsstring>
+        <name>Lout</name>
+        <qualifiedname>planet::Lout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="53" column="20" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classplanet_1a9ac14801cec213dc599f611bfacb95c1" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; planet::Js</definition>
+        <argsstring></argsstring>
+        <name>Js</name>
+        <qualifiedname>planet::Js</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="56" column="15" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classplanet_1a27eab11634d46e9c218fdd841d24ccfc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void planet::precalc_Plegendre</definition>
+        <argsstring>()</argsstring>
+        <name>precalc_Plegendre</name>
+        <qualifiedname>planet::precalc_Plegendre</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="60" column="8" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="23" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1afcead91f5c7623922a7d597f23590276" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void planet::initialise_ellipsoids</definition>
+        <argsstring>(parameters &amp;params)</argsstring>
+        <name>initialise_ellipsoids</name>
+        <qualifiedname>planet::initialise_ellipsoids</qualifiedname>
+        <param>
+          <type><ref refid="classparameters" kindref="compound">parameters</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="61" column="8" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="35" bodyend="208"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1a8d62b6658b87dd6a91afa930d693c2e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double planet::calc_V</definition>
+        <argsstring>(double calc_r, int ind_mu)</argsstring>
+        <name>calc_V</name>
+        <qualifiedname>planet::calc_V</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>calc_r</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ind_mu</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="62" column="10" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="212" bodyend="234"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1add4a0bd12e92ca48eb0bc3812ce71b00" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double planet::calc_Q</definition>
+        <argsstring>(double calc_r, int ind_mu, int ind_layer)</argsstring>
+        <name>calc_Q</name>
+        <qualifiedname>planet::calc_Q</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>calc_r</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ind_mu</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ind_layer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="63" column="10" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="238" bodyend="247"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1a077eca9713ab459f33d6963ff18c5390" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double planet::calc_X</definition>
+        <argsstring>(double calc_r, int ind_mu, int ind_layer)</argsstring>
+        <name>calc_X</name>
+        <qualifiedname>planet::calc_X</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>calc_r</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ind_mu</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ind_layer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="64" column="10" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="251" bodyend="264"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1a12eb00a90a67676b88fe36fc70585217" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void planet::calc_Mtot</definition>
+        <argsstring>()</argsstring>
+        <name>calc_Mtot</name>
+        <qualifiedname>planet::calc_Mtot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="65" column="8" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="269" bodyend="277"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1a418f2bf2c56d6b897e18a8350ebebd6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void planet::calc_Ltot</definition>
+        <argsstring>()</argsstring>
+        <name>calc_Ltot</name>
+        <qualifiedname>planet::calc_Ltot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="66" column="8" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="281" bodyend="298"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1ac05b041bf1122b99f589a1bf06b7b9e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void planet::calc_Mout</definition>
+        <argsstring>()</argsstring>
+        <name>calc_Mout</name>
+        <qualifiedname>planet::calc_Mout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="67" column="8" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="303" bodyend="345"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1a7345b93b8ce1f900a59c2557bfe5ece5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void planet::calc_Lout</definition>
+        <argsstring>()</argsstring>
+        <name>calc_Lout</name>
+        <qualifiedname>planet::calc_Lout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="68" column="8" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="350" bodyend="398"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1a2b6a10444e1d2087f239df31b13f3e29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void planet::calc_Js</definition>
+        <argsstring>()</argsstring>
+        <name>calc_Js</name>
+        <qualifiedname>planet::calc_Js</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="69" column="8" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="403" bodyend="412"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1a5d5ff91e2b15183fab7a11a101e17e46" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void planet::calc_Mint_material</definition>
+        <argsstring>()</argsstring>
+        <name>calc_Mint_material</name>
+        <qualifiedname>planet::calc_Mint_material</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="70" column="8" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="417" bodyend="451"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1a71ddc8a354f28335c71c9007fd7b32c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void planet::write_binary</definition>
+        <argsstring>(std::ofstream &amp;file, int flag_file_format, std::vector&lt; std::string &gt; thermo_var_output)</argsstring>
+        <name>write_binary</name>
+        <qualifiedname>planet::write_binary</qualifiedname>
+        <param>
+          <type>std::ofstream &amp;</type>
+          <declname>file</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>flag_file_format</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::string &gt;</type>
+          <declname>thermo_var_output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="72" column="8" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="455" bodyend="655"/>
+      </memberdef>
+      <memberdef kind="function" id="classplanet_1a361a81ff6ddf0491ca887e506f3dc3c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void planet::read_binary</definition>
+        <argsstring>(std::ifstream &amp;file, int flag_file_format, std::vector&lt; std::string &gt; thermo_var_output)</argsstring>
+        <name>read_binary</name>
+        <qualifiedname>planet::read_binary</qualifiedname>
+        <param>
+          <type>std::ifstream &amp;</type>
+          <declname>file</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>flag_file_format</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::string &gt;</type>
+          <declname>thermo_var_output</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/planet_class.h" line="73" column="8" bodyfile="HERCULES_development/Source_code/planet_functions.cc" bodystart="661" bodyend="873"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="HERCULES_development/Source_code/planet_class.h" line="9" column="1" bodyfile="HERCULES_development/Source_code/planet_class.h" bodystart="10" bodyend="77"/>
+    <listofallmembers>
+      <member refid="classplanet_1a81ffd38f7717a35531384f1931e33ac4" prot="public" virt="non-virtual"><scope>planet</scope><name>amax</name></member>
+      <member refid="classplanet_1a758c57480bd2cb06d445865f936ae4ce" prot="public" virt="non-virtual"><scope>planet</scope><name>aspect</name></member>
+      <member refid="classplanet_1a2b6a10444e1d2087f239df31b13f3e29" prot="public" virt="non-virtual"><scope>planet</scope><name>calc_Js</name></member>
+      <member refid="classplanet_1a7345b93b8ce1f900a59c2557bfe5ece5" prot="public" virt="non-virtual"><scope>planet</scope><name>calc_Lout</name></member>
+      <member refid="classplanet_1a418f2bf2c56d6b897e18a8350ebebd6a" prot="public" virt="non-virtual"><scope>planet</scope><name>calc_Ltot</name></member>
+      <member refid="classplanet_1a5d5ff91e2b15183fab7a11a101e17e46" prot="public" virt="non-virtual"><scope>planet</scope><name>calc_Mint_material</name></member>
+      <member refid="classplanet_1ac05b041bf1122b99f589a1bf06b7b9e1" prot="public" virt="non-virtual"><scope>planet</scope><name>calc_Mout</name></member>
+      <member refid="classplanet_1a12eb00a90a67676b88fe36fc70585217" prot="public" virt="non-virtual"><scope>planet</scope><name>calc_Mtot</name></member>
+      <member refid="classplanet_1add4a0bd12e92ca48eb0bc3812ce71b00" prot="public" virt="non-virtual"><scope>planet</scope><name>calc_Q</name></member>
+      <member refid="classplanet_1a8d62b6658b87dd6a91afa930d693c2e4" prot="public" virt="non-virtual"><scope>planet</scope><name>calc_V</name></member>
+      <member refid="classplanet_1a077eca9713ab459f33d6963ff18c5390" prot="public" virt="non-virtual"><scope>planet</scope><name>calc_X</name></member>
+      <member refid="classplanet_1a0208180be3d5a6ddf298e9577d865c0b" prot="public" virt="non-virtual"><scope>planet</scope><name>dpdr</name></member>
+      <member refid="classplanet_1a204942827b3661a59eabfc5d67866ae7" prot="public" virt="non-virtual"><scope>planet</scope><name>flag_material</name></member>
+      <member refid="classplanet_1afcead91f5c7623922a7d597f23590276" prot="public" virt="non-virtual"><scope>planet</scope><name>initialise_ellipsoids</name></member>
+      <member refid="classplanet_1a9ac14801cec213dc599f611bfacb95c1" prot="public" virt="non-virtual"><scope>planet</scope><name>Js</name></member>
+      <member refid="classplanet_1a74194b1fd5d00199be5d738b775b6d7b" prot="public" virt="non-virtual"><scope>planet</scope><name>kmax</name></member>
+      <member refid="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18" prot="public" virt="non-virtual"><scope>planet</scope><name>layers</name></member>
+      <member refid="classplanet_1a7033a08999ca9984a6d60fac86c694ed" prot="public" virt="non-virtual"><scope>planet</scope><name>Lout</name></member>
+      <member refid="classplanet_1abaf66d97dc5062d4735852676733fb8c" prot="public" virt="non-virtual"><scope>planet</scope><name>Ltot</name></member>
+      <member refid="classplanet_1aec6d524307d4288577bba32e1f58a655" prot="public" virt="non-virtual"><scope>planet</scope><name>Ltot_tar</name></member>
+      <member refid="classplanet_1ab4b9cf0f7b6be108a7418089d9899aca" prot="public" virt="non-virtual"><scope>planet</scope><name>M_materials</name></member>
+      <member refid="classplanet_1acbc1fd7519a5a2f06f4a3b0f4cd345e0" prot="public" virt="non-virtual"><scope>planet</scope><name>material_lay</name></member>
+      <member refid="classplanet_1ad99c051543471140ea9ac58d5c2af70a" prot="public" virt="non-virtual"><scope>planet</scope><name>materials</name></member>
+      <member refid="classplanet_1a78091aad833b1e6011c3a054f0b63d98" prot="public" virt="non-virtual"><scope>planet</scope><name>Mint_material</name></member>
+      <member refid="classplanet_1a2523a73dc4c7c1f28ff23a1861bd7516" prot="public" virt="non-virtual"><scope>planet</scope><name>Mout</name></member>
+      <member refid="classplanet_1a6b613853e1d6c9a3ceeb7e21553134f1" prot="public" virt="non-virtual"><scope>planet</scope><name>Mtot</name></member>
+      <member refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" prot="public" virt="non-virtual"><scope>planet</scope><name>Mtot_tar</name></member>
+      <member refid="classplanet_1a55e9ca3ed3a0d98e5cb1b866d2f5dfef" prot="public" virt="non-virtual"><scope>planet</scope><name>mu</name></member>
+      <member refid="classplanet_1a2e15dc4be44f9da3d645addb370ef02b" prot="public" virt="non-virtual"><scope>planet</scope><name>Nlayer</name></member>
+      <member refid="classplanet_1ac7025a4731737446fb287eef5dcfa10f" prot="public" virt="non-virtual"><scope>planet</scope><name>Nmaterial</name></member>
+      <member refid="classplanet_1a3ad16682d8f556064e6eee6d1f985dcc" prot="public" virt="non-virtual"><scope>planet</scope><name>Nmu</name></member>
+      <member refid="classplanet_1a19b840d9688d55dcc282a3179069667b" prot="public" virt="non-virtual"><scope>planet</scope><name>omega_rot</name></member>
+      <member refid="classplanet_1a248db2f8741590cb838601001d70237d" prot="public" virt="non-virtual"><scope>planet</scope><name>pcore</name></member>
+      <member refid="classplanet_1aa161e9cf916e971dff327b0ab01088c6" prot="public" virt="non-virtual"><scope>planet</scope><name>Plegendre</name></member>
+      <member refid="classplanet_1a2a843e8b1e5387874a3b8b26b3ac3f6f" prot="public" virt="non-virtual"><scope>planet</scope><name>pmin</name></member>
+      <member refid="classplanet_1a27eab11634d46e9c218fdd841d24ccfc" prot="public" virt="non-virtual"><scope>planet</scope><name>precalc_Plegendre</name></member>
+      <member refid="classplanet_1ac2949429d73ed091e6d9f77c2cc6ca51" prot="public" virt="non-virtual"><scope>planet</scope><name>press</name></member>
+      <member refid="classplanet_1a361a81ff6ddf0491ca887e506f3dc3c0" prot="public" virt="non-virtual"><scope>planet</scope><name>read_binary</name></member>
+      <member refid="classplanet_1a20f6bc453e859129d81bd975ef1cfe4f" prot="public" virt="non-virtual"><scope>planet</scope><name>real_rho</name></member>
+      <member refid="classplanet_1a2db7bcdf227e41b4904e7759e8f2c868" prot="public" virt="non-virtual"><scope>planet</scope><name>ref_rho</name></member>
+      <member refid="classplanet_1a61c4286c07204f0c70dc5266d66d2864" prot="public" virt="non-virtual"><scope>planet</scope><name>thermo_profiles</name></member>
+      <member refid="classplanet_1a596a7a7a52e08c4979cf949a2a62cf3c" prot="public" virt="non-virtual"><scope>planet</scope><name>Ucore</name></member>
+      <member refid="classplanet_1a4cdc14d8cdba0a5dac294a06b9ba25a3" prot="public" virt="non-virtual"><scope>planet</scope><name>Ulayers</name></member>
+      <member refid="classplanet_1a71ddc8a354f28335c71c9007fd7b32c0" prot="public" virt="non-virtual"><scope>planet</scope><name>write_binary</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

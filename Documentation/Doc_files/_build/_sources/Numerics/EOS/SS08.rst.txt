@@ -1,0 +1,11 @@
+.. Overview of the modified rho-T SESAME EOS format used by Senft & Stewart 2008
+   
+
+Senft & Stewart 2008 modified SESAME
+=========================================================================================================
+   
+
+.. Caution::
+   WARNING: This option is under development and is not currently functional. ``EOS::calc_var`` needs to be updated with different output options.
+   
+If ``Planet:material_flag_EOS[i]`` is 3, the thermodynamics of material :math:`i` is determined by an EOS in the modified `SESAME <https://www.lanl.gov/org/ddste/aldsc/theoretical/physics-chemistry-materials/sesame-database.php>`_ :math:`\rho`-:math:`T` table format as used in the water EOS of :cite:t:`Senft2008`. The location of the table given in the input file as ``Planet:EOS_files_std[i]``. Use of this option must be accompanied by a specified thermal profile (see XXXXXX).

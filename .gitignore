@@ -30,3 +30,6 @@ Python_scripts/__*
 
 
 #Documentation
+Documentation/_build
+Documentation/doxygen_output
+Documentation/Figures/*.pdf

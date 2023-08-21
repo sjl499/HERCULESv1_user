@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parameters &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Planet" href="planet.html" />
+    <link rel="prev" title="Class objects" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/input.html">Input options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other fuctions and namespaces</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Class objects</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="planet.html">Planet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layer.html">Concentric layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="material.html">EOS/material class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermal.html">Thermal profile</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Class objects</a></li>
+      <li class="breadcrumb-item active">Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/Numerics/Structures/params.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parameters">
+<span id="hug-sec-param-class"></span><h1>Parameters<a class="headerlink" href="#parameters" title="Permalink to this heading"></a></h1>
+<span class="target" id="hug-tab-parameters-class"></span><dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv410parameters">
+<span id="_CPPv310parameters"></span><span id="_CPPv210parameters"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parameters</span></span></span><a class="headerlink" href="#_CPPv410parameters" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Class to store the parameters for an individual code run.</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters12flag_versionE">
+<span id="_CPPv3N10parameters12flag_versionE"></span><span id="_CPPv2N10parameters12flag_versionE"></span><span id="parameters::flag_version__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_version</span></span></span><a class="headerlink" href="#_CPPv4N10parameters12flag_versionE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Version of Hercules used in calculation.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters15flag_subversionE">
+<span id="_CPPv3N10parameters15flag_subversionE"></span><span id="_CPPv2N10parameters15flag_subversionE"></span><span id="parameters::flag_subversion__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_subversion</span></span></span><a class="headerlink" href="#_CPPv4N10parameters15flag_subversionE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Subversion of Hercules used in calculation.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters18flag_input_versionE">
+<span id="_CPPv3N10parameters18flag_input_versionE"></span><span id="_CPPv2N10parameters18flag_input_versionE"></span><span id="parameters::flag_input_version__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_input_version</span></span></span><a class="headerlink" href="#_CPPv4N10parameters18flag_input_versionE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag specifying the format of the input file used.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters10input_fileE">
+<span id="_CPPv3N10parameters10input_fileE"></span><span id="_CPPv2N10parameters10input_fileE"></span><span id="parameters::input_file__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">input_file</span></span></span><a class="headerlink" href="#_CPPv4N10parameters10input_fileE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Name of input file for simulation run.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters14flag_verbosityE">
+<span id="_CPPv3N10parameters14flag_verbosityE"></span><span id="_CPPv2N10parameters14flag_verbosityE"></span><span id="parameters::flag_verbosity__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_verbosity</span></span></span><a class="headerlink" href="#_CPPv4N10parameters14flag_verbosityE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag for how verbose the command line output from the code should be (0: silent to 3: full output)</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters13run_name_baseE">
+<span id="_CPPv3N10parameters13run_name_baseE"></span><span id="_CPPv2N10parameters13run_name_baseE"></span><span id="parameters::run_name_base__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run_name_base</span></span></span><a class="headerlink" href="#_CPPv4N10parameters13run_name_baseE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Base name for the run_name used in some naming routines.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters11flag_namingE">
+<span id="_CPPv3N10parameters11flag_namingE"></span><span id="_CPPv2N10parameters11flag_namingE"></span><span id="parameters::flag_naming__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_naming</span></span></span><a class="headerlink" href="#_CPPv4N10parameters11flag_namingE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag for the naming routine used for naming output files</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters8run_nameE">
+<span id="_CPPv3N10parameters8run_nameE"></span><span id="_CPPv2N10parameters8run_nameE"></span><span id="parameters::run_name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run_name</span></span></span><a class="headerlink" href="#_CPPv4N10parameters8run_nameE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Name of the code run (in v1 limited to 80 characters)</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters18flag_output_formatE">
+<span id="_CPPv3N10parameters18flag_output_formatE"></span><span id="_CPPv2N10parameters18flag_output_formatE"></span><span id="parameters::flag_output_format__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_output_format</span></span></span><a class="headerlink" href="#_CPPv4N10parameters18flag_output_formatE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>The format of the output file(s) produced by the code</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters10output_dirE">
+<span id="_CPPv3N10parameters10output_dirE"></span><span id="_CPPv2N10parameters10output_dirE"></span><span id="parameters::output_dir__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output_dir</span></span></span><a class="headerlink" href="#_CPPv4N10parameters10output_dirE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Directory to put output files</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters8nint_maxE">
+<span id="_CPPv3N10parameters8nint_maxE"></span><span id="_CPPv2N10parameters8nint_maxE"></span><span id="parameters::nint_max__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nint_max</span></span></span><a class="headerlink" href="#_CPPv4N10parameters8nint_maxE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Maximum number of iterations for the main iteration and mass/AM control iteration.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(n_{\rm int}\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters4tollE">
+<span id="_CPPv3N10parameters4tollE"></span><span id="_CPPv2N10parameters4tollE"></span><span id="parameters::toll__double"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">toll</span></span></span><a class="headerlink" href="#_CPPv4N10parameters4tollE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Desired value of the convergence criterion for both the main iteration and the mass and AM iteration.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\chi_{\rm toll}\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters11xi_nint_maxE">
+<span id="_CPPv3N10parameters11xi_nint_maxE"></span><span id="_CPPv2N10parameters11xi_nint_maxE"></span><span id="parameters::xi_nint_max__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xi_nint_max</span></span></span><a class="headerlink" href="#_CPPv4N10parameters11xi_nint_maxE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Maximum number of iterations for shape iteration.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(n_{\rm int}^{\xi}\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters7xi_tollE">
+<span id="_CPPv3N10parameters7xi_tollE"></span><span id="_CPPv2N10parameters7xi_tollE"></span><span id="parameters::xi_toll__double"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xi_toll</span></span></span><a class="headerlink" href="#_CPPv4N10parameters7xi_tollE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Desired value of convergence criterion for the shape iteration.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters3dxiE">
+<span id="_CPPv3N10parameters3dxiE"></span><span id="_CPPv2N10parameters3dxiE"></span><span id="parameters::dxi__double"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dxi</span></span></span><a class="headerlink" href="#_CPPv4N10parameters3dxiE" title="Permalink to this definition"></a><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\xi\)</span> step used to calculate the <span class="math notranslate nohighlight">\(\mathrm{d}U/\mathrm{d}\xi\)</span> used in shape iteration.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\delta \xi\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters10flag_startE">
+<span id="_CPPv3N10parameters10flag_startE"></span><span id="_CPPv2N10parameters10flag_startE"></span><span id="parameters::flag_start__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_start</span></span></span><a class="headerlink" href="#_CPPv4N10parameters10flag_startE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag for how to initiate the structure. See Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\mathcal{F}_{\rm start}\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters22flag_format_start_fileE">
+<span id="_CPPv3N10parameters22flag_format_start_fileE"></span><span id="_CPPv2N10parameters22flag_format_start_fileE"></span><span id="parameters::flag_format_start_file__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_format_start_file</span></span></span><a class="headerlink" href="#_CPPv4N10parameters22flag_format_start_fileE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>The format of the start file passed to HERCULES</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters10start_fileE">
+<span id="_CPPv3N10parameters10start_fileE"></span><span id="_CPPv2N10parameters10start_fileE"></span><span id="parameters::start_file__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">start_file</span></span></span><a class="headerlink" href="#_CPPv4N10parameters10start_fileE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>File to use in some initialization routines. See Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters10flag_MconcE">
+<span id="_CPPv3N10parameters10flag_MconcE"></span><span id="_CPPv2N10parameters10flag_MconcE"></span><span id="parameters::flag_Mconc__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_Mconc</span></span></span><a class="headerlink" href="#_CPPv4N10parameters10flag_MconcE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag for mass control option. See Section <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a>.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\mathcal{F}_{\rm Mconc}\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters10flag_LconcE">
+<span id="_CPPv3N10parameters10flag_LconcE"></span><span id="_CPPv2N10parameters10flag_LconcE"></span><span id="parameters::flag_Lconc__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_Lconc</span></span></span><a class="headerlink" href="#_CPPv4N10parameters10flag_LconcE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag for AM control option. See Section <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\mathcal{F}_{\rm Lconc}\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters15flag_iter_printE">
+<span id="_CPPv3N10parameters15flag_iter_printE"></span><span id="_CPPv2N10parameters15flag_iter_printE"></span><span id="parameters::flag_iter_print__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_iter_print</span></span></span><a class="headerlink" href="#_CPPv4N10parameters15flag_iter_printE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag for whether to print an output file on every iteration. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\mathcal{F}_{\rm print}\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters13flag_run_modeE">
+<span id="_CPPv3N10parameters13flag_run_modeE"></span><span id="_CPPv2N10parameters13flag_run_modeE"></span><span id="parameters::flag_run_mode__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_run_mode</span></span></span><a class="headerlink" href="#_CPPv4N10parameters13flag_run_modeE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Run mode flag (0: single planet; 1: array of AM, 2: array of mass)</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters10Ndiv_XstepE">
+<span id="_CPPv3N10parameters10Ndiv_XstepE"></span><span id="_CPPv2N10parameters10Ndiv_XstepE"></span><span id="parameters::Ndiv_Xstep__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Ndiv_Xstep</span></span></span><a class="headerlink" href="#_CPPv4N10parameters10Ndiv_XstepE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Number of times to reduce the step used in calculating an array of AM or mass</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters5XstepE">
+<span id="_CPPv3N10parameters5XstepE"></span><span id="_CPPv2N10parameters5XstepE"></span><span id="parameters::Xstep__double"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Xstep</span></span></span><a class="headerlink" href="#_CPPv4N10parameters5XstepE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Initial step sized used in calculating an array of AM or mass</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\Delta X\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters6XfinalE">
+<span id="_CPPv3N10parameters6XfinalE"></span><span id="_CPPv2N10parameters6XfinalE"></span><span id="parameters::Xfinal__double"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Xfinal</span></span></span><a class="headerlink" href="#_CPPv4N10parameters6XfinalE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Final value of AM or mass to calculate in AM or mass array</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters15flag_array_tollE">
+<span id="_CPPv3N10parameters15flag_array_tollE"></span><span id="_CPPv2N10parameters15flag_array_tollE"></span><span id="parameters::flag_array_toll__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_array_toll</span></span></span><a class="headerlink" href="#_CPPv4N10parameters15flag_array_tollE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Flag as to use different tollerances (<a class="reference internal" href="#_CPPv4N10parameters10toll_arrayE" title="parameters::toll_array"><code class="xref cpp cpp-var docutils literal notranslate"><span class="pre">parameters::toll_array</span></code></a>, <a class="reference internal" href="#_CPPv4N10parameters13xi_toll_arrayE" title="parameters::xi_toll_array"><code class="xref cpp cpp-var docutils literal notranslate"><span class="pre">parameters::xi_toll_array</span></code></a>) for initial AM or mass array calculations (1) or not (0)</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters10toll_arrayE">
+<span id="_CPPv3N10parameters10toll_arrayE"></span><span id="_CPPv2N10parameters10toll_arrayE"></span><span id="parameters::toll_array__double"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">toll_array</span></span></span><a class="headerlink" href="#_CPPv4N10parameters10toll_arrayE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Desired value of the convergence criterion when calculating initial AM or mass arrays, for both the main iteration and the mass and AM iteration.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters13xi_toll_arrayE">
+<span id="_CPPv3N10parameters13xi_toll_arrayE"></span><span id="_CPPv2N10parameters13xi_toll_arrayE"></span><span id="parameters::xi_toll_array__double"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xi_toll_array</span></span></span><a class="headerlink" href="#_CPPv4N10parameters13xi_toll_arrayE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Desired value of convergence criterion for the shape iteration when calculating initial AM or mass arrays.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters17thermo_var_outputE">
+<span id="_CPPv3N10parameters17thermo_var_outputE"></span><span id="_CPPv2N10parameters17thermo_var_outputE"></span><span id="parameters::thermo_var_output__std::vector:ss:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thermo_var_output</span></span></span><a class="headerlink" href="#_CPPv4N10parameters17thermo_var_outputE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Array of strings (or <code class="code docutils literal notranslate"><span class="pre">None</span></code>) giving the thermodynamic variables to be output.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters11omega_paramE">
+<span id="_CPPv3N10parameters11omega_paramE"></span><span id="_CPPv2N10parameters11omega_paramE"></span><span id="parameters::omega_param__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">omega_param</span></span></span><a class="headerlink" href="#_CPPv4N10parameters11omega_paramE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Depreciated after v1. Parameters for angular velocity profile used in some AM control options. See Section <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\lambda_i\)</span></p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters12write_binaryERNSt8ofstreamEi">
+<span id="_CPPv3N10parameters12write_binaryERNSt8ofstreamEi"></span><span id="_CPPv2N10parameters12write_binaryERNSt8ofstreamEi"></span><span id="parameters::write_binary__std::ofstreamR.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ofstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10parameters12write_binaryERNSt8ofstreamEi" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Function to write out the parameter class to a binary file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters11read_binaryERNSt8ifstreamEi">
+<span id="_CPPv3N10parameters11read_binaryERNSt8ifstreamEi"></span><span id="_CPPv2N10parameters11read_binaryERNSt8ifstreamEi"></span><span id="parameters::read_binary__std::ifstreamR.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ifstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10parameters11read_binaryERNSt8ifstreamEi" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Function to read in a parameter class from a binary file.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Class objects" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="planet.html" class="btn btn-neutral float-right" title="Planet" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

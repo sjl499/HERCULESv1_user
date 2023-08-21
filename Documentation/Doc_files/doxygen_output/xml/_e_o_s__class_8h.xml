@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="_e_o_s__class_8h" kind="file" language="C++">
+    <compoundname>EOS_class.h</compoundname>
+    <includedby refid="header_8h" local="yes">HERCULES_development/Source_code/header.h</includedby>
+    <invincdepgraph>
+      <node id="1">
+        <label>HERCULES_development/Source_code/EOS_class.h</label>
+        <link refid="_e_o_s__class_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HERCULES_development/Source_code/EOS_functions.cc</label>
+        <link refid="_e_o_s__functions_8cc"/>
+      </node>
+      <node id="4">
+        <label>HERCULES_development/Source_code/concentric_layer_functions.cc</label>
+        <link refid="concentric__layer__functions_8cc"/>
+      </node>
+      <node id="2">
+        <label>HERCULES_development/Source_code/header.h</label>
+        <link refid="header_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HERCULES_development/Source_code/hercules.cc</label>
+        <link refid="hercules_8cc"/>
+      </node>
+      <node id="6">
+        <label>HERCULES_development/Source_code/initialisation.cc</label>
+        <link refid="initialisation_8cc"/>
+      </node>
+      <node id="7">
+        <label>HERCULES_development/Source_code/io_routines.cc</label>
+        <link refid="io__routines_8cc"/>
+      </node>
+      <node id="8">
+        <label>HERCULES_development/Source_code/itterate.cc</label>
+        <link refid="itterate_8cc"/>
+      </node>
+      <node id="9">
+        <label>HERCULES_development/Source_code/parameters_functions.cc</label>
+        <link refid="parameters__functions_8cc"/>
+      </node>
+      <node id="10">
+        <label>HERCULES_development/Source_code/planet_functions.cc</label>
+        <link refid="planet__functions_8cc"/>
+      </node>
+      <node id="11">
+        <label>HERCULES_development/Source_code/test_EOS_functions.cc</label>
+        <link refid="test___e_o_s__functions_8cc"/>
+      </node>
+      <node id="12">
+        <label>HERCULES_development/Source_code/thermo_profile_functions.cc</label>
+        <link refid="thermo__profile__functions_8cc"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="class_e_o_s" prot="public">EOS</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//SJL:<sp/>10/15</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>EOS_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>EOS_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="class_e_o_s" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_e_o_s" kindref="compound">EOS</ref></highlight></codeline>
+<codeline lineno="11"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//Name<sp/>of<sp/>input<sp/>file</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="class_e_o_s_1a756cb1eb85816db34c446651f97b2c03" refkind="member"><highlight class="normal"><sp/><sp/>std::string<sp/><ref refid="class_e_o_s_1a756cb1eb85816db34c446651f97b2c03" kindref="member">std_fname</ref>;<sp/></highlight></codeline>
+<codeline lineno="15" refid="class_e_o_s_1a939848bd51e1bdaf1844f9d78df0ff80" refkind="member"><highlight class="normal"><sp/><sp/>std::string<sp/><ref refid="class_e_o_s_1a939848bd51e1bdaf1844f9d78df0ff80" kindref="member">ext_fname</ref>;<sp/></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//std::string<sp/>EOS_file_header=&quot;&quot;;<sp/>//Records<sp/>the<sp/>header<sp/>for<sp/>the<sp/>material<sp/>file</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//type<sp/>of<sp/>EOS</highlight></codeline>
+<codeline lineno="26" refid="class_e_o_s_1abe078550ec0b2e94653ee7bba1433cbe" refkind="member"><highlight class="comment"></highlight><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_e_o_s_1abe078550ec0b2e94653ee7bba1433cbe" kindref="member">flag_EOS</ref>=0;</highlight></codeline>
+<codeline lineno="27" refid="class_e_o_s_1ad4f09a1643f75b5cb50adf73f4196f94" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_e_o_s_1ad4f09a1643f75b5cb50adf73f4196f94" kindref="member">flag_ext</ref>=0;<sp/></highlight></codeline>
+<codeline lineno="29" refid="class_e_o_s_1a5e7333477c12c35e75b66f59e39fe031" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_e_o_s_1a5e7333477c12c35e75b66f59e39fe031" kindref="member">EOS_type</ref>=0;</highlight></codeline>
+<codeline lineno="35" refid="class_e_o_s_1ad890c43a351a598e3014c46886d6d3c2" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_e_o_s_1ad890c43a351a598e3014c46886d6d3c2" kindref="member">flag_interp</ref>=0;</highlight></codeline>
+<codeline lineno="37" refid="class_e_o_s_1a3d96571d2c3d7ddc89e2947ca41d733c" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="class_e_o_s_1a3d96571d2c3d7ddc89e2947ca41d733c" kindref="member">rho_interp_min</ref>=3E3;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//length<sp/>of<sp/>vectors<sp/>for<sp/>EOS<sp/>data</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="class_e_o_s_1aa2b7bafe22002cb5deb820dc95666d62" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_e_o_s_1aa2b7bafe22002cb5deb820dc95666d62" kindref="member">Ndata</ref>;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="41" refid="class_e_o_s_1ae51c17dfc82c4289a87d5dd64b9b3730" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_e_o_s_1ae51c17dfc82c4289a87d5dd64b9b3730" kindref="member">Ndata2</ref>;<sp/></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//Arrays<sp/>for<sp/>1D<sp/>parameters</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44" refid="class_e_o_s_1a6a8b234a0a6c6e0c88fbea6394f2cf68" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;double&gt;<sp/><ref refid="class_e_o_s_1a6a8b234a0a6c6e0c88fbea6394f2cf68" kindref="member">p</ref>;<sp/></highlight></codeline>
+<codeline lineno="46" refid="class_e_o_s_1a63263a8118ca2f017b1713d3d27cf384" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;double&gt;<sp/><ref refid="class_e_o_s_1a63263a8118ca2f017b1713d3d27cf384" kindref="member">rho</ref>;<sp/></highlight></codeline>
+<codeline lineno="48" refid="class_e_o_s_1a5a299bb3b4f10e238298352dfead44bf" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;double&gt;<sp/><ref refid="class_e_o_s_1a5a299bb3b4f10e238298352dfead44bf" kindref="member">T</ref>;<sp/></highlight></codeline>
+<codeline lineno="50" refid="class_e_o_s_1aec4c2551db977910d3aa3646a1a57daa" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;double&gt;<sp/><ref refid="class_e_o_s_1aec4c2551db977910d3aa3646a1a57daa" kindref="member">S</ref>;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//Arrays<sp/>for<sp/>2D<sp/>parameters<sp/>(and<sp/>their<sp/>transposes)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53" refid="class_e_o_s_1a72fc1b5662a24e5a453393cb17efd320" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;<sp/>std::vector&lt;double&gt;<sp/>&gt;<sp/><ref refid="class_e_o_s_1a95e542d20dfc5dd8e393b30054eee68b" kindref="member">parr</ref>,<sp/><ref refid="class_e_o_s_1a9ea064fa441eff299436df9f48f7c436" kindref="member">rhoarr</ref>,<sp/><ref refid="class_e_o_s_1ae15320fa0f5cb406ddb1a300eb69bb21" kindref="member">Tarr</ref>,<sp/><ref refid="class_e_o_s_1a6a68cb4c91c7eed1082fd8bc0d949cf6" kindref="member">Sarr</ref>,<sp/><ref refid="class_e_o_s_1a9a36b7eb1425df146af4e5d88629fe8f" kindref="member">Earr</ref>,<sp/><ref refid="class_e_o_s_1a72fc1b5662a24e5a453393cb17efd320" kindref="member">carr</ref>,<sp/><ref refid="class_e_o_s_1a94fd4ea0cd011c4a20b07b099f294492" kindref="member">Farr</ref>,<sp/><ref refid="class_e_o_s_1ac144c53c3a4f3aa9fb845be945867d3a" kindref="member">cvarr</ref>;</highlight></codeline>
+<codeline lineno="54" refid="class_e_o_s_1a558d121a2ea804da49c936c41f1c266a" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;<sp/>std::vector&lt;int<sp/>&gt;&gt;<sp/><ref refid="class_e_o_s_1a558d121a2ea804da49c936c41f1c266a" kindref="member">KPAflag_arr</ref>,<sp/><ref refid="class_e_o_s_1a50941f186a8d8d7bc186819001603c58" kindref="member">MDQflag_arr</ref>;</highlight></codeline>
+<codeline lineno="55" refid="class_e_o_s_1a3e4152018a9c0e5a86b071e33d1f4056" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;<sp/>std::vector&lt;double&gt;<sp/>&gt;<sp/><ref refid="class_e_o_s_1a5c3ec381316f955aac1d4d587dcb6732" kindref="member">parrT</ref>,<sp/><ref refid="class_e_o_s_1a3d48be7bf06afb79446712f17b25a824" kindref="member">rhoarrT</ref>,<sp/><ref refid="class_e_o_s_1adb7994b4366d21e636d7a129545d87fe" kindref="member">TarrT</ref>,<sp/><ref refid="class_e_o_s_1a9071959fe5348abb2cf08f367f344171" kindref="member">SarrT</ref>,<sp/><ref refid="class_e_o_s_1a4359c6e152ba56e83e5233501d84ad99" kindref="member">EarrT</ref>,<sp/><ref refid="class_e_o_s_1a3e4152018a9c0e5a86b071e33d1f4056" kindref="member">carrT</ref>,<sp/><ref refid="class_e_o_s_1a645eaf49db0b4332f2f54942512583dc" kindref="member">FarrT</ref>,<sp/><ref refid="class_e_o_s_1a602cbc876438388c66d686f78f00eefe" kindref="member">cvarrT</ref>;</highlight></codeline>
+<codeline lineno="56" refid="class_e_o_s_1a31f37ca6f15974e3a5b5fd7ddc1bd0f2" refkind="member"><highlight class="normal"><sp/><sp/>std::vector&lt;<sp/>std::vector&lt;int<sp/>&gt;&gt;<sp/><ref refid="class_e_o_s_1a31f37ca6f15974e3a5b5fd7ddc1bd0f2" kindref="member">KPAflag_arrT</ref>,<sp/><ref refid="class_e_o_s_1a151e4b86233865380c88feaf31156af9" kindref="member">MDQflag_arrT</ref>;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//Functions</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_e_o_s_1a7ebdc19c36b4f3f5e2b90f698848e395" kindref="member">read_EOSfile</ref>(std::string<sp/>std_file_name,<sp/>std::string<sp/>ext_file_name);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_e_o_s_1a92e3b0ca1f3f75410367bcbcc03da86a" kindref="member">write_binary</ref>(std::ofstream&amp;<sp/>file,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>flag_file_format);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_e_o_s_1ab211873785b44e5b4ee63ea518f20c77" kindref="member">read_binary</ref>(std::ifstream&amp;<sp/>file,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>flag_file_format);</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/>std::vector&lt;double&gt;<sp/><ref refid="class_e_o_s_1a833870fbd9c67b070ca7c53052b8488a" kindref="member">calc_var</ref>(std::vector&lt;double&gt;<sp/>var,<sp/>std::vector&lt;std::string&gt;<sp/>var_in,<sp/>std::vector&lt;std::string&gt;<sp/>var_out);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//EOS();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//~EOS();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="70"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="HERCULES_development/Source_code/EOS_class.h"/>
+  </compounddef>
+</doxygen>

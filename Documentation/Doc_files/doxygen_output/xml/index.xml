@@ -1,0 +1,386 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.9.8" xml:lang="en-US">
+  <compound refid="classconcentric__layer" kind="class"><name>concentric_layer</name>
+    <member refid="classconcentric__layer_1a49b84ad503dc9d407b351d355635bf60" kind="variable"><name>Nmu</name></member>
+    <member refid="classconcentric__layer_1acdf985b005081bf458dc858fc0b62d2c" kind="variable"><name>kmax</name></member>
+    <member refid="classconcentric__layer_1ae223b9e90416117ce942a61f6255b2ec" kind="variable"><name>omega</name></member>
+    <member refid="classconcentric__layer_1a8b17d0fd2f386468c04fde952341c9a0" kind="variable"><name>rho</name></member>
+    <member refid="classconcentric__layer_1af977a5695f360c4a182d6e22e3071034" kind="variable"><name>M</name></member>
+    <member refid="classconcentric__layer_1ab4f1b5272d5b8af3731d2b5f2520eef2" kind="variable"><name>Vol</name></member>
+    <member refid="classconcentric__layer_1a43b71ca3abc129819d1d0f8f876acc85" kind="variable"><name>a</name></member>
+    <member refid="classconcentric__layer_1acb53aa1023fac65ff1aa3183bec6186f" kind="variable"><name>b</name></member>
+    <member refid="classconcentric__layer_1a2684b1f657fddfac3660b4888819bfb9" kind="variable"><name>I</name></member>
+    <member refid="classconcentric__layer_1a51ed6e6034d998454a1b8951a692a99b" kind="variable"><name>mu</name></member>
+    <member refid="classconcentric__layer_1a24e7502e17f1e6c236872f26470dbc5d" kind="variable"><name>xi</name></member>
+    <member refid="classconcentric__layer_1a7b51fc8bef0bb6fac05aa2da1898bf48" kind="variable"><name>Mbar</name></member>
+    <member refid="classconcentric__layer_1a721ada4a4ff75a2f18f2d4001a76c112" kind="variable"><name>Js</name></member>
+    <member refid="classconcentric__layer_1ad44e634cce35adb6bbc0669609c23271" kind="variable"><name>Nbar_mu</name></member>
+    <member refid="classconcentric__layer_1ae1976d42dceda4616f6b3f513dc4ec4a" kind="variable"><name>Kbar_mu</name></member>
+    <member refid="classconcentric__layer_1a73e120e93a04581a9ebe72af6d6a33f7" kind="variable"><name>Nbar_integrand</name></member>
+    <member refid="classconcentric__layer_1a67a8c715c8866af66cedfa62157134bd" kind="variable"><name>Kbar_integrand</name></member>
+    <member refid="classconcentric__layer_1ad4031b581ba09c0666e858ca3470226a" kind="function"><name>calc_I</name></member>
+    <member refid="classconcentric__layer_1af46bec294d3044f4b05cad35f568324c" kind="function"><name>calc_Mbar</name></member>
+    <member refid="classconcentric__layer_1abb74ed1e2e45cdd6c7909f963e6cab51" kind="function"><name>calc_M</name></member>
+    <member refid="classconcentric__layer_1a43515aaccc4b484e6051d42187907d0b" kind="function"><name>calc_Js</name></member>
+    <member refid="classconcentric__layer_1af1cb6e894770672ccda092a0be4e87a2" kind="function"><name>precalc_Nbar</name></member>
+    <member refid="classconcentric__layer_1a8aaf1fdaddaf39e7910e8e2a62b9c6c2" kind="function"><name>precalc_Kbar</name></member>
+    <member refid="classconcentric__layer_1aaff56c4dba21c75b3d25b22cee9751c4" kind="function"><name>calc_Pbar</name></member>
+    <member refid="classconcentric__layer_1ae5957f67fba1e2f0a289fed3277f0612" kind="function"><name>calc_VRegI</name></member>
+    <member refid="classconcentric__layer_1a38f487734f6dc78c7e338430338c2217" kind="function"><name>calc_VRegII</name></member>
+    <member refid="classconcentric__layer_1a787660a3aecc2bed0ba6fef12052c9d9" kind="function"><name>calc_VRegIV</name></member>
+    <member refid="classconcentric__layer_1a4bbd1d8108db378b72518c9e9d9d3d5b" kind="function"><name>calc_mu_r</name></member>
+    <member refid="classconcentric__layer_1ad28d9d5ad323f32d1e33213a713a4c61" kind="function"><name>calc_N</name></member>
+    <member refid="classconcentric__layer_1a82f5de43a858ba9cd46026a71f34e62d" kind="function"><name>calc_K</name></member>
+    <member refid="classconcentric__layer_1a68d065944b58166e69338194a5c441a4" kind="function"><name>write_binary</name></member>
+    <member refid="classconcentric__layer_1ae4cc4c73f0249f35d598b154f87a23b8" kind="function"><name>read_binary</name></member>
+  </compound>
+  <compound refid="class_e_o_s" kind="class"><name>EOS</name>
+    <member refid="class_e_o_s_1a756cb1eb85816db34c446651f97b2c03" kind="variable"><name>std_fname</name></member>
+    <member refid="class_e_o_s_1a939848bd51e1bdaf1844f9d78df0ff80" kind="variable"><name>ext_fname</name></member>
+    <member refid="class_e_o_s_1abe078550ec0b2e94653ee7bba1433cbe" kind="variable"><name>flag_EOS</name></member>
+    <member refid="class_e_o_s_1ad4f09a1643f75b5cb50adf73f4196f94" kind="variable"><name>flag_ext</name></member>
+    <member refid="class_e_o_s_1a5e7333477c12c35e75b66f59e39fe031" kind="variable"><name>EOS_type</name></member>
+    <member refid="class_e_o_s_1ad890c43a351a598e3014c46886d6d3c2" kind="variable"><name>flag_interp</name></member>
+    <member refid="class_e_o_s_1a3d96571d2c3d7ddc89e2947ca41d733c" kind="variable"><name>rho_interp_min</name></member>
+    <member refid="class_e_o_s_1aa2b7bafe22002cb5deb820dc95666d62" kind="variable"><name>Ndata</name></member>
+    <member refid="class_e_o_s_1ae51c17dfc82c4289a87d5dd64b9b3730" kind="variable"><name>Ndata2</name></member>
+    <member refid="class_e_o_s_1a6a8b234a0a6c6e0c88fbea6394f2cf68" kind="variable"><name>p</name></member>
+    <member refid="class_e_o_s_1a63263a8118ca2f017b1713d3d27cf384" kind="variable"><name>rho</name></member>
+    <member refid="class_e_o_s_1a5a299bb3b4f10e238298352dfead44bf" kind="variable"><name>T</name></member>
+    <member refid="class_e_o_s_1aec4c2551db977910d3aa3646a1a57daa" kind="variable"><name>S</name></member>
+    <member refid="class_e_o_s_1a95e542d20dfc5dd8e393b30054eee68b" kind="variable"><name>parr</name></member>
+    <member refid="class_e_o_s_1a9ea064fa441eff299436df9f48f7c436" kind="variable"><name>rhoarr</name></member>
+    <member refid="class_e_o_s_1ae15320fa0f5cb406ddb1a300eb69bb21" kind="variable"><name>Tarr</name></member>
+    <member refid="class_e_o_s_1a6a68cb4c91c7eed1082fd8bc0d949cf6" kind="variable"><name>Sarr</name></member>
+    <member refid="class_e_o_s_1a9a36b7eb1425df146af4e5d88629fe8f" kind="variable"><name>Earr</name></member>
+    <member refid="class_e_o_s_1a72fc1b5662a24e5a453393cb17efd320" kind="variable"><name>carr</name></member>
+    <member refid="class_e_o_s_1a94fd4ea0cd011c4a20b07b099f294492" kind="variable"><name>Farr</name></member>
+    <member refid="class_e_o_s_1ac144c53c3a4f3aa9fb845be945867d3a" kind="variable"><name>cvarr</name></member>
+    <member refid="class_e_o_s_1a558d121a2ea804da49c936c41f1c266a" kind="variable"><name>KPAflag_arr</name></member>
+    <member refid="class_e_o_s_1a50941f186a8d8d7bc186819001603c58" kind="variable"><name>MDQflag_arr</name></member>
+    <member refid="class_e_o_s_1a5c3ec381316f955aac1d4d587dcb6732" kind="variable"><name>parrT</name></member>
+    <member refid="class_e_o_s_1a3d48be7bf06afb79446712f17b25a824" kind="variable"><name>rhoarrT</name></member>
+    <member refid="class_e_o_s_1adb7994b4366d21e636d7a129545d87fe" kind="variable"><name>TarrT</name></member>
+    <member refid="class_e_o_s_1a9071959fe5348abb2cf08f367f344171" kind="variable"><name>SarrT</name></member>
+    <member refid="class_e_o_s_1a4359c6e152ba56e83e5233501d84ad99" kind="variable"><name>EarrT</name></member>
+    <member refid="class_e_o_s_1a3e4152018a9c0e5a86b071e33d1f4056" kind="variable"><name>carrT</name></member>
+    <member refid="class_e_o_s_1a645eaf49db0b4332f2f54942512583dc" kind="variable"><name>FarrT</name></member>
+    <member refid="class_e_o_s_1a602cbc876438388c66d686f78f00eefe" kind="variable"><name>cvarrT</name></member>
+    <member refid="class_e_o_s_1a31f37ca6f15974e3a5b5fd7ddc1bd0f2" kind="variable"><name>KPAflag_arrT</name></member>
+    <member refid="class_e_o_s_1a151e4b86233865380c88feaf31156af9" kind="variable"><name>MDQflag_arrT</name></member>
+    <member refid="class_e_o_s_1a7ebdc19c36b4f3f5e2b90f698848e395" kind="function"><name>read_EOSfile</name></member>
+    <member refid="class_e_o_s_1a92e3b0ca1f3f75410367bcbcc03da86a" kind="function"><name>write_binary</name></member>
+    <member refid="class_e_o_s_1ab211873785b44e5b4ee63ea518f20c77" kind="function"><name>read_binary</name></member>
+    <member refid="class_e_o_s_1a833870fbd9c67b070ca7c53052b8488a" kind="function"><name>calc_var</name></member>
+  </compound>
+  <compound refid="structinput__params" kind="struct"><name>input_params</name>
+    <member refid="structinput__params_1a6a27fbb88435d516502f1144c5c7b393" kind="variable"><name>section</name></member>
+    <member refid="structinput__params_1a419ec4b2c9eb39f98f98b3ab1b181787" kind="variable"><name>data</name></member>
+    <member refid="structinput__params_1ae4bf70314ae372d19edb4041bfbc7c2f" kind="variable"><name>sectionCount</name></member>
+    <member refid="structinput__params_1a2bbb34debdd30590c221111462d342db" kind="variable"><name>paramCount</name></member>
+    <member refid="structinput__params_1a84037b1b80d8919526c94e6a9827943d" kind="variable"><name>fileName</name></member>
+  </compound>
+  <compound refid="structparameter" kind="struct"><name>parameter</name>
+    <member refid="structparameter_1acddad323668d584adb0d1718d806cc37" kind="variable"><name>name</name></member>
+    <member refid="structparameter_1a733d256d8bfc62c44b02e162249a1e8a" kind="variable"><name>value</name></member>
+    <member refid="structparameter_1aaa20d3b4587b78793819a42e90efde9e" kind="variable"><name>used</name></member>
+    <member refid="structparameter_1a05ce03cf83ea40e7bca197766179900a" kind="variable"><name>is_default</name></member>
+  </compound>
+  <compound refid="classparameters" kind="class"><name>parameters</name>
+    <member refid="classparameters_1a40e16b1a0c3091a51735ecfb4639db4e" kind="variable"><name>flag_version</name></member>
+    <member refid="classparameters_1a00b5e3dac1a0d92666505199239bd697" kind="variable"><name>flag_subversion</name></member>
+    <member refid="classparameters_1a9ccb67911e76d6a274296e61780b5e82" kind="variable"><name>flag_input_version</name></member>
+    <member refid="classparameters_1a9f0502fe30f54de766a54aa41cf25c6a" kind="variable"><name>input_file</name></member>
+    <member refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kind="variable"><name>flag_verbosity</name></member>
+    <member refid="classparameters_1aaf65fc2e169eff54bc84fe622fa51a78" kind="variable"><name>run_name_base</name></member>
+    <member refid="classparameters_1af61d01aa1accce3019c21ef11ead62e5" kind="variable"><name>flag_naming</name></member>
+    <member refid="classparameters_1a717605b9c68057a4abb34c3166c88cc1" kind="variable"><name>run_name</name></member>
+    <member refid="classparameters_1a8f88fe16502d5d955052c67a21fd4063" kind="variable"><name>flag_output_format</name></member>
+    <member refid="classparameters_1ab7449ddcc9413b78fe170da7d45408e1" kind="variable"><name>thermo_var_output</name></member>
+    <member refid="classparameters_1abf4ad99e44e2526399860c11e8c3be23" kind="variable"><name>output_dir</name></member>
+    <member refid="classparameters_1afc9afa28a9586d6dddea3c620c672de5" kind="variable"><name>nint_max</name></member>
+    <member refid="classparameters_1a33419c471a54a2bcc2ba43b7c5db13a9" kind="variable"><name>toll</name></member>
+    <member refid="classparameters_1a5e092c2c7f3dbd9d0ee4a09ff32e253f" kind="variable"><name>xi_nint_max</name></member>
+    <member refid="classparameters_1af7ada62a1086a65348070d9e133ed015" kind="variable"><name>xi_toll</name></member>
+    <member refid="classparameters_1a1099119bf7719970157b0622c748786a" kind="variable"><name>dxi</name></member>
+    <member refid="classparameters_1a221973246f802653c9d8a9cdaedcce4b" kind="variable"><name>flag_start</name></member>
+    <member refid="classparameters_1aaaa1508907530164762d480bd2145d03" kind="variable"><name>flag_format_start_file</name></member>
+    <member refid="classparameters_1a75d8754d6af279bad151c9aeec7b710e" kind="variable"><name>start_file</name></member>
+    <member refid="classparameters_1aaf06e06f31e84f1292dcc0f1f527b97b" kind="variable"><name>flag_Mconc</name></member>
+    <member refid="classparameters_1af32d08110f9cf70c21e4ea751997a15b" kind="variable"><name>flag_Lconc</name></member>
+    <member refid="classparameters_1a241ed966b39f70e5652daf43a6881e68" kind="variable"><name>flag_iter_print</name></member>
+    <member refid="classparameters_1a3e72be907a165a91a08da19514177c77" kind="variable"><name>flag_run_mode</name></member>
+    <member refid="classparameters_1ad479f0da64a786c27e9643f94562990b" kind="variable"><name>Ndiv_Xstep</name></member>
+    <member refid="classparameters_1ab76d377f4b34cfdb2dd3badbfd73c945" kind="variable"><name>Xstep</name></member>
+    <member refid="classparameters_1a7c461cbbc6a032550555427229b6e56d" kind="variable"><name>Xfinal</name></member>
+    <member refid="classparameters_1af4fc63913598d3fa4b2460ead76e00d8" kind="variable"><name>flag_array_toll</name></member>
+    <member refid="classparameters_1ad085c73f47e3e6c6a1e9f96b58b60168" kind="variable"><name>toll_array</name></member>
+    <member refid="classparameters_1a34590157234eaca3d01fddb2a4ce00ff" kind="variable"><name>xi_toll_array</name></member>
+    <member refid="classparameters_1aa4a073f00896795c0d6327e451e4a768" kind="variable"><name>omega_param</name></member>
+    <member refid="classparameters_1ac538bf29fa72ff89a64d8bb82ddd3be5" kind="function"><name>write_binary</name></member>
+    <member refid="classparameters_1a50859b3b299f982b93a94caf4c3c53ff" kind="function"><name>read_binary</name></member>
+  </compound>
+  <compound refid="classplanet" kind="class"><name>planet</name>
+    <member refid="classplanet_1a3ad16682d8f556064e6eee6d1f985dcc" kind="variable"><name>Nmu</name></member>
+    <member refid="classplanet_1a2e15dc4be44f9da3d645addb370ef02b" kind="variable"><name>Nlayer</name></member>
+    <member refid="classplanet_1ac7025a4731737446fb287eef5dcfa10f" kind="variable"><name>Nmaterial</name></member>
+    <member refid="classplanet_1a74194b1fd5d00199be5d738b775b6d7b" kind="variable"><name>kmax</name></member>
+    <member refid="classplanet_1a6b613853e1d6c9a3ceeb7e21553134f1" kind="variable"><name>Mtot</name></member>
+    <member refid="classplanet_1abaf66d97dc5062d4735852676733fb8c" kind="variable"><name>Ltot</name></member>
+    <member refid="classplanet_1a19b840d9688d55dcc282a3179069667b" kind="variable"><name>omega_rot</name></member>
+    <member refid="classplanet_1a2a843e8b1e5387874a3b8b26b3ac3f6f" kind="variable"><name>pmin</name></member>
+    <member refid="classplanet_1a81ffd38f7717a35531384f1931e33ac4" kind="variable"><name>amax</name></member>
+    <member refid="classplanet_1a758c57480bd2cb06d445865f936ae4ce" kind="variable"><name>aspect</name></member>
+    <member refid="classplanet_1a2db7bcdf227e41b4904e7759e8f2c868" kind="variable"><name>ref_rho</name></member>
+    <member refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kind="variable"><name>Mtot_tar</name></member>
+    <member refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kind="variable"><name>Ltot_tar</name></member>
+    <member refid="classplanet_1a596a7a7a52e08c4979cf949a2a62cf3c" kind="variable"><name>Ucore</name></member>
+    <member refid="classplanet_1a248db2f8741590cb838601001d70237d" kind="variable"><name>pcore</name></member>
+    <member refid="classplanet_1a20f6bc453e859129d81bd975ef1cfe4f" kind="variable"><name>real_rho</name></member>
+    <member refid="classplanet_1ac2949429d73ed091e6d9f77c2cc6ca51" kind="variable"><name>press</name></member>
+    <member refid="classplanet_1a0208180be3d5a6ddf298e9577d865c0b" kind="variable"><name>dpdr</name></member>
+    <member refid="classplanet_1a55e9ca3ed3a0d98e5cb1b866d2f5dfef" kind="variable"><name>mu</name></member>
+    <member refid="classplanet_1a4cdc14d8cdba0a5dac294a06b9ba25a3" kind="variable"><name>Ulayers</name></member>
+    <member refid="classplanet_1a78091aad833b1e6011c3a054f0b63d98" kind="variable"><name>Mint_material</name></member>
+    <member refid="classplanet_1a204942827b3661a59eabfc5d67866ae7" kind="variable"><name>flag_material</name></member>
+    <member refid="classplanet_1ab4b9cf0f7b6be108a7418089d9899aca" kind="variable"><name>M_materials</name></member>
+    <member refid="classplanet_1acbc1fd7519a5a2f06f4a3b0f4cd345e0" kind="variable"><name>material_lay</name></member>
+    <member refid="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18" kind="variable"><name>layers</name></member>
+    <member refid="classplanet_1ad99c051543471140ea9ac58d5c2af70a" kind="variable"><name>materials</name></member>
+    <member refid="classplanet_1a61c4286c07204f0c70dc5266d66d2864" kind="variable"><name>thermo_profiles</name></member>
+    <member refid="classplanet_1aa161e9cf916e971dff327b0ab01088c6" kind="variable"><name>Plegendre</name></member>
+    <member refid="classplanet_1a2523a73dc4c7c1f28ff23a1861bd7516" kind="variable"><name>Mout</name></member>
+    <member refid="classplanet_1a7033a08999ca9984a6d60fac86c694ed" kind="variable"><name>Lout</name></member>
+    <member refid="classplanet_1a9ac14801cec213dc599f611bfacb95c1" kind="variable"><name>Js</name></member>
+    <member refid="classplanet_1a27eab11634d46e9c218fdd841d24ccfc" kind="function"><name>precalc_Plegendre</name></member>
+    <member refid="classplanet_1afcead91f5c7623922a7d597f23590276" kind="function"><name>initialise_ellipsoids</name></member>
+    <member refid="classplanet_1a8d62b6658b87dd6a91afa930d693c2e4" kind="function"><name>calc_V</name></member>
+    <member refid="classplanet_1add4a0bd12e92ca48eb0bc3812ce71b00" kind="function"><name>calc_Q</name></member>
+    <member refid="classplanet_1a077eca9713ab459f33d6963ff18c5390" kind="function"><name>calc_X</name></member>
+    <member refid="classplanet_1a12eb00a90a67676b88fe36fc70585217" kind="function"><name>calc_Mtot</name></member>
+    <member refid="classplanet_1a418f2bf2c56d6b897e18a8350ebebd6a" kind="function"><name>calc_Ltot</name></member>
+    <member refid="classplanet_1ac05b041bf1122b99f589a1bf06b7b9e1" kind="function"><name>calc_Mout</name></member>
+    <member refid="classplanet_1a7345b93b8ce1f900a59c2557bfe5ece5" kind="function"><name>calc_Lout</name></member>
+    <member refid="classplanet_1a2b6a10444e1d2087f239df31b13f3e29" kind="function"><name>calc_Js</name></member>
+    <member refid="classplanet_1a5d5ff91e2b15183fab7a11a101e17e46" kind="function"><name>calc_Mint_material</name></member>
+    <member refid="classplanet_1a71ddc8a354f28335c71c9007fd7b32c0" kind="function"><name>write_binary</name></member>
+    <member refid="classplanet_1a361a81ff6ddf0491ca887e506f3dc3c0" kind="function"><name>read_binary</name></member>
+  </compound>
+  <compound refid="structsection" kind="struct"><name>section</name>
+    <member refid="structsection_1ab0c9ac4c2c5bf0ecd465b8899467f7c3" kind="variable"><name>name</name></member>
+  </compound>
+  <compound refid="classthermo__profile" kind="class"><name>thermo_profile</name>
+    <member refid="classthermo__profile_1ab938e0065a6affdd6724f2ef53b257de" kind="variable"><name>flag_type</name></member>
+    <member refid="classthermo__profile_1ae93acf41a9af4d371eef86e80a4f29c2" kind="variable"><name>Npoints</name></member>
+    <member refid="classthermo__profile_1aba5aad3e681d46336c6def36a7117467" kind="variable"><name>file_name</name></member>
+    <member refid="classthermo__profile_1a990a215aab27e469f22325b140e79029" kind="variable"><name>m</name></member>
+    <member refid="classthermo__profile_1a361e3e28939a2d56a7270aed7101b7b2" kind="variable"><name>S</name></member>
+    <member refid="classthermo__profile_1a2c5316bbb75c977a1afc43e39598ff72" kind="variable"><name>rho</name></member>
+    <member refid="classthermo__profile_1a27d0514368ac9239333fe5008c2b5996" kind="variable"><name>GPE</name></member>
+    <member refid="classthermo__profile_1a7e39fad3b178bb45a519c6a9eff5de04" kind="variable"><name>U</name></member>
+    <member refid="classthermo__profile_1a061b05610160fd6e38c86b84bfce60b5" kind="variable"><name>KE</name></member>
+    <member refid="classthermo__profile_1a450a97655ca0c99baf5165e77022dd69" kind="variable"><name>Etot</name></member>
+    <member refid="classthermo__profile_1aed525f888035d2c7bb89dc6672bb831a" kind="function"><name>write_binary</name></member>
+    <member refid="classthermo__profile_1afe6c7bfb8d93888fa703fd175d46d6c2" kind="function"><name>read_binary</name></member>
+    <member refid="classthermo__profile_1ad34deaca18787d1cc30b2aa463b8b871" kind="function"><name>read_ascii</name></member>
+    <member refid="classthermo__profile_1a8772abfbc7651b08c89afc8529aa984f" kind="function"><name>calc_S_flag1</name></member>
+  </compound>
+  <compound refid="namespace_c_o_n_s_t" kind="namespace"><name>CONST</name>
+    <member refid="namespace_c_o_n_s_t_1af43bec6cd46735b62f8981e2ff2f09ba" kind="variable"><name>G</name></member>
+    <member refid="namespace_c_o_n_s_t_1a492e9c645d27ddac1d1f4bc433517f19" kind="variable"><name>LEM</name></member>
+    <member refid="namespace_c_o_n_s_t_1a1d1112502bdd5f7268159792d0b4d10d" kind="variable"><name>MEarth</name></member>
+  </compound>
+  <compound refid="namespace_vec_doub" kind="namespace"><name>VecDoub</name>
+    <member refid="namespace_vec_doub_1a31870527c930800112f350d665f891d6" kind="function"><name>VecMultiply</name></member>
+    <member refid="namespace_vec_doub_1ae1de7fb52101eb0c668a8d61e9ec41aa" kind="function"><name>VecDivide</name></member>
+    <member refid="namespace_vec_doub_1afafae7268fb045fb4c6081307021e1f1" kind="function"><name>ScalMultiply</name></member>
+    <member refid="namespace_vec_doub_1a7b98cd53d8d0dc94c5ba493816b60513" kind="function"><name>VecExp</name></member>
+    <member refid="namespace_vec_doub_1a9f9bc987d948d79c602d94b4377137b9" kind="function"><name>VecSum</name></member>
+    <member refid="namespace_vec_doub_1a1b45a7076413271878ea5126c2ebc47d" kind="function"><name>VecPow</name></member>
+    <member refid="namespace_vec_doub_1acf4105a32484988ac6e43709ba991a0b" kind="function"><name>VecAdd</name></member>
+    <member refid="namespace_vec_doub_1a4c3def6ad45f063874435f4dc0ba82fa" kind="function"><name>VecSubtract</name></member>
+    <member refid="namespace_vec_doub_1a9f48c488c73c674268f51811b99b9aac" kind="function"><name>VecExponent</name></member>
+    <member refid="namespace_vec_doub_1acf29334afd884f4c93f38e45aa34c87e" kind="function"><name>ScalAdd</name></member>
+    <member refid="namespace_vec_doub_1a87b3e35985a0fe872780b2667d5e6dda" kind="function"><name>VecGrad2</name></member>
+    <member refid="namespace_vec_doub_1a3193aa088476adfb0310979d1f0b7448" kind="function"><name>Mat2DRotate</name></member>
+  </compound>
+  <compound refid="concentric__layer__class_8h" kind="file"><name>concentric_layer_class.h</name>
+  </compound>
+  <compound refid="concentric__layer__functions_8cc" kind="file"><name>concentric_layer_functions.cc</name>
+  </compound>
+  <compound refid="constants_8h" kind="file"><name>constants.h</name>
+  </compound>
+  <compound refid="_e_o_s__class_8h" kind="file"><name>EOS_class.h</name>
+  </compound>
+  <compound refid="_e_o_s__functions_8cc" kind="file"><name>EOS_functions.cc</name>
+  </compound>
+  <compound refid="general__functions_8cc" kind="file"><name>general_functions.cc</name>
+    <member refid="general__functions_8cc_1a348574ba332d4df5b205585f93692069" kind="function"><name>integrate</name></member>
+  </compound>
+  <compound refid="general__functions_8h" kind="file"><name>general_functions.h</name>
+    <member refid="general__functions_8h_1a348574ba332d4df5b205585f93692069" kind="function"><name>integrate</name></member>
+  </compound>
+  <compound refid="header_8h" kind="file"><name>header.h</name>
+    <member refid="header_8h_1a1de7a78e71acb7491df659920df8999a" kind="function"><name>initialisation</name></member>
+    <member refid="header_8h_1ac98f520f5183744d6050dac27354c8db" kind="function"><name>itterate</name></member>
+  </compound>
+  <compound refid="hercules_8cc" kind="file"><name>hercules.cc</name>
+    <member refid="hercules_8cc_1a3c04138a5bfe5d72780bb7e82a18e627" kind="function"><name>main</name></member>
+  </compound>
+  <compound refid="initialisation_8cc" kind="file"><name>initialisation.cc</name>
+    <member refid="initialisation_8cc_1a613509836d1adbf1f3fbc1ce8a46d1db" kind="function"><name>initialisation</name></member>
+  </compound>
+  <compound refid="io__routines_8cc" kind="file"><name>io_routines.cc</name>
+    <member refid="io__routines_8cc_1ab222a176bcea3d7add2402e0390c6234" kind="function"><name>read_input</name></member>
+    <member refid="io__routines_8cc_1a8b2bd90443e26a7cfce2e4f74edc229b" kind="function"><name>write_binary_structure</name></member>
+    <member refid="io__routines_8cc_1ab8f7c751a08aca6c90e71c4af7794241" kind="function"><name>read_binary_structure</name></member>
+  </compound>
+  <compound refid="io__routines_8h" kind="file"><name>io_routines.h</name>
+    <member refid="io__routines_8h_1ab222a176bcea3d7add2402e0390c6234" kind="function"><name>read_input</name></member>
+    <member refid="io__routines_8h_1a8b2bd90443e26a7cfce2e4f74edc229b" kind="function"><name>write_binary_structure</name></member>
+    <member refid="io__routines_8h_1ab8f7c751a08aca6c90e71c4af7794241" kind="function"><name>read_binary_structure</name></member>
+  </compound>
+  <compound refid="itterate_8cc" kind="file"><name>itterate.cc</name>
+    <member refid="itterate_8cc_1ac98f520f5183744d6050dac27354c8db" kind="function"><name>itterate</name></member>
+  </compound>
+  <compound refid="parameters__class_8h" kind="file"><name>parameters_class.h</name>
+  </compound>
+  <compound refid="parameters__functions_8cc" kind="file"><name>parameters_functions.cc</name>
+  </compound>
+  <compound refid="parser_8cc" kind="file"><name>parser.cc</name>
+    <member refid="parser_8cc_1a1451c82dc3875ed43c9316bb4a6f09c9" kind="define"><name>PARSER_COMMENT_STRING</name></member>
+    <member refid="parser_8cc_1afe23264e77273b3586f88e3b8c1f7988" kind="define"><name>PARSER_COMMENT_CHAR</name></member>
+    <member refid="parser_8cc_1a072f813119aab2eb22603172ac176faa" kind="define"><name>PARSER_VALUE_CHAR</name></member>
+    <member refid="parser_8cc_1a92f143c9877f4607489a894333a1b519" kind="define"><name>PARSER_VALUE_STRING</name></member>
+    <member refid="parser_8cc_1a4a4075422798727558a3cbb1a634b8c9" kind="define"><name>PARSER_START_OF_FILE</name></member>
+    <member refid="parser_8cc_1a0d1c0d5917bde731206077e9a00f5a5e" kind="define"><name>PARSER_END_OF_FILE</name></member>
+    <member refid="parser_8cc_1a25022864dfc8ec428e7128282e57b136" kind="define"><name>CHUNK</name></member>
+    <member refid="parser_8cc_1a1b350f6f4b87f5613d689b1c8f60e147" kind="define"><name>PARSER_GET_VALUE</name></member>
+    <member refid="parser_8cc_1a81f7395ea571facd78c502d1fe2d5d15" kind="define"><name>PARSER_SAVE_VALUE</name></member>
+    <member refid="parser_8cc_1a134b6e53175afaf75d29fa5c79e77b04" kind="define"><name>PARSER_GET_ARRAY</name></member>
+    <member refid="parser_8cc_1a90575e6602195f1a1e5a0d00182e8966" kind="define"><name>PARSER_SAVE_ARRAY</name></member>
+    <member refid="parser_8cc_1a574e57efdc7bcebd6e3b5e043fdeb28c" kind="typedef"><name>longlong</name></member>
+    <member refid="parser_8cc_1a44bf2f6ee91a35522c07c779325d3ef0" kind="variable"><name>lineNumber</name></member>
+    <member refid="parser_8cc_1a0336311d8cbbc8c2a4b0753286f94191" kind="function"><name>is_empty</name></member>
+    <member refid="parser_8cc_1a332f5083f8a9c5fd24d2a363a9b076e1" kind="function"><name>count_indentation</name></member>
+    <member refid="parser_8cc_1a806da79d58a9fd7f15b8400fcf1b9382" kind="function"><name>parse_line</name></member>
+    <member refid="parser_8cc_1ad40e70b180a5980014e23f72772f725e" kind="function"><name>parse_value</name></member>
+    <member refid="parser_8cc_1a73c24ec0521bab604a2f88e126350203" kind="function"><name>parse_section_param</name></member>
+    <member refid="parser_8cc_1ab0b59d5030267650987a2f73ab211356" kind="function"><name>find_duplicate_params</name></member>
+    <member refid="parser_8cc_1acafd504313846d244bae11fdd43fdc3f" kind="function"><name>find_duplicate_section</name></member>
+    <member refid="parser_8cc_1a9b9dd0af203fd8f1e4c0735e63e6798d" kind="function"><name>trim_leading</name></member>
+    <member refid="parser_8cc_1aa0cc5500bd6d332da3b6e3b5d8befc9a" kind="function"><name>trim_trailing</name></member>
+    <member refid="parser_8cc_1a8f32b8f109ef26f1c92edab3614551c8" kind="function"><name>trim_both</name></member>
+    <member refid="parser_8cc_1a7b9ccc4d3a750073fa01d78d2e8a2db9" kind="function"><name>parse_quoted_strings</name></member>
+    <member refid="parser_8cc_1a9d09ef3c9e7b68db62c75a1d905f2034" kind="function"><name>parser_init</name></member>
+    <member refid="parser_8cc_1a9fa3367be83a4b00e9862fd71d5d0316" kind="function"><name>parser_read_file</name></member>
+    <member refid="parser_8cc_1a088c6f91e930ed62d11d662f7792831f" kind="function"><name>parser_set_param</name></member>
+    <member refid="parser_8cc_1a2cff50070edd9ec87c4d980ca324ee58" kind="function"><name>parser_does_param_exist</name></member>
+    <member refid="parser_8cc_1a2801414a28ca00d3c061381a7f7ebe78" kind="function"><name>PARSER_GET_VALUE</name></member>
+    <member refid="parser_8cc_1af3f3d5be69f843a88be865d94f214538" kind="function"><name>PARSER_GET_VALUE</name></member>
+    <member refid="parser_8cc_1a2c9862d84a310fbacff83b8e647b6bc2" kind="function"><name>PARSER_GET_VALUE</name></member>
+    <member refid="parser_8cc_1adef8f67c8cc427ffa4d628c90fcc78c1" kind="function"><name>PARSER_GET_VALUE</name></member>
+    <member refid="parser_8cc_1ace2d0c3590bd630223c4b1cf73aa9a47" kind="function"><name>PARSER_GET_VALUE</name></member>
+    <member refid="parser_8cc_1a39746c26f8f471890a83aa665d2179c7" kind="function"><name>PARSER_SAVE_VALUE</name></member>
+    <member refid="parser_8cc_1ab7ad0e12659d2bc07841d94e5ab3406e" kind="function"><name>PARSER_SAVE_VALUE</name></member>
+    <member refid="parser_8cc_1a70e7409e77f43ea2377dd28260358aec" kind="function"><name>PARSER_SAVE_VALUE</name></member>
+    <member refid="parser_8cc_1a5c7e37ed2e6d2f0632fa5cda4622d905" kind="function"><name>PARSER_SAVE_VALUE</name></member>
+    <member refid="parser_8cc_1a644efae91fca9bed75eec8617d480ecc" kind="function"><name>PARSER_SAVE_VALUE</name></member>
+    <member refid="parser_8cc_1a3f685cbb55a236cdeb7ca2813b9bc1a4" kind="function"><name>PARSER_SAVE_VALUE</name></member>
+    <member refid="parser_8cc_1acec6a1a7c59344e67a87f48449443a3d" kind="function"><name>parser_get_param_int</name></member>
+    <member refid="parser_8cc_1a56870d9056a4b91576b4a713af66c1f1" kind="function"><name>parser_get_param_char</name></member>
+    <member refid="parser_8cc_1af81b9e29298f0077f129df339575c22a" kind="function"><name>parser_get_param_float</name></member>
+    <member refid="parser_8cc_1ac4181b77a99ca947bd3507f14a2b25ae" kind="function"><name>parser_get_param_double</name></member>
+    <member refid="parser_8cc_1a062963d0bdd6218f928b6e0390f4a60f" kind="function"><name>parser_get_param_longlong</name></member>
+    <member refid="parser_8cc_1ac8d96b56173cff459f7a96fb5b58fbeb" kind="function"><name>parser_get_param_string</name></member>
+    <member refid="parser_8cc_1ac86ea789c5dd075361b4d1ecf61ecf94" kind="function"><name>parser_get_opt_param_int</name></member>
+    <member refid="parser_8cc_1a5f409ed27869ba87e09950d64ebe162c" kind="function"><name>parser_get_opt_param_char</name></member>
+    <member refid="parser_8cc_1a1ee3636a17f559f6f42c49ae0094a26f" kind="function"><name>parser_get_opt_param_float</name></member>
+    <member refid="parser_8cc_1a361cbd4e3ff694a4a947675760e3973b" kind="function"><name>parser_get_opt_param_double</name></member>
+    <member refid="parser_8cc_1acd15b9d5b8d687fedaa2c9461bd96a18" kind="function"><name>parser_get_opt_param_longlong</name></member>
+    <member refid="parser_8cc_1a147548ed6be68b1ce1734dcec76fe9ea" kind="function"><name>parser_get_opt_param_string</name></member>
+    <member refid="parser_8cc_1a51816975f2fa57d33d291087acf68202" kind="function"><name>PARSER_GET_ARRAY</name></member>
+    <member refid="parser_8cc_1ae5116277e4e5f6f1274c7cb297a5aaf7" kind="function"><name>PARSER_GET_ARRAY</name></member>
+    <member refid="parser_8cc_1a6b815fb3f74be665cba691948aab452a" kind="function"><name>PARSER_GET_ARRAY</name></member>
+    <member refid="parser_8cc_1af0cde1af21effa1ba6f7f47b47b58bd7" kind="function"><name>PARSER_GET_ARRAY</name></member>
+    <member refid="parser_8cc_1a866b49e5f0e4f59277a87556c785bd01" kind="function"><name>PARSER_GET_ARRAY</name></member>
+    <member refid="parser_8cc_1a48af340e96026337d7b656d82943d9de" kind="function"><name>PARSER_SAVE_ARRAY</name></member>
+    <member refid="parser_8cc_1a243a95a32c287ed177d2fcfdc49cda8b" kind="function"><name>PARSER_SAVE_ARRAY</name></member>
+    <member refid="parser_8cc_1a2a84c2f22e50060d158626d5c632f381" kind="function"><name>PARSER_SAVE_ARRAY</name></member>
+    <member refid="parser_8cc_1a5b30b52e45f7a14f866a80ba3d610287" kind="function"><name>PARSER_SAVE_ARRAY</name></member>
+    <member refid="parser_8cc_1afacd46b59461e19100b15eefad709e1b" kind="function"><name>PARSER_SAVE_ARRAY</name></member>
+    <member refid="parser_8cc_1aa63c8dc846efc9acc800d39a045a4569" kind="function"><name>parser_get_param_char_array</name></member>
+    <member refid="parser_8cc_1a3ffb97987214837b1de8e0908ad6efb7" kind="function"><name>parser_get_opt_param_char_array</name></member>
+    <member refid="parser_8cc_1a3bf4c22214ccce442d517c0028d57e82" kind="function"><name>parser_get_param_int_array</name></member>
+    <member refid="parser_8cc_1a3c6a41dfbb9fd3d140f6fdd3c39a563b" kind="function"><name>parser_get_opt_param_int_array</name></member>
+    <member refid="parser_8cc_1a5eee70f1c4c63c5a6ec123a55a8d3cf8" kind="function"><name>parser_get_param_float_array</name></member>
+    <member refid="parser_8cc_1a791b732b47f51f50bb53251edd02f741" kind="function"><name>parser_get_opt_param_float_array</name></member>
+    <member refid="parser_8cc_1a7ca06672ef59b936a5d04132278a147b" kind="function"><name>parser_get_param_double_array</name></member>
+    <member refid="parser_8cc_1ad713de47b807a3d728d9675bc07645ee" kind="function"><name>parser_get_opt_param_double_array</name></member>
+    <member refid="parser_8cc_1aaa30d9b26f4f59d4f0c6fe7f9ce02dfd" kind="function"><name>parser_get_param_longlong_array</name></member>
+    <member refid="parser_8cc_1ac41f4b79ab19f32f728426dc04a38a06" kind="function"><name>parser_get_opt_param_longlong_array</name></member>
+    <member refid="parser_8cc_1a60d775475b6917c2fb4a8f2c100c19bf" kind="function"><name>get_string_array</name></member>
+    <member refid="parser_8cc_1affa43ba002ca318db19d754ab984c0f8" kind="function"><name>parser_get_param_string_array</name></member>
+    <member refid="parser_8cc_1afcc6caac8065090473e60408acc79518" kind="function"><name>parser_get_opt_param_string_array</name></member>
+    <member refid="parser_8cc_1a047c002c0f0197974285afdfca567403" kind="function"><name>parser_free_param_string_array</name></member>
+    <member refid="parser_8cc_1a6206716c6a467746fc8d119c56b90ee1" kind="function"><name>parser_print_params</name></member>
+  </compound>
+  <compound refid="parser_8h" kind="file"><name>parser.h</name>
+    <member refid="parser_8h_1a8460eb6e8f315cc8b48795117fce1ca1" kind="define"><name>PARSER_MAX_LINE_SIZE</name></member>
+    <member refid="parser_8h_1a9e1dfcef16ad30d0c3a0fa619d13520d" kind="define"><name>PARSER_MAX_NO_OF_PARAMS</name></member>
+    <member refid="parser_8h_1ab195367012b5ac2598eedae56e0b63a6" kind="define"><name>PARSER_MAX_NO_OF_SECTIONS</name></member>
+    <member refid="parser_8h_1ac547cf1b0f15e27ca2c2ade69bc9cbfa" kind="define"><name>error</name></member>
+    <member refid="parser_8h_1ab7a1af289e558448e89cbe0dd3f71b4e" kind="define"><name>message</name></member>
+    <member refid="parser_8h_1a9b9dd0af203fd8f1e4c0735e63e6798d" kind="function"><name>trim_leading</name></member>
+    <member refid="parser_8h_1aa0cc5500bd6d332da3b6e3b5d8befc9a" kind="function"><name>trim_trailing</name></member>
+    <member refid="parser_8h_1a8f32b8f109ef26f1c92edab3614551c8" kind="function"><name>trim_both</name></member>
+    <member refid="parser_8h_1a9d09ef3c9e7b68db62c75a1d905f2034" kind="function"><name>parser_init</name></member>
+    <member refid="parser_8h_1a9fa3367be83a4b00e9862fd71d5d0316" kind="function"><name>parser_read_file</name></member>
+    <member refid="parser_8h_1a6206716c6a467746fc8d119c56b90ee1" kind="function"><name>parser_print_params</name></member>
+    <member refid="parser_8h_1a2cff50070edd9ec87c4d980ca324ee58" kind="function"><name>parser_does_param_exist</name></member>
+    <member refid="parser_8h_1acec6a1a7c59344e67a87f48449443a3d" kind="function"><name>parser_get_param_int</name></member>
+    <member refid="parser_8h_1a56870d9056a4b91576b4a713af66c1f1" kind="function"><name>parser_get_param_char</name></member>
+    <member refid="parser_8h_1af81b9e29298f0077f129df339575c22a" kind="function"><name>parser_get_param_float</name></member>
+    <member refid="parser_8h_1ac4181b77a99ca947bd3507f14a2b25ae" kind="function"><name>parser_get_param_double</name></member>
+    <member refid="parser_8h_1a062963d0bdd6218f928b6e0390f4a60f" kind="function"><name>parser_get_param_longlong</name></member>
+    <member refid="parser_8h_1ac8d96b56173cff459f7a96fb5b58fbeb" kind="function"><name>parser_get_param_string</name></member>
+    <member refid="parser_8h_1a5f409ed27869ba87e09950d64ebe162c" kind="function"><name>parser_get_opt_param_char</name></member>
+    <member refid="parser_8h_1ac86ea789c5dd075361b4d1ecf61ecf94" kind="function"><name>parser_get_opt_param_int</name></member>
+    <member refid="parser_8h_1a1ee3636a17f559f6f42c49ae0094a26f" kind="function"><name>parser_get_opt_param_float</name></member>
+    <member refid="parser_8h_1a361cbd4e3ff694a4a947675760e3973b" kind="function"><name>parser_get_opt_param_double</name></member>
+    <member refid="parser_8h_1acd15b9d5b8d687fedaa2c9461bd96a18" kind="function"><name>parser_get_opt_param_longlong</name></member>
+    <member refid="parser_8h_1a147548ed6be68b1ce1734dcec76fe9ea" kind="function"><name>parser_get_opt_param_string</name></member>
+    <member refid="parser_8h_1aa63c8dc846efc9acc800d39a045a4569" kind="function"><name>parser_get_param_char_array</name></member>
+    <member refid="parser_8h_1a3bf4c22214ccce442d517c0028d57e82" kind="function"><name>parser_get_param_int_array</name></member>
+    <member refid="parser_8h_1a5eee70f1c4c63c5a6ec123a55a8d3cf8" kind="function"><name>parser_get_param_float_array</name></member>
+    <member refid="parser_8h_1a7ca06672ef59b936a5d04132278a147b" kind="function"><name>parser_get_param_double_array</name></member>
+    <member refid="parser_8h_1aaa30d9b26f4f59d4f0c6fe7f9ce02dfd" kind="function"><name>parser_get_param_longlong_array</name></member>
+    <member refid="parser_8h_1a3ffb97987214837b1de8e0908ad6efb7" kind="function"><name>parser_get_opt_param_char_array</name></member>
+    <member refid="parser_8h_1a3c6a41dfbb9fd3d140f6fdd3c39a563b" kind="function"><name>parser_get_opt_param_int_array</name></member>
+    <member refid="parser_8h_1a791b732b47f51f50bb53251edd02f741" kind="function"><name>parser_get_opt_param_float_array</name></member>
+    <member refid="parser_8h_1ad713de47b807a3d728d9675bc07645ee" kind="function"><name>parser_get_opt_param_double_array</name></member>
+    <member refid="parser_8h_1ac41f4b79ab19f32f728426dc04a38a06" kind="function"><name>parser_get_opt_param_longlong_array</name></member>
+    <member refid="parser_8h_1affa43ba002ca318db19d754ab984c0f8" kind="function"><name>parser_get_param_string_array</name></member>
+    <member refid="parser_8h_1afcc6caac8065090473e60408acc79518" kind="function"><name>parser_get_opt_param_string_array</name></member>
+    <member refid="parser_8h_1a047c002c0f0197974285afdfca567403" kind="function"><name>parser_free_param_string_array</name></member>
+  </compound>
+  <compound refid="planet__class_8h" kind="file"><name>planet_class.h</name>
+  </compound>
+  <compound refid="planet__functions_8cc" kind="file"><name>planet_functions.cc</name>
+  </compound>
+  <compound refid="test___e_o_s__functions_8cc" kind="file"><name>test_EOS_functions.cc</name>
+    <member refid="test___e_o_s__functions_8cc_1ae66f6b31b5ad750f1fe042a706a4e3d4" kind="function"><name>main</name></member>
+  </compound>
+  <compound refid="thermo__profile__class_8h" kind="file"><name>thermo_profile_class.h</name>
+  </compound>
+  <compound refid="thermo__profile__functions_8cc" kind="file"><name>thermo_profile_functions.cc</name>
+  </compound>
+  <compound refid="vector__operations_8h" kind="file"><name>vector_operations.h</name>
+  </compound>
+  <compound refid="vector__operators_8cc" kind="file"><name>vector_operators.cc</name>
+  </compound>
+  <compound refid="dir_00a7eb13c1434022b040b200cd121297" kind="dir"><name>HERCULES_development</name>
+  </compound>
+  <compound refid="dir_b553f225fd11dd11cf9a7d3167d3446f" kind="dir"><name>HERCULES_development/Source_code</name>
+  </compound>
+</doxygenindex>

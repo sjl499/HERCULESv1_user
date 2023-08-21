@@ -1,0 +1,336 @@
+\doxysection{EOS Class Reference}
+\hypertarget{class_e_o_s}{}\label{class_e_o_s}\index{EOS@{EOS}}
+
+
+HERCULES EOS/material class.  
+
+
+
+
+{\ttfamily \#include $<$EOS\+\_\+class.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_e_o_s_a7ebdc19c36b4f3f5e2b90f698848e395}{read\+\_\+\+EOSfile}} (std\+::string std\+\_\+file\+\_\+name, std\+::string ext\+\_\+file\+\_\+name)
+\item 
+void \mbox{\hyperlink{class_e_o_s_a92e3b0ca1f3f75410367bcbcc03da86a}{write\+\_\+binary}} (std\+::ofstream \&file, int flag\+\_\+file\+\_\+format)
+\item 
+void \mbox{\hyperlink{class_e_o_s_ab211873785b44e5b4ee63ea518f20c77}{read\+\_\+binary}} (std\+::ifstream \&file, int flag\+\_\+file\+\_\+format)
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{class_e_o_s_a833870fbd9c67b070ca7c53052b8488a}{calc\+\_\+var}} (std\+::vector$<$ double $>$ var, std\+::vector$<$ std\+::string $>$ var\+\_\+in, std\+::vector$<$ std\+::string $>$ var\+\_\+out)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{class_e_o_s_a756cb1eb85816db34c446651f97b2c03}{std\+\_\+fname}}
+\item 
+std\+::string \mbox{\hyperlink{class_e_o_s_a939848bd51e1bdaf1844f9d78df0ff80}{ext\+\_\+fname}}
+\item 
+int \mbox{\hyperlink{class_e_o_s_abe078550ec0b2e94653ee7bba1433cbe}{flag\+\_\+\+EOS}} =0
+\item 
+int \mbox{\hyperlink{class_e_o_s_ad4f09a1643f75b5cb50adf73f4196f94}{flag\+\_\+ext}} =0
+\item 
+int \mbox{\hyperlink{class_e_o_s_a5e7333477c12c35e75b66f59e39fe031}{EOS\+\_\+type}} =0
+\item 
+int \mbox{\hyperlink{class_e_o_s_ad890c43a351a598e3014c46886d6d3c2}{flag\+\_\+interp}} =0
+\item 
+double \mbox{\hyperlink{class_e_o_s_a3d96571d2c3d7ddc89e2947ca41d733c}{rho\+\_\+interp\+\_\+min}} =3E3
+\item 
+int \mbox{\hyperlink{class_e_o_s_aa2b7bafe22002cb5deb820dc95666d62}{Ndata}}
+\item 
+int \mbox{\hyperlink{class_e_o_s_ae51c17dfc82c4289a87d5dd64b9b3730}{Ndata2}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{class_e_o_s_a6a8b234a0a6c6e0c88fbea6394f2cf68}{p}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{class_e_o_s_a63263a8118ca2f017b1713d3d27cf384}{rho}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{class_e_o_s_a5a299bb3b4f10e238298352dfead44bf}{T}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{class_e_o_s_aec4c2551db977910d3aa3646a1a57daa}{S}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a95e542d20dfc5dd8e393b30054eee68b}{parr}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a9ea064fa441eff299436df9f48f7c436}{rhoarr}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_ae15320fa0f5cb406ddb1a300eb69bb21}{Tarr}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a6a68cb4c91c7eed1082fd8bc0d949cf6}{Sarr}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a9a36b7eb1425df146af4e5d88629fe8f}{Earr}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a72fc1b5662a24e5a453393cb17efd320}{carr}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a94fd4ea0cd011c4a20b07b099f294492}{Farr}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_ac144c53c3a4f3aa9fb845be945867d3a}{cvarr}}
+\item 
+std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \mbox{\hyperlink{class_e_o_s_a558d121a2ea804da49c936c41f1c266a}{KPAflag\+\_\+arr}}
+\item 
+std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \mbox{\hyperlink{class_e_o_s_a50941f186a8d8d7bc186819001603c58}{MDQflag\+\_\+arr}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a5c3ec381316f955aac1d4d587dcb6732}{parrT}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a3d48be7bf06afb79446712f17b25a824}{rhoarrT}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_adb7994b4366d21e636d7a129545d87fe}{TarrT}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a9071959fe5348abb2cf08f367f344171}{SarrT}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a4359c6e152ba56e83e5233501d84ad99}{EarrT}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a3e4152018a9c0e5a86b071e33d1f4056}{carrT}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a645eaf49db0b4332f2f54942512583dc}{FarrT}}
+\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_e_o_s_a602cbc876438388c66d686f78f00eefe}{cvarrT}}
+\item 
+std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \mbox{\hyperlink{class_e_o_s_a31f37ca6f15974e3a5b5fd7ddc1bd0f2}{KPAflag\+\_\+arrT}}
+\item 
+std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \mbox{\hyperlink{class_e_o_s_a151e4b86233865380c88feaf31156af9}{MDQflag\+\_\+arrT}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+HERCULES EOS/material class. 
+
+Class structure for a \doxylink{class_e_o_s}{EOS} for the HERCULES code 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_e_o_s_a833870fbd9c67b070ca7c53052b8488a}\label{class_e_o_s_a833870fbd9c67b070ca7c53052b8488a} 
+\index{EOS@{EOS}!calc\_var@{calc\_var}}
+\index{calc\_var@{calc\_var}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{calc\_var()}{calc\_var()}}
+{\footnotesize\ttfamily std\+::vector$<$ double $>$ EOS\+::calc\+\_\+var (\begin{DoxyParamCaption}\item[{std\+::vector$<$ double $>$}]{var,  }\item[{std\+::vector$<$ std\+::string $>$}]{var\+\_\+in,  }\item[{std\+::vector$<$ std\+::string $>$}]{var\+\_\+out }\end{DoxyParamCaption})}
+
+\Hypertarget{class_e_o_s_ab211873785b44e5b4ee63ea518f20c77}\label{class_e_o_s_ab211873785b44e5b4ee63ea518f20c77} 
+\index{EOS@{EOS}!read\_binary@{read\_binary}}
+\index{read\_binary@{read\_binary}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{read\_binary()}{read\_binary()}}
+{\footnotesize\ttfamily void EOS\+::read\+\_\+binary (\begin{DoxyParamCaption}\item[{std\+::ifstream \&}]{file,  }\item[{int}]{flag\+\_\+file\+\_\+format }\end{DoxyParamCaption})}
+
+\Hypertarget{class_e_o_s_a7ebdc19c36b4f3f5e2b90f698848e395}\label{class_e_o_s_a7ebdc19c36b4f3f5e2b90f698848e395} 
+\index{EOS@{EOS}!read\_EOSfile@{read\_EOSfile}}
+\index{read\_EOSfile@{read\_EOSfile}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{read\_EOSfile()}{read\_EOSfile()}}
+{\footnotesize\ttfamily void EOS\+::read\+\_\+\+EOSfile (\begin{DoxyParamCaption}\item[{std\+::string}]{std\+\_\+file\+\_\+name,  }\item[{std\+::string}]{ext\+\_\+file\+\_\+name }\end{DoxyParamCaption})}
+
+\Hypertarget{class_e_o_s_a92e3b0ca1f3f75410367bcbcc03da86a}\label{class_e_o_s_a92e3b0ca1f3f75410367bcbcc03da86a} 
+\index{EOS@{EOS}!write\_binary@{write\_binary}}
+\index{write\_binary@{write\_binary}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{write\_binary()}{write\_binary()}}
+{\footnotesize\ttfamily void EOS\+::write\+\_\+binary (\begin{DoxyParamCaption}\item[{std\+::ofstream \&}]{file,  }\item[{int}]{flag\+\_\+file\+\_\+format }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_e_o_s_a72fc1b5662a24e5a453393cb17efd320}\label{class_e_o_s_a72fc1b5662a24e5a453393cb17efd320} 
+\index{EOS@{EOS}!carr@{carr}}
+\index{carr@{carr}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{carr}{carr}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::carr}
+
+\Hypertarget{class_e_o_s_a3e4152018a9c0e5a86b071e33d1f4056}\label{class_e_o_s_a3e4152018a9c0e5a86b071e33d1f4056} 
+\index{EOS@{EOS}!carrT@{carrT}}
+\index{carrT@{carrT}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{carrT}{carrT}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::carrT}
+
+\Hypertarget{class_e_o_s_ac144c53c3a4f3aa9fb845be945867d3a}\label{class_e_o_s_ac144c53c3a4f3aa9fb845be945867d3a} 
+\index{EOS@{EOS}!cvarr@{cvarr}}
+\index{cvarr@{cvarr}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{cvarr}{cvarr}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::cvarr}
+
+\Hypertarget{class_e_o_s_a602cbc876438388c66d686f78f00eefe}\label{class_e_o_s_a602cbc876438388c66d686f78f00eefe} 
+\index{EOS@{EOS}!cvarrT@{cvarrT}}
+\index{cvarrT@{cvarrT}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{cvarrT}{cvarrT}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::cvarrT}
+
+\Hypertarget{class_e_o_s_a9a36b7eb1425df146af4e5d88629fe8f}\label{class_e_o_s_a9a36b7eb1425df146af4e5d88629fe8f} 
+\index{EOS@{EOS}!Earr@{Earr}}
+\index{Earr@{Earr}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{Earr}{Earr}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::\+Earr}
+
+\Hypertarget{class_e_o_s_a4359c6e152ba56e83e5233501d84ad99}\label{class_e_o_s_a4359c6e152ba56e83e5233501d84ad99} 
+\index{EOS@{EOS}!EarrT@{EarrT}}
+\index{EarrT@{EarrT}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{EarrT}{EarrT}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::\+EarrT}
+
+\Hypertarget{class_e_o_s_a5e7333477c12c35e75b66f59e39fe031}\label{class_e_o_s_a5e7333477c12c35e75b66f59e39fe031} 
+\index{EOS@{EOS}!EOS\_type@{EOS\_type}}
+\index{EOS\_type@{EOS\_type}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{EOS\_type}{EOS\_type}}
+{\footnotesize\ttfamily int EOS\+::\+EOS\+\_\+type =0}
+
+\doxylink{class_e_o_s}{EOS} options allow for log-\/log interpolations at low densities/pressuresm for some \doxylink{class_e_o_s}{EOS} options
+
+0\+: linear
+
+1\+: log-\/log \Hypertarget{class_e_o_s_a939848bd51e1bdaf1844f9d78df0ff80}\label{class_e_o_s_a939848bd51e1bdaf1844f9d78df0ff80} 
+\index{EOS@{EOS}!ext\_fname@{ext\_fname}}
+\index{ext\_fname@{ext\_fname}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{ext\_fname}{ext\_fname}}
+{\footnotesize\ttfamily std\+::string EOS\+::ext\+\_\+fname}
+
+Name (and location) of secondary EOS/material file. Used for when additional \doxylink{class_e_o_s}{EOS} parameters are needed \Hypertarget{class_e_o_s_a94fd4ea0cd011c4a20b07b099f294492}\label{class_e_o_s_a94fd4ea0cd011c4a20b07b099f294492} 
+\index{EOS@{EOS}!Farr@{Farr}}
+\index{Farr@{Farr}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{Farr}{Farr}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::\+Farr}
+
+\Hypertarget{class_e_o_s_a645eaf49db0b4332f2f54942512583dc}\label{class_e_o_s_a645eaf49db0b4332f2f54942512583dc} 
+\index{EOS@{EOS}!FarrT@{FarrT}}
+\index{FarrT@{FarrT}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{FarrT}{FarrT}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::\+FarrT}
+
+\Hypertarget{class_e_o_s_abe078550ec0b2e94653ee7bba1433cbe}\label{class_e_o_s_abe078550ec0b2e94653ee7bba1433cbe} 
+\index{EOS@{EOS}!flag\_EOS@{flag\_EOS}}
+\index{flag\_EOS@{flag\_EOS}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{flag\_EOS}{flag\_EOS}}
+{\footnotesize\ttfamily int EOS\+::flag\+\_\+\+EOS =0}
+
+\texorpdfstring{$<$}{<} Flag as to which \doxylink{class_e_o_s}{EOS} option to use 0\+: rho-\/p profile 1\+: tabulated \doxylink{class_e_o_s}{EOS} SESAME rho-\/T 2\+: tabulated \doxylink{class_e_o_s}{EOS} GADGET rho-\/S 3\+: Tabulated \doxylink{class_e_o_s}{EOS} in the style of Senft \& Stewart 2008 water table \mbox{[}SESAME with p, E, S and c as variables\mbox{]}) \Hypertarget{class_e_o_s_ad4f09a1643f75b5cb50adf73f4196f94}\label{class_e_o_s_ad4f09a1643f75b5cb50adf73f4196f94} 
+\index{EOS@{EOS}!flag\_ext@{flag\_ext}}
+\index{flag\_ext@{flag\_ext}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{flag\_ext}{flag\_ext}}
+{\footnotesize\ttfamily int EOS\+::flag\+\_\+ext =0}
+
+Flag as to whether an extended \doxylink{class_e_o_s}{EOS} is provided for rho-\/p profile (flag\+\_\+\+EOS=0)\+: (0=standard linear, 1=standard log, 2=Hubbard) \Hypertarget{class_e_o_s_ad890c43a351a598e3014c46886d6d3c2}\label{class_e_o_s_ad890c43a351a598e3014c46886d6d3c2} 
+\index{EOS@{EOS}!flag\_interp@{flag\_interp}}
+\index{flag\_interp@{flag\_interp}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{flag\_interp}{flag\_interp}}
+{\footnotesize\ttfamily int EOS\+::flag\+\_\+interp =0}
+
+Minimum density for use if flag\+\_\+interp=0. \Hypertarget{class_e_o_s_a558d121a2ea804da49c936c41f1c266a}\label{class_e_o_s_a558d121a2ea804da49c936c41f1c266a} 
+\index{EOS@{EOS}!KPAflag\_arr@{KPAflag\_arr}}
+\index{KPAflag\_arr@{KPAflag\_arr}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{KPAflag\_arr}{KPAflag\_arr}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$int $>$ $>$ EOS\+::\+KPAflag\+\_\+arr}
+
+\Hypertarget{class_e_o_s_a31f37ca6f15974e3a5b5fd7ddc1bd0f2}\label{class_e_o_s_a31f37ca6f15974e3a5b5fd7ddc1bd0f2} 
+\index{EOS@{EOS}!KPAflag\_arrT@{KPAflag\_arrT}}
+\index{KPAflag\_arrT@{KPAflag\_arrT}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{KPAflag\_arrT}{KPAflag\_arrT}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$int $>$ $>$ EOS\+::\+KPAflag\+\_\+arrT}
+
+\Hypertarget{class_e_o_s_a50941f186a8d8d7bc186819001603c58}\label{class_e_o_s_a50941f186a8d8d7bc186819001603c58} 
+\index{EOS@{EOS}!MDQflag\_arr@{MDQflag\_arr}}
+\index{MDQflag\_arr@{MDQflag\_arr}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{MDQflag\_arr}{MDQflag\_arr}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$int $>$ $>$ EOS\+::\+MDQflag\+\_\+arr}
+
+\Hypertarget{class_e_o_s_a151e4b86233865380c88feaf31156af9}\label{class_e_o_s_a151e4b86233865380c88feaf31156af9} 
+\index{EOS@{EOS}!MDQflag\_arrT@{MDQflag\_arrT}}
+\index{MDQflag\_arrT@{MDQflag\_arrT}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{MDQflag\_arrT}{MDQflag\_arrT}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$int $>$ $>$ EOS\+::\+MDQflag\+\_\+arrT}
+
+\Hypertarget{class_e_o_s_aa2b7bafe22002cb5deb820dc95666d62}\label{class_e_o_s_aa2b7bafe22002cb5deb820dc95666d62} 
+\index{EOS@{EOS}!Ndata@{Ndata}}
+\index{Ndata@{Ndata}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{Ndata}{Ndata}}
+{\footnotesize\ttfamily int EOS\+::\+Ndata}
+
+Number of \doxylink{class_e_o_s}{EOS} points in primary direction of \doxylink{class_e_o_s}{EOS}. \Hypertarget{class_e_o_s_ae51c17dfc82c4289a87d5dd64b9b3730}\label{class_e_o_s_ae51c17dfc82c4289a87d5dd64b9b3730} 
+\index{EOS@{EOS}!Ndata2@{Ndata2}}
+\index{Ndata2@{Ndata2}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{Ndata2}{Ndata2}}
+{\footnotesize\ttfamily int EOS\+::\+Ndata2}
+
+If used in \doxylink{class_e_o_s}{EOS}, number of \doxylink{class_e_o_s}{EOS} points in secondary direction. \Hypertarget{class_e_o_s_a6a8b234a0a6c6e0c88fbea6394f2cf68}\label{class_e_o_s_a6a8b234a0a6c6e0c88fbea6394f2cf68} 
+\index{EOS@{EOS}!p@{p}}
+\index{p@{p}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{p}{p}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ EOS\+::p}
+
+Pressure for \doxylink{class_e_o_s}{EOS} points for 1D EOSs. Symbol in theory\+: \+:math\+:{\ttfamily p} ~\newline
+ \Hypertarget{class_e_o_s_a95e542d20dfc5dd8e393b30054eee68b}\label{class_e_o_s_a95e542d20dfc5dd8e393b30054eee68b} 
+\index{EOS@{EOS}!parr@{parr}}
+\index{parr@{parr}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{parr}{parr}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::parr}
+
+\Hypertarget{class_e_o_s_a5c3ec381316f955aac1d4d587dcb6732}\label{class_e_o_s_a5c3ec381316f955aac1d4d587dcb6732} 
+\index{EOS@{EOS}!parrT@{parrT}}
+\index{parrT@{parrT}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{parrT}{parrT}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::parrT}
+
+\Hypertarget{class_e_o_s_a63263a8118ca2f017b1713d3d27cf384}\label{class_e_o_s_a63263a8118ca2f017b1713d3d27cf384} 
+\index{EOS@{EOS}!rho@{rho}}
+\index{rho@{rho}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{rho}{rho}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ EOS\+::rho}
+
+Density for \doxylink{class_e_o_s}{EOS} points for 1D EOSs. Symbol in theory\+: \+:math\+:{\ttfamily \textbackslash{}rho} ~\newline
+ \Hypertarget{class_e_o_s_a3d96571d2c3d7ddc89e2947ca41d733c}\label{class_e_o_s_a3d96571d2c3d7ddc89e2947ca41d733c} 
+\index{EOS@{EOS}!rho\_interp\_min@{rho\_interp\_min}}
+\index{rho\_interp\_min@{rho\_interp\_min}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{rho\_interp\_min}{rho\_interp\_min}}
+{\footnotesize\ttfamily double EOS\+::rho\+\_\+interp\+\_\+min =3E3}
+
+\Hypertarget{class_e_o_s_a9ea064fa441eff299436df9f48f7c436}\label{class_e_o_s_a9ea064fa441eff299436df9f48f7c436} 
+\index{EOS@{EOS}!rhoarr@{rhoarr}}
+\index{rhoarr@{rhoarr}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{rhoarr}{rhoarr}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::rhoarr}
+
+\Hypertarget{class_e_o_s_a3d48be7bf06afb79446712f17b25a824}\label{class_e_o_s_a3d48be7bf06afb79446712f17b25a824} 
+\index{EOS@{EOS}!rhoarrT@{rhoarrT}}
+\index{rhoarrT@{rhoarrT}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{rhoarrT}{rhoarrT}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::rhoarrT}
+
+\Hypertarget{class_e_o_s_aec4c2551db977910d3aa3646a1a57daa}\label{class_e_o_s_aec4c2551db977910d3aa3646a1a57daa} 
+\index{EOS@{EOS}!S@{S}}
+\index{S@{S}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{S}{S}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ EOS\+::S}
+
+\Hypertarget{class_e_o_s_a6a68cb4c91c7eed1082fd8bc0d949cf6}\label{class_e_o_s_a6a68cb4c91c7eed1082fd8bc0d949cf6} 
+\index{EOS@{EOS}!Sarr@{Sarr}}
+\index{Sarr@{Sarr}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{Sarr}{Sarr}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::\+Sarr}
+
+\Hypertarget{class_e_o_s_a9071959fe5348abb2cf08f367f344171}\label{class_e_o_s_a9071959fe5348abb2cf08f367f344171} 
+\index{EOS@{EOS}!SarrT@{SarrT}}
+\index{SarrT@{SarrT}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{SarrT}{SarrT}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::\+SarrT}
+
+\Hypertarget{class_e_o_s_a756cb1eb85816db34c446651f97b2c03}\label{class_e_o_s_a756cb1eb85816db34c446651f97b2c03} 
+\index{EOS@{EOS}!std\_fname@{std\_fname}}
+\index{std\_fname@{std\_fname}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{std\_fname}{std\_fname}}
+{\footnotesize\ttfamily std\+::string EOS\+::std\+\_\+fname}
+
+Name (and location) of EOS/material file. Used for most \doxylink{class_e_o_s}{EOS}. \Hypertarget{class_e_o_s_a5a299bb3b4f10e238298352dfead44bf}\label{class_e_o_s_a5a299bb3b4f10e238298352dfead44bf} 
+\index{EOS@{EOS}!T@{T}}
+\index{T@{T}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{T}{T}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ EOS\+::T}
+
+Temperature for \doxylink{class_e_o_s}{EOS} points for 1D EOSs. Symbol in theory\+: \+:math\+:{\ttfamily T} \$/rho\$ \Hypertarget{class_e_o_s_ae15320fa0f5cb406ddb1a300eb69bb21}\label{class_e_o_s_ae15320fa0f5cb406ddb1a300eb69bb21} 
+\index{EOS@{EOS}!Tarr@{Tarr}}
+\index{Tarr@{Tarr}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{Tarr}{Tarr}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::\+Tarr}
+
+\Hypertarget{class_e_o_s_adb7994b4366d21e636d7a129545d87fe}\label{class_e_o_s_adb7994b4366d21e636d7a129545d87fe} 
+\index{EOS@{EOS}!TarrT@{TarrT}}
+\index{TarrT@{TarrT}!EOS@{EOS}}
+\doxysubsubsection{\texorpdfstring{TarrT}{TarrT}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$double$>$ $>$ EOS\+::\+TarrT}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+HERCULES\+\_\+development/\+Source\+\_\+code/\mbox{\hyperlink{_e_o_s__class_8h}{EOS\+\_\+class.\+h}}\item 
+HERCULES\+\_\+development/\+Source\+\_\+code/\mbox{\hyperlink{_e_o_s__functions_8cc}{EOS\+\_\+functions.\+cc}}\end{DoxyCompactItemize}

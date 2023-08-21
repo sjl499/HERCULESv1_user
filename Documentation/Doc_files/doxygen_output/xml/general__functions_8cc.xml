@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="general__functions_8cc" kind="file" language="C++">
+    <compoundname>general_functions.cc</compoundname>
+    <includes local="no">vector</includes>
+    <includes local="no">iostream</includes>
+    <includes local="no">cstdlib</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>HERCULES_development/Source_code/general_functions.cc</label>
+        <link refid="general__functions_8cc"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>cstdlib</label>
+      </node>
+      <node id="3">
+        <label>iostream</label>
+      </node>
+      <node id="2">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="general__functions_8cc_1a348574ba332d4df5b205585f93692069" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double integrate</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;integrand, double h, int ind_start, int ind_end)</argsstring>
+        <name>integrate</name>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <declname>integrand</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>h</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ind_start</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ind_end</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/general_functions.cc" line="14" column="8" bodyfile="HERCULES_development/Source_code/general_functions.cc" bodystart="14" bodyend="61"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//SJL<sp/>11/15</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="3"><highlight class="comment">File<sp/>containing<sp/>various<sp/>functions<sp/>used<sp/>in<sp/>the<sp/>HERCULES<sp/>code</highlight></codeline>
+<codeline lineno="4"><highlight class="comment">*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//include<sp/>io</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;iostream&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//Added<sp/>for<sp/>compilation<sp/>on<sp/>oddysey</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdlib&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="comment">//Function<sp/>to<sp/>calculate<sp/>the<sp/>integral<sp/>of<sp/>a<sp/>vector<sp/>with<sp/>evenly<sp/>spaced<sp/>points<sp/>between<sp/>two<sp/>given<sp/>points</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="general__functions_8cc_1a348574ba332d4df5b205585f93692069" kindref="member">integrate</ref>(std::vector&lt;double&gt;&amp;<sp/>integrand,<sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>h,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ind_start,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ind_end)</highlight></codeline>
+<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>result;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//test<sp/>to<sp/>see<sp/>what<sp/>order<sp/>integration<sp/>to<sp/>use</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ind_end-ind_start&gt;=5){</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Using<sp/>extended<sp/>simpson&apos;s<sp/>(eqn<sp/>4.1.14<sp/>in<sp/>numerical<sp/>methods)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/>result=(3.0/8.0)*(integrand[ind_start]+integrand[ind_end]);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>result+=(7.0/6.0)*(integrand[ind_start+1]+integrand[ind_end-1]);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>result+=(23.0/24.0)*(integrand[ind_start+2]+integrand[ind_end-2]);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i=ind_start+3;<sp/>i&lt;ind_end-2;<sp/>++i){</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>result+=integrand[i];</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ind_end-ind_start==1){</highlight></codeline>
+<codeline lineno="28"><highlight class="normal">result=0.5*(integrand[ind_start]+integrand[ind_end]);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ind_end==ind_start){</highlight></codeline>
+<codeline lineno="31"><highlight class="normal">result=0.0;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(ind_end-ind_start==4)</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="comment">//Using<sp/>Bode&apos;s<sp/>rule<sp/>(eqn<sp/>4.1.6<sp/>in<sp/>numerical<sp/>methods)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal">result=(14.0)*(integrand[ind_start]+integrand[ind_end]);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">result+=(64.0)*(integrand[ind_start+1]+integrand[ind_end-1]);</highlight></codeline>
+<codeline lineno="38"><highlight class="normal">result+=(24.0)*integrand[ind_start+2];</highlight></codeline>
+<codeline lineno="39"><highlight class="normal">result=result/45.0;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ind_end-ind_start==3){</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="comment">//Using<sp/>simpson&apos;s<sp/>3/8th<sp/>rule<sp/>(eqn<sp/>4.1.5<sp/>in<sp/>numerical<sp/>methods)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal">result=(3.0)*(integrand[ind_start]+integrand[ind_end]);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal">result+=(9.0)*(integrand[ind_start+1]+integrand[ind_end-1]);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal">result=result/8.0;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ind_end-ind_start==2){</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="comment">//Using<sp/>simpson&apos;s<sp/>rule<sp/>(eqn<sp/>4.1.4<sp/>in<sp/>numerical<sp/>methods)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal">result=integrand[ind_start]+integrand[ind_end];</highlight></codeline>
+<codeline lineno="50"><highlight class="normal">result+=(4.0)*integrand[ind_start+1];</highlight></codeline>
+<codeline lineno="51"><highlight class="normal">result=result/3.0;</highlight></codeline>
+<codeline lineno="52"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Print<sp/>an<sp/>error<sp/>and<sp/>exit</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::cerr<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Error<sp/>in<sp/>integrate.<sp/>Non<sp/>integer<sp/>ind<sp/>difference&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal">(2);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::exit(2);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(result*h);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="HERCULES_development/Source_code/general_functions.cc"/>
+  </compounddef>
+</doxygen>

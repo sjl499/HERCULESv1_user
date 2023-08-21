@@ -1,0 +1,564 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="hercules_8cc" kind="file" language="C++">
+    <compoundname>hercules.cc</compoundname>
+    <includes refid="header_8h" local="yes">header.h</includes>
+    <incdepgraph>
+      <node id="17">
+        <label>EOS_class.h</label>
+        <link refid="_e_o_s__class_8h"/>
+      </node>
+      <node id="16">
+        <label>concentric_layer_class.h</label>
+        <link refid="concentric__layer__class_8h"/>
+      </node>
+      <node id="13">
+        <label>constants.h</label>
+        <link refid="constants_8h"/>
+      </node>
+      <node id="14">
+        <label>general_functions.h</label>
+        <link refid="general__functions_8h"/>
+      </node>
+      <node id="2">
+        <label>header.h</label>
+        <link refid="header_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HERCULES_development/Source_code/hercules.cc</label>
+        <link refid="hercules_8cc"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>io_routines.h</label>
+        <link refid="io__routines_8h"/>
+      </node>
+      <node id="15">
+        <label>parameters_class.h</label>
+        <link refid="parameters__class_8h"/>
+      </node>
+      <node id="21">
+        <label>parser.h</label>
+        <link refid="parser_8h"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>planet_class.h</label>
+        <link refid="planet__class_8h"/>
+      </node>
+      <node id="18">
+        <label>thermo_profile_class.h</label>
+        <link refid="thermo__profile__class_8h"/>
+      </node>
+      <node id="12">
+        <label>vector_operations.h</label>
+        <link refid="vector__operations_8h"/>
+      </node>
+      <node id="11">
+        <label>boost/math/special_functions/legendre.hpp</label>
+      </node>
+      <node id="7">
+        <label>cmath</label>
+      </node>
+      <node id="3">
+        <label>cstdlib</label>
+      </node>
+      <node id="23">
+        <label>ctime</label>
+      </node>
+      <node id="6">
+        <label>fstream</label>
+      </node>
+      <node id="5">
+        <label>iostream</label>
+      </node>
+      <node id="9">
+        <label>numeric</label>
+      </node>
+      <node id="4">
+        <label>sstream</label>
+      </node>
+      <node id="22">
+        <label>stdio.h</label>
+      </node>
+      <node id="10">
+        <label>string</label>
+      </node>
+      <node id="24">
+        <label>typeinfo</label>
+      </node>
+      <node id="8">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="hercules_8cc_1a3c04138a5bfe5d72780bb7e82a18e627" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int main</definition>
+        <argsstring>(int argc, char **argv)</argsstring>
+        <name>main</name>
+        <param>
+          <type>int</type>
+          <declname>argc</declname>
+        </param>
+        <param>
+          <type>char **</type>
+          <declname>argv</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/hercules.cc" line="66" column="5" bodyfile="HERCULES_development/Source_code/hercules.cc" bodystart="66" bodyend="395"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//SJL:<sp/>10/15<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//HERCULES<sp/>(Highly<sp/>eccentric<sp/>rotating<sp/>concentric<sp/>U<sp/>layers<sp/>equilibrium<sp/>structure)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="comment">//V1.0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="5"><highlight class="comment">This<sp/>code<sp/>calculates<sp/>the<sp/>equilibrium<sp/>structure<sp/>of<sp/>a<sp/>layered<sp/>gravitationally<sp/>and<sp/>rotationally<sp/>supported<sp/>body.<sp/></highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*/</highlight></codeline>
+<codeline lineno="8"><highlight class="comment">/*<sp/>LOG:</highlight></codeline>
+<codeline lineno="9"><highlight class="comment">SJL<sp/>10/15:<sp/>Development<sp/>begun</highlight></codeline>
+<codeline lineno="10"><highlight class="comment">SJL<sp/>12/15:<sp/>Development<sp/>of<sp/>v1.0<sp/>complete</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="13"><highlight class="comment">::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::</highlight></codeline>
+<codeline lineno="14"><highlight class="comment">::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::</highlight></codeline>
+<codeline lineno="15"><highlight class="comment">::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::</highlight></codeline>
+<codeline lineno="16"><highlight class="comment">::::::::::::::::::::::::::::::::::::::&apos;&apos;&apos;```<sp/>...<sp/><sp/><sp/><sp/>`:::::::::::::::::::::</highlight></codeline>
+<codeline lineno="17"><highlight class="comment">:::::::::::::::::::::::::::::::::&apos;&apos;&apos;<sp/>.,;;!!!!!!!!!!<sp/><sp/><sp/>::::::::::::::::::::</highlight></codeline>
+<codeline lineno="18"><highlight class="comment">::::::::::::::::::::&apos;``````````<sp/><sp/><sp/>;!!&apos;&apos;`!!!!!!!!&apos;`,;&gt;<sp/><sp/>:::::::::::::::::::</highlight></codeline>
+<codeline lineno="19"><highlight class="comment">::::::::::::::::::&apos;<sp/><sp/>,;!!!!!!!!;;;;;;;;!!!&apos;&apos;&apos;&apos;<sp/><sp/>-&apos;``.&gt;<sp/>`::::::::::::::::::</highlight></codeline>
+<codeline lineno="20"><highlight class="comment">::::::::::::::&apos;``<sp/><sp/>;!!!!!!!!!!!!!!!!!!!!&apos;,;;&apos;<sp/>,;;!!!!&apos;<sp/>`::::::::::::::::::</highlight></codeline>
+<codeline lineno="21"><highlight class="comment">:::::::::&apos;&apos;`.,;&lt;<sp/><sp/>!!!!!!!!!!!!!!!!!!!!!<sp/>`&lt;!!<sp/>`!!!!!!<sp/>,d-<sp/>````:::::::::::::</highlight></codeline>
+<codeline lineno="22"><highlight class="comment">:::::::&apos;<sp/><sp/>;&lt;!!!!<sp/>`!!!!!!!!!!!!!!!!!!!!!!;,``&lt;;<sp/>`!&apos;`,c$&quot;<sp/>&lt;!!;;<sp/>`:::::::::::</highlight></codeline>
+<codeline lineno="23"><highlight class="comment">::::::<sp/><sp/>&apos;;!!!!!&gt;<sp/>`!!!!!!!!!!!!!!!!!!!!!!!!!;,&apos;&apos;<sp/><sp/>,dP&quot;<sp/>;!!!!!!&gt;<sp/>`::::::::::</highlight></codeline>
+<codeline lineno="24"><highlight class="comment">::::::.<sp/><sp/>;!!!!!-<sp/>`!!!!!!!!!!!!!!!!!!!!!!!!!!&apos;<sp/>,c$P&quot;,;!!!!!!!!!!<sp/>`:::::::::</highlight></codeline>
+<codeline lineno="25"><highlight class="comment">:::::::<sp/><sp/>`!!!!<sp/>;<sp/><sp/>&lt;!!!!!!!!!!!!!!!!!!!!!&apos;&apos;`,c$$P&quot;.&apos;`!!!&apos;...._``!<sp/>:::::::::</highlight></codeline>
+<codeline lineno="26"><highlight class="comment">:::::::<sp/><sp/>!!!!&apos;;!&gt;<sp/><sp/>`&lt;!!!!!!!!!!!!!!!&apos;&apos;`.zc$??&quot;,;&lt;!&gt;.<sp/>&apos;<sp/>d$$$$$$c<sp/><sp/>`::::::::</highlight></codeline>
+<codeline lineno="27"><highlight class="comment">:::::&apos;<sp/><sp/>;!!!!<sp/>&lt;!!!!;,<sp/>`!!!!!!!!&apos;``_,cc$??&quot;<sp/>,c,`&apos;`!!!!;<sp/>$$$&quot;.`?$h<sp/><sp/>::::::::</highlight></codeline>
+<codeline lineno="28"><highlight class="comment">:&apos;&apos;<sp/>,;;!!!!!&apos;<sp/>!!!!!!!&apos;<sp/><sp/>`!!&apos;`.,c$$$P&quot;&quot;<sp/>,cd$$$$$c,`&apos;!!!<sp/>$$F&lt;$c`?$h<sp/>::::::::</highlight></codeline>
+<codeline lineno="29"><highlight class="comment">&apos;<sp/>&lt;!!!!!!!&apos;&apos;<sp/>&lt;!!!!!!&apos;<sp/>&lt;L.,cc$$??&quot;&quot;.zc$$$$$$$$$??$$c.`&lt;<sp/>$$<sp/>$$$r`$$<sp/>`:::::::</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>!!!&apos;`..,;;;!!!!!!&apos;<sp/>,d????&quot;&quot;&quot;.,cd<sp/>.,c,,..,..<sp/><sp/>.z$$$$c,<sp/>?$<sp/>$PP$<sp/>$$<sp/>;<sp/>`:::::</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>`!&gt;<sp/>!&apos;```&apos;`!!!&apos;&apos;<sp/><sp/><sp/><sp/>.,zccd$$$$$<sp/>..,,,cC&quot;&quot;.,cd$$$$$$$$C<sp/>$<sp/>?h<sp/>$<sp/>$$<sp/>&lt;!<sp/><sp/>`:::</highlight></codeline>
+<codeline lineno="32"><highlight class="comment">:<sp/>`&apos;.&apos;<sp/>&lt;!!;,<sp/><sp/>-<sp/><sp/><sp/>:<sp/>?$$$$??<sp/>&lt;$$$c$$$$$$F.??&quot;&quot;&quot;&quot;<sp/><sp/>;$$$$$$$hd$c.z$$<sp/><sp/>!!<sp/><sp/>:::</highlight></codeline>
+<codeline lineno="33"><highlight class="comment">:::.<sp/>`-<sp/><sp/><sp/>:::::::&apos;<sp/><sp/><sp/>$??&quot;.`.`$$$$$&quot;,$$P&quot;<sp/>nn.&apos;<sp/><sp/>`,d$$$$$$$?$$$$$$$<sp/><sp/>`!<sp/><sp/>:::</highlight></codeline>
+<codeline lineno="34"><highlight class="comment">::::::::::::::::&apos;,dP<sp/>.r=&quot;,d$,`$$$$<sp/>d$$cd.`&quot;&quot;<sp/>,c$$$$$$$$$$,?$$$$$F.<sp/>`!<sp/><sp/>:::</highlight></codeline>
+<codeline lineno="35"><highlight class="comment">::::::::::::::::.<sp/>?$<sp/><sp/>&lt;c=&quot;&quot;&quot;&quot;<sp/>`$$$<sp/>$$$$$hc,c$$$$$$$$$$$$$L<sp/>&quot;?$??,$c<sp/>``!<sp/>`&apos;</highlight></codeline>
+<codeline lineno="36"><highlight class="comment">:::::::::::::::::.<sp/>?$c<sp/>..<sp/>?.<sp/><sp/><sp/>?$$<sp/>?$$$$$$$$$$$$$$$$$$$$$$<sp/>&lt;.,,c$$$c`!<sp/>!!<sp/></highlight></codeline>
+<codeline lineno="37"><highlight class="comment">::::::::::::::::::.<sp/>&quot;$h<sp/>$,.,cc,<sp/>?$L`$$???$$$$???$$$$$$$$$$L`$$$$$$$$,&apos;!&apos;!<sp/></highlight></codeline>
+<codeline lineno="38"><highlight class="comment">::::::::::::::::::::.<sp/>&quot;r&lt;$$$$$$h<sp/>?$,$$cc,&quot;$$$$c,<sp/>`&quot;?$$$$$$$<sp/>?$$$$$$$$,<sp/>!&apos;<sp/></highlight></codeline>
+<codeline lineno="39"><highlight class="comment">::::::::::::::::::::::.<sp/>`$$$$$$$h<sp/>$$$$&quot;&quot;&quot;<sp/>$$??&quot;<sp/><sp/><sp/>hc$$$$$$$h`$$$$$$$$$<sp/>&apos;<sp/>`</highlight></codeline>
+<codeline lineno="40"><highlight class="comment">::::::::::::::::::::::::<sp/>`$$$$$$$,`???c$$P&quot;<sp/><sp/><sp/>.::<sp/>$$$$$$$$$$<sp/>$$$$$$$$$h<sp/><sp/>!</highlight></codeline>
+<codeline lineno="41"><highlight class="comment">:::::::::::::::::::::::::.<sp/>&quot;$$$$$$ccr???&quot;.&apos;<sp/>.::&apos;<sp/>d$$$$$$$$$F.$$$$$$$$$$h<sp/>`</highlight></codeline>
+<codeline lineno="42"><highlight class="comment">:::::::::::::::::::::::::::.`?$$$$L.<sp/><sp/><sp/><sp/>...::&apos;<sp/>,d$$$$$$$$$$<sp/>d$$$$$$$$$$$h.</highlight></codeline>
+<codeline lineno="43"><highlight class="comment">::::::::::::::::::::::::::::.<sp/>`?$$$$$h.`::&apos;&apos;<sp/>zd$$$$$$$$$$$&apos;;$$$$$$$$$$$$$h</highlight></codeline>
+<codeline lineno="44"><highlight class="comment">::::::::::::::::::::::::::::::.<sp/>`$$$$??<sp/>.,cd$$$$$$$$$$$$$&apos;,$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="45"><highlight class="comment">::::::::&apos;&apos;<sp/><sp/><sp/>_,```&apos;&apos;&apos;:::::::::::.<sp/>?$$$<sp/>?$P&quot;&quot;.,$$$$$$$$$$&apos;,$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="46"><highlight class="comment">::::&apos;&apos;<sp/>.,c$$$P<sp/>;<sp/>.;<sp/><sp/>;;,,.`````&apos;<sp/><sp/><sp/>`?$h.zc$$$??&quot;&quot;&quot;&quot;?$$$&apos;,$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="47"><highlight class="comment">:&apos;&apos;<sp/>,cd$$$$$&quot;,!&gt;;!<sp/>;!!!!!&apos;<sp/>;&lt;&apos;<sp/>z$.zh.`?$$$P&quot;.zc$$$F,$$&apos;,d$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="48"><highlight class="comment"><sp/>,c$$$$$$$$$<sp/>!!&gt;&apos;..<sp/>``!&apos;<sp/>;!!&apos;,d$$:$$$c,&quot;?$<sp/>d$$$$$$c$?&apos;,$$$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="49"><highlight class="comment">d$$$$$$$$$P<sp/>;!!<sp/>;!!!!<sp/><sp/>;!!&apos;<sp/>c$$$$:$$$$$c,&quot;<sp/>`$$$$$P&quot;&quot;,c$$$$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="50"><highlight class="comment">$$$$$$$$P&quot;,!`!!<sp/>!!!!!<sp/>;!&apos;<sp/>z$$$$$$c$$$$$$$c,.<sp/>&quot;&apos;.,cc$$$$$$$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="51"><highlight class="comment">$$$$$$P&apos;<sp/>&lt;!<sp/><sp/>!!.&apos;`&apos;&apos;<sp/>.&apos;<sp/>,d$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="52"><highlight class="comment">$$$$$&quot;<sp/>;!&apos;<sp/>;;`&apos;!!!-&apos;&apos;<sp/><sp/>d$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="53"><highlight class="comment">$$$?&apos;.!&apos;<sp/>;!!!&gt;;;,<sp/><sp/><sp/><sp/><sp/><sp/>$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="54"><highlight class="comment">$$P<sp/>&lt;!&apos;<sp/>&lt;!!!!!!!!<sp/>`!!!<sp/>$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="55"><highlight class="comment">$&quot;<sp/>&lt;!<sp/>.!!!!!!!!!!,<sp/>!!!;`$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="56"><highlight class="comment">&quot;<sp/>&lt;&apos;<sp/>;!!!!!!!!!!!!<sp/>`!!!;`$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$</highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>&lt;&apos;<sp/>!!!!!!!!!!!!!!!<sp/>&lt;!!!.`?$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$??</highlight></codeline>
+<codeline lineno="58"><highlight class="comment">&lt;<sp/>;!!!!!!!!!!!!!!!!&gt;<sp/>&lt;!!!&gt;<sp/>&quot;$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$P&quot;,;;</highlight></codeline>
+<codeline lineno="59"><highlight class="comment">&apos;<sp/>!!!!!!!!!!!!!!!!!!&gt;<sp/>`!!!!;<sp/>&quot;$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$P&quot;,;!!!!</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>!!!!!!!!!!!!!!!!!!!!&gt;.&apos;`!!!!;<sp/>&quot;?$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$P&quot;;&lt;!!!&apos;&apos;`</highlight></codeline>
+<codeline lineno="61"><highlight class="comment">*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="header_8h" kindref="compound">header.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="test___e_o_s__functions_8cc_1ae66f6b31b5ad750f1fe042a706a4e3d4" kindref="member">main</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>argc,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>**argv)</highlight></codeline>
+<codeline lineno="67"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/>std::clock_t<sp/>start;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/>start<sp/>=<sp/>std::clock();</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//initialise<sp/>main<sp/>variables</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><ref refid="classplanet" kindref="compound">planet</ref><sp/>p;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><ref refid="classparameters" kindref="compound">parameters</ref><sp/>param;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//Process<sp/>the<sp/>command<sp/>line<sp/>flags</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//First<sp/>find<sp/>the<sp/>level<sp/>of<sp/>verbosity<sp/>so<sp/>we<sp/>know<sp/>what<sp/>to<sp/>print</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>flag_verbosity_input=0;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>argc;<sp/>i++){</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//std::cout<sp/>&lt;&lt;<sp/>i<sp/>&lt;&lt;<sp/>&quot;\t&quot;<sp/>&lt;&lt;<sp/>argv[i]<sp/>&lt;&lt;<sp/>std::endl;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Level<sp/>of<sp/>verbosity</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;--verbosity&quot;</highlight><highlight class="normal">)==0){</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>=atoi(argv[i+1]);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>&lt;0)||(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>&gt;3)){</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;\t<sp/>Unknown<sp/>verbosity<sp/>flag.<sp/>Reverting<sp/>to<sp/>maximum<sp/>verbosity&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>=3;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>flag_verbosity_input=1;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;-v&quot;</highlight><highlight class="normal">)==0){</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>=1;</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>flag_verbosity_input=1;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;-vv&quot;</highlight><highlight class="normal">)==0){</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//std::cout<sp/>&lt;&lt;<sp/>&quot;hammer&quot;<sp/>&lt;&lt;<sp/>std::endl;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>=2;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>flag_verbosity_input=1;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;-vvv&quot;</highlight><highlight class="normal">)==0){</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>=3;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>flag_verbosity_input=1;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//Print<sp/>the<sp/>initialization<sp/>statements<sp/>and<sp/>verbosity</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>!=0){</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;HERCULES<sp/>is<sp/>running&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>std::cout&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Verbosity<sp/>level:\t<sp/>&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/>std::printf(</highlight><highlight class="stringliteral">&quot;Other<sp/>command<sp/>line<sp/>inputs<sp/>\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(argc==flag_verbosity_input+1){</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;\t<sp/>None&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//Read<sp/>in<sp/>other<sp/>inputs</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>argc;<sp/>i++){</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Input<sp/>file<sp/>version</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;-iv&quot;</highlight><highlight class="normal">)==0)||(strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;--input-version&quot;</highlight><highlight class="normal">)==0)){</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1a9ccb67911e76d6a274296e61780b5e82" kindref="member">flag_input_version</ref>=atoi(argv[i+1]);</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>!=0){</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>std::cout&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;\t<sp/>Version<sp/>of<sp/>input<sp/>file:\t<sp/>&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1a9ccb67911e76d6a274296e61780b5e82" kindref="member">flag_input_version</ref><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Input<sp/>file<sp/>version</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;-if&quot;</highlight><highlight class="normal">)==0)||(strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;--input-file&quot;</highlight><highlight class="normal">)==0)){</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1a9f0502fe30f54de766a54aa41cf25c6a" kindref="member">input_file</ref>=argv[i+1];</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>!=0){</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>std::cout&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;\t<sp/>Input<sp/>file:\t<sp/>&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1a9f0502fe30f54de766a54aa41cf25c6a" kindref="member">input_file</ref><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//If<sp/>also<sp/>got<sp/>no<sp/>verbosity<sp/>input</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;--verbosity&quot;</highlight><highlight class="normal">)==0)||(strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;-v&quot;</highlight><highlight class="normal">)==0)||(strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;-vv&quot;</highlight><highlight class="normal">)==0)||(strcmp(argv[i],</highlight><highlight class="stringliteral">&quot;-vvv&quot;</highlight><highlight class="normal">)==0))<sp/>{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//read<sp/>in<sp/>other<sp/>parameters<sp/>and<sp/>innitialise<sp/>the<sp/>body</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><ref refid="header_8h_1a1de7a78e71acb7491df659920df8999a" kindref="member">initialisation</ref>(p,<sp/>param);</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//Itterate<sp/>depending<sp/>on<sp/>the<sp/>run<sp/>mode</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>Ndiv_Xstep=0;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/>std::ifstream<sp/>file_temp2;</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/>std::string<sp/>fname_temp=param.<ref refid="classparameters_1abf4ad99e44e2526399860c11e8c3be23" kindref="member">output_dir</ref>+param.<ref refid="classparameters_1a717605b9c68057a4abb34c3166c88cc1" kindref="member">run_name</ref>+</highlight><highlight class="stringliteral">&quot;_final&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>Xlast_success=0.0;</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>Xstep=param.<ref refid="classparameters_1ab76d377f4b34cfdb2dd3badbfd73c945" kindref="member">Xstep</ref>;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>count_run_mode=0;</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><ref refid="classparameters" kindref="compound">parameters</ref><sp/>param_temp;</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>test=1;</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>toll_final=param.<ref refid="classparameters_1a33419c471a54a2bcc2ba43b7c5db13a9" kindref="member">toll</ref>,<sp/>xi_toll_final=param.<ref refid="classparameters_1af7ada62a1086a65348070d9e133ed015" kindref="member">xi_toll</ref>;</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal">(param.<ref refid="classparameters_1a3e72be907a165a91a08da19514177c77" kindref="member">flag_run_mode</ref>)</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>0:<sp/></highlight><highlight class="comment">//Find<sp/>a<sp/>single<sp/>equilibrium<sp/>structure</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>!=0){</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Finding<sp/>single<sp/>equilibrium<sp/>structure&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Itterate<sp/>to<sp/>find<sp/>the<sp/>equilibrium<sp/>structure</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="header_8h_1ac98f520f5183744d6050dac27354c8db" kindref="member">itterate</ref>(p,param);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>1:<sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>2:</highlight><highlight class="comment">//Run<sp/>an<sp/>array<sp/>of<sp/>AM<sp/>or<sp/>mass<sp/>(including<sp/>finding<sp/>the<sp/>CoRoL)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//If<sp/>selected,<sp/>use<sp/>the<sp/>array<sp/>tollerances<sp/>for<sp/>the<sp/>first<sp/>steps<sp/>of<sp/>the<sp/>array<sp/>calculation<sp/>before<sp/>step<sp/>division</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1af4fc63913598d3fa4b2460ead76e00d8" kindref="member">flag_array_toll</ref>==1){</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1a33419c471a54a2bcc2ba43b7c5db13a9" kindref="member">toll</ref>=param.<ref refid="classparameters_1ad085c73f47e3e6c6a1e9f96b58b60168" kindref="member">toll_array</ref>;</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1af7ada62a1086a65348070d9e133ed015" kindref="member">xi_toll</ref>=param.<ref refid="classparameters_1a34590157234eaca3d01fddb2a4ce00ff" kindref="member">xi_toll_array</ref>;</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>!=0){</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal">(param.<ref refid="classparameters_1a3e72be907a165a91a08da19514177c77" kindref="member">flag_run_mode</ref>)</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>1:</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Finding<sp/>an<sp/>array<sp/>of<sp/>structure<sp/>AM&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>2:</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Finding<sp/>an<sp/>array<sp/>of<sp/>structure<sp/>Masses&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Itteration<sp/>\t<sp/>AM<sp/>[L_EM]<sp/>\t<sp/>Mass<sp/>[M_Earth]<sp/>\t<sp/>Ndiv_Xstep&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Loop<sp/>until<sp/>you<sp/>either<sp/>reach<sp/>the<sp/>final<sp/>X<sp/>or<sp/>run<sp/>out<sp/>of<sp/>X<sp/>subdivisions</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal">(test)<sp/>{</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>count_run_mode+=1;</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>!=0){</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Grid<sp/>#&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>count_run_mode<sp/>&lt;&lt;<sp/><sp/></highlight><highlight class="stringliteral">&quot;\t&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kindref="member">Ltot_tar</ref>/<ref refid="namespace_c_o_n_s_t_1a492e9c645d27ddac1d1f4bc433517f19" kindref="member">CONST::LEM</ref><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;\t&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>/<ref refid="namespace_c_o_n_s_t_1a1d1112502bdd5f7268159792d0b4d10d" kindref="member">CONST::MEarth</ref><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;\t&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>Ndiv_Xstep<sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Use<sp/>try<sp/>catch<sp/>to<sp/>allow<sp/>for<sp/>errors</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Itterate<sp/>to<sp/>find<sp/>the<sp/>equilibrium<sp/>structure</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="header_8h_1ac98f520f5183744d6050dac27354c8db" kindref="member">itterate</ref>(p,param);</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Check<sp/>for<sp/>common<sp/>issues</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(((std::abs((p.<ref refid="classplanet_1a6b613853e1d6c9a3ceeb7e21553134f1" kindref="member">Mtot</ref>-p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>)/p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>))&gt;1E-13)</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>||((std::abs(p.<ref refid="classplanet_1abaf66d97dc5062d4735852676733fb8c" kindref="member">Ltot</ref>-p.<ref refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kindref="member">Ltot_tar</ref>)/(p.<ref refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kindref="member">Ltot_tar</ref>+1))&gt;1E-13))<sp/>{</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//std::cout<sp/>&lt;&lt;<sp/>std::abs((p.Mtot-p.Mtot_tar)/p.Mtot_tar)<sp/>&lt;&lt;<sp/>&quot;\t&quot;<sp/>&lt;&lt;<sp/>std::abs(p.Ltot-p.Ltot_tar)/(p.Ltot_tar+1)<sp/>&lt;&lt;<sp/>std::endl;<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal">(3);<sp/></highlight><highlight class="comment">//Not<sp/>converged</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((((*std::min_element(p.<ref refid="classplanet_1ac2949429d73ed091e6d9f77c2cc6ca51" kindref="member">press</ref>.begin(),<sp/>p.<ref refid="classplanet_1ac2949429d73ed091e6d9f77c2cc6ca51" kindref="member">press</ref>.end())-p.<ref refid="classplanet_1a2a843e8b1e5387874a3b8b26b3ac3f6f" kindref="member">pmin</ref>)/p.<ref refid="classplanet_1a2a843e8b1e5387874a3b8b26b3ac3f6f" kindref="member">pmin</ref>)&gt;param.<ref refid="classparameters_1a33419c471a54a2bcc2ba43b7c5db13a9" kindref="member">toll</ref>)||((std::abs((p.<ref refid="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18" kindref="member">layers</ref>.at(0).omega-p.<ref refid="classplanet_1a19b840d9688d55dcc282a3179069667b" kindref="member">omega_rot</ref>)/(1+p.<ref refid="classplanet_1a19b840d9688d55dcc282a3179069667b" kindref="member">omega_rot</ref>))&gt;=1E-13)))<sp/>{</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal">(4);<sp/></highlight><highlight class="comment">//Above<sp/>CoRoL</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//If<sp/>it<sp/>works<sp/>then<sp/>print<sp/>the<sp/>final<sp/>structure</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::ostringstream<sp/>name;</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal">(param.<ref refid="classparameters_1af61d01aa1accce3019c21ef11ead62e5" kindref="member">flag_naming</ref>)</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>0:</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal">(param.<ref refid="classparameters_1a3e72be907a165a91a08da19514177c77" kindref="member">flag_run_mode</ref>)</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>1:</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name<sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1aaf65fc2e169eff54bc84fe622fa51a78" kindref="member">run_name_base</ref><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;_L&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kindref="member">Ltot_tar</ref>/<ref refid="namespace_c_o_n_s_t_1a492e9c645d27ddac1d1f4bc433517f19" kindref="member">CONST::LEM</ref>;</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>2:</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name<sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1aaf65fc2e169eff54bc84fe622fa51a78" kindref="member">run_name_base</ref><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;_M&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>/<ref refid="namespace_c_o_n_s_t_1a1d1112502bdd5f7268159792d0b4d10d" kindref="member">CONST::MEarth</ref>;</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1a717605b9c68057a4abb34c3166c88cc1" kindref="member">run_name</ref>=name.str();</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>1:</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name<sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1aaf65fc2e169eff54bc84fe622fa51a78" kindref="member">run_name_base</ref><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;_L&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kindref="member">Ltot_tar</ref>/<ref refid="namespace_c_o_n_s_t_1a492e9c645d27ddac1d1f4bc433517f19" kindref="member">CONST::LEM</ref><sp/>&lt;&lt;<sp/><sp/></highlight><highlight class="stringliteral">&quot;_N&quot;</highlight><highlight class="normal"><sp/><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1a2e15dc4be44f9da3d645addb370ef02b" kindref="member">Nlayer</ref><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;_Nm&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1a3ad16682d8f556064e6eee6d1f985dcc" kindref="member">Nmu</ref><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;_k&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1a74194b1fd5d00199be5d738b775b6d7b" kindref="member">kmax</ref><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;_f&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1a221973246f802653c9d8a9cdaedcce4b" kindref="member">flag_start</ref><sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1aaf06e06f31e84f1292dcc0f1f527b97b" kindref="member">flag_Mconc</ref><sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1af32d08110f9cf70c21e4ea751997a15b" kindref="member">flag_Lconc</ref><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;_p&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1a2a843e8b1e5387874a3b8b26b3ac3f6f" kindref="member">pmin</ref>/1E5<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;_l&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1aa4a073f00896795c0d6327e451e4a768" kindref="member">omega_param</ref>[0]<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;_&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1aa4a073f00896795c0d6327e451e4a768" kindref="member">omega_param</ref>[1]<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;_&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>param.<ref refid="classparameters_1aa4a073f00896795c0d6327e451e4a768" kindref="member">omega_param</ref>[2]<sp/><sp/>;</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1a717605b9c68057a4abb34c3166c88cc1" kindref="member">run_name</ref>=name.str();</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1ac05b041bf1122b99f589a1bf06b7b9e1" kindref="member">calc_Mout</ref>();</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a7345b93b8ce1f900a59c2557bfe5ece5" kindref="member">calc_Lout</ref>();</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a2b6a10444e1d2087f239df31b13f3e29" kindref="member">calc_Js</ref>();</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="io__routines_8cc_1a8b2bd90443e26a7cfce2e4f74edc229b" kindref="member">write_binary_structure</ref>(p,<sp/>param,<sp/></highlight><highlight class="stringliteral">&quot;final&quot;</highlight><highlight class="normal">,<sp/>param.<ref refid="classparameters_1a8f88fe16502d5d955052c67a21fd4063" kindref="member">flag_output_format</ref>);</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"></highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//And<sp/>record<sp/>where<sp/>that<sp/>is</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fname_temp=param.<ref refid="classparameters_1abf4ad99e44e2526399860c11e8c3be23" kindref="member">output_dir</ref>+param.<ref refid="classparameters_1a717605b9c68057a4abb34c3166c88cc1" kindref="member">run_name</ref>+</highlight><highlight class="stringliteral">&quot;_final&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//And<sp/>step<sp/>up<sp/>the<sp/>AM/mass</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal">(param.<ref refid="classparameters_1a3e72be907a165a91a08da19514177c77" kindref="member">flag_run_mode</ref>)</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>1:</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Xlast_success=p.<ref refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kindref="member">Ltot_tar</ref>;</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kindref="member">Ltot_tar</ref>=p.<ref refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kindref="member">Ltot_tar</ref>+Xstep;</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>2:</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Xlast_success=p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>;</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i=0;<sp/>i&lt;p.<ref refid="classplanet_1ac7025a4731737446fb287eef5dcfa10f" kindref="member">Nmaterial</ref>;<sp/>i++){</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1ab4b9cf0f7b6be108a7418089d9899aca" kindref="member">M_materials</ref>[i]=p.<ref refid="classplanet_1ab4b9cf0f7b6be108a7418089d9899aca" kindref="member">M_materials</ref>[i]*(p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>+Xstep)/p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>;</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>=p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>+Xstep;</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"></highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"></highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>flag_catch){</highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>!=0){</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;\t<sp/>Run<sp/>failed.<sp/>Reduce<sp/>X<sp/>step<sp/>and<sp/>try<sp/>again?<sp/>\t&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>flag_catch<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;\t&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kindref="member">Ltot_tar</ref>/<ref refid="namespace_c_o_n_s_t_1a492e9c645d27ddac1d1f4bc433517f19" kindref="member">CONST::LEM</ref><sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;\t&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>/<ref refid="namespace_c_o_n_s_t_1a1d1112502bdd5f7268159792d0b4d10d" kindref="member">CONST::MEarth</ref><sp/><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Read<sp/>in<sp/>the<sp/>previous<sp/>successful<sp/>run<sp/>to<sp/>start<sp/>from</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>file_temp2.open(fname_temp,<sp/>std::ios::in<sp/>|<sp/>std::ios::binary);</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!file_temp2){</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Print<sp/>an<sp/>error<sp/>and<sp/>exit</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>!=0){</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cerr<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;Input<sp/>file<sp/>&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>fname_temp<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;<sp/>unreadable&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::exit(1);</highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>temp;</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>file_temp2.read<sp/>((</highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*)&amp;temp,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>param_temp.<ref refid="classparameters_1a50859b3b299f982b93a94caf4c3c53ff" kindref="member">read_binary</ref>(file_temp2,<sp/>temp);</highlight></codeline>
+<codeline lineno="303"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a361a81ff6ddf0491ca887e506f3dc3c0" kindref="member">read_binary</ref>(file_temp2,<sp/>temp,<sp/>param_temp.<ref refid="classparameters_1ab7449ddcc9413b78fe170da7d45408e1" kindref="member">thermo_var_output</ref>);</highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>file_temp2.close();</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"></highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Just<sp/>to<sp/>be<sp/>sure<sp/>precompute<sp/>the<sp/>various<sp/>parameters</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a27eab11634d46e9c218fdd841d24ccfc" kindref="member">precalc_Plegendre</ref>();</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>count=0;<sp/>count&lt;p.<ref refid="classplanet_1a2e15dc4be44f9da3d645addb370ef02b" kindref="member">Nlayer</ref>;<sp/>++count){</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//precompute<sp/>values</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18" kindref="member">layers</ref>[count].calc_Mbar(p.<ref refid="classplanet_1aa161e9cf916e971dff327b0ab01088c6" kindref="member">Plegendre</ref>);</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18" kindref="member">layers</ref>[count].calc_M();</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18" kindref="member">layers</ref>[count].precalc_Nbar(p.<ref refid="classplanet_1aa161e9cf916e971dff327b0ab01088c6" kindref="member">Plegendre</ref>);</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18" kindref="member">layers</ref>[count].precalc_Kbar(p.<ref refid="classplanet_1aa161e9cf916e971dff327b0ab01088c6" kindref="member">Plegendre</ref>);</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//body<sp/>constants</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18" kindref="member">layers</ref>[count].calc_I(p.<ref refid="classplanet_1aa161e9cf916e971dff327b0ab01088c6" kindref="member">Plegendre</ref>);</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18" kindref="member">layers</ref>[count].calc_Js(p.<ref refid="classplanet_1aa161e9cf916e971dff327b0ab01088c6" kindref="member">Plegendre</ref>);</highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a12eb00a90a67676b88fe36fc70585217" kindref="member">calc_Mtot</ref>();</highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a418f2bf2c56d6b897e18a8350ebebd6a" kindref="member">calc_Ltot</ref>();</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"></highlight></codeline>
+<codeline lineno="322"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Reduce<sp/>the<sp/>AM<sp/>step<sp/>and<sp/>try<sp/>again</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Ndiv_Xstep+=1;</highlight></codeline>
+<codeline lineno="324"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Xstep=Xstep/2.0;</highlight></codeline>
+<codeline lineno="325"><highlight class="normal"></highlight></codeline>
+<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//If<sp/>selected,<sp/>now<sp/>make<sp/>the<sp/>tollerance<sp/>that<sp/>desired<sp/>for<sp/>final<sp/>structure</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="327"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((param.<ref refid="classparameters_1af4fc63913598d3fa4b2460ead76e00d8" kindref="member">flag_array_toll</ref>==1)&amp;(Ndiv_Xstep==1)){</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>!=0){</highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;\t<sp/>\t<sp/>Changing<sp/>to<sp/>final<sp/>tollerances&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1a33419c471a54a2bcc2ba43b7c5db13a9" kindref="member">toll</ref>=toll_final;</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>param.<ref refid="classparameters_1af7ada62a1086a65348070d9e133ed015" kindref="member">xi_toll</ref>=xi_toll_final;</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"></highlight></codeline>
+<codeline lineno="334"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Otherwise,<sp/>go<sp/>ahead<sp/>and<sp/>reduce<sp/>the<sp/>AM<sp/>step<sp/>and<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"></highlight></codeline>
+<codeline lineno="338"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="339"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal">(param.<ref refid="classparameters_1a3e72be907a165a91a08da19514177c77" kindref="member">flag_run_mode</ref>)</highlight></codeline>
+<codeline lineno="341"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>1:</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1aec6d524307d4288577bba32e1f58a655" kindref="member">Ltot_tar</ref>=Xlast_success+Xstep;</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>2:</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i=0;<sp/>i&lt;p.<ref refid="classplanet_1ac7025a4731737446fb287eef5dcfa10f" kindref="member">Nmaterial</ref>;<sp/>i++){</highlight></codeline>
+<codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1ab4b9cf0f7b6be108a7418089d9899aca" kindref="member">M_materials</ref>[i]=p.<ref refid="classplanet_1ab4b9cf0f7b6be108a7418089d9899aca" kindref="member">M_materials</ref>[i]*(Xlast_success)/Xlast_success;</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.<ref refid="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf" kindref="member">Mtot_tar</ref>=Xlast_success+Xstep;</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="354"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="355"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="356"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="357"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="358"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="359"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="360"><highlight class="normal"></highlight></codeline>
+<codeline lineno="361"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="362"><highlight class="normal"></highlight></codeline>
+<codeline lineno="363"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//Check<sp/>the<sp/>test<sp/>condition</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="364"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal">(param.<ref refid="classparameters_1a3e72be907a165a91a08da19514177c77" kindref="member">flag_run_mode</ref>)</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="366"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>1:</highlight></codeline>
+<codeline lineno="367"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="368"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>test=((((signbit(Xstep)==0)&amp;&amp;(((p.<ref refid="classplanet_1abaf66d97dc5062d4735852676733fb8c" kindref="member">Ltot</ref>-param.<ref refid="classparameters_1a7c461cbbc6a032550555427229b6e56d" kindref="member">Xfinal</ref>)/(1+param.<ref refid="classparameters_1a7c461cbbc6a032550555427229b6e56d" kindref="member">Xfinal</ref>))&lt;-1E-13))||((signbit(Xstep)==1)&amp;&amp;(((param.<ref refid="classparameters_1a7c461cbbc6a032550555427229b6e56d" kindref="member">Xfinal</ref>-p.<ref refid="classplanet_1abaf66d97dc5062d4735852676733fb8c" kindref="member">Ltot</ref>)/(1+param.<ref refid="classparameters_1a7c461cbbc6a032550555427229b6e56d" kindref="member">Xfinal</ref>))&lt;-1E-13)))&amp;&amp;(Ndiv_Xstep&lt;=param.<ref refid="classparameters_1ad479f0da64a786c27e9643f94562990b" kindref="member">Ndiv_Xstep</ref>));</highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>2:</highlight></codeline>
+<codeline lineno="372"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="373"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>test=((((signbit(Xstep)==0)&amp;&amp;(((p.<ref refid="classplanet_1a6b613853e1d6c9a3ceeb7e21553134f1" kindref="member">Mtot</ref>-param.<ref refid="classparameters_1a7c461cbbc6a032550555427229b6e56d" kindref="member">Xfinal</ref>)/(param.<ref refid="classparameters_1a7c461cbbc6a032550555427229b6e56d" kindref="member">Xfinal</ref>))&lt;-1E-13))||((signbit(Xstep)==1)&amp;&amp;(((param.<ref refid="classparameters_1a7c461cbbc6a032550555427229b6e56d" kindref="member">Xfinal</ref>-p.<ref refid="classplanet_1a6b613853e1d6c9a3ceeb7e21553134f1" kindref="member">Mtot</ref>)/(param.<ref refid="classparameters_1a7c461cbbc6a032550555427229b6e56d" kindref="member">Xfinal</ref>))&lt;-1E-13)))&amp;&amp;(Ndiv_Xstep&lt;=param.<ref refid="classparameters_1ad479f0da64a786c27e9643f94562990b" kindref="member">Ndiv_Xstep</ref>));</highlight></codeline>
+<codeline lineno="374"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="375"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="376"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="377"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="378"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="379"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="380"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="381"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="382"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="383"><highlight class="normal"></highlight></codeline>
+<codeline lineno="384"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="385"><highlight class="normal"></highlight></codeline>
+<codeline lineno="386"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(param.<ref refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" kindref="member">flag_verbosity</ref>!=0){</highlight></codeline>
+<codeline lineno="387"><highlight class="normal"><sp/><sp/><sp/><sp/>std::cout&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;HERCULES<sp/>run<sp/>complete&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="388"><highlight class="normal"></highlight></codeline>
+<codeline lineno="389"><highlight class="normal"><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;run<sp/>time<sp/>(s)<sp/>&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>(std::clock()<sp/>-<sp/>start)<sp/>/<sp/>(</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">)(CLOCKS_PER_SEC)<sp/><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="390"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="391"><highlight class="normal"></highlight></codeline>
+<codeline lineno="392"><highlight class="normal"></highlight></codeline>
+<codeline lineno="393"><highlight class="normal"></highlight></codeline>
+<codeline lineno="394"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="395"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="HERCULES_development/Source_code/hercules.cc"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angular momentum conservation &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Calculating arrays of bodies" href="../planet_arrays.html" />
+    <link rel="prev" title="Constant rotation rate" href="const_omg.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/input.html">Input options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Rotation control options</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="const_omg.html">Constant rotation rate</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Angular momentum conservation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other fuctions and namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Structures/index.html">Class objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Rotation control options</a></li>
+      <li class="breadcrumb-item active">Angular momentum conservation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/Numerics/AM_conc/conserve.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="angular-momentum-conservation">
+<h1>Angular momentum conservation<a class="headerlink" href="#angular-momentum-conservation" title="Permalink to this heading"></a></h1>
+<p>If <code class="docutils literal notranslate"><span class="pre">Iteration:flag_Lconc</span></code> is 1, the angular velocity of the body is updated on each itteration to conserve the angular momentum of the body as specified in <code class="docutils literal notranslate"><span class="pre">Planet:Ltot</span></code> in the input file.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Support for variable rotational profiles as implemenented in the original HERCULES depreciated after v1.1, as the implementation violated potential field theory. However, for completeness, the flawed implementation for variable rotation rates is given below. Future updates to HERCULES may include an updated, self-consistent version.</p>
+</div>
+<p>In potential theory, a conserved field is achieved only if the angular velocity is purely a function of distance from the rotation axis. In the current version of HERCULES, each layer has its own rotation rate. To have a conservative field each layer must have the same angular velocity. However, while iterating to find the equilibrium structure, the angular velocity of the body may exceed the angular velocity of a Keplerian orbit at the equator, i.e., the body may exceed the CoRoL. A super-Keplerian angular velocity leads to negative pressure gradients in the structure which breaks the requirement for a monotonically decreasing density with radius. It is hence helpful to allow the outer layers of the structure to be on sub-Keplerian orbits at intermediate iteration steps to allow the iteration to continue, as long as the final body is corotating. Otherwise, the structure of the final body is not accurately determined using a potential field method.</p>
+<p>The form of the profile used for this routine is that of a corotating planet and a sub-Keplerian outer region.
+The angular velocity of each layer is prescribed as:</p>
+<div class="math notranslate nohighlight" id="equation-temp349814f">
+<span class="eqno">(19)<a class="headerlink" href="#equation-temp349814f" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        \omega=\min(\omega_{\rm orb}, \omega_{\rm rot}) \,,
+        \end{aligned}
+        \end{align}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\omega_{\rm orb}:math:\)</span> is the angular velocity of a particle in pressure supported keplerian orbit and <span class="math notranslate nohighlight">\(\omega_{\rm rot}\)</span> is the angular velocity of the corotating body.
+In theory, <span class="math notranslate nohighlight">\(\omega_{\rm orb}\)</span> is given by balancing the centrifugal force with the pressure gradient and the gravitational potential gradient in the equatorial plane</p>
+<div class="math notranslate nohighlight" id="equation-temp4985dskjf">
+<span class="eqno">(20)<a class="headerlink" href="#equation-temp4985dskjf" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        \mathrm{acceleration}=-\omega_{\rm orb}^2 r = -\frac{1}{\rho} \frac{\partial p}{\partial r} + \frac{\partial \Phi}{\partial r} \, .
+        \end{aligned}
+        \end{align}\]</div>
+<p>Solving for <span class="math notranslate nohighlight">\(\omega_{\rm orb}\)</span> gives</p>
+<div class="math notranslate nohighlight" id="equation-temp34591u92ue">
+<span class="eqno">(21)<a class="headerlink" href="#equation-temp34591u92ue" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        \omega_{\rm orb} = \sqrt{\frac{1}{r} \left [ \frac{1}{\rho} \frac{\partial p}{\partial r} - \frac{\partial \Phi}{\partial r} \right ] } \,.
+        \end{aligned}
+        \end{align}\]</div>
+<p>However, the expression above for <span class="math notranslate nohighlight">\(\omega_{\rm orb}\)</span> is effectively the same expression we use to enforce hydrostatic equilibrium in the structure (Equation <a class="reference internal" href="../EOS/pcalc.html#equation-hug-eqn-press">(9)</a>).
+The structure that satisfies conservation of AM is non-unique and, for this routine, we impose the orbital angular velocity profile to fully constrain the problem.</p>
+<p>We define the orbital velocity by forcing it to be a fraction of the keplerian velocity that varies with radius</p>
+<div class="math notranslate nohighlight" id="equation-temp2398daaf">
+<span class="eqno">(22)<a class="headerlink" href="#equation-temp2398daaf" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        \omega_{\rm orb}=f \omega_{\rm kep} = f \sqrt{\frac{1}{r} \left [  - \frac{\partial \Phi}{\partial r} \right ] } \,,
+        \end{aligned}
+        \end{align}\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight" id="equation-temp23049sflka">
+<span class="eqno">(23)<a class="headerlink" href="#equation-temp23049sflka" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        f = \Omega_1- \Omega_2 \left (1 - \frac{r_{eq}}{a_0} \right ) ^{\Omega_3} \,,
+        \end{aligned}
+        \end{align}\]</div>
+<p>and <span class="math notranslate nohighlight">\(r_{eq}\)</span> is the radius in the equatorial plane and <span class="math notranslate nohighlight">\(\Omega_i\)</span> are user defined constants.
+Note that as <span class="math notranslate nohighlight">\(r_{eq} \rightarrow a_0\)</span>, <span class="math notranslate nohighlight">\(f\rightarrow \Omega_1\)</span> and as <span class="math notranslate nohighlight">\(r_{eq} \rightarrow 0\)</span>, <span class="math notranslate nohighlight">\(f\rightarrow \Omega_1- \Omega_2\)</span>.
+To calculate the structure of a body that is corotating except when it exceeds the CoRoL, set <span class="math notranslate nohighlight">\(\Omega_1=1\)</span> and <span class="math notranslate nohighlight">\(\Omega_{2}=0\)</span>.
+Having defined <span class="math notranslate nohighlight">\(\omega_{\rm orb}\)</span>, the only free parameter we have now is <span class="math notranslate nohighlight">\(\omega_{\rm rot}\)</span> which can be solved for by conserving AM.</p>
+<p>To find <span class="math notranslate nohighlight">\(\omega_{\rm rot}\)</span>, we conserve AM, but to do this we need to know the moments of inertia of each layer and hence each spheroid.
+The moment of inertia about the <span class="math notranslate nohighlight">\(z\)</span> axis of the <span class="math notranslate nohighlight">\(i^{\rm th}\)</span> constant-density spheroid is defined as</p>
+<div class="math notranslate nohighlight" id="equation-temp3248fsakna">
+<span class="eqno">(24)<a class="headerlink" href="#equation-temp3248fsakna" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        I_i=\int_{\mathcal{V}} \frac{2}{3} \delta \rho_i r^2 (1-P_2(\mu)) \mathrm{d}V' \,,
+        \end{aligned}
+        \end{align}\]</div>
+<p>or alternatively</p>
+<div class="math notranslate nohighlight" id="equation-temp195418usf">
+<span class="eqno">(25)<a class="headerlink" href="#equation-temp195418usf" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        I_i=\frac{4 \pi}{3} \delta \rho_i  \int_{-1}^{1} \int_0^{\tilde{r_i}(\mu')} (r')^4 (1-P_2(\mu')) \mathrm{d}r' \mathrm{d}\mu' \,.
+        \end{aligned}
+        \end{align}\]</div>
+<p>We use the symmetry of the spheroids and integrate over <span class="math notranslate nohighlight">\(r\)</span> to give</p>
+<div class="math notranslate nohighlight" id="equation-temp25918uasfkj">
+<span class="eqno">(26)<a class="headerlink" href="#equation-temp25918uasfkj" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        I_i=\frac{8 \pi}{15} \delta \rho_i  \int_{0}^{1}  (\tilde{r_i}(\mu'))^5 (1-P_2(\mu')) \mathrm{d}\mu' \,.
+        \end{aligned}
+        \end{align}\]</div>
+<p>This is the expression for the moment of inertia for a given spheroid.</p>
+<p>Each layer in HERCULES has a constant angular velocity.
+We need to know the moment of inertia for each layer between two spheroids to calculate the AM.
+Consider the moment of inertia of the material in the <span class="math notranslate nohighlight">\(i^{\rm th}\)</span> spheroid that lies between the surfaces of the smaller spheroids <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(j\)</span>.
+In this case the moment of inertia of the material in layer <span class="math notranslate nohighlight">\(i\)</span> that lies between spheroids <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(j\)</span> is</p>
+<div class="math notranslate nohighlight" id="equation-temp23598usjf">
+<span class="eqno">(27)<a class="headerlink" href="#equation-temp23598usjf" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        I_{n\rightarrow j, i}=\frac{4 \pi}{3} \delta \rho_i  \int_{-1}^{1} \int_{\tilde{r}_{j}(\mu')}^{\tilde{r}_n(\mu')} (r')^4 (1-P_2(\mu'))\mathrm{d}r' \mathrm{d}\mu'  \,.
+        \end{aligned}
+        \end{align}\]</div>
+<p>We use the symmetry of the spheroids and integrate over <span class="math notranslate nohighlight">\(r\)</span> to give</p>
+<div class="math notranslate nohighlight" id="equation-temp312948afj">
+<span class="eqno">(28)<a class="headerlink" href="#equation-temp312948afj" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        I_{n\rightarrow j,i}=\frac{8 \pi}{15} \delta \rho_i  \int_{0}^{1}  \left [ (\tilde{r}_n(\mu'))^5 -\tilde{r}_j(\mu'))^5 \right ] (1-P_2(\mu')) \mathrm{d}\mu' \,.
+        \end{aligned}
+        \end{align}\]</div>
+<p>This is simply</p>
+<div class="math notranslate nohighlight" id="equation-temp35987dflkj">
+<span class="eqno">(29)<a class="headerlink" href="#equation-temp35987dflkj" title="Permalink to this equation"></a></span>\[        \begin{align}
+        \begin{aligned}
+        I_{n\rightarrow j,i}=\frac{\delta\rho_i}{\delta\rho_n} I_n - \frac{\delta\rho_i}{\delta\rho_j} I_j \,,
+        \end{aligned}
+        \end{align}\]</div>
+<p>where <span class="math notranslate nohighlight">\(i\leq n&lt;j:math:\)</span>.</p>
+<p>We can now write the AM of the structure as</p>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-amconc">
+<span class="eqno">(30)<a class="headerlink" href="#equation-hug-eqn-amconc" title="Permalink to this equation"></a></span>\[\begin{split}        \begin{align}
+        \begin{aligned}
+        L_{\rm tot} = {} &amp;  \sum_{i=i_{\rm out}^{\rm orb}}^{N-1} I_i  \omega_{\rm rot} + \sum_{i=0}^{i_{\rm out}^{\rm orb}-1}  \frac{\delta\rho_i}{\delta\rho_{i_{\rm out}^{\rm orb}}} I_{i_{\rm out}^{\rm orb}}  \omega_{\rm rot}  \\
+        &amp; + \sum_{i=0}^{i_{\rm out}^{\rm orb}-1} \sum_{j=0}^{i}  \left [ \frac{\delta\rho_j}{\delta\rho_{i}} I_{i} - \frac{\delta\rho_j}{\delta\rho_{i+1}} I_{i+1} \right ] \omega_{{\rm orb},i} \,,
+        \end{aligned}
+        \end{align}\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(i_{\rm out}^{\rm orb}\)</span> is the outermost layer that is corotating and <span class="math notranslate nohighlight">\(\omega_{{\rm orb},i}\)</span> is the orbital angular velocity for layer <span class="math notranslate nohighlight">\(i\)</span>.
+The first term is the AM of all the spheroids that lie wholly within the corotating region.
+The second term is the AM of the material that lies within the corotating region but belongs to spheroids whose surfaces are not corotating.
+The third term is the AM of the layers that are rotating with orbital angular velocities.
+The second sum in the third term takes into account that portions of different spheroids are rotating at different orbital velocities.
+We can solve this equation to find the <span class="math notranslate nohighlight">\(\omega_{\rm rot}\)</span> that conserves AM.</p>
+<p>The conservation procedure works as follows.
+Firstly, the <span class="math notranslate nohighlight">\(\omega_{\rm orb}\)</span> for each layer is calculated from the gravitational potential at the equator of the planet.
+Then the <span class="math notranslate nohighlight">\(\omega_{\rm orb}\)</span> are compared with the present <span class="math notranslate nohighlight">\(\omega_{\rm rot}\)</span> to identify the outermost spheroid that has <span class="math notranslate nohighlight">\(\omega_{\rm orb}&gt;\omega_{\rm rot}\)</span>, hence determining <span class="math notranslate nohighlight">\(i_{\rm out}^{\rm orb}\)</span>.
+The <span class="math notranslate nohighlight">\(\omega\)</span> of the non-corotating layers are then set to <span class="math notranslate nohighlight">\(\omega_{\rm orb, i}\)</span>.
+Equation <a class="reference internal" href="#equation-hug-eqn-amconc">(30)</a> is then solved to give the new <span class="math notranslate nohighlight">\(\omega_{\rm rot}\)</span> that conserves AM.
+The scheme is then iterated over to find an AM conserving angular velocity profile.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="const_omg.html" class="btn btn-neutral float-left" title="Constant rotation rate" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../planet_arrays.html" class="btn btn-neutral float-right" title="Calculating arrays of bodies" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

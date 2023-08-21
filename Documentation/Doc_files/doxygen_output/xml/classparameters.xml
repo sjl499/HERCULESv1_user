@@ -1,0 +1,526 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classparameters" kind="class" language="C++" prot="public">
+    <compoundname>parameters</compoundname>
+    <includes refid="parameters__class_8h" local="no">parameters_class.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classparameters_1a40e16b1a0c3091a51735ecfb4639db4e" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_version</definition>
+        <argsstring></argsstring>
+        <name>flag_version</name>
+        <qualifiedname>parameters::flag_version</qualifiedname>
+        <initializer>=1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="13" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a00b5e3dac1a0d92666505199239bd697" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_subversion</definition>
+        <argsstring></argsstring>
+        <name>flag_subversion</name>
+        <qualifiedname>parameters::flag_subversion</qualifiedname>
+        <initializer>=0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="14" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a9ccb67911e76d6a274296e61780b5e82" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_input_version</definition>
+        <argsstring></argsstring>
+        <name>flag_input_version</name>
+        <qualifiedname>parameters::flag_input_version</qualifiedname>
+        <initializer>=2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="16" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a9f0502fe30f54de766a54aa41cf25c6a" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string parameters::input_file</definition>
+        <argsstring></argsstring>
+        <name>input_file</name>
+        <qualifiedname>parameters::input_file</qualifiedname>
+        <initializer>=&quot;HERCULES_input.yml&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="17" column="15" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_verbosity</definition>
+        <argsstring></argsstring>
+        <name>flag_verbosity</name>
+        <qualifiedname>parameters::flag_verbosity</qualifiedname>
+        <initializer>=0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="20" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1aaf65fc2e169eff54bc84fe622fa51a78" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string parameters::run_name_base</definition>
+        <argsstring></argsstring>
+        <name>run_name_base</name>
+        <qualifiedname>parameters::run_name_base</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="23" column="15" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1af61d01aa1accce3019c21ef11ead62e5" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_naming</definition>
+        <argsstring></argsstring>
+        <name>flag_naming</name>
+        <qualifiedname>parameters::flag_naming</qualifiedname>
+        <initializer>=1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="24" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a717605b9c68057a4abb34c3166c88cc1" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string parameters::run_name</definition>
+        <argsstring></argsstring>
+        <name>run_name</name>
+        <qualifiedname>parameters::run_name</qualifiedname>
+        <initializer>=&quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="25" column="15" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a8f88fe16502d5d955052c67a21fd4063" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_output_format</definition>
+        <argsstring></argsstring>
+        <name>flag_output_format</name>
+        <qualifiedname>parameters::flag_output_format</qualifiedname>
+        <initializer>=1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="28" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1ab7449ddcc9413b78fe170da7d45408e1" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; parameters::thermo_var_output</definition>
+        <argsstring></argsstring>
+        <name>thermo_var_output</name>
+        <qualifiedname>parameters::thermo_var_output</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="29" column="15" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1abf4ad99e44e2526399860c11e8c3be23" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string parameters::output_dir</definition>
+        <argsstring></argsstring>
+        <name>output_dir</name>
+        <qualifiedname>parameters::output_dir</qualifiedname>
+        <initializer>=&quot;Output/&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="32" column="15" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1afc9afa28a9586d6dddea3c620c672de5" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::nint_max</definition>
+        <argsstring></argsstring>
+        <name>nint_max</name>
+        <qualifiedname>parameters::nint_max</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="35" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a33419c471a54a2bcc2ba43b7c5db13a9" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double parameters::toll</definition>
+        <argsstring></argsstring>
+        <name>toll</name>
+        <qualifiedname>parameters::toll</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="37" column="10" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a5e092c2c7f3dbd9d0ee4a09ff32e253f" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::xi_nint_max</definition>
+        <argsstring></argsstring>
+        <name>xi_nint_max</name>
+        <qualifiedname>parameters::xi_nint_max</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="40" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1af7ada62a1086a65348070d9e133ed015" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double parameters::xi_toll</definition>
+        <argsstring></argsstring>
+        <name>xi_toll</name>
+        <qualifiedname>parameters::xi_toll</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="42" column="10" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a1099119bf7719970157b0622c748786a" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double parameters::dxi</definition>
+        <argsstring></argsstring>
+        <name>dxi</name>
+        <qualifiedname>parameters::dxi</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="44" column="10" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a221973246f802653c9d8a9cdaedcce4b" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_start</definition>
+        <argsstring></argsstring>
+        <name>flag_start</name>
+        <qualifiedname>parameters::flag_start</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="47" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1aaaa1508907530164762d480bd2145d03" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_format_start_file</definition>
+        <argsstring></argsstring>
+        <name>flag_format_start_file</name>
+        <qualifiedname>parameters::flag_format_start_file</qualifiedname>
+        <initializer>=1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="47" column="18" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a75d8754d6af279bad151c9aeec7b710e" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string parameters::start_file</definition>
+        <argsstring></argsstring>
+        <name>start_file</name>
+        <qualifiedname>parameters::start_file</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="48" column="15" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1aaf06e06f31e84f1292dcc0f1f527b97b" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_Mconc</definition>
+        <argsstring></argsstring>
+        <name>flag_Mconc</name>
+        <qualifiedname>parameters::flag_Mconc</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="49" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1af32d08110f9cf70c21e4ea751997a15b" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_Lconc</definition>
+        <argsstring></argsstring>
+        <name>flag_Lconc</name>
+        <qualifiedname>parameters::flag_Lconc</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="49" column="18" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a241ed966b39f70e5652daf43a6881e68" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_iter_print</definition>
+        <argsstring></argsstring>
+        <name>flag_iter_print</name>
+        <qualifiedname>parameters::flag_iter_print</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="49" column="29" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a3e72be907a165a91a08da19514177c77" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_run_mode</definition>
+        <argsstring></argsstring>
+        <name>flag_run_mode</name>
+        <qualifiedname>parameters::flag_run_mode</qualifiedname>
+        <initializer>=0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="55" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1ad479f0da64a786c27e9643f94562990b" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::Ndiv_Xstep</definition>
+        <argsstring></argsstring>
+        <name>Ndiv_Xstep</name>
+        <qualifiedname>parameters::Ndiv_Xstep</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="56" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1ab76d377f4b34cfdb2dd3badbfd73c945" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double parameters::Xstep</definition>
+        <argsstring></argsstring>
+        <name>Xstep</name>
+        <qualifiedname>parameters::Xstep</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="57" column="10" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a7c461cbbc6a032550555427229b6e56d" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double parameters::Xfinal</definition>
+        <argsstring></argsstring>
+        <name>Xfinal</name>
+        <qualifiedname>parameters::Xfinal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="57" column="16" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1af4fc63913598d3fa4b2460ead76e00d8" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int parameters::flag_array_toll</definition>
+        <argsstring></argsstring>
+        <name>flag_array_toll</name>
+        <qualifiedname>parameters::flag_array_toll</qualifiedname>
+        <initializer>=0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="58" column="7" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1ad085c73f47e3e6c6a1e9f96b58b60168" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double parameters::toll_array</definition>
+        <argsstring></argsstring>
+        <name>toll_array</name>
+        <qualifiedname>parameters::toll_array</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="59" column="10" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1a34590157234eaca3d01fddb2a4ce00ff" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double parameters::xi_toll_array</definition>
+        <argsstring></argsstring>
+        <name>xi_toll_array</name>
+        <qualifiedname>parameters::xi_toll_array</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="59" column="21" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classparameters_1aa4a073f00896795c0d6327e451e4a768" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; parameters::omega_param</definition>
+        <argsstring></argsstring>
+        <name>omega_param</name>
+        <qualifiedname>parameters::omega_param</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="62" column="15" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="62" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classparameters_1ac538bf29fa72ff89a64d8bb82ddd3be5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void parameters::write_binary</definition>
+        <argsstring>(std::ofstream &amp;file, int flag_file_format)</argsstring>
+        <name>write_binary</name>
+        <qualifiedname>parameters::write_binary</qualifiedname>
+        <param>
+          <type>std::ofstream &amp;</type>
+          <declname>file</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>flag_file_format</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="65" column="8" bodyfile="HERCULES_development/Source_code/parameters_functions.cc" bodystart="16" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="classparameters_1a50859b3b299f982b93a94caf4c3c53ff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void parameters::read_binary</definition>
+        <argsstring>(std::ifstream &amp;file, int flag_file_format)</argsstring>
+        <name>read_binary</name>
+        <qualifiedname>parameters::read_binary</qualifiedname>
+        <param>
+          <type>std::ifstream &amp;</type>
+          <declname>file</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>flag_file_format</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="HERCULES_development/Source_code/parameters_class.h" line="66" column="8" bodyfile="HERCULES_development/Source_code/parameters_functions.cc" bodystart="134" bodyend="257"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="HERCULES_development/Source_code/parameters_class.h" line="9" column="1" bodyfile="HERCULES_development/Source_code/parameters_class.h" bodystart="10" bodyend="72"/>
+    <listofallmembers>
+      <member refid="classparameters_1a1099119bf7719970157b0622c748786a" prot="public" virt="non-virtual"><scope>parameters</scope><name>dxi</name></member>
+      <member refid="classparameters_1af4fc63913598d3fa4b2460ead76e00d8" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_array_toll</name></member>
+      <member refid="classparameters_1aaaa1508907530164762d480bd2145d03" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_format_start_file</name></member>
+      <member refid="classparameters_1a9ccb67911e76d6a274296e61780b5e82" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_input_version</name></member>
+      <member refid="classparameters_1a241ed966b39f70e5652daf43a6881e68" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_iter_print</name></member>
+      <member refid="classparameters_1af32d08110f9cf70c21e4ea751997a15b" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_Lconc</name></member>
+      <member refid="classparameters_1aaf06e06f31e84f1292dcc0f1f527b97b" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_Mconc</name></member>
+      <member refid="classparameters_1af61d01aa1accce3019c21ef11ead62e5" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_naming</name></member>
+      <member refid="classparameters_1a8f88fe16502d5d955052c67a21fd4063" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_output_format</name></member>
+      <member refid="classparameters_1a3e72be907a165a91a08da19514177c77" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_run_mode</name></member>
+      <member refid="classparameters_1a221973246f802653c9d8a9cdaedcce4b" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_start</name></member>
+      <member refid="classparameters_1a00b5e3dac1a0d92666505199239bd697" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_subversion</name></member>
+      <member refid="classparameters_1ae1e84ca3b4f0887d02b65ca986068386" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_verbosity</name></member>
+      <member refid="classparameters_1a40e16b1a0c3091a51735ecfb4639db4e" prot="public" virt="non-virtual"><scope>parameters</scope><name>flag_version</name></member>
+      <member refid="classparameters_1a9f0502fe30f54de766a54aa41cf25c6a" prot="public" virt="non-virtual"><scope>parameters</scope><name>input_file</name></member>
+      <member refid="classparameters_1ad479f0da64a786c27e9643f94562990b" prot="public" virt="non-virtual"><scope>parameters</scope><name>Ndiv_Xstep</name></member>
+      <member refid="classparameters_1afc9afa28a9586d6dddea3c620c672de5" prot="public" virt="non-virtual"><scope>parameters</scope><name>nint_max</name></member>
+      <member refid="classparameters_1aa4a073f00896795c0d6327e451e4a768" prot="public" virt="non-virtual"><scope>parameters</scope><name>omega_param</name></member>
+      <member refid="classparameters_1abf4ad99e44e2526399860c11e8c3be23" prot="public" virt="non-virtual"><scope>parameters</scope><name>output_dir</name></member>
+      <member refid="classparameters_1a50859b3b299f982b93a94caf4c3c53ff" prot="public" virt="non-virtual"><scope>parameters</scope><name>read_binary</name></member>
+      <member refid="classparameters_1a717605b9c68057a4abb34c3166c88cc1" prot="public" virt="non-virtual"><scope>parameters</scope><name>run_name</name></member>
+      <member refid="classparameters_1aaf65fc2e169eff54bc84fe622fa51a78" prot="public" virt="non-virtual"><scope>parameters</scope><name>run_name_base</name></member>
+      <member refid="classparameters_1a75d8754d6af279bad151c9aeec7b710e" prot="public" virt="non-virtual"><scope>parameters</scope><name>start_file</name></member>
+      <member refid="classparameters_1ab7449ddcc9413b78fe170da7d45408e1" prot="public" virt="non-virtual"><scope>parameters</scope><name>thermo_var_output</name></member>
+      <member refid="classparameters_1a33419c471a54a2bcc2ba43b7c5db13a9" prot="public" virt="non-virtual"><scope>parameters</scope><name>toll</name></member>
+      <member refid="classparameters_1ad085c73f47e3e6c6a1e9f96b58b60168" prot="public" virt="non-virtual"><scope>parameters</scope><name>toll_array</name></member>
+      <member refid="classparameters_1ac538bf29fa72ff89a64d8bb82ddd3be5" prot="public" virt="non-virtual"><scope>parameters</scope><name>write_binary</name></member>
+      <member refid="classparameters_1a7c461cbbc6a032550555427229b6e56d" prot="public" virt="non-virtual"><scope>parameters</scope><name>Xfinal</name></member>
+      <member refid="classparameters_1a5e092c2c7f3dbd9d0ee4a09ff32e253f" prot="public" virt="non-virtual"><scope>parameters</scope><name>xi_nint_max</name></member>
+      <member refid="classparameters_1af7ada62a1086a65348070d9e133ed015" prot="public" virt="non-virtual"><scope>parameters</scope><name>xi_toll</name></member>
+      <member refid="classparameters_1a34590157234eaca3d01fddb2a4ce00ff" prot="public" virt="non-virtual"><scope>parameters</scope><name>xi_toll_array</name></member>
+      <member refid="classparameters_1ab76d377f4b34cfdb2dd3badbfd73c945" prot="public" virt="non-virtual"><scope>parameters</scope><name>Xstep</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,280 @@
+\doxysection{parameters Class Reference}
+\hypertarget{classparameters}{}\label{classparameters}\index{parameters@{parameters}}
+
+
+{\ttfamily \#include $<$parameters\+\_\+class.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classparameters_ac538bf29fa72ff89a64d8bb82ddd3be5}{write\+\_\+binary}} (std\+::ofstream \&file, int flag\+\_\+file\+\_\+format)
+\item 
+void \mbox{\hyperlink{classparameters_a50859b3b299f982b93a94caf4c3c53ff}{read\+\_\+binary}} (std\+::ifstream \&file, int flag\+\_\+file\+\_\+format)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classparameters_a40e16b1a0c3091a51735ecfb4639db4e}{flag\+\_\+version}} =1
+\item 
+int \mbox{\hyperlink{classparameters_a00b5e3dac1a0d92666505199239bd697}{flag\+\_\+subversion}} =0
+\item 
+int \mbox{\hyperlink{classparameters_a9ccb67911e76d6a274296e61780b5e82}{flag\+\_\+input\+\_\+version}} =2
+\item 
+std\+::string \mbox{\hyperlink{classparameters_a9f0502fe30f54de766a54aa41cf25c6a}{input\+\_\+file}} ="{}HERCULES\+\_\+input.\+yml"{}
+\item 
+int \mbox{\hyperlink{classparameters_ae1e84ca3b4f0887d02b65ca986068386}{flag\+\_\+verbosity}} =0
+\item 
+std\+::string \mbox{\hyperlink{classparameters_aaf65fc2e169eff54bc84fe622fa51a78}{run\+\_\+name\+\_\+base}}
+\item 
+int \mbox{\hyperlink{classparameters_af61d01aa1accce3019c21ef11ead62e5}{flag\+\_\+naming}} =1
+\item 
+std\+::string \mbox{\hyperlink{classparameters_a717605b9c68057a4abb34c3166c88cc1}{run\+\_\+name}} ="{}"{}
+\item 
+int \mbox{\hyperlink{classparameters_a8f88fe16502d5d955052c67a21fd4063}{flag\+\_\+output\+\_\+format}} =1
+\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{classparameters_ab7449ddcc9413b78fe170da7d45408e1}{thermo\+\_\+var\+\_\+output}}
+\item 
+std\+::string \mbox{\hyperlink{classparameters_abf4ad99e44e2526399860c11e8c3be23}{output\+\_\+dir}} ="{}Output/"{}
+\item 
+int \mbox{\hyperlink{classparameters_afc9afa28a9586d6dddea3c620c672de5}{nint\+\_\+max}}
+\item 
+double \mbox{\hyperlink{classparameters_a33419c471a54a2bcc2ba43b7c5db13a9}{toll}}
+\item 
+int \mbox{\hyperlink{classparameters_a5e092c2c7f3dbd9d0ee4a09ff32e253f}{xi\+\_\+nint\+\_\+max}}
+\item 
+double \mbox{\hyperlink{classparameters_af7ada62a1086a65348070d9e133ed015}{xi\+\_\+toll}}
+\item 
+double \mbox{\hyperlink{classparameters_a1099119bf7719970157b0622c748786a}{dxi}}
+\item 
+int \mbox{\hyperlink{classparameters_a221973246f802653c9d8a9cdaedcce4b}{flag\+\_\+start}}
+\item 
+int \mbox{\hyperlink{classparameters_aaaa1508907530164762d480bd2145d03}{flag\+\_\+format\+\_\+start\+\_\+file}} =1
+\item 
+std\+::string \mbox{\hyperlink{classparameters_a75d8754d6af279bad151c9aeec7b710e}{start\+\_\+file}}
+\item 
+int \mbox{\hyperlink{classparameters_aaf06e06f31e84f1292dcc0f1f527b97b}{flag\+\_\+\+Mconc}}
+\item 
+int \mbox{\hyperlink{classparameters_af32d08110f9cf70c21e4ea751997a15b}{flag\+\_\+\+Lconc}}
+\item 
+int \mbox{\hyperlink{classparameters_a241ed966b39f70e5652daf43a6881e68}{flag\+\_\+iter\+\_\+print}}
+\item 
+int \mbox{\hyperlink{classparameters_a3e72be907a165a91a08da19514177c77}{flag\+\_\+run\+\_\+mode}} =0
+\item 
+int \mbox{\hyperlink{classparameters_ad479f0da64a786c27e9643f94562990b}{Ndiv\+\_\+\+Xstep}}
+\item 
+double \mbox{\hyperlink{classparameters_ab76d377f4b34cfdb2dd3badbfd73c945}{Xstep}}
+\item 
+double \mbox{\hyperlink{classparameters_a7c461cbbc6a032550555427229b6e56d}{Xfinal}}
+\item 
+int \mbox{\hyperlink{classparameters_af4fc63913598d3fa4b2460ead76e00d8}{flag\+\_\+array\+\_\+toll}} =0
+\item 
+double \mbox{\hyperlink{classparameters_ad085c73f47e3e6c6a1e9f96b58b60168}{toll\+\_\+array}}
+\item 
+double \mbox{\hyperlink{classparameters_a34590157234eaca3d01fddb2a4ce00ff}{xi\+\_\+toll\+\_\+array}}
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classparameters_aa4a073f00896795c0d6327e451e4a768}{omega\+\_\+param}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classparameters_a50859b3b299f982b93a94caf4c3c53ff}\label{classparameters_a50859b3b299f982b93a94caf4c3c53ff} 
+\index{parameters@{parameters}!read\_binary@{read\_binary}}
+\index{read\_binary@{read\_binary}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{read\_binary()}{read\_binary()}}
+{\footnotesize\ttfamily void parameters\+::read\+\_\+binary (\begin{DoxyParamCaption}\item[{std\+::ifstream \&}]{file,  }\item[{int}]{flag\+\_\+file\+\_\+format }\end{DoxyParamCaption})}
+
+\Hypertarget{classparameters_ac538bf29fa72ff89a64d8bb82ddd3be5}\label{classparameters_ac538bf29fa72ff89a64d8bb82ddd3be5} 
+\index{parameters@{parameters}!write\_binary@{write\_binary}}
+\index{write\_binary@{write\_binary}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{write\_binary()}{write\_binary()}}
+{\footnotesize\ttfamily void parameters\+::write\+\_\+binary (\begin{DoxyParamCaption}\item[{std\+::ofstream \&}]{file,  }\item[{int}]{flag\+\_\+file\+\_\+format }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classparameters_a1099119bf7719970157b0622c748786a}\label{classparameters_a1099119bf7719970157b0622c748786a} 
+\index{parameters@{parameters}!dxi@{dxi}}
+\index{dxi@{dxi}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{dxi}{dxi}}
+{\footnotesize\ttfamily double parameters\+::dxi}
+
+\Hypertarget{classparameters_af4fc63913598d3fa4b2460ead76e00d8}\label{classparameters_af4fc63913598d3fa4b2460ead76e00d8} 
+\index{parameters@{parameters}!flag\_array\_toll@{flag\_array\_toll}}
+\index{flag\_array\_toll@{flag\_array\_toll}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_array\_toll}{flag\_array\_toll}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+array\+\_\+toll =0}
+
+\Hypertarget{classparameters_aaaa1508907530164762d480bd2145d03}\label{classparameters_aaaa1508907530164762d480bd2145d03} 
+\index{parameters@{parameters}!flag\_format\_start\_file@{flag\_format\_start\_file}}
+\index{flag\_format\_start\_file@{flag\_format\_start\_file}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_format\_start\_file}{flag\_format\_start\_file}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+format\+\_\+start\+\_\+file =1}
+
+\Hypertarget{classparameters_a9ccb67911e76d6a274296e61780b5e82}\label{classparameters_a9ccb67911e76d6a274296e61780b5e82} 
+\index{parameters@{parameters}!flag\_input\_version@{flag\_input\_version}}
+\index{flag\_input\_version@{flag\_input\_version}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_input\_version}{flag\_input\_version}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+input\+\_\+version =2}
+
+\Hypertarget{classparameters_a241ed966b39f70e5652daf43a6881e68}\label{classparameters_a241ed966b39f70e5652daf43a6881e68} 
+\index{parameters@{parameters}!flag\_iter\_print@{flag\_iter\_print}}
+\index{flag\_iter\_print@{flag\_iter\_print}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_iter\_print}{flag\_iter\_print}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+iter\+\_\+print}
+
+\Hypertarget{classparameters_af32d08110f9cf70c21e4ea751997a15b}\label{classparameters_af32d08110f9cf70c21e4ea751997a15b} 
+\index{parameters@{parameters}!flag\_Lconc@{flag\_Lconc}}
+\index{flag\_Lconc@{flag\_Lconc}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_Lconc}{flag\_Lconc}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+\+Lconc}
+
+\Hypertarget{classparameters_aaf06e06f31e84f1292dcc0f1f527b97b}\label{classparameters_aaf06e06f31e84f1292dcc0f1f527b97b} 
+\index{parameters@{parameters}!flag\_Mconc@{flag\_Mconc}}
+\index{flag\_Mconc@{flag\_Mconc}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_Mconc}{flag\_Mconc}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+\+Mconc}
+
+\Hypertarget{classparameters_af61d01aa1accce3019c21ef11ead62e5}\label{classparameters_af61d01aa1accce3019c21ef11ead62e5} 
+\index{parameters@{parameters}!flag\_naming@{flag\_naming}}
+\index{flag\_naming@{flag\_naming}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_naming}{flag\_naming}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+naming =1}
+
+\Hypertarget{classparameters_a8f88fe16502d5d955052c67a21fd4063}\label{classparameters_a8f88fe16502d5d955052c67a21fd4063} 
+\index{parameters@{parameters}!flag\_output\_format@{flag\_output\_format}}
+\index{flag\_output\_format@{flag\_output\_format}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_output\_format}{flag\_output\_format}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+output\+\_\+format =1}
+
+\Hypertarget{classparameters_a3e72be907a165a91a08da19514177c77}\label{classparameters_a3e72be907a165a91a08da19514177c77} 
+\index{parameters@{parameters}!flag\_run\_mode@{flag\_run\_mode}}
+\index{flag\_run\_mode@{flag\_run\_mode}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_run\_mode}{flag\_run\_mode}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+run\+\_\+mode =0}
+
+\Hypertarget{classparameters_a221973246f802653c9d8a9cdaedcce4b}\label{classparameters_a221973246f802653c9d8a9cdaedcce4b} 
+\index{parameters@{parameters}!flag\_start@{flag\_start}}
+\index{flag\_start@{flag\_start}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_start}{flag\_start}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+start}
+
+\Hypertarget{classparameters_a00b5e3dac1a0d92666505199239bd697}\label{classparameters_a00b5e3dac1a0d92666505199239bd697} 
+\index{parameters@{parameters}!flag\_subversion@{flag\_subversion}}
+\index{flag\_subversion@{flag\_subversion}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_subversion}{flag\_subversion}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+subversion =0}
+
+\Hypertarget{classparameters_ae1e84ca3b4f0887d02b65ca986068386}\label{classparameters_ae1e84ca3b4f0887d02b65ca986068386} 
+\index{parameters@{parameters}!flag\_verbosity@{flag\_verbosity}}
+\index{flag\_verbosity@{flag\_verbosity}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_verbosity}{flag\_verbosity}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+verbosity =0}
+
+\Hypertarget{classparameters_a40e16b1a0c3091a51735ecfb4639db4e}\label{classparameters_a40e16b1a0c3091a51735ecfb4639db4e} 
+\index{parameters@{parameters}!flag\_version@{flag\_version}}
+\index{flag\_version@{flag\_version}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{flag\_version}{flag\_version}}
+{\footnotesize\ttfamily int parameters\+::flag\+\_\+version =1}
+
+\Hypertarget{classparameters_a9f0502fe30f54de766a54aa41cf25c6a}\label{classparameters_a9f0502fe30f54de766a54aa41cf25c6a} 
+\index{parameters@{parameters}!input\_file@{input\_file}}
+\index{input\_file@{input\_file}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{input\_file}{input\_file}}
+{\footnotesize\ttfamily std\+::string parameters\+::input\+\_\+file ="{}HERCULES\+\_\+input.\+yml"{}}
+
+\Hypertarget{classparameters_ad479f0da64a786c27e9643f94562990b}\label{classparameters_ad479f0da64a786c27e9643f94562990b} 
+\index{parameters@{parameters}!Ndiv\_Xstep@{Ndiv\_Xstep}}
+\index{Ndiv\_Xstep@{Ndiv\_Xstep}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{Ndiv\_Xstep}{Ndiv\_Xstep}}
+{\footnotesize\ttfamily int parameters\+::\+Ndiv\+\_\+\+Xstep}
+
+\Hypertarget{classparameters_afc9afa28a9586d6dddea3c620c672de5}\label{classparameters_afc9afa28a9586d6dddea3c620c672de5} 
+\index{parameters@{parameters}!nint\_max@{nint\_max}}
+\index{nint\_max@{nint\_max}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{nint\_max}{nint\_max}}
+{\footnotesize\ttfamily int parameters\+::nint\+\_\+max}
+
+\Hypertarget{classparameters_aa4a073f00896795c0d6327e451e4a768}\label{classparameters_aa4a073f00896795c0d6327e451e4a768} 
+\index{parameters@{parameters}!omega\_param@{omega\_param}}
+\index{omega\_param@{omega\_param}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{omega\_param}{omega\_param}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ parameters\+::omega\+\_\+param}
+
+\Hypertarget{classparameters_abf4ad99e44e2526399860c11e8c3be23}\label{classparameters_abf4ad99e44e2526399860c11e8c3be23} 
+\index{parameters@{parameters}!output\_dir@{output\_dir}}
+\index{output\_dir@{output\_dir}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{output\_dir}{output\_dir}}
+{\footnotesize\ttfamily std\+::string parameters\+::output\+\_\+dir ="{}Output/"{}}
+
+\Hypertarget{classparameters_a717605b9c68057a4abb34c3166c88cc1}\label{classparameters_a717605b9c68057a4abb34c3166c88cc1} 
+\index{parameters@{parameters}!run\_name@{run\_name}}
+\index{run\_name@{run\_name}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{run\_name}{run\_name}}
+{\footnotesize\ttfamily std\+::string parameters\+::run\+\_\+name ="{}"{}}
+
+\Hypertarget{classparameters_aaf65fc2e169eff54bc84fe622fa51a78}\label{classparameters_aaf65fc2e169eff54bc84fe622fa51a78} 
+\index{parameters@{parameters}!run\_name\_base@{run\_name\_base}}
+\index{run\_name\_base@{run\_name\_base}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{run\_name\_base}{run\_name\_base}}
+{\footnotesize\ttfamily std\+::string parameters\+::run\+\_\+name\+\_\+base}
+
+\Hypertarget{classparameters_a75d8754d6af279bad151c9aeec7b710e}\label{classparameters_a75d8754d6af279bad151c9aeec7b710e} 
+\index{parameters@{parameters}!start\_file@{start\_file}}
+\index{start\_file@{start\_file}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{start\_file}{start\_file}}
+{\footnotesize\ttfamily std\+::string parameters\+::start\+\_\+file}
+
+\Hypertarget{classparameters_ab7449ddcc9413b78fe170da7d45408e1}\label{classparameters_ab7449ddcc9413b78fe170da7d45408e1} 
+\index{parameters@{parameters}!thermo\_var\_output@{thermo\_var\_output}}
+\index{thermo\_var\_output@{thermo\_var\_output}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{thermo\_var\_output}{thermo\_var\_output}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::string$>$ parameters\+::thermo\+\_\+var\+\_\+output}
+
+\Hypertarget{classparameters_a33419c471a54a2bcc2ba43b7c5db13a9}\label{classparameters_a33419c471a54a2bcc2ba43b7c5db13a9} 
+\index{parameters@{parameters}!toll@{toll}}
+\index{toll@{toll}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{toll}{toll}}
+{\footnotesize\ttfamily double parameters\+::toll}
+
+\Hypertarget{classparameters_ad085c73f47e3e6c6a1e9f96b58b60168}\label{classparameters_ad085c73f47e3e6c6a1e9f96b58b60168} 
+\index{parameters@{parameters}!toll\_array@{toll\_array}}
+\index{toll\_array@{toll\_array}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{toll\_array}{toll\_array}}
+{\footnotesize\ttfamily double parameters\+::toll\+\_\+array}
+
+\Hypertarget{classparameters_a7c461cbbc6a032550555427229b6e56d}\label{classparameters_a7c461cbbc6a032550555427229b6e56d} 
+\index{parameters@{parameters}!Xfinal@{Xfinal}}
+\index{Xfinal@{Xfinal}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{Xfinal}{Xfinal}}
+{\footnotesize\ttfamily double parameters\+::\+Xfinal}
+
+\Hypertarget{classparameters_a5e092c2c7f3dbd9d0ee4a09ff32e253f}\label{classparameters_a5e092c2c7f3dbd9d0ee4a09ff32e253f} 
+\index{parameters@{parameters}!xi\_nint\_max@{xi\_nint\_max}}
+\index{xi\_nint\_max@{xi\_nint\_max}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{xi\_nint\_max}{xi\_nint\_max}}
+{\footnotesize\ttfamily int parameters\+::xi\+\_\+nint\+\_\+max}
+
+\Hypertarget{classparameters_af7ada62a1086a65348070d9e133ed015}\label{classparameters_af7ada62a1086a65348070d9e133ed015} 
+\index{parameters@{parameters}!xi\_toll@{xi\_toll}}
+\index{xi\_toll@{xi\_toll}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{xi\_toll}{xi\_toll}}
+{\footnotesize\ttfamily double parameters\+::xi\+\_\+toll}
+
+\Hypertarget{classparameters_a34590157234eaca3d01fddb2a4ce00ff}\label{classparameters_a34590157234eaca3d01fddb2a4ce00ff} 
+\index{parameters@{parameters}!xi\_toll\_array@{xi\_toll\_array}}
+\index{xi\_toll\_array@{xi\_toll\_array}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{xi\_toll\_array}{xi\_toll\_array}}
+{\footnotesize\ttfamily double parameters\+::xi\+\_\+toll\+\_\+array}
+
+\Hypertarget{classparameters_ab76d377f4b34cfdb2dd3badbfd73c945}\label{classparameters_ab76d377f4b34cfdb2dd3badbfd73c945} 
+\index{parameters@{parameters}!Xstep@{Xstep}}
+\index{Xstep@{Xstep}!parameters@{parameters}}
+\doxysubsubsection{\texorpdfstring{Xstep}{Xstep}}
+{\footnotesize\ttfamily double parameters\+::\+Xstep}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+HERCULES\+\_\+development/\+Source\+\_\+code/\mbox{\hyperlink{parameters__class_8h}{parameters\+\_\+class.\+h}}\item 
+HERCULES\+\_\+development/\+Source\+\_\+code/\mbox{\hyperlink{parameters__functions_8cc}{parameters\+\_\+functions.\+cc}}\end{DoxyCompactItemize}

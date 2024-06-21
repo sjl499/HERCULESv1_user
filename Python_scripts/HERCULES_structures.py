@@ -351,13 +351,13 @@ class HERCULES_planet(object):
             #initialise layers and read in
             for i in np.arange(0,self.Nlayer):
                 self.layers.append(HERCULES_concentric_layer())
-                self.layers[i].read_binary(f)
+                self.layers[i].read_binary(f,flag_output_format)
 
 
             #initialise materials and read in
             for i in np.arange(0,self.Nmaterial):
                 self.materials.append(HERCULES_EOS())
-                self.materials[i].read_binary(f)
+                self.materials[i].read_binary(f,flag_output_format)
 
 
     ###################################################

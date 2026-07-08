@@ -10,8 +10,7 @@
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 #
-import os
-import sys
+from pathlib import Path
 # sys.path.insert(0, os.path.abspath('.'))
 
 
@@ -98,7 +97,8 @@ html_css_files = ['css/custom.css',]
 #}
 
 
-#For the breathe extension
-sys.path.append("/Users/vq21447/Documents/breathe")
-breathe_projects = {"hercules": "/Users/vq21447/Documents/HERCULES_development/Documentation/source/doxygen_output/xml/"}
-breathe_default_project = "myproject"
+# For the Breathe extension. Doxygen writes XML into this path before Sphinx is
+# run, and Breathe imports that XML into selected Sphinx pages.
+docs_source_dir = Path(__file__).resolve().parent
+breathe_projects = {"hercules": str(docs_source_dir / "doxygen_output" / "xml")}
+breathe_default_project = "hercules"

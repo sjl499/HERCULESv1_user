@@ -1,10 +1,36 @@
-#!bash
-#Script to buidl documentation
+#!/usr/bin/env bash
+# Build the HERCULES Sphinx and Doxygen documentation.
 
+set -euo pipefail
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+doc_dir="$(cd "${script_dir}/.." && pwd)"
+sphinx_build_dir="${script_dir}/_build"
+doxygen_build_dir="${script_dir}/doxygen_output"
+sphinx_output_dir="${doc_dir}/Sphinx_html"
+doxygen_output_dir="${doc_dir}/doxygen_html"
+
+cd "${script_dir}"
+
+for tool in doxygen sphinx-build; do
+    if ! command -v "${tool}" >/dev/null 2>&1; then
+        echo "Error: ${tool} was not found. Activate the hercules-docs environment first." >&2
+        exit 127
+    fi
+done
+
+rm -rf "${sphinx_build_dir}" "${doxygen_build_dir}" "${sphinx_output_dir}" "${doxygen_output_dir}"
+
+echo "Building Doxygen output..."
 doxygen Doxyfile
 
-sphinx-build -E -b html . _build
+echo "Building Sphinx output..."
+sphinx-build -E -b html -n -W . "${sphinx_build_dir}"
 
-cp -r doxygen_output/html ../doxygen_html
+echo "Copying generated documentation..."
+cp -R "${doxygen_build_dir}/html" "${doxygen_output_dir}"
+cp -R "${sphinx_build_dir}" "${sphinx_output_dir}"
 
-cp -r _build ../Sphinx_html
+echo "Documentation built successfully:"
+echo "  ${sphinx_output_dir}"
+echo "  ${doxygen_output_dir}"

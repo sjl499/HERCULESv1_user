@@ -4,7 +4,8 @@ channels:
 dependencies:
   - python=3.11
   - doxygen>=1.9
-  - sphinx>=5
-  - sphinx_rtd_theme
+  - sphinx>=7.2,<9
+  - sphinx_rtd_theme>=2,<4
+  - docutils>=0.20,<0.22
   - sphinxcontrib-bibtex
-  - breathe
+  - breathe>=4.36,<5

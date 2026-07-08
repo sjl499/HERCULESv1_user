@@ -41,7 +41,7 @@ Figures :numref:`HUG-fig-test_kmax` and :numref:`HUG-fig-test_kmax1` show the fr
 :numref:`HUG-fig-test_dxi` shows the fractional absolute error of bodies calculated using different :math:`\delta\xi`. The results are very weakly dependent on :math:`\delta\xi` for the range of parameters we considered.
 
 .. _HUG-fig-test_dxi:
-.. figure:: ../../Figures/Test_dxi.pdf
+.. figure:: ../../Figures/Test_dxi.png
    :align: left
 
    Testing of sensitivity to :math:`\delta \xi`. Fractional difference relative to a reference run with :math:`\delta \xi = 10^{-7}`.

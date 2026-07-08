@@ -3,6 +3,9 @@
 
 set -euo pipefail
 
+export LC_ALL=C
+export LANG=C
+
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 doc_dir="$(cd "${script_dir}/.." && pwd)"
 sphinx_build_dir="${script_dir}/_build"

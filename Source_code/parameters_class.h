@@ -283,11 +283,9 @@ class parameters
    * \param[in,out] file Binary output stream to write to. The stream should
    * already be open in binary mode and positioned where the parameter block
    * should begin.
-   * \param[in] flag_file_format Binary structure file format to write.
+   * \param[in] flag_file_format Flag for which binary structure file format to write.
    * Supported values are 1 for the current HERCULES format, and 0 only for the
-   * legacy v1-compatible format. Format 0 writes a shorter parameter record
-   * with fixed-width strings and omits fields added after v1.
-   *
+   * legacy v1-compatible format.
    * \rst
    * This value normally follows ``Output:flag_output_format``. See Section
    * :ref:`HUG-sec-output`.
@@ -302,11 +300,9 @@ class parameters
    * \param[in,out] file Binary input stream to read from. The stream should
    * already be open in binary mode and positioned at the start of the parameter
    * block.
-   * \param[in] flag_file_format Binary structure file format to read.
+   * \param[in] flag_file_format Flag for which binary structure file format to read.
    * Supported values are 1 for the current HERCULES format, and 0 only for the
-   * legacy v1-compatible format. Format 0 expects the shorter v1 parameter
-   * record with fixed-width strings and without fields added after v1.
-   *
+   * legacy v1-compatible format.
    * \rst
    * When reading a full structure file, ``read_binary_structure`` detects the
    * stored format automatically for format 1 and later. The

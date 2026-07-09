@@ -286,6 +286,7 @@ class parameters
    * \param[in] flag_file_format Flag for which binary structure file format to write.
    * Supported values are 1 for the current HERCULES format, and 0 only for the
    * legacy v1-compatible format.
+   * <br>
    * \rst
    * This value normally follows ``Output:flag_output_format``. See Section
    * :ref:`HUG-sec-output`.
@@ -303,6 +304,7 @@ class parameters
    * \param[in] flag_file_format Flag for which binary structure file format to read.
    * Supported values are 1 for the current HERCULES format, and 0 only for the
    * legacy v1-compatible format.
+   * <br>
    * \rst
    * When reading a full structure file, ``read_binary_structure`` detects the
    * stored format automatically for format 1 and later. The

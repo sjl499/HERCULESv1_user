@@ -124,8 +124,10 @@
 Using the default make file, HERCULES can be compiled from the <code class="file docutils literal notranslate"><span class="pre">Source_code</span></code> directory using the <code class="code docutils literal notranslate"><span class="pre">make</span></code> command.</p>
 <section id="required-c-libraries">
 <h2>Required C++ libraries<a class="headerlink" href="#required-c-libraries" title="Link to this heading"></a></h2>
-<p>Other than the standard C++ libraries, HERCULES requires the <a class="reference external" href="http://www.boost.org/doc/libs/1_60_0/libs/math/doc/html/special.html">boost special function maths library</a>.
-The <em>boost</em> libraries are to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.</p>
+<p>Other than the standard C++ libraries, HERCULES requires the <a class="reference external" href="https://www.boost.org/doc/libs/1_90_0/libs/math/doc/html/index.html">boost special function maths library</a>.
+The current development machine uses boost 1.90.0_1 installed through Homebrew, with <code class="docutils literal notranslate"><span class="pre">BOOST_LIB_VERSION</span></code> reported as <code class="docutils literal notranslate"><span class="pre">1_90</span></code> in <code class="file docutils literal notranslate"><span class="pre">/opt/homebrew/include/boost/version.hpp</span></code>.
+For new installations, use boost 1.90 or later if available. Older boost versions may also work if they provide the required special functions, but the current build has been checked against boost 1.90.
+The <em>boost</em> libraries are used to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.</p>
 </section>
 <section id="gnu-compiler">
 <h2>GNU compiler<a class="headerlink" href="#gnu-compiler" title="Link to this heading"></a></h2>

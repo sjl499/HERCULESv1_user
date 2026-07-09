@@ -15,8 +15,10 @@ Required C++ libraries
 -------------------------------
 
 Other than the standard C++ libraries, HERCULES requires the `boost special function maths library
-<http://www.boost.org/doc/libs/1_60_0/libs/math/doc/html/special.html>`_.
-The *boost* libraries are to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred. 
+<https://www.boost.org/doc/libs/1_90_0/libs/math/doc/html/index.html>`_.
+The current development machine uses boost 1.90.0_1 installed through Homebrew, with ``BOOST_LIB_VERSION`` reported as ``1_90`` in :file:`/opt/homebrew/include/boost/version.hpp`.
+For new installations, use boost 1.90 or later if available. Older boost versions may also work if they provide the required special functions, but the current build has been checked against boost 1.90.
+The *boost* libraries are used to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.
 
 
 GNU compiler

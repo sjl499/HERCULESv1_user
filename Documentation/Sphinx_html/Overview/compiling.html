@@ -49,7 +49,7 @@
 <li class="toctree-l1"><a class="reference internal" href="acquiring.html">Acquiring HERCULES</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Compilation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#required-c-libraries">Required C++ libraries</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#gnu-compilers">GNU compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gnu-compiler">GNU compiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#intel-compilers">Intel compilers</a></li>
 </ul>
 </li>
@@ -120,18 +120,18 @@
              
   <section id="compilation">
 <span id="hug-sec-compiling"></span><h1>Compilation<a class="headerlink" href="#compilation" title="Link to this heading"></a></h1>
-<p>HERCULES can be compiled using both the <a class="reference external" href="https://gcc.gnu.org/">GNU</a> and <a class="reference external" href="https://software.intel.com/en-us/c-compilers">intel</a> C++ compilers. Example make files, <code class="file docutils literal notranslate"><span class="pre">Makefile_gcc</span></code> and <code class="file docutils literal notranslate"><span class="pre">Makefile_icc</span></code>, are provided with the HERCULES source code. The main text of the make file is the same in both cases but the flags relevant to the two compilers are given below.
-Using these make files, HERCULES can be compiled using the <code class="code docutils literal notranslate"><span class="pre">make</span></code> command.</p>
+<p>HERCULES requires a C++14-capable compiler. It can be compiled using both the <a class="reference external" href="https://gcc.gnu.org/">GNU</a> and <a class="reference external" href="https://software.intel.com/en-us/c-compilers">Intel</a> C++ compilers. A default <code class="file docutils literal notranslate"><span class="pre">Makefile</span></code> and older compiler-specific example make files, <code class="file docutils literal notranslate"><span class="pre">Makefile_gcc</span></code> and <code class="file docutils literal notranslate"><span class="pre">Makefile_icc</span></code>, are provided with the HERCULES source code. The main text of the make files is similar but the compiler flags may need to be adjusted for the local location of the boost libraries.
+Using the default make file, HERCULES can be compiled from the <code class="file docutils literal notranslate"><span class="pre">Source_code</span></code> directory using the <code class="code docutils literal notranslate"><span class="pre">make</span></code> command.</p>
 <section id="required-c-libraries">
 <h2>Required C++ libraries<a class="headerlink" href="#required-c-libraries" title="Link to this heading"></a></h2>
 <p>Other than the standard C++ libraries, HERCULES requires the <a class="reference external" href="http://www.boost.org/doc/libs/1_60_0/libs/math/doc/html/special.html">boost special function maths library</a>.
 The <em>boost</em> libraries are to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.</p>
 </section>
-<section id="gnu-compilers">
-<h2>GNU compilers<a class="headerlink" href="#gnu-compilers" title="Link to this heading"></a></h2>
-<p>I used the following flags for the GNU C++ compiler to compile HERCULES on a late-2013 iMac running macOS Sierra version 10.12.6.
-Note that the <code class="code docutils literal notranslate"><span class="pre">-l</span></code> flag is the location of the boost libraries.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-o1<span class="w"> </span>-ansi<span class="w"> </span>-g<span class="w"> </span>-Wall<span class="w"> </span>-std<span class="o">=</span>c++11<span class="w"> </span>-I<span class="w"> </span>/Applications/C_libraries/boost_1_59_0
+<section id="gnu-compiler">
+<h2>GNU compiler<a class="headerlink" href="#gnu-compiler" title="Link to this heading"></a></h2>
+<p>The default <code class="file docutils literal notranslate"><span class="pre">Makefile</span></code> uses the GNU C++ compiler. The current flags use C++14 and include common Homebrew boost include paths. Use the path appropriate for the local system; if multiple <code class="code docutils literal notranslate"><span class="pre">CFLAGS</span></code> lines are present, the last active line is the one used by <code class="code docutils literal notranslate"><span class="pre">make</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-o3<span class="w"> </span>-ansi<span class="w"> </span>-g<span class="w"> </span>-Wall<span class="w"> </span>-std<span class="o">=</span>c++14<span class="w"> </span>-I<span class="w"> </span>/usr/local/opt/boost/include
+<span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-o3<span class="w"> </span>-ansi<span class="w"> </span>-g<span class="w"> </span>-Wall<span class="w"> </span>-std<span class="o">=</span>c++14<span class="w"> </span>-I<span class="w"> </span>/opt/homebrew/include
 <span class="nv">LIBS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-l<span class="w"> </span>stdc++<span class="w"> </span>-lm
 <span class="nv">CXX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>g++
 </pre></div>
@@ -139,9 +139,9 @@ Note that the <code class="code docutils literal notranslate"><span class="pre">
 </section>
 <section id="intel-compilers">
 <h2>Intel compilers<a class="headerlink" href="#intel-compilers" title="Link to this heading"></a></h2>
-<p>The followings flags for the intel C++ compiler have been used to successfully compile HERCULES on the <a class="reference external" href="https://www.rc.fas.harvard.edu/odyssey/">Harvard Odyssey cluster</a>.
+<p>The following flags for the Intel C++ compiler have been used to successfully compile HERCULES on the <a class="reference external" href="https://www.rc.fas.harvard.edu/odyssey/">Harvard Odyssey cluster</a>.
 Note that a flag to the location of the boost libraries might be required on other systems.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-O3<span class="w"> </span>-std<span class="o">=</span>c++11
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-O3<span class="w"> </span>-std<span class="o">=</span>c++14
 <span class="nv">LIBS</span><span class="w"> </span><span class="o">=</span>
 <span class="nv">CXX</span><span class="o">=</span>icc
 </pre></div>

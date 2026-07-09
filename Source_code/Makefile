@@ -1,10 +1,10 @@
 #SJL: 10/15
 #The make file for the HERCULES code using gnu compilers
 
-#CFLAGS = -o3 -ansi -g -Wall -std=c++11 -I /Applications/C_libraries/boost_1_59_0
-CFLAGS = -o3 -ansi -g -Wall -std=c++11 -I /usr/local/opt/boost/include
-CFLAGS = -o3 -ansi -g -Wall -std=c++11 -I /opt/homebrew/include 
-LIBS = -l stdc++ -lm 
+#CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I /Applications/C_libraries/boost_1_59_0
+CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I /usr/local/opt/boost/include
+CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I /opt/homebrew/include
+LIBS = -l stdc++ -lm
 CXX = g++
 OBJECTS= hercules.o initialisation.o EOS_functions.o thermo_profile_functions.o vector_operators.o planet_functions.o concentric_layer_functions.o general_functions.o itterate.o parameters_functions.o io_routines.o parser.o
 

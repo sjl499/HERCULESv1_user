@@ -286,8 +286,11 @@ class parameters
    * \param[in] flag_file_format Flag for which binary structure file format to write.
    * Supported values are 1 for the current HERCULES format, and 0 only for the
    * legacy v1-compatible format.
-   * <br>
    * \rst
+   * .. raw:: html
+   *
+   *    <div style="height: 1.25em;"></div>
+   *
    * This value normally follows ``Output:flag_output_format``. See Section
    * :ref:`HUG-sec-output`.
    * \endrst
@@ -304,8 +307,11 @@ class parameters
    * \param[in] flag_file_format Flag for which binary structure file format to read.
    * Supported values are 1 for the current HERCULES format, and 0 only for the
    * legacy v1-compatible format.
-   * <br>
    * \rst
+   * .. raw:: html
+   *
+   *    <div style="height: 1.25em;"></div>
+   *
    * When reading a full structure file, ``read_binary_structure`` detects the
    * stored format automatically for format 1 and later. The
    * ``Initialization:flag_format_start_file`` input parameter is only needed

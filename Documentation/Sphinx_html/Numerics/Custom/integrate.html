@@ -76,7 +76,6 @@
 <li class="toctree-l2"><a class="reference internal" href="vector_math.html">C++ std::vector operations</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Adaptive integration routine</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#_CPPv49integrateRNSt6vectorIdEEdii"><code class="docutils literal notranslate"><span class="pre">integrate()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#_CPPv44testdii"><code class="docutils literal notranslate"><span class="pre">test()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="constants.html">Fixed constants</a></li>
@@ -126,16 +125,36 @@
              
   <section id="adaptive-integration-routine">
 <h1>Adaptive integration routine<a class="headerlink" href="#adaptive-integration-routine" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">integrate</span></code> function integrates evenly spaced sampled points. The routine is adapted to use the most accurate method available for the number of intervals from Bode’s rule; Simpson’s ‘3/8’ths rule; Simpson’s rule; the trapezoidal rule; or the extended Simpson’s rule <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../Theory/bib.html#id743" title="Eric Ziegel, William Press, Brian Flannery, Saul Teukolsky, and William Vetterling. Numerical Recipes: The Art of Scientific Computing. Cambridge University Press, 3rd edition, 2007. ISBN 0521431085. doi:10.2307/1269484.">Ziegel <em>et al.</em>, 2007</a>]</span>.</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv49integrateRNSt6vectorIdEEdii">
-<span id="_CPPv39integrateRNSt6vectorIdEEdii"></span><span id="_CPPv29integrateRNSt6vectorIdEEdii"></span><span id="integrate__std::vector:double:R.double.i.i"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">integrate</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">integrand</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_start</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_end</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49integrateRNSt6vectorIdEEdii" title="Link to this definition"></a><br /></dt>
-<dd><p>Function that integrates a function from evenly spaced sampled points. The routine is adapted to use the most accurate method available for the number of points from: Bode’s rule; Simpson’s ‘3/8’ths rule; Simpson’s rule; or the extended Simpson’s rule <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../Theory/bib.html#id743" title="Eric Ziegel, William Press, Brian Flannery, Saul Teukolsky, and William Vetterling. Numerical Recipes: The Art of Scientific Computing. Cambridge University Press, 3rd edition, 2007. ISBN 0521431085. doi:10.2307/1269484.">Ziegel <em>et al.</em>, 2007</a>]</span>.</p>
+<span id="_CPPv39integrateRNSt6vectorIdEEdii"></span><span id="_CPPv29integrateRNSt6vectorIdEEdii"></span><span id="integrate__std::vector:double:R.double.i.i"></span><span class="target" id="general__functions_8h_1a348574ba332d4df5b205585f93692069"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">integrate</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">integrand</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_start</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_end</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49integrateRNSt6vectorIdEEdii" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to integrate a vector sampled at evenly spaced points. </p>
+<p><p><p>The integration rule is chosen from the number of intervals:</p>
+<p>0: return 0.</p>
+<p>1: trapezoidal rule.</p>
+<p>2: Simpson’s rule.</p>
+<p>3: Simpson’s 3/8 rule.</p>
+<p>4: Bode’s rule.</p>
+<p>5 or more: extended Simpson’s rule.</p>
+<p>The indices are inclusive and must lie within <code class="docutils literal notranslate"><span class="pre">integrand</span></code> with
+<code class="docutils literal notranslate"><span class="pre">ind_end</span> <span class="pre">&gt;=</span> <span class="pre">ind_start</span></code>.</p>
+</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>integrand</strong> – Vector of sampled integrand values. </p></li>
+<li><p><strong>h</strong> – Spacing between adjacent sample points. </p></li>
+<li><p><strong>ind_start</strong> – Index of the first point to include in the integral. </p></li>
+<li><p><strong>ind_end</strong> – Index of the last point to include in the integral. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Integral between <code class="docutils literal notranslate"><span class="pre">ind_start</span></code> and <code class="docutils literal notranslate"><span class="pre">ind_end</span></code>.</p>
+</dd>
+</dl>
 </dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv44testdii">
-<span id="_CPPv34testdii"></span><span id="_CPPv24testdii"></span><span id="test__double.i.i"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">test</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_start</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_end</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv44testdii" title="Link to this definition"></a><br /></dt>
-<dd></dd></dl>
 
 </section>
 

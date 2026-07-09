@@ -114,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a348574ba332d4df5b205585f93692069" id="r_a348574ba332d4df5b205585f93692069"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a348574ba332d4df5b205585f93692069">integrate</a> (std::vector&lt; double &gt; &amp;integrand, double h, int ind_start, int ind_end)</td></tr>
+<tr class="memdesc:a348574ba332d4df5b205585f93692069"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to integrate a vector sampled at evenly spaced points.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a348574ba332d4df5b205585f93692069" name="a348574ba332d4df5b205585f93692069"></a>
@@ -145,6 +146,35 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Function to integrate a vector sampled at evenly spaced points. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">integrand</td><td>Vector of sampled integrand values. </td></tr>
+    <tr><td class="paramname">h</td><td>Spacing between adjacent sample points. </td></tr>
+    <tr><td class="paramname">ind_start</td><td>Index of the first point to include in the integral. </td></tr>
+    <tr><td class="paramname">ind_end</td><td>Index of the last point to include in the integral. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Integral between <span class="tt">ind_start</span> and <span class="tt">ind_end</span>.</dd></dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* The integration rule is chosen from the number of intervals:
+*
+* 0: return 0.
+*
+* 1: trapezoidal rule.
+*
+* 2: Simpson's rule.
+*
+* 3: Simpson's 3/8 rule.
+*
+* 4: Bode's rule.
+*
+* 5 or more: extended Simpson's rule.
+*
+* The indices are inclusive and must lie within ``integrand`` with
+* ``ind_end &gt;= ind_start``.
+* </pre> 
 </div>
 </div>
 </div><!-- contents -->

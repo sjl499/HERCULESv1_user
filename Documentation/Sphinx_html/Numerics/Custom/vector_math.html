@@ -73,7 +73,24 @@
 <li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Other functions and namespaces</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="differentiation.html">Custom differentiation routine</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">C++ std::vector operations</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">C++ std::vector operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv47VecDoub"><code class="docutils literal notranslate"><span class="pre">VecDoub</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub11VecMultiplyERNSt6vectorIdEERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">VecMultiply()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub9VecDivideERNSt6vectorIdEERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">VecDivide()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub12ScalMultiplyEdRNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">ScalMultiply()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub6VecExpERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">VecExp()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub6VecSumERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">VecSum()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub6VecPowERNSt6vectorIdEEd"><code class="docutils literal notranslate"><span class="pre">VecPow()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub6VecAddERNSt6vectorIdEERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">VecAdd()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub11VecSubtractERNSt6vectorIdEERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">VecSubtract()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub11VecExponentEdRNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">VecExponent()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub7ScalAddEdRNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">ScalAdd()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N7VecDoub8VecGrad2ERNSt6vectorIdEERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">VecGrad2()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN7VecDoub11Mat2DRotateENSt6vectorINSt6vectorI1TEEEERNSt6vectorINSt6vectorI1TEEEE"><code class="docutils literal notranslate"><span class="pre">Mat2DRotate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="integrate.html">Adaptive integration routine</a></li>
 <li class="toctree-l2"><a class="reference internal" href="constants.html">Fixed constants</a></li>
 </ul>
@@ -124,7 +141,223 @@
 <h1>C++ std::vector operations<a class="headerlink" href="#c-std-vector-operations" title="Link to this heading"></a></h1>
 <p>In HERCULES we use the <code class="docutils literal notranslate"><span class="pre">std::vector</span></code> class to store the properties of the planet, layers, etc.
 There are limited inbuilt functions for manipulation of vectors in C++ as if they were mathematical vectors and so we have developed our own.
-These are used sporadically throughout the code and detailed in <code class="docutils literal notranslate"><span class="pre">vector_operations.h</span></code> and <code class="docutils literal notranslate"><span class="pre">vector_operations.cc</span></code>.</p>
+These are used sporadically throughout the code and detailed in <code class="docutils literal notranslate"><span class="pre">vector_operations.h</span></code> and <code class="docutils literal notranslate"><span class="pre">vector_operators.cc</span></code>.</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv47VecDoub">
+<span id="_CPPv37VecDoub"></span><span id="_CPPv27VecDoub"></span><span id="VecDoub"></span><span class="target" id="namespace_vec_doub"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VecDoub</span></span></span><a class="headerlink" href="#_CPPv47VecDoub" title="Link to this definition"></a><br /></dt>
+<dd><p>Namespace for operations on vectors of doubles. </p>
+<p>The <code class="docutils literal notranslate"><span class="pre">VecDoub</span></code> namespace contains helper functions that apply common
+arithmetic operations to <code class="docutils literal notranslate"><span class="pre">std::vector&lt;double&gt;</span></code> objects. The element-wise
+functions assume that the input vectors have compatible lengths; no size
+checking is performed inside these routines.</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub11VecMultiplyERNSt6vectorIdEERNSt6vectorIdEE">
+<span id="_CPPv3N7VecDoub11VecMultiplyERNSt6vectorIdEERNSt6vectorIdEE"></span><span id="_CPPv2N7VecDoub11VecMultiplyERNSt6vectorIdEERNSt6vectorIdEE"></span><span id="VecDoub::VecMultiply__std::vector:double:R.std::vector:double:R"></span><span class="target" id="namespace_vec_doub_1a31870527c930800112f350d665f891d6"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VecMultiply</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v2</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub11VecMultiplyERNSt6vectorIdEERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to multiply two vectors element by element. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>v1</strong> – First input vector. </p></li>
+<li><p><strong>v2</strong> – Second input vector. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vector with entries <code class="docutils literal notranslate"><span class="pre">v1[i]</span> <span class="pre">*</span> <span class="pre">v2[i]</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub9VecDivideERNSt6vectorIdEERNSt6vectorIdEE">
+<span id="_CPPv3N7VecDoub9VecDivideERNSt6vectorIdEERNSt6vectorIdEE"></span><span id="_CPPv2N7VecDoub9VecDivideERNSt6vectorIdEERNSt6vectorIdEE"></span><span id="VecDoub::VecDivide__std::vector:double:R.std::vector:double:R"></span><span class="target" id="namespace_vec_doub_1ae1de7fb52101eb0c668a8d61e9ec41aa"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VecDivide</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v2</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub9VecDivideERNSt6vectorIdEERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to divide two vectors element by element. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>v1</strong> – Numerator vector. </p></li>
+<li><p><strong>v2</strong> – Denominator vector. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vector with entries <code class="docutils literal notranslate"><span class="pre">v1[i]</span> <span class="pre">/</span> <span class="pre">v2[i]</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub12ScalMultiplyEdRNSt6vectorIdEE">
+<span id="_CPPv3N7VecDoub12ScalMultiplyEdRNSt6vectorIdEE"></span><span id="_CPPv2N7VecDoub12ScalMultiplyEdRNSt6vectorIdEE"></span><span id="VecDoub::ScalMultiply__double.std::vector:double:R"></span><span class="target" id="namespace_vec_doub_1afafae7268fb045fb4c6081307021e1f1"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ScalMultiply</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">c1</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub12ScalMultiplyEdRNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to multiply a scalar and a vector. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>c1</strong> – Scalar multiplier. </p></li>
+<li><p><strong>v1</strong> – Input vector. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vector with entries <code class="docutils literal notranslate"><span class="pre">c1</span> <span class="pre">*</span> <span class="pre">v1[i]</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub6VecExpERNSt6vectorIdEE">
+<span id="_CPPv3N7VecDoub6VecExpERNSt6vectorIdEE"></span><span id="_CPPv2N7VecDoub6VecExpERNSt6vectorIdEE"></span><span id="VecDoub::VecExp__std::vector:double:R"></span><span class="target" id="namespace_vec_doub_1a7b98cd53d8d0dc94c5ba493816b60513"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VecExp</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub6VecExpERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to apply the exponential function to a vector. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>v1</strong> – Input vector. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vector with entries <code class="docutils literal notranslate"><span class="pre">exp(v1[i])</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub6VecSumERNSt6vectorIdEE">
+<span id="_CPPv3N7VecDoub6VecSumERNSt6vectorIdEE"></span><span id="_CPPv2N7VecDoub6VecSumERNSt6vectorIdEE"></span><span id="VecDoub::VecSum__std::vector:double:R"></span><span class="target" id="namespace_vec_doub_1a9f9bc987d948d79c602d94b4377137b9"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VecSum</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub6VecSumERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to sum the entries in a vector. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>v1</strong> – Input vector. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Sum of all entries in <code class="docutils literal notranslate"><span class="pre">v1</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub6VecPowERNSt6vectorIdEEd">
+<span id="_CPPv3N7VecDoub6VecPowERNSt6vectorIdEEd"></span><span id="_CPPv2N7VecDoub6VecPowERNSt6vectorIdEEd"></span><span id="VecDoub::VecPow__std::vector:double:R.double"></span><span class="target" id="namespace_vec_doub_1a1b45a7076413271878ea5126c2ebc47d"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VecPow</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">c1</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub6VecPowERNSt6vectorIdEEd" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to raise each entry in a vector to a power. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>v1</strong> – Input vector. </p></li>
+<li><p><strong>c1</strong> – Exponent. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vector with entries <code class="docutils literal notranslate"><span class="pre">v1[i]^c1</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub6VecAddERNSt6vectorIdEERNSt6vectorIdEE">
+<span id="_CPPv3N7VecDoub6VecAddERNSt6vectorIdEERNSt6vectorIdEE"></span><span id="_CPPv2N7VecDoub6VecAddERNSt6vectorIdEERNSt6vectorIdEE"></span><span id="VecDoub::VecAdd__std::vector:double:R.std::vector:double:R"></span><span class="target" id="namespace_vec_doub_1acf4105a32484988ac6e43709ba991a0b"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VecAdd</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v2</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub6VecAddERNSt6vectorIdEERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to add two vectors element by element. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>v1</strong> – First input vector. </p></li>
+<li><p><strong>v2</strong> – Second input vector. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vector with entries <code class="docutils literal notranslate"><span class="pre">v1[i]</span> <span class="pre">+</span> <span class="pre">v2[i]</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub11VecSubtractERNSt6vectorIdEERNSt6vectorIdEE">
+<span id="_CPPv3N7VecDoub11VecSubtractERNSt6vectorIdEERNSt6vectorIdEE"></span><span id="_CPPv2N7VecDoub11VecSubtractERNSt6vectorIdEERNSt6vectorIdEE"></span><span id="VecDoub::VecSubtract__std::vector:double:R.std::vector:double:R"></span><span class="target" id="namespace_vec_doub_1a4c3def6ad45f063874435f4dc0ba82fa"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VecSubtract</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v2</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub11VecSubtractERNSt6vectorIdEERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to subtract the second vector from the first. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>v1</strong> – Vector to subtract from. </p></li>
+<li><p><strong>v2</strong> – Vector to subtract. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vector with entries <code class="docutils literal notranslate"><span class="pre">v1[i]</span> <span class="pre">-</span> <span class="pre">v2[i]</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub11VecExponentEdRNSt6vectorIdEE">
+<span id="_CPPv3N7VecDoub11VecExponentEdRNSt6vectorIdEE"></span><span id="_CPPv2N7VecDoub11VecExponentEdRNSt6vectorIdEE"></span><span id="VecDoub::VecExponent__double.std::vector:double:R"></span><span class="target" id="namespace_vec_doub_1a9f48c488c73c674268f51811b99b9aac"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VecExponent</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">c1</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub11VecExponentEdRNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to raise a scalar base to vector-valued powers. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>c1</strong> – Scalar base. </p></li>
+<li><p><strong>v1</strong> – Input vector of exponents. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vector with entries <code class="docutils literal notranslate"><span class="pre">c1^v1[i]</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub7ScalAddEdRNSt6vectorIdEE">
+<span id="_CPPv3N7VecDoub7ScalAddEdRNSt6vectorIdEE"></span><span id="_CPPv2N7VecDoub7ScalAddEdRNSt6vectorIdEE"></span><span id="VecDoub::ScalAdd__double.std::vector:double:R"></span><span class="target" id="namespace_vec_doub_1acf29334afd884f4c93f38e45aa34c87e"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ScalAdd</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">c1</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub7ScalAddEdRNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to add a scalar to a vector. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>c1</strong> – Scalar addend. </p></li>
+<li><p><strong>v1</strong> – Input vector. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vector with entries <code class="docutils literal notranslate"><span class="pre">v1[i]</span> <span class="pre">+</span> <span class="pre">c1</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7VecDoub8VecGrad2ERNSt6vectorIdEERNSt6vectorIdEE">
+<span id="_CPPv3N7VecDoub8VecGrad2ERNSt6vectorIdEERNSt6vectorIdEE"></span><span id="_CPPv2N7VecDoub8VecGrad2ERNSt6vectorIdEERNSt6vectorIdEE"></span><span id="VecDoub::VecGrad2__std::vector:double:R.std::vector:double:R"></span><span class="target" id="namespace_vec_doub_1a87b3e35985a0fe872780b2667d5e6dda"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VecGrad2</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">y</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7VecDoub8VecGrad2ERNSt6vectorIdEERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the gradient of one vector with respect to another. </p>
+<p><p>The routine allows uneven spacing in <code class="docutils literal notranslate"><span class="pre">x</span></code>. The first and last entries use
+one-sided differences; the interior entries use centered differences.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>y</strong> – Values whose gradient is calculated. </p></li>
+<li><p><strong>x</strong> – Coordinate values for <code class="docutils literal notranslate"><span class="pre">y</span></code>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Second-order finite-difference estimate of <code class="docutils literal notranslate"><span class="pre">dy/dx</span></code> at each point.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN7VecDoub11Mat2DRotateENSt6vectorINSt6vectorI1TEEEERNSt6vectorINSt6vectorI1TEEEE">
+<span id="_CPPv3I0EN7VecDoub11Mat2DRotateERNSt6vectorINSt6vectorI1TEEEE"></span><span id="_CPPv2I0EN7VecDoub11Mat2DRotateERNSt6vectorINSt6vectorI1TEEEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespace_vec_doub_1a3193aa088476adfb0310979d1f0b7448"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN7VecDoub11Mat2DRotateENSt6vectorINSt6vectorI1TEEEERNSt6vectorINSt6vectorI1TEEEE" title="VecDoub::Mat2DRotate::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Mat2DRotate</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN7VecDoub11Mat2DRotateENSt6vectorINSt6vectorI1TEEEERNSt6vectorINSt6vectorI1TEEEE" title="VecDoub::Mat2DRotate::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">M</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN7VecDoub11Mat2DRotateENSt6vectorINSt6vectorI1TEEEERNSt6vectorINSt6vectorI1TEEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to transpose a 2D vector. </p>
+<p><p>The input matrix is expected to be non-empty and rectangular.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – Entry type stored in the 2D vector. </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>M</strong> – Input matrix represented as a vector of row vectors. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transposed matrix, with entries <code class="docutils literal notranslate"><span class="pre">answer[j][i]</span> <span class="pre">=</span> <span class="pre">M[i][j]</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
 </section>
 
 

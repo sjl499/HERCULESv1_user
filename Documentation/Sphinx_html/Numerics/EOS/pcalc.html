@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calculation of pressure &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -123,17 +123,17 @@
            <div itemprop="articleBody">
              
   <section id="calculation-of-pressure">
-<span id="hug-sec-press-calc"></span><h1>Calculation of pressure<a class="headerlink" href="#calculation-of-pressure" title="Permalink to this heading"></a></h1>
+<span id="hug-sec-press-calc"></span><h1>Calculation of pressure<a class="headerlink" href="#calculation-of-pressure" title="Link to this heading"></a></h1>
 <p>The pressure in the structure is calculated assuming hydrostatic equilibrium.
-Given that each of the layers is of constant density, the pressure at the top of a layer can be calculated as follows <span id="id1">[<a class="reference internal" href="../../Theory/bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">Hubbard, 2013</a>]</span>:</p>
+Given that each of the layers is of constant density, the pressure at the top of a layer can be calculated as follows <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../Theory/bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">Hubbard, 2013</a>]</span>:</p>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-press">
-<span class="eqno">(9)<a class="headerlink" href="#equation-hug-eqn-press" title="Permalink to this equation"></a></span>\[   \begin{align}
+<span class="eqno">(9)<a class="headerlink" href="#equation-hug-eqn-press" title="Link to this equation"></a></span>\[   \begin{align}
    p_i=p_{i-1}+\rho_{i-1}\left[ U(a_i, 0) - U(a_{i-1}, 0) \right ] \,.
    \end{align}\]</div>
 <p>In HERCULES, the pressure at the surface of the outermost spheroid is specified, <span class="math notranslate nohighlight">\(p_0=p_{\rm min}\)</span>, and so the pressure at the top of all subsequent layers can be determined sequentially.
 The pressure at the centre of the body is given by</p>
 <div class="math notranslate nohighlight" id="equation-tempe58sdfhkjae">
-<span class="eqno">(10)<a class="headerlink" href="#equation-tempe58sdfhkjae" title="Permalink to this equation"></a></span>\[   \begin{align}
+<span class="eqno">(10)<a class="headerlink" href="#equation-tempe58sdfhkjae" title="Link to this equation"></a></span>\[   \begin{align}
 p_{\rm core}=p_{N_{\rm lay}-1}+\rho_{N_{\rm lay}-1}\left[ U(0, 0) - U(a_{N_{\rm lay}-1}, 0) \right ]\,.
    \end{align}\]</div>
 <p>which is calculated for reference and used for some convergence criteria (see Section~ref{HUG:sec:convergence}).</p>

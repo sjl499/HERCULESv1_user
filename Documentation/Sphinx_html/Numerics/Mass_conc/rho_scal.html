@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Density scaling &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -121,17 +121,17 @@
            <div itemprop="articleBody">
              
   <section id="density-scaling">
-<h1>Density scaling<a class="headerlink" href="#density-scaling" title="Permalink to this heading"></a></h1>
+<h1>Density scaling<a class="headerlink" href="#density-scaling" title="Link to this heading"></a></h1>
 <p id="sec-mass-conc-rho">This option allows the mass of the body to be conserved by scaling the density of each spheroid.
 The density is determined from the EOS for the relevant material using the calculated pressure. The densities of all layers in a given material are then scaled by a constant factor that conserves the mass of that material.
 The scaling factors, <span class="math notranslate nohighlight">\(\lambda_i\)</span>, depend on each other as conserving the mass in one material layer requires knowledge of the density of all concentric spheroids that have a volume that intersects part of the volume of the material layer.
 After scaling, the mass of a given material <span class="math notranslate nohighlight">\(k\)</span> is given by</p>
 <div class="math notranslate nohighlight" id="equation-tempdfgkh358i9">
-<span class="eqno">(11)<a class="headerlink" href="#equation-tempdfgkh358i9" title="Permalink to this equation"></a></span>\[M_{k}^{\rm mat} =\sum_{i&lt;k}^{\rm material} \lambda_i \sum_{j:i}^{\rm layers}  \delta \rho_j (V_{\rm out}^k - V_{\rm in}^k) +\sum_{i:k}^{\rm layers} \rho_i \lambda_k (V_{i} - V_{\rm in}^k) \, ,\]</div>
+<span class="eqno">(11)<a class="headerlink" href="#equation-tempdfgkh358i9" title="Link to this equation"></a></span>\[M_{k}^{\rm mat} =\sum_{i&lt;k}^{\rm material} \lambda_i \sum_{j:i}^{\rm layers}  \delta \rho_j (V_{\rm out}^k - V_{\rm in}^k) +\sum_{i:k}^{\rm layers} \rho_i \lambda_k (V_{i} - V_{\rm in}^k) \, ,\]</div>
 <p>where <span class="math notranslate nohighlight">\(M_k^{\rm mat}\)</span> is the mass of material layer <span class="math notranslate nohighlight">\(k\)</span>, <span class="math notranslate nohighlight">\(V_{\rm out}^k\)</span> and <span class="math notranslate nohighlight">\(V_{\rm in}^k\)</span> are the volume of the outside and inside spheroids, and <span class="math notranslate nohighlight">\(\lambda_k\)</span> is the density scaling factor for material <span class="math notranslate nohighlight">\(k\)</span>. <span class="math notranslate nohighlight">\(i:k\)</span> indicates the layers that are of material <span class="math notranslate nohighlight">\(k\)</span>.
 We can rewrite this to give</p>
 <div class="math notranslate nohighlight" id="equation-tempsdf396aaf">
-<span class="eqno">(12)<a class="headerlink" href="#equation-tempsdf396aaf" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(12)<a class="headerlink" href="#equation-tempsdf396aaf" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         \lambda_k = \frac{M_{k}^{\rm mat} -\sum_{i&lt;k}^{\rm material} \lambda_i \sum_{j :i}^{\rm layers}  \delta\rho_j (V_{\rm out}^k - V_{\rm in}^k) }{\sum_{i:k}^{\rm layers} \delta\rho_i  (V_{i} - V_{\rm in}^k)} \, ,
         \end{aligned}
@@ -141,7 +141,7 @@ In this way, we require no prior knowledge of the other <span class="math notran
 <p>The change in the density also feeds back to a change in the pressure structure and hence calculated densities.
 The routine is therefore iterated over as part of the mass and AM control iteration until the convergence criteria are met (see Section~ref{HUG:sec:convergence}).</p>
 <p>This density scaling preserves the mass of the body, but results in a distortion of the EOS for each material.
-This was the approach taken by <span id="id1">Hubbard [<a class="reference internal" href="../../Theory/bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>, as for Jupiter the radius of the planet is better determined than the EOS of helium-hydrogen mixtures.
+This was the approach taken by <span class="bibtex-citation" id="id1">Hubbard [<a class="reference internal" href="../../Theory/bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>, as for Jupiter the radius of the planet is better determined than the EOS of helium-hydrogen mixtures.
 However, for other application the distortion of the EOS may not be acceptable.</p>
 </section>
 

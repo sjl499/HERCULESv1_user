@@ -719,7 +719,8 @@ void EOS::read_binary(std::ifstream& file, int flag_file_format)
 }
 
 ///////////////////////////////////////////////////////////////
-//Function to calculate the density given the pressure
+/*Function to calculate requested thermodynamic parameters from the EoS
+ */
 std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::string> var_in, std::vector<std::string> var_out)
 {
 

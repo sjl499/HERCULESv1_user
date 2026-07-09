@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['m_0',['m',['../classthermo__profile.html#a990a215aab27e469f22325b140e79029',1,'thermo_profile']]],
-  ['m_1',['M',['../classconcentric__layer.html#af977a5695f360c4a182d6e22e3071034',1,'concentric_layer']]],
+  ['m_0',['M',['../classconcentric__layer.html#af977a5695f360c4a182d6e22e3071034',1,'concentric_layer']]],
+  ['m_1',['m',['../classthermo__profile.html#a990a215aab27e469f22325b140e79029',1,'thermo_profile']]],
   ['m_5fmaterials_2',['M_materials',['../classplanet.html#ab4b9cf0f7b6be108a7418089d9899aca',1,'planet']]],
   ['material_5flay_3',['material_lay',['../classplanet.html#acbc1fd7519a5a2f06f4a3b0f4cd345e0',1,'planet']]],
   ['materials_4',['materials',['../classplanet.html#ad99c051543471140ea9ac58d5c2af70a',1,'planet']]],

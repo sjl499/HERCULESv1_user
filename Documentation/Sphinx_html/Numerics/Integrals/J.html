@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gravitational moments, \(J_{i,j}\) &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -121,12 +121,12 @@
            <div itemprop="articleBody">
              
   <section id="gravitational-moments-j-i-j">
-<span id="hug-sec-js"></span><h1>Gravitational moments, <span class="math notranslate nohighlight">\(J_{i,j}\)</span><a class="headerlink" href="#gravitational-moments-j-i-j" title="Permalink to this heading"></a></h1>
+<span id="hug-sec-js"></span><h1>Gravitational moments, <span class="math notranslate nohighlight">\(J_{i,j}\)</span><a class="headerlink" href="#gravitational-moments-j-i-j" title="Link to this heading"></a></h1>
 <p>In HERCULES, the <span class="math notranslate nohighlight">\(J_{i,2k}\)</span> are defined for each spheroid to calculate the potential.
-This definition of <span class="math notranslate nohighlight">\(J_{i,2k}\)</span> is not the same as that typically used, e.g., in <span id="id1">Hubbard [<a class="reference internal" href="../../Theory/bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>.
+This definition of <span class="math notranslate nohighlight">\(J_{i,2k}\)</span> is not the same as that typically used, e.g., in <span class="bibtex-citation" id="id1">Hubbard [<a class="reference internal" href="../../Theory/bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>.
 The two are straightforwardly related by a scaling factor</p>
 <div class="math notranslate nohighlight" id="equation-temp3498skfj">
-<span class="eqno">(53)<a class="headerlink" href="#equation-temp3498skfj" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(53)<a class="headerlink" href="#equation-temp3498skfj" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         J_{i,2k}^H  = \frac{M_i}{M} \left ( \frac{a_i}{a_0} \right )^{2k} J_{i,2k} \,,
         \end{aligned}
@@ -134,42 +134,42 @@ The two are straightforwardly related by a scaling factor</p>
 <p>where <span class="math notranslate nohighlight">\(J_{i,2k}^H\)</span> is the definition used by Hubbard.</p>
 <p>In order to calculate the true gravitational moment we take the definition</p>
 <div class="math notranslate nohighlight" id="equation-tempsdvxcui348y">
-<span class="eqno">(54)<a class="headerlink" href="#equation-tempsdvxcui348y" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(54)<a class="headerlink" href="#equation-tempsdvxcui348y" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         J_{n}  = -\frac{1}{M a_0^{n}} \int_{\mathcal{V}} \rho(\vec{r}) r^n P_n(\mu) \mathrm{d}V' \,.
         \end{aligned}
         \end{align}\]</div>
 <p>Using the symmetry properties of the planet this reduces to</p>
 <div class="math notranslate nohighlight" id="equation-temp1o38uqoq">
-<span class="eqno">(55)<a class="headerlink" href="#equation-temp1o38uqoq" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(55)<a class="headerlink" href="#equation-temp1o38uqoq" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         J_{n}  = -\frac{1}{M a_0^{n}} 4 \pi  \sum_{i=0}^{N-1} \int_0^1 \int_0^{\tilde{r}_i} \delta \rho_i P_n(\mu') (r')^{n+2}  \mathrm{d}r' \mathrm{d}\mu' \,.
         \end{aligned}
         \end{align}\]</div>
 <p>Integrating in <span class="math notranslate nohighlight">\(r\)</span></p>
 <div class="math notranslate nohighlight" id="equation-temp342587sfa">
-<span class="eqno">(56)<a class="headerlink" href="#equation-temp342587sfa" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(56)<a class="headerlink" href="#equation-temp342587sfa" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         J_{n}  = -\frac{1}{M a_0^{n}} \frac{4 \pi}{n+3}  \sum_{i=0}^{N-1} \int_0^1 \delta \rho_i P_n(\mu') (\tilde{r})^{n+3}  \mathrm{d}\mu' \,.
         \end{aligned}
         \end{align}\]</div>
 <p>Rearranging</p>
 <div class="math notranslate nohighlight" id="equation-temp327as9fankx0">
-<span class="eqno">(57)<a class="headerlink" href="#equation-temp327as9fankx0" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(57)<a class="headerlink" href="#equation-temp327as9fankx0" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         J_{n}  = \sum_{i=0}^{N-1} \frac{4 \pi}{3} \delta \rho_i \frac{\bar{M}_i}{M}  \frac{1}{a_0^n}  \frac{-3}{n+3} \frac{\int_0^1 P_n(\mu') (\tilde{\xi})^{n+3}  a_i^{n+3} \mathrm{d}\mu'} {\int_0^1 (\tilde{\xi})^{3}  \mathrm{d}\mu'} \,.
         \end{aligned}
         \end{align}\]</div>
 <p>We can then substitute in the expression from Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ji2k">(106)</a> to give</p>
 <div class="math notranslate nohighlight" id="equation-temp398781dlkfs">
-<span class="eqno">(58)<a class="headerlink" href="#equation-temp398781dlkfs" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(58)<a class="headerlink" href="#equation-temp398781dlkfs" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         J_{n}  = \sum_{i=0}^{N-1} \frac{4 \pi}{3} \delta \rho_i \frac{\bar{M}_i}{M}  \frac{a_i^{n+3}}{a_0^n} J_{i,n} \,,
         \end{aligned}
         \end{align}\]</div>
 <p>which simplifies to</p>
 <div class="math notranslate nohighlight" id="equation-tempafaw90udgj">
-<span class="eqno">(59)<a class="headerlink" href="#equation-tempafaw90udgj" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(59)<a class="headerlink" href="#equation-tempafaw90udgj" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         J_{n}  = \sum_{i=0}^{N-1} \frac{M_i}{M} \left ( \frac{a_i}{a_0} \right )^{n} J_{i,n} \,.
         \end{aligned}

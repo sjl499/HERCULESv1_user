@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Outline of algorithm &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -115,7 +115,7 @@
            <div itemprop="articleBody">
              
   <section id="outline-of-algorithm">
-<span id="secnumalgo"></span><h1>Outline of algorithm<a class="headerlink" href="#outline-of-algorithm" title="Permalink to this heading"></a></h1>
+<span id="secnumalgo"></span><h1>Outline of algorithm<a class="headerlink" href="#outline-of-algorithm" title="Link to this heading"></a></h1>
 <p>Finding the equilibrium planetary structure in HERCULES is divided into a number of steps, outlined below and in <a class="reference internal" href="#hug-fig-algorythm"><span class="std std-numref">Fig. 12</span></a>.</p>
 <ol class="arabic">
 <li><p><strong>Initialization</strong>: This section reads in the input files and initializes the structure before the iteration routine begins. The root for this section is the <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> function.</p>
@@ -134,7 +134,7 @@
 <li><p><strong>Update shape:</strong> The structure of the planet is changed so that the surface of the spheroids correspond to the equipotential surfaces calculated in the shape iteration (see <a class="reference internal" href="shape.html#hug-sec-shape"><span class="std std-ref">Iteration to find the shape</span></a>). By definition, changing the shape of the spheroids changes the equipotential surfaces, but over several iterations the shape of the structure will converge. The structure-specific precomputed integrals are recalculated (Section~ref{HUG:sec:precalc}) along with the mass, AM, gravitational moments and moments of inertia for each spheroid and the total potential at the equator of each spheroid.</p></li>
 <li><p><strong>Mass and AM control iteration:</strong> Routines for controlling the mass and AM are applied (see Sections~ref{HUG:sec:Mconc} and ref{HUG:sec:AMconc}). The AM control routine is performed after the mass control routine. After each, if properties of the structure have changed, the relevant properties and precomputed integrals are recalculated. The routines are looped over until the fractional change in the core pressure is less than a given value, <span class="math notranslate nohighlight">\(\chi_{\rm toll}\)</span>, i.e.,</p>
 <div class="math notranslate nohighlight" id="equation-tempsgdlk34t87">
-<span class="eqno">(1)<a class="headerlink" href="#equation-tempsgdlk34t87" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(1)<a class="headerlink" href="#equation-tempsgdlk34t87" title="Link to this equation"></a></span>\[        \begin{align}
         \left | p_{\rm core}^n - p_{\rm core}^{n-1} \right | &lt; \chi_{\rm toll} \,.
         \end{align}\]</div>
 <p>Note that <span class="math notranslate nohighlight">\(\chi_{\rm toll}\)</span> is the same value used for the main iteration. Both control routines are performed in each iteration.</p>
@@ -142,7 +142,7 @@
 <li><p><strong>Access convergence:</strong> The final step is to access whether the convergence criterion for the whole iteration has been met. The previous three steps are repeated until either the convergence criteria are met or a maximum number of iterations is reached. The tollerance, <span class="math notranslate nohighlight">\(\chi_{\rm toll}\)</span>, used to determine convergence of each of the points on the surface of each spheroid:</p>
 <blockquote>
 <div><div class="math notranslate nohighlight" id="equation-tempdkfghs242">
-<span class="eqno">(2)<a class="headerlink" href="#equation-tempdkfghs242" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(2)<a class="headerlink" href="#equation-tempdkfghs242" title="Link to this equation"></a></span>\[        \begin{align}
         \left | \frac{ \sum_{i=0}^{N_{\rm lay}} \left [ U^n(a_i^n, 0) - U^{n-1}(a_i^{n-1}, 0)\right ] }{N_{\rm lay} U^n(a_0^n, 0)} \right | &lt; \chi_{\rm toll} \,,
         \end{align}\]</div>
 </div></blockquote>
@@ -156,7 +156,7 @@
 <figure class="align-left" id="id1">
 <span id="hug-fig-algorythm"></span><img alt="../_images/HERCULES_algorythm2.png" src="../_images/HERCULES_algorythm2.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 12 </span><span class="caption-text">- Outline of HERCULES algorithm. Red indicates the shape iteration and blue the mass and AM control iteration.</span><a class="headerlink" href="#id1" title="Permalink to this image"></a></p>
+<p><span class="caption-number">Fig. 12 </span><span class="caption-text">- Outline of HERCULES algorithm. Red indicates the shape iteration and blue the mass and AM control iteration.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>

@@ -5,9 +5,16 @@
 EOS/material class
 =========================================================================================================
 
-.. _HUG-tab-EOS_class:
+.. doxygenclass:: EOS
+   :project: hercules
+   :members:
+   :undoc-members:
 
-.. cpp:class:: EOS
+.. Fish
+
+   .. _HUG-tab-EOS_class:
+
+   .. cpp:class:: EOS2
 
    Contains the information needed for a material EOS in HERCULES.
    

@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Output files &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -115,7 +115,7 @@
            <div itemprop="articleBody">
              
   <section id="output-files">
-<span id="hug-sec-output"></span><h1>Output files<a class="headerlink" href="#output-files" title="Permalink to this heading"></a></h1>
+<span id="hug-sec-output"></span><h1>Output files<a class="headerlink" href="#output-files" title="Link to this heading"></a></h1>
 <p>The intial, final, and/or intermediate HERCULES structures can be output as bespoke binary planetary structure files. This file contains metadata about the run and the properties of the body e.g., the position of all the surface points, the thermodynamic properties of all the layers, etc. Each of the class structures in the code (Section <a class="reference internal" href="../Numerics/Structures/index.html#hug-sec-structures"><span class="std std-ref">Class objects</span></a>) have <code class="docutils literal notranslate"><span class="pre">write_binary</span></code> and <code class="docutils literal notranslate"><span class="pre">read_binary</span></code> structures which are used to read and write these file.</p>
 <p>The structure of the output file changes markedly between v1 (output format 0) and later versions. There is therefore an input parameter, <code class="docutils literal notranslate"><span class="pre">Output:flag_output_format</span></code>, that determines what format the code should output in. There is a corresponding parameter, <code class="docutils literal notranslate"><span class="pre">Initialization:flag_format_start_file</span></code>, that can be used to specify the format of a file if the code is starting from a previously calculated structure (i.e., <code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> is 1), but this is identified automatically from output format 1 onwards. Both default to the most recent output format.</p>
 <p>There are a number of options for how the filenames of output files are constructed, and it is straightforward to add more conventions to the <code class="docutils literal notranslate"><span class="pre">read_input</span></code> function in <code class="docutils literal notranslate"><span class="pre">io_routines.cc</span></code>.</p>

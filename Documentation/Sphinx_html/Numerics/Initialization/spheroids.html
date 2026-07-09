@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Equal-density spheroids &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -120,13 +120,13 @@
            <div itemprop="articleBody">
              
   <section id="equal-density-spheroids">
-<h1>Equal-density spheroids<a class="headerlink" href="#equal-density-spheroids" title="Permalink to this heading"></a></h1>
+<h1>Equal-density spheroids<a class="headerlink" href="#equal-density-spheroids" title="Link to this heading"></a></h1>
 <p>This procedure (in <code class="docutils literal notranslate"><span class="pre">planet.initialise_ellipsoids</span></code> called from <code class="docutils literal notranslate"><span class="pre">initialisation</span></code>) initializes the structure as nested Maclaurin spheroids.
 The surfaces are equally spaced in equatorial radius within each material layer. The number of layers in each material, <span class="math notranslate nohighlight">\(N_{\rm lay}^{\rm mat}\)</span>, and the initial equatorial radii for each material layer, <span class="math notranslate nohighlight">\(a_{\rm mat}\)</span>, are given in the input file.
 The shape of the spheroids is dictated by the initial aspect ratio, <span class="math notranslate nohighlight">\(\mathcal{A}=b/a\)</span>, given in the input file.
 The surface points on each ellipsoid are given by</p>
 <div class="math notranslate nohighlight" id="equation-temp33857">
-<span class="eqno">(3)<a class="headerlink" href="#equation-temp33857" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(3)<a class="headerlink" href="#equation-temp33857" title="Link to this equation"></a></span>\[        \begin{align}
         \xi_i(\mu_j)^2=\frac{b_i^2}{\left(a_i\mu_j\right)^2 + b_i^2 \left (1 - \mu_j \right)^2} \, .
         \end{align}\]</div>
 <p>The density of the spheroids is set depending on the mass control flag.
@@ -134,7 +134,7 @@ For constant density layers (<code class="docutils literal notranslate"><span cl
 For all other routines, the density is calculated so that each material layer has the desired mass, with each spheroid in each material layer having the same density.
 The mass in a layer is given by the sum of the mass of all the spheroids covering the region with that material:</p>
 <div class="math notranslate nohighlight" id="equation-temp19038d">
-<span class="eqno">(4)<a class="headerlink" href="#equation-temp19038d" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(4)<a class="headerlink" href="#equation-temp19038d" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         M_{k} ^{\rm mat}=\sum_{i&lt;k}^{\rm material} \delta\rho_i \sum_{j:i}^{\rm layers} (V_{\rm out}^k - V_{\rm in}^k) + \delta\rho_k \sum_{i:k}^{\rm layers}  (V_{i} - V_{in}^k) \, ,
         \end{aligned}
@@ -142,7 +142,7 @@ The mass in a layer is given by the sum of the mass of all the spheroids coverin
 <p>where <span class="math notranslate nohighlight">\(M_k^{\rm mat}\)</span> is the mass of material <span class="math notranslate nohighlight">\(k\)</span>, <span class="math notranslate nohighlight">\(V_{\rm out}^k\)</span> and <span class="math notranslate nohighlight">\(V_{\rm in}^k\)</span> are the volume of the outside and inside layers of material <span class="math notranslate nohighlight">\(k\)</span>, and <span class="math notranslate nohighlight">\(\delta\rho_i\)</span> is the constant density for spheroids in material <span class="math notranslate nohighlight">\(i\)</span>. <span class="math notranslate nohighlight">\(i:k\)</span> indicates the layers that are of material <span class="math notranslate nohighlight">\(k\)</span>.
 This can be rearranged to give the density of spheroids in material layer <span class="math notranslate nohighlight">\(k\)</span></p>
 <div class="math notranslate nohighlight" id="equation-temp349dfa078">
-<span class="eqno">(5)<a class="headerlink" href="#equation-temp349dfa078" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(5)<a class="headerlink" href="#equation-temp349dfa078" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         \delta\rho_k  = \frac{M_{k}^{\rm mat} -\sum_{i&lt;k}^{\rm material} \delta\rho_i \sum_{j:i}^{\rm layers} (V_{\rm out}^k - V_{\rm in}^k)}{\sum_{i:k}^{\rm layers} (V_{i} - V_{\rm in}^k)} \, .
         \end{aligned}

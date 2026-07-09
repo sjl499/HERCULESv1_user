@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['m_0',['m',['../classthermo__profile.html#a990a215aab27e469f22325b140e79029',1,'thermo_profile']]],
-  ['m_1',['M',['../classconcentric__layer.html#af977a5695f360c4a182d6e22e3071034',1,'concentric_layer']]],
+  ['m_0',['M',['../classconcentric__layer.html#af977a5695f360c4a182d6e22e3071034',1,'concentric_layer']]],
+  ['m_1',['m',['../classthermo__profile.html#a990a215aab27e469f22325b140e79029',1,'thermo_profile']]],
   ['m_5fmaterials_2',['M_materials',['../classplanet.html#ab4b9cf0f7b6be108a7418089d9899aca',1,'planet']]],
   ['main_3',['main',['../hercules_8cc.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;hercules.cc'],['../test___e_o_s__functions_8cc.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main():&#160;test_EOS_functions.cc']]],
   ['mat2drotate_4',['Mat2DRotate',['../namespace_vec_doub.html#a3193aa088476adfb0310979d1f0b7448',1,'VecDoub']]],

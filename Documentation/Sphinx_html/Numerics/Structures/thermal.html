@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thermal profile &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -78,7 +78,26 @@
 <li class="toctree-l2"><a class="reference internal" href="planet.html">Planet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="layer.html">Concentric layer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="material.html">EOS/material class</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Thermal profile</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Thermal profile</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv414thermo_profile"><code class="docutils literal notranslate"><span class="pre">thermo_profile</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile9flag_typeE"><code class="docutils literal notranslate"><span class="pre">thermo_profile::flag_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile7NpointsE"><code class="docutils literal notranslate"><span class="pre">thermo_profile::Npoints</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile9file_nameE"><code class="docutils literal notranslate"><span class="pre">thermo_profile::file_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile1mE"><code class="docutils literal notranslate"><span class="pre">thermo_profile::m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile1SE"><code class="docutils literal notranslate"><span class="pre">thermo_profile::S</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile3rhoE"><code class="docutils literal notranslate"><span class="pre">thermo_profile::rho</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile3GPEE"><code class="docutils literal notranslate"><span class="pre">thermo_profile::GPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile1UE"><code class="docutils literal notranslate"><span class="pre">thermo_profile::U</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile2KEE"><code class="docutils literal notranslate"><span class="pre">thermo_profile::KE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile4EtotE"><code class="docutils literal notranslate"><span class="pre">thermo_profile::Etot</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile10read_asciiEv"><code class="docutils literal notranslate"><span class="pre">thermo_profile::read_ascii()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile12write_binaryERNSt8ofstreamEi"><code class="docutils literal notranslate"><span class="pre">thermo_profile::write_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile11read_binaryERNSt8ifstreamEi"><code class="docutils literal notranslate"><span class="pre">thermo_profile::read_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile12calc_S_flag1Ed"><code class="docutils literal notranslate"><span class="pre">thermo_profile::calc_S_flag1()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code structure</a></li>
@@ -123,99 +142,99 @@
            <div itemprop="articleBody">
              
   <section id="thermal-profile">
-<h1>Thermal profile<a class="headerlink" href="#thermal-profile" title="Permalink to this heading"></a></h1>
-<span class="target" id="hug-tab-thermo-profile-class"></span><dl class="cpp class">
+<h1>Thermal profile<a class="headerlink" href="#thermal-profile" title="Link to this heading"></a></h1>
+<dl class="cpp class" id="hug-tab-thermo-profile-class">
 <dt class="sig sig-object cpp" id="_CPPv414thermo_profile">
-<span id="_CPPv314thermo_profile"></span><span id="_CPPv214thermo_profile"></span><span id="thermo_profile"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thermo_profile</span></span></span><a class="headerlink" href="#_CPPv414thermo_profile" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv314thermo_profile"></span><span id="_CPPv214thermo_profile"></span><span id="thermo_profile"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thermo_profile</span></span></span><a class="headerlink" href="#_CPPv414thermo_profile" title="Link to this definition"></a><br /></dt>
 <dd><p>Class describing the thermal profile for a given material, and containing functions for the manipulation of the same</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile9flag_typeE">
-<span id="_CPPv3N14thermo_profile9flag_typeE"></span><span id="_CPPv2N14thermo_profile9flag_typeE"></span><span id="thermo_profile::flag_type__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_type</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile9flag_typeE" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile9flag_typeE"></span><span id="_CPPv2N14thermo_profile9flag_typeE"></span><span id="thermo_profile::flag_type__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_type</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile9flag_typeE" title="Link to this definition"></a><br /></dt>
 <dd><p>Flag for determining the type of thermal profile used</p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile7NpointsE">
-<span id="_CPPv3N14thermo_profile7NpointsE"></span><span id="_CPPv2N14thermo_profile7NpointsE"></span><span id="thermo_profile::Npoints__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Npoints</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile7NpointsE" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile7NpointsE"></span><span id="_CPPv2N14thermo_profile7NpointsE"></span><span id="thermo_profile::Npoints__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Npoints</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile7NpointsE" title="Link to this definition"></a><br /></dt>
 <dd><p>Number of points describing the thermal profile</p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile9file_nameE">
-<span id="_CPPv3N14thermo_profile9file_nameE"></span><span id="_CPPv2N14thermo_profile9file_nameE"></span><span id="thermo_profile::file_name__std::str"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">file_name</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile9file_nameE" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile9file_nameE"></span><span id="_CPPv2N14thermo_profile9file_nameE"></span><span id="thermo_profile::file_name__std::str"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">file_name</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile9file_nameE" title="Link to this definition"></a><br /></dt>
 <dd><p>File name (and location) for thermal profile (if used).</p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile1mE">
-<span id="_CPPv3N14thermo_profile1mE"></span><span id="_CPPv2N14thermo_profile1mE"></span><span id="thermo_profile::m__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">m</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile1mE" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile1mE"></span><span id="_CPPv2N14thermo_profile1mE"></span><span id="thermo_profile::m__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">m</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile1mE" title="Link to this definition"></a><br /></dt>
 <dd><p>Integrated mass that defines the thermal profile for some options.</p>
 <p>Symbol in theory: <span class="math notranslate nohighlight">\(M_{\rm int}\)</span></p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile1SE">
-<span id="_CPPv3N14thermo_profile1SE"></span><span id="_CPPv2N14thermo_profile1SE"></span><span id="thermo_profile::S__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile1SE" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile1SE"></span><span id="_CPPv2N14thermo_profile1SE"></span><span id="thermo_profile::S__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile1SE" title="Link to this definition"></a><br /></dt>
 <dd><p>Entropy points for thermal profile.</p>
 <p>Symbol in theory: <span class="math notranslate nohighlight">\(S\)</span></p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile3rhoE">
-<span id="_CPPv3N14thermo_profile3rhoE"></span><span id="_CPPv2N14thermo_profile3rhoE"></span><span id="thermo_profile::rho__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rho</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile3rhoE" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile3rhoE"></span><span id="_CPPv2N14thermo_profile3rhoE"></span><span id="thermo_profile::rho__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rho</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile3rhoE" title="Link to this definition"></a><br /></dt>
 <dd><p>Density points for thermal profile.</p>
 <p>Symbol in theory: <span class="math notranslate nohighlight">\(rho\)</span></p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile3GPEE">
-<span id="_CPPv3N14thermo_profile3GPEE"></span><span id="_CPPv2N14thermo_profile3GPEE"></span><span id="thermo_profile::GPE__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GPE</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile3GPEE" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile3GPEE"></span><span id="_CPPv2N14thermo_profile3GPEE"></span><span id="thermo_profile::GPE__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GPE</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile3GPEE" title="Link to this definition"></a><br /></dt>
 <dd><p>Gravitational potential energy.</p>
 <p>Symbol in theory: <span class="math notranslate nohighlight">\(E_{\rm g}\)</span></p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile1UE">
-<span id="_CPPv3N14thermo_profile1UE"></span><span id="_CPPv2N14thermo_profile1UE"></span><span id="thermo_profile::U__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile1UE" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile1UE"></span><span id="_CPPv2N14thermo_profile1UE"></span><span id="thermo_profile::U__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile1UE" title="Link to this definition"></a><br /></dt>
 <dd><p>Internal energy.</p>
 <p>Symbol in theory: <span class="math notranslate nohighlight">\(E\)</span></p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile2KEE">
-<span id="_CPPv3N14thermo_profile2KEE"></span><span id="_CPPv2N14thermo_profile2KEE"></span><span id="thermo_profile::KE__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KE</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile2KEE" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile2KEE"></span><span id="_CPPv2N14thermo_profile2KEE"></span><span id="thermo_profile::KE__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KE</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile2KEE" title="Link to this definition"></a><br /></dt>
 <dd><p>Kinetic energy.</p>
 <p>Symbol in theory: <span class="math notranslate nohighlight">\(E_{\rm K}\)</span></p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile4EtotE">
-<span id="_CPPv3N14thermo_profile4EtotE"></span><span id="_CPPv2N14thermo_profile4EtotE"></span><span id="thermo_profile::Etot__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Etot</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile4EtotE" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile4EtotE"></span><span id="_CPPv2N14thermo_profile4EtotE"></span><span id="thermo_profile::Etot__std::vector:double:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Etot</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile4EtotE" title="Link to this definition"></a><br /></dt>
 <dd><p>Total energy.</p>
 <p>Symbol in theory: <span class="math notranslate nohighlight">\(E_{\rm tot}\)</span></p>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile10read_asciiEv">
-<span id="_CPPv3N14thermo_profile10read_asciiEv"></span><span id="_CPPv2N14thermo_profile10read_asciiEv"></span><span id="thermo_profile::read_ascii"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_ascii</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile10read_asciiEv" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile10read_asciiEv"></span><span id="_CPPv2N14thermo_profile10read_asciiEv"></span><span id="thermo_profile::read_ascii"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_ascii</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile10read_asciiEv" title="Link to this definition"></a><br /></dt>
 <dd><p>Read in a thermal profile structure from a given ascii file</p>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile12write_binaryERNSt8ofstreamEi">
-<span id="_CPPv3N14thermo_profile12write_binaryERNSt8ofstreamEi"></span><span id="_CPPv2N14thermo_profile12write_binaryERNSt8ofstreamEi"></span><span id="thermo_profile::write_binary__std::ofstreamR.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ofstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile12write_binaryERNSt8ofstreamEi" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile12write_binaryERNSt8ofstreamEi"></span><span id="_CPPv2N14thermo_profile12write_binaryERNSt8ofstreamEi"></span><span id="thermo_profile::write_binary__std::ofstreamR.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ofstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile12write_binaryERNSt8ofstreamEi" title="Link to this definition"></a><br /></dt>
 <dd><p>Function to write out a thermal profile to a binary file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile11read_binaryERNSt8ifstreamEi">
-<span id="_CPPv3N14thermo_profile11read_binaryERNSt8ifstreamEi"></span><span id="_CPPv2N14thermo_profile11read_binaryERNSt8ifstreamEi"></span><span id="thermo_profile::read_binary__std::ifstreamR.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ifstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile11read_binaryERNSt8ifstreamEi" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile11read_binaryERNSt8ifstreamEi"></span><span id="_CPPv2N14thermo_profile11read_binaryERNSt8ifstreamEi"></span><span id="thermo_profile::read_binary__std::ifstreamR.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ifstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile11read_binaryERNSt8ifstreamEi" title="Link to this definition"></a><br /></dt>
 <dd><p>Function to read in a thermal profile from a binary output file.</p>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile12calc_S_flag1Ed">
-<span id="_CPPv3N14thermo_profile12calc_S_flag1Ed"></span><span id="_CPPv2N14thermo_profile12calc_S_flag1Ed"></span><span id="thermo_profile::calc_S_flag1__double"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_S_flag1</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">m</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile12calc_S_flag1Ed" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv3N14thermo_profile12calc_S_flag1Ed"></span><span id="_CPPv2N14thermo_profile12calc_S_flag1Ed"></span><span id="thermo_profile::calc_S_flag1__double"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_S_flag1</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">m</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile12calc_S_flag1Ed" title="Link to this definition"></a><br /></dt>
 <dd><p>Calculate the entropy for a given integrated mass in the routine described in Kleine &amp; Lock XXXXX</p>
 </dd></dl>
 

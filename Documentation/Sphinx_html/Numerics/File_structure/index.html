@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Code structure &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -115,11 +115,11 @@
            <div itemprop="articleBody">
              
   <section id="code-structure">
-<span id="ug-sec-file-structure"></span><h1>Code structure<a class="headerlink" href="#code-structure" title="Permalink to this heading"></a></h1>
+<span id="ug-sec-file-structure"></span><h1>Code structure<a class="headerlink" href="#code-structure" title="Link to this heading"></a></h1>
 <p>The code for HERCULES is split between several files.
 The table below outlines the contents of each of these files for easy reference.</p>
 <span id="hug-tab-files"></span><table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 4 </span><span class="caption-text">HERCULES file structure.</span><a class="headerlink" href="#id2" title="Permalink to this table"></a></caption>
+<caption><span class="caption-number">Table 4 </span><span class="caption-text">HERCULES file structure.</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>File name</p></th>
 <th class="head"><p>Item</p></th>
@@ -198,7 +198,7 @@ The table below outlines the contents of each of these files for easy reference.
 <tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">constants.h</span></code></p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">CONST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CONST</span></code></p></td>
 <td><p>Namespace used to store values not used in standard C++ libraries.</p></td>
 </tr>
 <tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">EOS_class.h</span></code></p></td>
@@ -222,7 +222,7 @@ The table below outlines the contents of each of these files for easy reference.
 <td><p>Function to read in a layer from a binary output file.</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">EOS::calc_rho()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EOS::calc_rho</span></code></p></td>
 <td><p>Calculate the density from a given pressure point by interpolating the EOS points.</p></td>
 </tr>
 <tr class="row-odd"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">general_functions.h</span></code></p></td>
@@ -235,62 +235,62 @@ The table below outlines the contents of each of these files for easy reference.
 </tr>
 <tr class="row-even"><td></td>
 <td><p><a class="reference internal" href="../Custom/integrate.html#_CPPv49integrateRNSt6vectorIdEEdii" title="integrate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">integrate()</span></code></a></p></td>
-<td><p>Function to integrate an array with equally spaced points between two given elements. Uses the most accurate method available for the number of points: Bode’s rule; Simpson’s ‘3/8’ths rule; Simpson’s rule; or the extended Simpson’s rule <span id="id1">[<a class="reference internal" href="../../Theory/bib.html#id743" title="Eric Ziegel, William Press, Brian Flannery, Saul Teukolsky, and William Vetterling. Numerical Recipes: The Art of Scientific Computing. Cambridge University Press, 3rd edition, 2007. ISBN 0521431085. doi:10.2307/1269484.">Ziegel <em>et al.</em>, 2007</a>]</span>.</p></td>
+<td><p>Function to integrate an array with equally spaced points between two given elements. Uses the most accurate method available for the number of points: Bode’s rule; Simpson’s ‘3/8’ths rule; Simpson’s rule; or the extended Simpson’s rule <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../Theory/bib.html#id743" title="Eric Ziegel, William Press, Brian Flannery, Saul Teukolsky, and William Vetterling. Numerical Recipes: The Art of Scientific Computing. Cambridge University Press, 3rd edition, 2007. ISBN 0521431085. doi:10.2307/1269484.">Ziegel <em>et al.</em>, 2007</a>]</span>.</p></td>
 </tr>
 <tr class="row-odd"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">header.h</span></code></p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">initialization()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">initialization</span></code></p></td>
 <td><p>See below.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">itterate()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">itterate</span></code></p></td>
 <td><p>See below.</p></td>
 </tr>
 <tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">hercules.cc</span></code></p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">main()</span></code></p></td>
-<td><p>Root for HERCULES. Initializes the data structures, calls both <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">initialisation()</span></code> and <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">itterate()</span></code> and deals with the timing of the code.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">main</span></code></p></td>
+<td><p>Root for HERCULES. Initializes the data structures, calls both <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> and <code class="docutils literal notranslate"><span class="pre">itterate</span></code> and deals with the timing of the code.</p></td>
 </tr>
 <tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">initialisation.cc</span></code></p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">initialisation()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">initialisation</span></code></p></td>
 <td><p>Function that orchestrates the initialization of the structure depending on the start flag (see Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>).</p></td>
 </tr>
 <tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">io_routines.h</span></code></p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">read_input()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">read_input</span></code></p></td>
 <td><p>See below.</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">write_binary_structure()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">write_binary_structure</span></code></p></td>
 <td><p>See below.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">read_binary_structure()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">read_binary_structure</span></code></p></td>
 <td><p>See below.</p></td>
 </tr>
 <tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">io_routines.cc</span></code></p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">read_input()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">read_input</span></code></p></td>
 <td><p>Read the HERCULES input file (see Section <a class="reference internal" href="../Input/index.html#hug-sec-input"><span class="std std-ref">Parameter file</span></a>).</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">write_binary_structure()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">write_binary_structure</span></code></p></td>
 <td><p>Writes the structure out to a binary output file. This function relies on the class specific write functions.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">read_binary_structure()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">read_binary_structure</span></code></p></td>
 <td><p>Read in a structure from a binary output file. This function relies on the class specific read functions.</p></td>
 </tr>
 <tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">itterate.cc</span></code></p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">itterate()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">itterate</span></code></p></td>
 <td><p>Function that orchestrates the iteration section of the code. This includes the shape (see Section <a class="reference internal" href="../shape.html#hug-sec-shape"><span class="std std-ref">Iteration to find the shape</span></a>) and mass/AM control iterations (see Sections <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a> and <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>).</p></td>
 </tr>
 <tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">parameters_class.h</span></code></p></td>
@@ -368,53 +368,53 @@ The table below outlines the contents of each of these files for easy reference.
 <tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">vector_operations.h</span></code></p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">VecDoub</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub</span></code></p></td>
 <td><p>Namespace for vector operations</p></td>
 </tr>
 <tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">vector_operations.cc</span></code></p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::VecMultiply()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecMultiply</span></code></p></td>
 <td><p>A function to multiply two vectors of doubles element-wise.</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::VecDivide()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecDivide</span></code></p></td>
 <td><p>A function to divide two vectors of doubles element-wise.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::ScalMultiply()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::ScalMultiply</span></code></p></td>
 <td><p>A function to multiply all the elements in a vector of doubles by a single scalar.</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::VecExp()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecExp</span></code></p></td>
 <td><p>A function to take the exponential of a vector of doubles element wise i.e. <span class="math notranslate nohighlight">\(e^{x_i}\)</span>.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::VecSum()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecSum</span></code></p></td>
 <td><p>A function to sum an array of doubles.</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::VecPow()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecPow</span></code></p></td>
 <td><p>A function to take the elements of a vector of doubles to a given power (<span class="math notranslate nohighlight">\(\alpha\)</span>), i.e., <span class="math notranslate nohighlight">\(x_i^{\alpha}\)</span>.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::VecAdd()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecAdd</span></code></p></td>
 <td><p>A function to add two vectors of doubles element-wise.</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::VecSubtract()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecSubtract</span></code></p></td>
 <td><p>A function to subtract one vector of doubles from another element-wise.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::VecExponent()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecExponent</span></code></p></td>
 <td><p>A function to take a vector of doubles and put each element as the exponent of a constant to create a new vector of doubles i.e. <span class="math notranslate nohighlight">\(c^{x_i}\)</span>.</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::ScalAdd()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::ScalAdd</span></code></p></td>
 <td><p>Add a scalar to each element of a vector of doubles.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">VecDoub::VecGrad2()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecGrad2</span></code></p></td>
 <td><p>Take the gradient of an unevenly spaced vector of doubles to second order in <span class="math notranslate nohighlight">\(\mathrm{d}x\)</span>.</p></td>
 </tr>
 </tbody>

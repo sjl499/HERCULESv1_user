@@ -1,22 +1,22 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adaptive integration routine &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -74,7 +74,11 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Other fuctions and namespaces</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="differentiation.html">Custom differentiation routine</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vector_math.html">C++ std::vector operations</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Adaptive integration routine</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Adaptive integration routine</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv49integrateRNSt6vectorIdEEdii"><code class="docutils literal notranslate"><span class="pre">integrate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv44testdii"><code class="docutils literal notranslate"><span class="pre">test()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Structures/index.html">Class objects</a></li>
@@ -120,16 +124,16 @@
            <div itemprop="articleBody">
              
   <section id="adaptive-integration-routine">
-<h1>Adaptive integration routine<a class="headerlink" href="#adaptive-integration-routine" title="Permalink to this heading"></a></h1>
+<h1>Adaptive integration routine<a class="headerlink" href="#adaptive-integration-routine" title="Link to this heading"></a></h1>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv49integrateRNSt6vectorIdEEdii">
-<span id="_CPPv39integrateRNSt6vectorIdEEdii"></span><span id="_CPPv29integrateRNSt6vectorIdEEdii"></span><span id="integrate__std::vector:double:R.double.i.i"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">integrate</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">integrand</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_start</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_end</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49integrateRNSt6vectorIdEEdii" title="Permalink to this definition"></a><br /></dt>
-<dd><p>Function that integrates a function from evenly spaced sampled points. The routine is adapted to use the most accurate method available for the number of points from: Bode’s rule; Simpson’s ‘3/8’ths rule; Simpson’s rule; or the extended Simpson’s rule <span id="id1">[<a class="reference internal" href="../../Theory/bib.html#id743" title="Eric Ziegel, William Press, Brian Flannery, Saul Teukolsky, and William Vetterling. Numerical Recipes: The Art of Scientific Computing. Cambridge University Press, 3rd edition, 2007. ISBN 0521431085. doi:10.2307/1269484.">Ziegel <em>et al.</em>, 2007</a>]</span>.</p>
+<span id="_CPPv39integrateRNSt6vectorIdEEdii"></span><span id="_CPPv29integrateRNSt6vectorIdEEdii"></span><span id="integrate__std::vector:double:R.double.i.i"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">integrate</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">integrand</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_start</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_end</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49integrateRNSt6vectorIdEEdii" title="Link to this definition"></a><br /></dt>
+<dd><p>Function that integrates a function from evenly spaced sampled points. The routine is adapted to use the most accurate method available for the number of points from: Bode’s rule; Simpson’s ‘3/8’ths rule; Simpson’s rule; or the extended Simpson’s rule <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../Theory/bib.html#id743" title="Eric Ziegel, William Press, Brian Flannery, Saul Teukolsky, and William Vetterling. Numerical Recipes: The Art of Scientific Computing. Cambridge University Press, 3rd edition, 2007. ISBN 0521431085. doi:10.2307/1269484.">Ziegel <em>et al.</em>, 2007</a>]</span>.</p>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv44testdii">
-<span id="_CPPv34testdii"></span><span id="_CPPv24testdii"></span><span id="test__double.i.i"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">test</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_start</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_end</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv44testdii" title="Permalink to this definition"></a><br /></dt>
+<span id="_CPPv34testdii"></span><span id="_CPPv24testdii"></span><span id="test__double.i.i"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">test</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_start</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_end</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv44testdii" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 </section>

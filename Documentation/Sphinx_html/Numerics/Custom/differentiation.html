@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom differentiation routine &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -121,23 +121,23 @@
            <div itemprop="articleBody">
              
   <section id="custom-differentiation-routine">
-<h1>Custom differentiation routine<a class="headerlink" href="#custom-differentiation-routine" title="Permalink to this heading"></a></h1>
+<h1>Custom differentiation routine<a class="headerlink" href="#custom-differentiation-routine" title="Link to this heading"></a></h1>
 <p>The standard expressions for numerical differentiation break down when the space between points is uneven.
 Fortunately, it is still possible to make an expression for the derivative that is accurate up to second order.
 I have not found a reference for this expression so I give the derivation here for future reference.
 Starting from the Taylor expansion of a function at a point:</p>
 <div class="math notranslate nohighlight" id="equation-temp349qusfkma">
-<span class="eqno">(60)<a class="headerlink" href="#equation-temp349qusfkma" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(60)<a class="headerlink" href="#equation-temp349qusfkma" title="Link to this equation"></a></span>\[        \begin{align}
         f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(x) + O(h^3) \,,
         \end{align}\]</div>
 <p>we use the expansion at two separate points to write</p>
 <div class="math notranslate nohighlight" id="equation-temp398ruolskaf">
-<span class="eqno">(61)<a class="headerlink" href="#equation-temp398ruolskaf" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(61)<a class="headerlink" href="#equation-temp398ruolskaf" title="Link to this equation"></a></span>\[        \begin{align}
         h_2^2 f(x+h_1)-h_1^2 f(x+h_2)=h_2^2 f(x)- h_1^2 f(x) + h_1 h_2^2 f'(x) - h_2 h_1^2 f'(x)  + O(h_i^3) \,.
         \end{align}\]</div>
 <p>This can be rearranged to give</p>
 <div class="math notranslate nohighlight" id="equation-temp359uasjfm">
-<span class="eqno">(62)<a class="headerlink" href="#equation-temp359uasjfm" title="Permalink to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(62)<a class="headerlink" href="#equation-temp359uasjfm" title="Link to this equation"></a></span>\[        \begin{align}
         f'(x)=\frac{ h_2^2 [ f(x+h_1)-f(x) ] + h_1^2 [f(x) - f(x+h_2) ]}{h_1 h_2 (h_2-h_1)} \,.
         \end{align}\]</div>
 <p>This expression reduces to the normal centered difference, backward and forward difference formulae with the correct choice of <span class="math notranslate nohighlight">\(h_1\)</span> and <span class="math notranslate nohighlight">\(h_2\)</span>.

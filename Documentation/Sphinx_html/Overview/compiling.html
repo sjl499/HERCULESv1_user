@@ -1,22 +1,22 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Compilation &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -119,16 +119,16 @@
            <div itemprop="articleBody">
              
   <section id="compilation">
-<span id="hug-sec-compiling"></span><h1>Compilation<a class="headerlink" href="#compilation" title="Permalink to this heading"></a></h1>
+<span id="hug-sec-compiling"></span><h1>Compilation<a class="headerlink" href="#compilation" title="Link to this heading"></a></h1>
 <p>HERCULES can be compiled using both the <a class="reference external" href="https://gcc.gnu.org/">GNU</a> and <a class="reference external" href="https://software.intel.com/en-us/c-compilers">intel</a> C++ compilers. Example make files, <code class="file docutils literal notranslate"><span class="pre">Makefile_gcc</span></code> and <code class="file docutils literal notranslate"><span class="pre">Makefile_icc</span></code>, are provided with the HERCULES source code. The main text of the make file is the same in both cases but the flags relevant to the two compilers are given below.
 Using these make files, HERCULES can be compiled using the <code class="code docutils literal notranslate"><span class="pre">make</span></code> command.</p>
 <section id="required-c-libraries">
-<h2>Required C++ libraries<a class="headerlink" href="#required-c-libraries" title="Permalink to this heading"></a></h2>
+<h2>Required C++ libraries<a class="headerlink" href="#required-c-libraries" title="Link to this heading"></a></h2>
 <p>Other than the standard C++ libraries, HERCULES requires the <a class="reference external" href="http://www.boost.org/doc/libs/1_60_0/libs/math/doc/html/special.html">boost special function maths library</a>.
 The <em>boost</em> libraries are to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.</p>
 </section>
 <section id="gnu-compilers">
-<h2>GNU compilers<a class="headerlink" href="#gnu-compilers" title="Permalink to this heading"></a></h2>
+<h2>GNU compilers<a class="headerlink" href="#gnu-compilers" title="Link to this heading"></a></h2>
 <p>I used the following flags for the GNU C++ compiler to compile HERCULES on a late-2013 iMac running macOS Sierra version 10.12.6.
 Note that the <code class="code docutils literal notranslate"><span class="pre">-l</span></code> flag is the location of the boost libraries.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-o1<span class="w"> </span>-ansi<span class="w"> </span>-g<span class="w"> </span>-Wall<span class="w"> </span>-std<span class="o">=</span>c++11<span class="w"> </span>-I<span class="w"> </span>/Applications/C_libraries/boost_1_59_0
@@ -138,7 +138,7 @@ Note that the <code class="code docutils literal notranslate"><span class="pre">
 </div>
 </section>
 <section id="intel-compilers">
-<h2>Intel compilers<a class="headerlink" href="#intel-compilers" title="Permalink to this heading"></a></h2>
+<h2>Intel compilers<a class="headerlink" href="#intel-compilers" title="Link to this heading"></a></h2>
 <p>The followings flags for the intel C++ compiler have been used to successfully compile HERCULES on the <a class="reference external" href="https://www.rc.fas.harvard.edu/odyssey/">Harvard Odyssey cluster</a>.
 Note that a flag to the location of the boost libraries might be required on other systems.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-O3<span class="w"> </span>-std<span class="o">=</span>c++11

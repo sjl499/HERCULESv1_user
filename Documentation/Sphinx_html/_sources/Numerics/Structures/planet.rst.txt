@@ -5,11 +5,18 @@
 
 Planet
 =========================================================================================================
- 
 
-.. _HUG-tab-planet_class:
 
-.. cpp:class:: planet
+.. doxygenclass:: planet
+   :project: hercules
+   :members:
+   :undoc-members:
+
+.. Fish
+   
+   .. _HUG-tab-planet_class:
+
+   .. cpp:class:: planet2
 
    Class to store the properties of the structure and contains the functions to calculate the properties of that structure. The information about each of the layers/spheroids is also included as a vector containing :cpp:class:`concentric_layer` classes.	       
 

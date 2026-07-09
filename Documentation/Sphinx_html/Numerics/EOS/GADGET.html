@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Standard GADGET-2 (\(p\)-\(S\)) &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -123,9 +123,9 @@
            <div itemprop="articleBody">
              
   <section id="standard-gadget-2-p-s">
-<h1>Standard GADGET-2 (<span class="math notranslate nohighlight">\(p\)</span>-<span class="math notranslate nohighlight">\(S\)</span>)<a class="headerlink" href="#standard-gadget-2-p-s" title="Permalink to this heading"></a></h1>
-<p>If <code class="docutils literal notranslate"><span class="pre">Planet:material_flag_EOS[i]</span></code> is 2, the thermodynamics of material <span class="math notranslate nohighlight">\(i\)</span> is determined by a standard <a class="reference external" href="https://doi.org/10.1063/12.0000946">GADGET-2</a> <span class="math notranslate nohighlight">\(p\)</span>-<span class="math notranslate nohighlight">\(S\)</span> EOS table with the location of the table given in the input file as <code class="docutils literal notranslate"><span class="pre">Planet:EOS_files_std[i]</span></code>. Use of a GADGET EOS must be accompanied by a specified thermal profile (see XXXXXX).</p>
-<p>In order to calculate the density at a given pressure, the function <code class="docutils literal notranslate"><span class="pre">EOS::calc_var</span></code> takes another thermodynamic variable (entropy, temperature, etc.) from the thermal profile and interpolates or itteratively solves to find the corresponding density from the table.</p>
+<h1>Standard GADGET-2 (<span class="math notranslate nohighlight">\(p\)</span>-<span class="math notranslate nohighlight">\(S\)</span>)<a class="headerlink" href="#standard-gadget-2-p-s" title="Link to this heading"></a></h1>
+<p>If <code class="docutils literal notranslate"><span class="pre">Planet:material_flag_EOS[i]</span></code> is 2, the thermodynamics of material <span class="math notranslate nohighlight">\(i\)</span> is determined by a standard <a class="reference external" href="https://doi.org/10.1063/12.0000946">GADGET-2</a> <span class="math notranslate nohighlight">\(p\)</span>-<span class="math notranslate nohighlight">\(S\)</span> EOS table with the location of the table given in the input file as <code class="docutils literal notranslate"><span class="pre">Planet:EOS_files_std[i]</span></code>. Use of a GADGET EOS must be accompanied by a specified thermal profile (see <a class="reference internal" href="../Thermal_pro/index.html#hug-sec-thermo"><span class="std std-ref">Thermal profile options</span></a>).</p>
+<p>In order to calculate the density at a given pressure, the function <code class="docutils literal notranslate"><span class="pre">EOS::calc_var</span></code> takes another thermodynamic variable (entropy, temperature, etc.) from the thermal profile and interpolates or itteratively solves to find the corresponding density from the table. The exact procedure depends on the thermal profile type specified.</p>
 </section>
 
 

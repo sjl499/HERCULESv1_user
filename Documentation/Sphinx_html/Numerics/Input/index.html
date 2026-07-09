@@ -1,23 +1,23 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Parameter file &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -118,15 +118,15 @@
            <div itemprop="articleBody">
              
   <section id="parameter-file">
-<span id="hug-sec-input"></span><h1>Parameter file<a class="headerlink" href="#parameter-file" title="Permalink to this heading"></a></h1>
-<p>The main parameter file for HERCULES is in a modified <a class="reference external" href="https://yaml.org/">YAML</a> format, as used in the <a class="reference external" href="https://swift.dur.ac.uk/">SWIFT</a> smoothed particle hydrodynamics code <span id="id1">[<a class="reference internal" href="../../Theory/bib.html#id659" title="Matthieu Schaller, Pedro Gonnet, Peter W. Draper, Aidan B. G. Chalk, Richard G. Bower, James Willis, and Loïc Hausammann. SWIFT: SPH With Inter-dependent Fine-grained Tasking. Astrophysics Source Code Library, pages ascl:1805.020, May 2018. ADS Bibcode: 2018ascl.soft05020S. URL: https://ui.adsabs.harvard.edu/abs/2018ascl.soft05020S (visited on 2022-10-06).">Schaller <em>et al.</em>, 2018</a>]</span>. We have adapted some modules from SWIFT for reading the parameter file, as permitted under the <a class="reference external" href="https://www.gnu.org/licenses/lgpl-3.0-standalone.html">LGPL version 3</a> license. The input parameters are divided into sections with each option listed in an indented column, followed by a colon and the value of that parameter. For example, the input parameters <code class="docutils literal notranslate"><span class="pre">Nlegs</span></code> and <code class="docutils literal notranslate"><span class="pre">leg_length</span></code> in section <code class="docutils literal notranslate"><span class="pre">Legs</span></code> would be given as:</p>
+<span id="hug-sec-input"></span><h1>Parameter file<a class="headerlink" href="#parameter-file" title="Link to this heading"></a></h1>
+<p>The main parameter file for HERCULES is in a modified <a class="reference external" href="https://yaml.org/">YAML</a> format, as used in the <a class="reference external" href="https://swift.dur.ac.uk/">SWIFT</a> smoothed particle hydrodynamics code <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../Theory/bib.html#id659" title="Matthieu Schaller, Pedro Gonnet, Peter W. Draper, Aidan B. G. Chalk, Richard G. Bower, James Willis, and Loïc Hausammann. SWIFT: SPH With Inter-dependent Fine-grained Tasking. Astrophysics Source Code Library, pages ascl:1805.020, May 2018. ADS Bibcode: 2018ascl.soft05020S. URL: https://ui.adsabs.harvard.edu/abs/2018ascl.soft05020S (visited on 2022-10-06).">Schaller <em>et al.</em>, 2018</a>]</span>. We have adapted some modules from SWIFT for reading the parameter file, as permitted under the <a class="reference external" href="https://www.gnu.org/licenses/lgpl-3.0-standalone.html">LGPL version 3</a> license. The input parameters are divided into sections with each option listed in an indented column, followed by a colon and the value of that parameter. For example, the input parameters <code class="docutils literal notranslate"><span class="pre">Nlegs</span></code> and <code class="docutils literal notranslate"><span class="pre">leg_length</span></code> in section <code class="docutils literal notranslate"><span class="pre">Legs</span></code> would be given as:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">Legs</span><span class="p">:</span>
 <span class="w">   </span><span class="nt">Nlegs</span><span class="p">:</span><span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">   </span><span class="nt">leg_length</span><span class="p">:</span><span class="w">    </span><span class="p p-Indicator">[</span><span class="nv">3.6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">5.2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">]</span>
 </pre></div>
 </div>
 <span id="hug-tab-input"></span><table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 2 </span><span class="caption-text">HERCULES input file</span><a class="headerlink" href="#id2" title="Permalink to this table"></a></caption>
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">HERCULES input file</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Input parameter</p></th>
 <th class="head"><p>Symbol (if applicable)</p></th>

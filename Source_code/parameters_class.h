@@ -289,7 +289,7 @@ class parameters
    * \rst
    * .. raw:: html
    *
-   *    <div style="height: 1.25em;"></div>
+   *    <div style="height: 1.0em;"></div>
    *
    * This value normally follows ``Output:flag_output_format``. See Section
    * :ref:`HUG-sec-output`.
@@ -310,7 +310,7 @@ class parameters
    * \rst
    * .. raw:: html
    *
-   *    <div style="height: 1.25em;"></div>
+   *    <div style="height: 1.0em;"></div>
    *
    * When reading a full structure file, ``read_binary_structure`` detects the
    * stored format automatically for format 1 and later. The

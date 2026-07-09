@@ -106,14 +106,21 @@ document.addEventListener('DOMContentLoaded', () => {
 </div><!--header-->
 <div class="contents">
 
+<p>Class to store the thermal profile for a material.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="thermo__profile__class_8h_source.html">thermo_profile_class.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aed525f888035d2c7bb89dc6672bb831a" id="r_aed525f888035d2c7bb89dc6672bb831a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aed525f888035d2c7bb89dc6672bb831a">write_binary</a> (std::ofstream &amp;file, int flag_file_format)</td></tr>
+<tr class="memdesc:aed525f888035d2c7bb89dc6672bb831a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to write a thermal profile record to a binary file.  <br /></td></tr>
 <tr class="memitem:afe6c7bfb8d93888fa703fd175d46d6c2" id="r_afe6c7bfb8d93888fa703fd175d46d6c2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afe6c7bfb8d93888fa703fd175d46d6c2">read_binary</a> (std::ifstream &amp;file, int flag_file_format)</td></tr>
+<tr class="memdesc:afe6c7bfb8d93888fa703fd175d46d6c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to read a thermal profile record from a binary file.  <br /></td></tr>
 <tr class="memitem:ad34deaca18787d1cc30b2aa463b8b871" id="r_ad34deaca18787d1cc30b2aa463b8b871"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad34deaca18787d1cc30b2aa463b8b871">read_ascii</a> ()</td></tr>
+<tr class="memdesc:ad34deaca18787d1cc30b2aa463b8b871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to read a thermal profile structure from a given ASCII file.  <br /></td></tr>
 <tr class="memitem:a8772abfbc7651b08c89afc8529aa984f" id="r_a8772abfbc7651b08c89afc8529aa984f"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8772abfbc7651b08c89afc8529aa984f">calc_S_flag1</a> (double m)</td></tr>
+<tr class="memdesc:a8772abfbc7651b08c89afc8529aa984f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to calculate entropy for a given integrated mass.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -128,7 +135,14 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a061b05610160fd6e38c86b84bfce60b5" id="r_a061b05610160fd6e38c86b84bfce60b5"><td class="memItemLeft">std::vector&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a061b05610160fd6e38c86b84bfce60b5">KE</a></td></tr>
 <tr class="memitem:a450a97655ca0c99baf5165e77022dd69" id="r_a450a97655ca0c99baf5165e77022dd69"><td class="memItemLeft">std::vector&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a450a97655ca0c99baf5165e77022dd69">Etot</a></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Class to store the thermal profile for a material. </p>
+<pre class="fragment">embed:rst:leading-asterisk 
+* The ``thermo_profile`` class stores the data needed to set the thermal state
+* of a material layer. The profile option is selected by
+* ``Planet:flag_thermo_profile`` and the profile file, if used, is specified
+* by ``Planet:thermo_profile_files``. See Section :ref:`HUG-sec-thermo`.
+* </pre> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a8772abfbc7651b08c89afc8529aa984f" name="a8772abfbc7651b08c89afc8529aa984f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8772abfbc7651b08c89afc8529aa984f">&#9670;&#160;</a></span>calc_S_flag1()</h2>
 
@@ -144,6 +158,18 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Function to calculate entropy for a given integrated mass. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td>Integrated mass at which to calculate entropy. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Entropy interpolated from the stored mass-entropy profile, or the nearest endpoint value if the input lies outside the tabulated range.</dd></dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* Used for ``flag_type`` 1, the mass-entropy relation described in
+* Section :ref:`HUG-sec-thermo`.
+* </pre> 
 </div>
 </div>
 <a id="ad34deaca18787d1cc30b2aa463b8b871" name="ad34deaca18787d1cc30b2aa463b8b871"></a>
@@ -161,6 +187,14 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Function to read a thermal profile structure from a given ASCII file. </p>
+<pre class="fragment">embed:rst:leading-asterisk 
+* Reads the file specified by :cpp:member:`thermo_profile::file_name`. For
+* ``flag_type`` 1, the file is expected to contain nine header lines followed
+* by comma-separated columns for ``m``, ``S``, ``rho``, ``GPE``, ``U``,
+* ``KE``, and ``Etot``. The function populates the corresponding arrays and
+* sets :cpp:member:`thermo_profile::Npoints`.
+* </pre> 
 </div>
 </div>
 <a id="afe6c7bfb8d93888fa703fd175d46d6c2" name="afe6c7bfb8d93888fa703fd175d46d6c2"></a>
@@ -181,6 +215,15 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Function to read a thermal profile record from a binary file. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file</td><td>Open binary input stream positioned at the start of the thermal profile record. </td></tr>
+    <tr><td class="paramname">flag_file_format</td><td>File format flag. If 1, read the current binary format. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -203,6 +246,17 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Function to write a thermal profile record to a binary file. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file</td><td>Open binary output stream positioned at the place where the thermal profile record should be written. </td></tr>
+    <tr><td class="paramname">flag_file_format</td><td>File format flag. If 1, write the current binary format, including the profile type, number of points, and file name.</td></tr>
+  </table>
+  </dd>
+</dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* See Section :ref:`HUG-sec-output`.
+* </pre> 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -217,7 +271,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Total energy.
+*
+* Symbol in theory: :math:`E_{\rm tot}`
+* </pre> 
 </div>
 </div>
 <a id="aba5aad3e681d46336c6def36a7117467" name="aba5aad3e681d46336c6def36a7117467"></a>
@@ -231,7 +289,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* File name and location for the thermal profile, if used.
+* </pre> 
 </div>
 </div>
 <a id="ab938e0065a6affdd6724f2ef53b257de" name="ab938e0065a6affdd6724f2ef53b257de"></a>
@@ -245,7 +305,13 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Flag for determining the type of thermal profile used.
+*
+* 0: Fixed :math:`\rho`-:math:`p` profile as set by the EOS.
+*
+* 1: Entropy as a function of integrated mass.
+* </pre> 
 </div>
 </div>
 <a id="a27d0514368ac9239333fe5008c2b5996" name="a27d0514368ac9239333fe5008c2b5996"></a>
@@ -259,7 +325,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Gravitational potential energy.
+*
+* Symbol in theory: :math:`E_{\rm g}`
+* </pre> 
 </div>
 </div>
 <a id="a061b05610160fd6e38c86b84bfce60b5" name="a061b05610160fd6e38c86b84bfce60b5"></a>
@@ -273,7 +343,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Kinetic energy.
+*
+* Symbol in theory: :math:`E_{\rm K}`
+* </pre> 
 </div>
 </div>
 <a id="a990a215aab27e469f22325b140e79029" name="a990a215aab27e469f22325b140e79029"></a>
@@ -287,7 +361,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Integrated mass that defines the thermal profile for some options.
+*
+* Symbol in theory: :math:`M_{\rm int}`
+* </pre> 
 </div>
 </div>
 <a id="ae93acf41a9af4d371eef86e80a4f29c2" name="ae93acf41a9af4d371eef86e80a4f29c2"></a>
@@ -301,7 +379,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Number of points describing the thermal profile.
+* </pre> 
 </div>
 </div>
 <a id="a2c5316bbb75c977a1afc43e39598ff72" name="a2c5316bbb75c977a1afc43e39598ff72"></a>
@@ -315,7 +395,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Density points for the thermal profile.
+*
+* Symbol in theory: :math:`\rho`
+* </pre> 
 </div>
 </div>
 <a id="a361e3e28939a2d56a7270aed7101b7b2" name="a361e3e28939a2d56a7270aed7101b7b2"></a>
@@ -329,7 +413,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Entropy points for the thermal profile.
+*
+* Symbol in theory: :math:`S`
+* </pre> 
 </div>
 </div>
 <a id="a7e39fad3b178bb45a519c6a9eff5de04" name="a7e39fad3b178bb45a519c6a9eff5de04"></a>
@@ -343,7 +431,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Internal energy.
+*
+* Symbol in theory: :math:`E`
+* </pre> 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>

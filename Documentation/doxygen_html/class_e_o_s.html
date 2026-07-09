@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </div><!--header-->
 <div class="contents">
 
-<p>HERCULES EOS/material class.  
+<p>Class to store the information needed for a material <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> in HERCULES.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="_e_o_s__class_8h_source.html">EOS_class.h</a>&gt;</code></p>
@@ -114,9 +114,13 @@ document.addEventListener('DOMContentLoaded', () => {
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a7ebdc19c36b4f3f5e2b90f698848e395" id="r_a7ebdc19c36b4f3f5e2b90f698848e395"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7ebdc19c36b4f3f5e2b90f698848e395">read_EOSfile</a> (std::string std_file_name, std::string ext_file_name)</td></tr>
+<tr class="memdesc:a7ebdc19c36b4f3f5e2b90f698848e395"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to read a HERCULES <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> file into the <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> class.  <br /></td></tr>
 <tr class="memitem:a92e3b0ca1f3f75410367bcbcc03da86a" id="r_a92e3b0ca1f3f75410367bcbcc03da86a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a92e3b0ca1f3f75410367bcbcc03da86a">write_binary</a> (std::ofstream &amp;file, int flag_file_format)</td></tr>
+<tr class="memdesc:a92e3b0ca1f3f75410367bcbcc03da86a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to write an <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> record to a binary file.  <br /></td></tr>
 <tr class="memitem:ab211873785b44e5b4ee63ea518f20c77" id="r_ab211873785b44e5b4ee63ea518f20c77"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab211873785b44e5b4ee63ea518f20c77">read_binary</a> (std::ifstream &amp;file, int flag_file_format)</td></tr>
+<tr class="memdesc:ab211873785b44e5b4ee63ea518f20c77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to read an <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> record from a binary file.  <br /></td></tr>
 <tr class="memitem:a833870fbd9c67b070ca7c53052b8488a" id="r_a833870fbd9c67b070ca7c53052b8488a"><td class="memItemLeft">std::vector&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a833870fbd9c67b070ca7c53052b8488a">calc_var</a> (std::vector&lt; double &gt; var, std::vector&lt; std::string &gt; var_in, std::vector&lt; std::string &gt; var_out)</td></tr>
+<tr class="memdesc:a833870fbd9c67b070ca7c53052b8488a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to calculate thermodynamic properties from other properties.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -155,9 +159,12 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a151e4b86233865380c88feaf31156af9" id="r_a151e4b86233865380c88feaf31156af9"><td class="memItemLeft">std::vector&lt; std::vector&lt; int &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a151e4b86233865380c88feaf31156af9">MDQflag_arrT</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>HERCULES EOS/material class. </p>
-<p>Class structure for a <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> for the HERCULES code </p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<div class="textblock"><p>Class to store the information needed for a material <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> in HERCULES. </p>
+<pre class="fragment">embed:rst:leading-asterisk 
+* The ``EOS`` class stores the input file names, format flags, tabulated EOS
+* arrays, and interpolation routines used to calculate thermodynamic variables
+* for a material layer.
+* </pre> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a833870fbd9c67b070ca7c53052b8488a" name="a833870fbd9c67b070ca7c53052b8488a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a833870fbd9c67b070ca7c53052b8488a">&#9670;&#160;</a></span>calc_var()</h2>
 
@@ -182,6 +189,35 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Function to calculate thermodynamic properties from other properties. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">var</td><td>Array of input thermodynamic values in the same order as <span class="tt">var_in</span>. </td></tr>
+    <tr><td class="paramname">var_in</td><td>Array of input variable names. </td></tr>
+    <tr><td class="paramname">var_out</td><td>Array of requested output variable names. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Array of requested values in the same order as <span class="tt">var_out</span>. Values that are not calculated remain <span class="tt">NaN</span>.</dd></dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* Recognised variable names include ``p``, ``rho``, ``T``, ``S``, ``E``,
+* ``c``, ``F``, ``cv``, ``KPAflag``, and ``MDQflag``. The accepted
+* combinations depend on :cpp:member:`EOS::flag_EOS`:
+*
+* 0: input ``p``; output ``rho``.
+*
+* 1: input ``rho`` and ``T`` in either order; outputs ``p``, ``E``, and ``F``.
+* If an extended EOS is present, outputs ``S``, ``c``, ``cv``, and
+* ``KPAflag`` are also available.
+*
+* 2: input ``rho`` and ``S``, ``p`` and ``S``, or ``p`` and ``rho`` in either
+* order; outputs ``p``, ``rho``, ``S``, ``T``, ``E``, and ``c`` are available
+* where consistent with the input pair. If an extended EOS is present, outputs
+* ``F``, ``KPAflag``, and ``MDQflag`` are also available. The ``p`` and ``E``
+* input pair is recognised but is not currently implemented.
+*
+* 3: input ``rho`` and ``T`` in either order; outputs ``p``, ``E``, and ``S``.
+* </pre> 
 </div>
 </div>
 <a id="ab211873785b44e5b4ee63ea518f20c77" name="ab211873785b44e5b4ee63ea518f20c77"></a>
@@ -202,6 +238,15 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Function to read an <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> record from a binary file. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file</td><td>Open binary input stream positioned at the start of the <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> record. </td></tr>
+    <tr><td class="paramname">flag_file_format</td><td>File format flag. If 1, read the current binary format. Other values read the legacy binary format. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -224,6 +269,18 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Function to read a HERCULES <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> file into the <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> class. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">std_file_name</td><td>Name and location of the standard <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> file. </td></tr>
+    <tr><td class="paramname">ext_file_name</td><td>Name and location of the extended <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> file. Pass an empty string when no extended file is used.</td></tr>
+  </table>
+  </dd>
+</dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* The file format is selected by :cpp:member:`EOS::flag_EOS`. Values read
+* from the file are converted into SI units before being stored.
+* </pre> 
 </div>
 </div>
 <a id="a92e3b0ca1f3f75410367bcbcc03da86a" name="a92e3b0ca1f3f75410367bcbcc03da86a"></a>
@@ -245,6 +302,17 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Function to write an <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> record to a binary file. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file</td><td>Open binary output stream positioned at the place where the <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> record should be written. </td></tr>
+    <tr><td class="paramname">flag_file_format</td><td>File format flag. If 1, write the current binary format, including standard and extended file names, <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> flags, interpolation options, and table dimensions. Other values write the legacy binary format.</td></tr>
+  </table>
+  </dd>
+</dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* See Section :ref:`HUG-sec-output`.
+* </pre> 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -259,7 +327,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Sound speed array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a3e4152018a9c0e5a86b071e33d1f4056" name="a3e4152018a9c0e5a86b071e33d1f4056"></a>
@@ -273,7 +343,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Transpose of sound speed array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="ac144c53c3a4f3aa9fb845be945867d3a" name="ac144c53c3a4f3aa9fb845be945867d3a"></a>
@@ -287,7 +359,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Heat capacity array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a602cbc876438388c66d686f78f00eefe" name="a602cbc876438388c66d686f78f00eefe"></a>
@@ -301,7 +375,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Transpose of heat capacity array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a9a36b7eb1425df146af4e5d88629fe8f" name="a9a36b7eb1425df146af4e5d88629fe8f"></a>
@@ -315,7 +391,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Internal energy array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a4359c6e152ba56e83e5233501d84ad99" name="a4359c6e152ba56e83e5233501d84ad99"></a>
@@ -329,7 +407,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Transpose of internal energy array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a5e7333477c12c35e75b66f59e39fe031" name="a5e7333477c12c35e75b66f59e39fe031"></a>
@@ -343,10 +423,14 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p><a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> options allow for log-log interpolations at low densities/pressuresm for some <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> options</p>
-<p>0: linear</p>
-<p>1: log-log </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Flag for the type of EOS used. See Sections :ref:`HUG-sec-thermo` and
+* :ref:`HUG-sec-EOS_files`.
+*
+* For ``flag_EOS`` 0 this gives the subtype of the fixed
+* :math:`\rho`-:math:`p` profile: 0 for standard linear interpolation, 1 for
+* mixed log and linear interpolation, and 2 for the Hubbard-style table.
+* </pre> 
 </div>
 </div>
 <a id="a939848bd51e1bdaf1844f9d78df0ff80" name="a939848bd51e1bdaf1844f9d78df0ff80"></a>
@@ -360,8 +444,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Name (and location) of secondary EOS/material file. Used for when additional <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> parameters are needed </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Name and location of an extended output SESAME or GADGET EOS file if needed.
+* </pre> 
 </div>
 </div>
 <a id="a94fd4ea0cd011c4a20b07b099f294492" name="a94fd4ea0cd011c4a20b07b099f294492"></a>
@@ -375,7 +460,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Helmholtz free energy array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a645eaf49db0b4332f2f54942512583dc" name="a645eaf49db0b4332f2f54942512583dc"></a>
@@ -389,7 +476,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Transpose of Helmholtz free energy array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="abe078550ec0b2e94653ee7bba1433cbe" name="abe078550ec0b2e94653ee7bba1433cbe"></a>
@@ -403,8 +492,17 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>&lt; Flag as to which <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> option to use 0: rho-p profile 1: tabulated <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> SESAME rho-T 2: tabulated <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> GADGET rho-S 3: Tabulated <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> in the style of Senft &amp; Stewart 2008 water table [SESAME with p, E, S and c as variables]) </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Flag as to which EOS option to use. See Section :ref:`HUG-sec-EOS`.
+*
+* 0: Fixed :math:`\rho`-:math:`p` profile.
+*
+* 1: Tabulated SESAME :math:`\rho`-:math:`T` EOS.
+*
+* 2: Tabulated GADGET :math:`\rho`-:math:`S` EOS.
+*
+* 3: Tabulated EOS in the style of the Senft &amp; Stewart 2008 water table.
+* </pre> 
 </div>
 </div>
 <a id="ad4f09a1643f75b5cb50adf73f4196f94" name="ad4f09a1643f75b5cb50adf73f4196f94"></a>
@@ -418,8 +516,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Flag as to whether an extended <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> is provided for rho-p profile (flag_EOS=0): (0=standard linear, 1=standard log, 2=Hubbard) </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Flag as to whether an extended EOS file is provided.
+* </pre> 
 </div>
 </div>
 <a id="ad890c43a351a598e3014c46886d6d3c2" name="ad890c43a351a598e3014c46886d6d3c2"></a>
@@ -433,8 +532,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Minimum density for use if flag_interp=0. </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Flag to determine which routine to use to interpolate between EOS points.
+* Used in some EOS options.
+* </pre> 
 </div>
 </div>
 <a id="a558d121a2ea804da49c936c41f1c266a" name="a558d121a2ea804da49c936c41f1c266a"></a>
@@ -448,7 +549,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Array of KPA flags for some 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a31f37ca6f15974e3a5b5fd7ddc1bd0f2" name="a31f37ca6f15974e3a5b5fd7ddc1bd0f2"></a>
@@ -462,7 +565,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Transpose of array of KPA flags for some 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a50941f186a8d8d7bc186819001603c58" name="a50941f186a8d8d7bc186819001603c58"></a>
@@ -476,7 +581,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Array of MDQ flags for some 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a151e4b86233865380c88feaf31156af9" name="a151e4b86233865380c88feaf31156af9"></a>
@@ -490,7 +597,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Transpose of array of MDQ flags for some 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="aa2b7bafe22002cb5deb820dc95666d62" name="aa2b7bafe22002cb5deb820dc95666d62"></a>
@@ -504,8 +613,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Number of <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> points in primary direction of <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a>. </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Number of EOS points in the primary direction of the EOS.
+* </pre> 
 </div>
 </div>
 <a id="ae51c17dfc82c4289a87d5dd64b9b3730" name="ae51c17dfc82c4289a87d5dd64b9b3730"></a>
@@ -519,8 +629,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>If used in <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a>, number of <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> points in secondary direction. </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* If used in EOS, number of EOS points in the secondary direction.
+* </pre> 
 </div>
 </div>
 <a id="a6a8b234a0a6c6e0c88fbea6394f2cf68" name="a6a8b234a0a6c6e0c88fbea6394f2cf68"></a>
@@ -534,8 +645,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Pressure for <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> points for 1D EOSs. Symbol in theory: :math:<span class="tt"><a class="el" href="#a6a8b234a0a6c6e0c88fbea6394f2cf68">p</a></span> </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Pressure for EOS points for 1D EOSs.
+*
+* Symbol in theory: :math:`p`
+* </pre> 
 </div>
 </div>
 <a id="a95e542d20dfc5dd8e393b30054eee68b" name="a95e542d20dfc5dd8e393b30054eee68b"></a>
@@ -549,7 +663,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Pressure array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a5c3ec381316f955aac1d4d587dcb6732" name="a5c3ec381316f955aac1d4d587dcb6732"></a>
@@ -563,7 +679,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Transpose of pressure array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a63263a8118ca2f017b1713d3d27cf384" name="a63263a8118ca2f017b1713d3d27cf384"></a>
@@ -577,8 +695,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Density for <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> points for 1D EOSs. Symbol in theory: :math:<span class="tt">\<a class="el" href="#a63263a8118ca2f017b1713d3d27cf384">rho</a></span> </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Density for EOS points for 1D EOSs.
+*
+* Symbol in theory: :math:`\rho`
+* </pre> 
 </div>
 </div>
 <a id="a3d96571d2c3d7ddc89e2947ca41d733c" name="a3d96571d2c3d7ddc89e2947ca41d733c"></a>
@@ -592,7 +713,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Density cutoff between different interpolation routines, used in some EOS
+* options.
+* </pre> 
 </div>
 </div>
 <a id="a9ea064fa441eff299436df9f48f7c436" name="a9ea064fa441eff299436df9f48f7c436"></a>
@@ -606,7 +730,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Density array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a3d48be7bf06afb79446712f17b25a824" name="a3d48be7bf06afb79446712f17b25a824"></a>
@@ -620,7 +746,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Transpose of density array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="aec4c2551db977910d3aa3646a1a57daa" name="aec4c2551db977910d3aa3646a1a57daa"></a>
@@ -634,7 +762,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Entropy for EOS points for 1D EOSs.
+*
+* Symbol in theory: :math:`S`
+* </pre> 
 </div>
 </div>
 <a id="a6a68cb4c91c7eed1082fd8bc0d949cf6" name="a6a68cb4c91c7eed1082fd8bc0d949cf6"></a>
@@ -648,7 +780,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Entropy array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a9071959fe5348abb2cf08f367f344171" name="a9071959fe5348abb2cf08f367f344171"></a>
@@ -662,7 +796,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Transpose of entropy array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="a756cb1eb85816db34c446651f97b2c03" name="a756cb1eb85816db34c446651f97b2c03"></a>
@@ -676,8 +812,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Name (and location) of EOS/material file. Used for most <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a>. </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Name and location of EOS file used. If more than one SESAME file is
+* provided, this is the standard-format file.
+* </pre> 
 </div>
 </div>
 <a id="a5a299bb3b4f10e238298352dfead44bf" name="a5a299bb3b4f10e238298352dfead44bf"></a>
@@ -691,8 +829,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Temperature for <a class="el" href="class_e_o_s.html" title="HERCULES EOS/material class.">EOS</a> points for 1D EOSs. Symbol in theory: :math:<span class="tt"><a class="el" href="#a5a299bb3b4f10e238298352dfead44bf">T</a></span> $/rho$ </p>
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Temperature for EOS points for 1D EOSs.
+*
+* Symbol in theory: :math:`T`
+* </pre> 
 </div>
 </div>
 <a id="ae15320fa0f5cb406ddb1a300eb69bb21" name="ae15320fa0f5cb406ddb1a300eb69bb21"></a>
@@ -706,7 +847,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Temperature array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <a id="adb7994b4366d21e636d7a129545d87fe" name="adb7994b4366d21e636d7a129545d87fe"></a>
@@ -720,7 +863,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
+<pre class="fragment">embed:rst:leading-asterisk 
+* Transpose of temperature array for 2D EOS.
+* </pre> 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>

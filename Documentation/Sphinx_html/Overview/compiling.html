@@ -126,16 +126,38 @@ Using the default make file, HERCULES can be compiled from the <code class="file
 <h2>Required C++ libraries<a class="headerlink" href="#required-c-libraries" title="Link to this heading"></a></h2>
 <p>Other than the standard C++ libraries, HERCULES requires the <a class="reference external" href="https://www.boost.org/doc/libs/1_90_0/libs/math/doc/html/index.html">boost special function maths library</a>.
 The current development machine uses boost 1.90.0_1 installed through Homebrew, with <code class="docutils literal notranslate"><span class="pre">BOOST_LIB_VERSION</span></code> reported as <code class="docutils literal notranslate"><span class="pre">1_90</span></code> in <code class="file docutils literal notranslate"><span class="pre">/opt/homebrew/include/boost/version.hpp</span></code>.
-For new installations, use boost 1.90 or later if available. Older boost versions may also work if they provide the required special functions, but the current build has been checked against boost 1.90.
+The active <code class="file docutils literal notranslate"><span class="pre">Makefile</span></code> now forces this version: it reads <code class="file docutils literal notranslate"><span class="pre">boost/version.hpp</span></code> before compiling and stops the build unless <code class="docutils literal notranslate"><span class="pre">BOOST_VERSION</span></code> is <code class="docutils literal notranslate"><span class="pre">109000</span></code> and <code class="docutils literal notranslate"><span class="pre">BOOST_LIB_VERSION</span></code> is <code class="docutils literal notranslate"><span class="pre">1_90</span></code>.
+For new installations, use boost 1.90. Older boost versions may also work if they provide the required special functions, but they are not accepted by the current default build.
 The <em>boost</em> libraries are used to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.</p>
+<p>A conda environment file for compiling the C++ code is provided at <code class="file docutils literal notranslate"><span class="pre">Source_code/environment.yaml</span></code>.
+It installs a C++ compiler, <code class="code docutils literal notranslate"><span class="pre">make</span></code>, and the boost headers pinned to version 1.90.0.
+From the top-level HERCULES directory, the environment can be created using</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>Source_code/environment.yaml
+conda<span class="w"> </span>activate<span class="w"> </span>hercules-build
+<span class="nb">cd</span><span class="w"> </span>Source_code
+make
+</pre></div>
+</div>
+<p>When the environment is active, the default <code class="file docutils literal notranslate"><span class="pre">Makefile</span></code> can use <code class="docutils literal notranslate"><span class="pre">CONDA_PREFIX</span></code> to find the boost headers.
+It only accepts that path if the headers are boost 1.90, and otherwise checks common Homebrew locations.
+For a non-conda installation, or for boost installed in a different location, set <code class="docutils literal notranslate"><span class="pre">BOOST_ROOT</span></code> to the boost installation prefix or set <code class="docutils literal notranslate"><span class="pre">BOOST_INCLUDE</span></code> directly.</p>
 </section>
 <section id="gnu-compiler">
 <h2>GNU compiler<a class="headerlink" href="#gnu-compiler" title="Link to this heading"></a></h2>
-<p>The default <code class="file docutils literal notranslate"><span class="pre">Makefile</span></code> uses the GNU C++ compiler. The current flags use C++14 and include common Homebrew boost include paths. Use the path appropriate for the local system; if multiple <code class="code docutils literal notranslate"><span class="pre">CFLAGS</span></code> lines are present, the last active line is the one used by <code class="code docutils literal notranslate"><span class="pre">make</span></code>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-o3<span class="w"> </span>-ansi<span class="w"> </span>-g<span class="w"> </span>-Wall<span class="w"> </span>-std<span class="o">=</span>c++14<span class="w"> </span>-I<span class="w"> </span>/usr/local/opt/boost/include
-<span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-o3<span class="w"> </span>-ansi<span class="w"> </span>-g<span class="w"> </span>-Wall<span class="w"> </span>-std<span class="o">=</span>c++14<span class="w"> </span>-I<span class="w"> </span>/opt/homebrew/include
+<p>The default <code class="file docutils literal notranslate"><span class="pre">Makefile</span></code> uses the GNU C++ compiler, unless the active build environment provides another C++ compiler through <code class="docutils literal notranslate"><span class="pre">CXX</span></code>.
+The current flags use C++14 and include boost through the <code class="docutils literal notranslate"><span class="pre">BOOST_INCLUDE</span></code> variable.
+The default <code class="file docutils literal notranslate"><span class="pre">Makefile</span></code> searches for boost 1.90 headers in the active conda environment, <code class="file docutils literal notranslate"><span class="pre">/opt/homebrew/include</span></code>, and <code class="file docutils literal notranslate"><span class="pre">/usr/local/opt/boost/include</span></code>.
+Use the path appropriate for the local system if boost is installed elsewhere.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span><span class="nv">BOOST_ROOT</span><span class="o">=</span>/path/to/boost
+make<span class="w"> </span><span class="nv">BOOST_INCLUDE</span><span class="o">=</span>/path/to/boost/include
+</pre></div>
+</div>
+<p>The core compiler settings are</p>
+<div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span><span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-o3<span class="w"> </span>-ansi<span class="w"> </span>-g<span class="w"> </span>-Wall<span class="w"> </span>-std<span class="o">=</span>c++14<span class="w"> </span>-I<span class="w"> </span><span class="k">$(</span>BOOST_INCLUDE<span class="k">)</span>
 <span class="nv">LIBS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-l<span class="w"> </span>stdc++<span class="w"> </span>-lm
+<span class="cp">ifeq ($(origin CXX),default)</span>
 <span class="nv">CXX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>g++
+<span class="cp">endif</span>
 </pre></div>
 </div>
 </section>

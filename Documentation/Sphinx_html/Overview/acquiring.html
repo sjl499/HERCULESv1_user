@@ -46,7 +46,10 @@
               <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Overview</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Acquiring HERCULES</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Acquiring HERCULES</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#build-environment">Build environment</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="compiling.html">Compilation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="running.html">Running the code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="input.html">Input options</a></li>
@@ -117,6 +120,16 @@
 <h1>Acquiring HERCULES<a class="headerlink" href="#acquiring-hercules" title="Link to this heading"></a></h1>
 <p>HERCULES is an open-acces code made available through a GNU General Public License v3, which allows for unrestricted use, copying, and development of the code. We encourage everyone to make use of any and all aspects of the code that they wnt!</p>
 <p>The most recent robust release of HERCULES can be acquired through a <a class="reference external" href="https://github.com/sjl499/HERCULESv1_user/">GitHub repository</a> and releases used in publications should be archived on <a class="reference external" href="https://zenodo.org/">Zenodo</a>. There is also a forked development repository for HERCULES, access to which is available on request from <a class="reference external" href="https://sjl499.github.io/">Simon Lock</a>, which contains more experimental features and updates to the code which have not necesseraly been fully tested. Any developments used in publications should be pushed to the publice version of HERCULES.</p>
+<section id="build-environment">
+<h2>Build environment<a class="headerlink" href="#build-environment" title="Link to this heading"></a></h2>
+<p>A conda environment file for compiling the C++ source code is included at <code class="file docutils literal notranslate"><span class="pre">Source_code/environment.yaml</span></code>.
+This environment pins the boost headers to version 1.90.0, matching the version required by the default <code class="file docutils literal notranslate"><span class="pre">Makefile</span></code>, and installs the compiler tools used for local builds.
+From the top-level HERCULES directory, the environment can be created using</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>Source_code/environment.yaml
+conda<span class="w"> </span>activate<span class="w"> </span>hercules-build
+</pre></div>
+</div>
+</section>
 </section>
 
 

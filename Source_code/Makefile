@@ -2,23 +2,55 @@
 #The make file for the HERCULES code using gnu compilers
 
 #CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I /Applications/C_libraries/boost_1_59_0
-CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I /usr/local/opt/boost/include
-CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I /opt/homebrew/include
+BOOST_VERSION_REQUIRED = 109000
+BOOST_LIB_VERSION_REQUIRED = 1_90
+BOOST_ROOT ?=
+CONDA_BOOST_VERSION := $(shell awk '/\#define BOOST_VERSION / {print $$3}' "$(CONDA_PREFIX)/include/boost/version.hpp" 2>/dev/null)
+HOMEBREW_BOOST_VERSION := $(shell awk '/\#define BOOST_VERSION / {print $$3}' "/opt/homebrew/include/boost/version.hpp" 2>/dev/null)
+USRLOCAL_BOOST_VERSION := $(shell awk '/\#define BOOST_VERSION / {print $$3}' "/usr/local/opt/boost/include/boost/version.hpp" 2>/dev/null)
+
+ifneq ($(BOOST_ROOT),)
+BOOST_INCLUDE ?= $(BOOST_ROOT)/include
+else ifeq ($(CONDA_BOOST_VERSION),$(BOOST_VERSION_REQUIRED))
+BOOST_INCLUDE ?= $(CONDA_PREFIX)/include
+else ifeq ($(HOMEBREW_BOOST_VERSION),$(BOOST_VERSION_REQUIRED))
+BOOST_INCLUDE ?= /opt/homebrew/include
+else ifeq ($(USRLOCAL_BOOST_VERSION),$(BOOST_VERSION_REQUIRED))
+BOOST_INCLUDE ?= /usr/local/opt/boost/include
+else ifneq ($(CONDA_PREFIX),)
+BOOST_INCLUDE ?= $(CONDA_PREFIX)/include
+else
+BOOST_INCLUDE ?= /opt/homebrew/include
+endif
+
+CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I $(BOOST_INCLUDE)
 LIBS = -l stdc++ -lm
+ifeq ($(origin CXX),default)
 CXX = g++
+endif
 OBJECTS= hercules.o initialisation.o EOS_functions.o thermo_profile_functions.o vector_operators.o planet_functions.o concentric_layer_functions.o general_functions.o itterate.o parameters_functions.o io_routines.o parser.o
 
 # These lines define what each file depends on, and how to make it
 all: hercules #clean #add clean if needed
 
-hercules: ${OBJECTS}
+hercules: ${OBJECTS} | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) ${OBJECTS} -o hercules
 
-%.o: %.cc
+%.o: %.cc | check_boost
 	$(CXX) $(CFLAGS) $< -c -o $@
-%: %.cc Makefile
+%: %.cc Makefile | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) $< -o $@
 
+.PHONY: all check_boost clean
+
+check_boost:
+	@test -f "$(BOOST_INCLUDE)/boost/version.hpp" || (echo "Error: boost/version.hpp not found in $(BOOST_INCLUDE). Set BOOST_ROOT or BOOST_INCLUDE to a Boost 1.90 installation." >&2; exit 1)
+	@version=$$(awk '/#define BOOST_VERSION / {print $$3}' "$(BOOST_INCLUDE)/boost/version.hpp"); \
+	libversion=$$(awk '/#define BOOST_LIB_VERSION / {gsub(/"/, "", $$3); print $$3}' "$(BOOST_INCLUDE)/boost/version.hpp"); \
+	if [ "$$version" != "$(BOOST_VERSION_REQUIRED)" ] || [ "$$libversion" != "$(BOOST_LIB_VERSION_REQUIRED)" ]; then \
+		echo "Error: HERCULES requires Boost $(BOOST_LIB_VERSION_REQUIRED) (BOOST_VERSION $(BOOST_VERSION_REQUIRED)); found BOOST_VERSION $$version and BOOST_LIB_VERSION $$libversion in $(BOOST_INCLUDE)/boost/version.hpp." >&2; \
+		exit 1; \
+	fi
 
 clean:
 	rm *.o

@@ -63,7 +63,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Parameter file</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="v1_input.html">HERCULES v1 Input format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reading-the-parameter-file">Reading the parameter file</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv410read_inputR6planetR10parameters"><code class="docutils literal notranslate"><span class="pre">read_input()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="v1_input.html">HERCULES v1 Input format</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
@@ -320,12 +324,40 @@
 </tr>
 </tbody>
 </table>
+<section id="reading-the-parameter-file">
+<h2>Reading the parameter file<a class="headerlink" href="#reading-the-parameter-file" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">read_input</span></code> routine reads the parameter file named by <code class="docutils literal notranslate"><span class="pre">parameters::input_file</span></code> and populates the main <code class="docutils literal notranslate"><span class="pre">parameters</span></code> and <code class="docutils literal notranslate"><span class="pre">planet</span></code> structures. The selected input format is controlled by <code class="docutils literal notranslate"><span class="pre">parameters::flag_input_version</span></code>; the current default is the modified YAML format described above, while the legacy v1 format is retained for older input files.</p>
+<p>In addition to reading the scalar and array input parameters, <code class="docutils literal notranslate"><span class="pre">read_input</span></code> reads the EOS files and thermal profile files needed by the material layers, constructs <code class="docutils literal notranslate"><span class="pre">parameters::run_name</span></code> from the selected naming option, checks basic consistency conditions, and allocates the main planet and layer arrays.</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410read_inputR6planetR10parameters">
+<span id="_CPPv310read_inputR6planetR10parameters"></span><span id="_CPPv210read_inputR6planetR10parameters"></span><span id="read_input__planetR.parametersR"></span><span class="target" id="io__routines_8h_1ab222a176bcea3d7add2402e0390c6234"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_input</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../Structures/planet.html#_CPPv46planet" title="planet"><span class="n"><span class="pre">planet</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p</span></span>, <a class="reference internal" href="../Structures/params.html#_CPPv410parameters" title="parameters"><span class="n"><span class="pre">parameters</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">param</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410read_inputR6planetR10parameters" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to read the HERCULES parameter file and allocate run structures. </p>
+<p><p><p><code class="docutils literal notranslate"><span class="pre">param.flag_input_version</span></code> selects the input format:</p>
+<p>1: legacy v1 input format.</p>
+<p>2: modified YAML format described in Section <a class="reference internal" href="#hug-sec-input"><span class="std std-ref">Parameter file</span></a>.</p>
+<p>The routine also constructs <code class="docutils literal notranslate"><span class="pre">param.run_name</span></code> from <code class="docutils literal notranslate"><span class="pre">param.flag_naming</span></code>
+and allocates the planet and layer arrays once <code class="docutils literal notranslate"><span class="pre">p.Nlayer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">p.Nmaterial</span></code>, <code class="docutils literal notranslate"><span class="pre">p.Nmu</span></code>, and <code class="docutils literal notranslate"><span class="pre">p.kmax</span></code> have been read. It exits if
+required values or input files are missing or inconsistent.</p>
+</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p</strong> – <strong>[inout]</strong> Planet structure populated from the parameter file. </p></li>
+<li><p><strong>param</strong> – <strong>[inout]</strong> Parameters structure containing <code class="docutils literal notranslate"><span class="pre">input_file</span></code>, <code class="docutils literal notranslate"><span class="pre">flag_input_version</span></code>, and <code class="docutils literal notranslate"><span class="pre">flag_verbosity</span></code> on entry. The routine populates the run, initialization, output, iteration, and planet-array options.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Depreciated input format</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="v1_input.html">HERCULES v1 Input format</a></li>
 </ul>
 </div>
+</section>
 </section>
 
 

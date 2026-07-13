@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ab222a176bcea3d7add2402e0390c6234" id="r_ab222a176bcea3d7add2402e0390c6234"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab222a176bcea3d7add2402e0390c6234">read_input</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;param)</td></tr>
+<tr class="memdesc:ab222a176bcea3d7add2402e0390c6234"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to read the HERCULES parameter file and allocate run structures.  <br /></td></tr>
 <tr class="memitem:a8b2bd90443e26a7cfce2e4f74edc229b" id="r_a8b2bd90443e26a7cfce2e4f74edc229b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8b2bd90443e26a7cfce2e4f74edc229b">write_binary_structure</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params, std::string fileID, int flag_file_format)</td></tr>
 <tr class="memdesc:a8b2bd90443e26a7cfce2e4f74edc229b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to write a full HERCULES structure to a binary file.  <br /></td></tr>
 <tr class="memitem:ab8f7c751a08aca6c90e71c4af7794241" id="r_ab8f7c751a08aca6c90e71c4af7794241"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab8f7c751a08aca6c90e71c4af7794241">read_binary_structure</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params, std::string file_name, int flag_file_format)</td></tr>
@@ -185,6 +186,26 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Function to read the HERCULES parameter file and allocate run structures. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p</td><td>Planet structure populated from the parameter file. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">param</td><td>Parameters structure containing <span class="tt">input_file</span>, <span class="tt">flag_input_version</span>, and <span class="tt">flag_verbosity</span> on entry. The routine populates the run, initialization, output, iteration, and planet-array options.</td></tr>
+  </table>
+  </dd>
+</dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* ``param.flag_input_version`` selects the input format:
+*
+* 1: legacy v1 input format.
+*
+* 2: modified YAML format described in Section :ref:`HUG-sec-input`.
+*
+* The routine also constructs ``param.run_name`` from ``param.flag_naming``
+* and allocates the planet and layer arrays once ``p.Nlayer``,
+* ``p.Nmaterial``, ``p.Nmu``, and ``p.kmax`` have been read. It exits if
+* required values or input files are missing or inconsistent.
+* </pre> 
 </div>
 </div>
 <a id="a8b2bd90443e26a7cfce2e4f74edc229b" name="a8b2bd90443e26a7cfce2e4f74edc229b"></a>

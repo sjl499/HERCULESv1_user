@@ -98,6 +98,17 @@ The main parameter file for HERCULES is in a modified `YAML <https://yaml.org/>`
    =============================  ===================================  =========================================================================================================
 
 
+Reading the parameter file
+---------------------------------------------------------------------------------------------------------
+
+The ``read_input`` routine reads the parameter file named by ``parameters::input_file`` and populates the main ``parameters`` and ``planet`` structures. The selected input format is controlled by ``parameters::flag_input_version``; the current default is the modified YAML format described above, while the legacy v1 format is retained for older input files.
+
+In addition to reading the scalar and array input parameters, ``read_input`` reads the EOS files and thermal profile files needed by the material layers, constructs ``parameters::run_name`` from the selected naming option, checks basic consistency conditions, and allocates the main planet and layer arrays.
+
+.. doxygenfunction:: read_input(planet& p, parameters& param)
+   :project: hercules
+
+
 .. toctree::
    :maxdepth: 2
    :caption: Depreciated input format

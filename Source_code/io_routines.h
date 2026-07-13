@@ -7,6 +7,28 @@
 #ifndef HERCULES_IO_H
 #define HERCULES_IO_H
 
+/**
+ * \brief Function to read the HERCULES parameter file and allocate run structures.
+ *
+ * \param[in,out] p Planet structure populated from the parameter file.
+ * \param[in,out] param Parameters structure containing ``input_file``,
+ * ``flag_input_version``, and ``flag_verbosity`` on entry. The routine
+ * populates the run, initialization, output, iteration, and planet-array
+ * options.
+ *
+ * \rst
+ * ``param.flag_input_version`` selects the input format:
+ *
+ * 1: legacy v1 input format.
+ *
+ * 2: modified YAML format described in Section :ref:`HUG-sec-input`.
+ *
+ * The routine also constructs ``param.run_name`` from ``param.flag_naming``
+ * and allocates the planet and layer arrays once ``p.Nlayer``,
+ * ``p.Nmaterial``, ``p.Nmu``, and ``p.kmax`` have been read. It exits if
+ * required values or input files are missing or inconsistent.
+ * \endrst
+ */
 void read_input(planet& p, parameters& param);
 
 /**

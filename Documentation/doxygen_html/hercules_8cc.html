@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627" id="r_a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+<tr class="memdesc:a3c04138a5bfe5d72780bb7e82a18e627"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entry point for the HERCULES executable.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a3c04138a5bfe5d72780bb7e82a18e627" name="a3c04138a5bfe5d72780bb7e82a18e627"></a>
@@ -133,6 +134,21 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Entry point for the HERCULES executable. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">argc</td><td>Number of command-line arguments. </td></tr>
+    <tr><td class="paramname">argv</td><td>Command-line argument values. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Exit status.</dd></dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* The executable entry point parses command-line options, constructs the main
+* ``planet`` and ``parameters`` structures, calls :cpp:func:`initialisation`,
+* and dispatches to the requested ``Main:flag_run_mode``. See Section
+* :ref:`HUG-sec-program-flow`.
+* </pre> 
 </div>
 </div>
 </div><!-- contents -->

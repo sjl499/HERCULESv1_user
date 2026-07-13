@@ -63,6 +63,20 @@ $" <! .!!!!!!!!!!, !!!;`$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 #include "header.h"
 
 
+/**
+ * \brief Entry point for the HERCULES executable.
+ *
+ * \param argc Number of command-line arguments.
+ * \param argv Command-line argument values.
+ * \return Exit status.
+ *
+ * \rst
+ * The executable entry point parses command-line options, constructs the main
+ * ``planet`` and ``parameters`` structures, calls :cpp:func:`initialisation`,
+ * and dispatches to the requested ``Main:flag_run_mode``. See Section
+ * :ref:`HUG-sec-program-flow`.
+ * \endrst
+ */
 int main(int argc, char **argv)
 {
 

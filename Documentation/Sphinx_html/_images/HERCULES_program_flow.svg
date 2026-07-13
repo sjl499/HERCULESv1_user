@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1760" role="img" aria-labelledby="title desc">
+  <title id="title">Top-level HERCULES program flow</title>
+  <desc id="desc">Flow diagram showing command-line input, initialization, run mode dispatch, the main iteration routine, and final binary output.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#485465"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #485465; stroke-width: 2.5; rx: 8; }
+      .main { fill: #e9f4f2; stroke: #2f6f67; }
+      .init { fill: #f7f2df; stroke: #927328; }
+      .mode { fill: #eef0fb; stroke: #5862a5; }
+      .iter { fill: #f2ecf7; stroke: #7a5a8d; }
+      .out { fill: #eef5e8; stroke: #5f7f43; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 26px; font-weight: 700; fill: #1f2933; }
+      .small { font-family: Arial, Helvetica, sans-serif; font-size: 20px; fill: #26323f; }
+      .tiny { font-family: Arial, Helvetica, sans-serif; font-size: 18px; fill: #374151; }
+      .arrow { fill: none; stroke: #485465; stroke-width: 2.5; marker-end: url(#arrow); }
+      .dash { fill: none; stroke: #6b7280; stroke-width: 2.2; stroke-dasharray: 8 8; marker-end: url(#arrow); }
+      .group { fill: none; stroke: #b5bdc9; stroke-width: 2; stroke-dasharray: 10 8; rx: 14; }
+      .groupLabel { font-family: Arial, Helvetica, sans-serif; font-size: 19px; font-weight: 700; fill: #4b5563; }
+    </style>
+  </defs>
+
+  <rect x="120" y="35" width="940" height="72" class="box main"/>
+  <text x="590" y="79" text-anchor="middle" class="label">HERCULES executable</text>
+  <text x="590" y="101" text-anchor="middle" class="tiny">Command-line options and parameter file select the calculation</text>
+
+  <rect x="110" y="145" width="380" height="108" class="box"/>
+  <text x="300" y="186" text-anchor="middle" class="label">Command line</text>
+  <text x="300" y="216" text-anchor="middle" class="small">verbosity, input version,</text>
+  <text x="300" y="242" text-anchor="middle" class="small">input file name</text>
+
+  <rect x="690" y="145" width="380" height="108" class="box"/>
+  <text x="880" y="186" text-anchor="middle" class="label">Parameter file</text>
+  <text x="880" y="216" text-anchor="middle" class="small">run mode, initialization,</text>
+  <text x="880" y="242" text-anchor="middle" class="small">materials, iteration controls</text>
+
+  <line x1="300" y1="253" x2="430" y2="317" class="arrow"/>
+  <line x1="880" y1="253" x2="750" y2="317" class="arrow"/>
+
+  <rect x="380" y="317" width="420" height="92" class="box main"/>
+  <text x="590" y="357" text-anchor="middle" class="label">main</text>
+  <text x="590" y="388" text-anchor="middle" class="small">Construct planet and parameters</text>
+
+  <line x1="590" y1="409" x2="590" y2="462" class="arrow"/>
+
+  <rect x="65" y="462" width="1050" height="285" class="group"/>
+  <text x="89" y="493" class="groupLabel">Initialization</text>
+
+  <rect x="390" y="515" width="400" height="72" class="box init"/>
+  <text x="590" y="558" text-anchor="middle" class="label">initialisation</text>
+
+  <line x1="590" y1="587" x2="590" y2="624" class="arrow"/>
+
+  <rect x="390" y="624" width="400" height="62" class="box init"/>
+  <text x="590" y="662" text-anchor="middle" class="small">read_input</text>
+
+  <path d="M 590 686 L 590 710 L 335 710 L 335 735" class="arrow"/>
+  <path d="M 590 686 L 590 710 L 845 710 L 845 735" class="arrow"/>
+
+  <rect x="130" y="735" width="410" height="86" class="box init"/>
+  <text x="335" y="771" text-anchor="middle" class="small">flag_start = 0</text>
+  <text x="335" y="799" text-anchor="middle" class="tiny">initialize concentric spheroids</text>
+
+  <rect x="640" y="735" width="410" height="86" class="box init"/>
+  <text x="845" y="771" text-anchor="middle" class="small">flag_start = 1</text>
+  <text x="845" y="799" text-anchor="middle" class="tiny">read binary start file</text>
+
+  <path d="M 335 821 L 335 847 L 590 847 L 590 873" class="arrow"/>
+  <path d="M 845 821 L 845 847 L 590 847 L 590 873" class="arrow"/>
+
+  <rect x="315" y="873" width="550" height="88" class="box init"/>
+  <text x="590" y="908" text-anchor="middle" class="small">Precompute structure properties</text>
+  <text x="590" y="936" text-anchor="middle" class="tiny">mass, AM, moments, gravity terms, potentials</text>
+
+  <line x1="590" y1="961" x2="590" y2="1018" class="arrow"/>
+
+  <rect x="340" y="1018" width="500" height="82" class="box mode"/>
+  <text x="590" y="1053" text-anchor="middle" class="label">Run-mode dispatch</text>
+  <text x="590" y="1082" text-anchor="middle" class="small">Main:flag_run_mode</text>
+
+  <path d="M 590 1100 L 590 1135 L 205 1135 L 205 1165" class="arrow"/>
+  <path d="M 590 1100 L 590 1165" class="arrow"/>
+  <path d="M 590 1100 L 590 1135 L 975 1135 L 975 1165" class="arrow"/>
+
+  <rect x="50" y="1165" width="310" height="88" class="box mode"/>
+  <text x="205" y="1200" text-anchor="middle" class="small">0: single structure</text>
+  <text x="205" y="1228" text-anchor="middle" class="tiny">one call to itterate</text>
+
+  <rect x="435" y="1165" width="310" height="88" class="box mode"/>
+  <text x="590" y="1200" text-anchor="middle" class="small">1: AM array</text>
+  <text x="590" y="1228" text-anchor="middle" class="tiny">advance target AM</text>
+
+  <rect x="820" y="1165" width="310" height="88" class="box mode"/>
+  <text x="975" y="1200" text-anchor="middle" class="small">2: mass array</text>
+  <text x="975" y="1228" text-anchor="middle" class="tiny">advance target mass</text>
+
+  <path d="M 205 1253 L 205 1285 L 590 1285" class="dash"/>
+  <line x1="590" y1="1253" x2="590" y2="1285" class="dash"/>
+  <path d="M 975 1253 L 975 1285 L 590 1285" class="dash"/>
+
+  <line x1="590" y1="1285" x2="590" y2="1332" class="arrow"/>
+
+  <rect x="65" y="1322" width="1050" height="310" class="group"/>
+  <text x="89" y="1353" class="groupLabel">Main iteration</text>
+
+  <rect x="390" y="1368" width="400" height="72" class="box iter"/>
+  <text x="590" y="1411" text-anchor="middle" class="label">itterate</text>
+
+  <line x1="590" y1="1440" x2="590" y2="1484" class="arrow"/>
+
+  <rect x="115" y="1484" width="950" height="110" class="box iter"/>
+  <text x="590" y="1519" text-anchor="middle" class="small">Repeat until convergence or iteration limit</text>
+  <text x="590" y="1547" text-anchor="middle" class="tiny">shape iteration - update structure - mass control - AM control</text>
+  <text x="590" y="1573" text-anchor="middle" class="tiny">recalculate convergence and write iteration output if requested</text>
+
+  <line x1="590" y1="1594" x2="590" y2="1662" class="arrow"/>
+
+  <rect x="350" y="1662" width="480" height="74" class="box out"/>
+  <text x="590" y="1705" text-anchor="middle" class="label">Final binary output</text>
+</svg>

@@ -44,6 +44,7 @@ Finally, notes on the different versions of HERCULES, including a list of known 
 
    Numerics/index
    Numerics/algorithm
+   Numerics/program_flow
    Numerics/Input/index
    Numerics/Setup/index
    Numerics/Initialization/index

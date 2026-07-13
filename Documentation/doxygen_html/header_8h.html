@@ -134,7 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a1de7a78e71acb7491df659920df8999a" id="r_a1de7a78e71acb7491df659920df8999a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1de7a78e71acb7491df659920df8999a">initialisation</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params)</td></tr>
+<tr class="memdesc:a1de7a78e71acb7491df659920df8999a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the HERCULES structure before iteration.  <br /></td></tr>
 <tr class="memitem:ac98f520f5183744d6050dac27354c8db" id="r_ac98f520f5183744d6050dac27354c8db"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac98f520f5183744d6050dac27354c8db">itterate</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params)</td></tr>
+<tr class="memdesc:ac98f520f5183744d6050dac27354c8db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Iterate the HERCULES structure toward equilibrium.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a1de7a78e71acb7491df659920df8999a" name="a1de7a78e71acb7491df659920df8999a"></a>
@@ -156,6 +158,20 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Initialize the HERCULES structure before iteration. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Planet structure populated during initialization. </td></tr>
+    <tr><td class="paramname">params</td><td>Parameters controlling the run.</td></tr>
+  </table>
+  </dd>
+</dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* The initialization routine reads the parameter file, sets up the starting
+* structure according to ``Initialization:flag_start``, calculates the initial
+* structure properties, and prepares the potential at each spheroid equator.
+* See Section :ref:`HUG-sec-program-flow`.
+* </pre> 
 </div>
 </div>
 <a id="ac98f520f5183744d6050dac27354c8db" name="ac98f520f5183744d6050dac27354c8db"></a>
@@ -177,6 +193,19 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Iterate the HERCULES structure toward equilibrium. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Planet structure to update. </td></tr>
+    <tr><td class="paramname">params</td><td>Parameters controlling convergence, output, mass control, and AM control.</td></tr>
+  </table>
+  </dd>
+</dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* This routine performs the main shape iteration and the nested mass/AM control
+* iteration until the convergence criterion or iteration limit is reached. See
+* Section :ref:`HUG-sec-program-flow`.
+* </pre> 
 </div>
 </div>
 </div><!-- contents -->

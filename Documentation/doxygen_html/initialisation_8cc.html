@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a613509836d1adbf1f3fbc1ce8a46d1db" id="r_a613509836d1adbf1f3fbc1ce8a46d1db"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a613509836d1adbf1f3fbc1ce8a46d1db">initialisation</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;param)</td></tr>
+<tr class="memdesc:a613509836d1adbf1f3fbc1ce8a46d1db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the HERCULES structure before iteration.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a613509836d1adbf1f3fbc1ce8a46d1db" name="a613509836d1adbf1f3fbc1ce8a46d1db"></a>
@@ -128,11 +129,25 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classparameters.html">parameters</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>param</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="classparameters.html">parameters</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>params</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
+<p>Initialize the HERCULES structure before iteration. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Planet structure populated during initialization. </td></tr>
+    <tr><td class="paramname">params</td><td>Parameters controlling the run.</td></tr>
+  </table>
+  </dd>
+</dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* The initialization routine reads the parameter file, sets up the starting
+* structure according to ``Initialization:flag_start``, calculates the initial
+* structure properties, and prepares the potential at each spheroid equator.
+* See Section :ref:`HUG-sec-program-flow`.
+* </pre> 
 </div>
 </div>
 </div><!-- contents -->

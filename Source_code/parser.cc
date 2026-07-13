@@ -33,9 +33,10 @@
 #define PARSER_START_OF_FILE "---"
 #define PARSER_END_OF_FILE "..."
 
+/** Number of string-array allocation slots added at a time. */
 #define CHUNK 10
 
-/* Alias of long long needed and used only for the preprocessor definitions */
+/** Alias of long long needed and used only for the preprocessor definitions. */
 typedef long long longlong;
 
 /* Private functions. */
@@ -49,6 +50,7 @@ static void find_duplicate_params(const struct input_params *params,
                                   const char *param_name);
 static void find_duplicate_section(const struct input_params *params,
                                    const char *section_name);
+/** Current input-file line number used in parser diagnostics. */
 static int lineNumber = 0;
 
 

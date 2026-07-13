@@ -14,7 +14,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -50,7 +50,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../Overview/input.html">Input options</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
@@ -79,7 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other functions and namespaces</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Structures/index.html">Class objects</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code file structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
@@ -112,7 +111,6 @@
           <li class="breadcrumb-item"><a href="index.html">Thermal profile options</a></li>
       <li class="breadcrumb-item active">Mass - entropy relation</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="../../_sources/Numerics/Thermal_pro/kleine23_MS.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
@@ -122,7 +120,7 @@
              
   <section id="mass-entropy-relation">
 <h1>Mass - entropy relation<a class="headerlink" href="#mass-entropy-relation" title="Link to this heading"></a></h1>
-<p>If <code class="docutils literal notranslate"><span class="pre">Planet:flag_thermo_profile[i]</span></code> is 1, the thermal profile of material <span class="math notranslate nohighlight">\(i\)</span> is controlled by a relationship between entropy and the cumulative mass given in the file <code class="docutils literal notranslate"><span class="pre">Planet:thermo_profile_files[i]</span></code>. This routine was developed for CITE, and, in effect, allows for isentropic itteration of a complex planetary structure to find equilibrium. The given <span class="math notranslate nohighlight">\(M_{\rm int}\)</span>-<span class="math notranslate nohighlight">\(S\)</span> profile is interpolated to find the entropy of each concentric layer given the integrated mass up to that layer. The specified EOS (XXXX) is then used to determine the density for that entropy and the average pressure in the layer.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">Planet:flag_thermo_profile[i]</span></code> is 1, the thermal profile of material <span class="math notranslate nohighlight">\(i\)</span> is controlled by a relationship between entropy and the cumulative mass given in the file <code class="docutils literal notranslate"><span class="pre">Planet:thermo_profile_files[i]</span></code>. This routine was developed for CITE, and, in effect, allows for isentropic itteration of a complex planetary structure to find equilibrium. The given <span class="math notranslate nohighlight">\(M_{\rm int}\)</span>-<span class="math notranslate nohighlight">\(S\)</span> profile is interpolated to find the entropy of each concentric layer given the integrated mass up to that layer. The specified <span class="math notranslate nohighlight">\(p\)</span>-<span class="math notranslate nohighlight">\(S\)</span> EOS (see <a class="reference internal" href="../EOS/GADGET.html#hug-sec-gadget-eos"><span class="std std-ref">Standard GADGET-2 (p-S)</span></a>) is then used to determine the density for that entropy and the average pressure in the layer.</p>
 </section>
 
 

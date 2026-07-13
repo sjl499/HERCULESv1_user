@@ -118,8 +118,11 @@ document.addEventListener('DOMContentLoaded', () => {
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:parameter" id="r_parameter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structparameter.html">parameter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A parameter entry read from the input file.  <a href="structparameter.html#details">More...</a><br /></td></tr>
 <tr class="memitem:section" id="r_section"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsection.html">section</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A section heading read from the input file.  <a href="structsection.html#details">More...</a><br /></td></tr>
 <tr class="memitem:input_5Fparams" id="r_input_5Fparams"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structinput__params.html">input_params</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Full parser state for one input file.  <a href="structinput__params.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
@@ -220,7 +223,8 @@ Functions</h2></td></tr>
 <div class="line">  fprintf(stderr, <span class="stringliteral">&quot;%s %s:%s():%i: &quot;</span> s <span class="stringliteral">&quot;\n&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, \</div>
 <div class="line">          __FILE__, __FUNCTION__, __LINE__, ##__VA_ARGS__);              \</div>
 <div class="line">})</div>
-</div><!-- fragment -->
+</div><!-- fragment --><p>Print a parser error with file, function, and line information. </p>
+
 </div>
 </div>
 <a id="ab7a1af289e558448e89cbe0dd3f71b4e" name="ab7a1af289e558448e89cbe0dd3f71b4e"></a>
@@ -245,7 +249,8 @@ Functions</h2></td></tr>
 <div class="line">  printf(<span class="stringliteral">&quot;%s %s: &quot;</span> s <span class="stringliteral">&quot;\n&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, __FUNCTION__, \</div>
 <div class="line">         ##__VA_ARGS__);                                              \</div>
 <div class="line">})</div>
-</div><!-- fragment -->
+</div><!-- fragment --><p>Print a parser status message with function information. </p>
+
 </div>
 </div>
 <a id="a8460eb6e8f315cc8b48795117fce1ca1" name="a8460eb6e8f315cc8b48795117fce1ca1"></a>
@@ -259,6 +264,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Maximum length for one parser line or stored string value. </p>
 
 </div>
 </div>
@@ -273,6 +279,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Maximum number of parameters stored from one input file. </p>
 
 </div>
 </div>
@@ -287,6 +294,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Maximum number of sections stored from one input file. </p>
 
 </div>
 </div>

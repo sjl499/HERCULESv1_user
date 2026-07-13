@@ -21,7 +21,7 @@ HERCULES contains a number of different routines to alter the density of spheroi
     Float. If ``Iteration:flag_Mconc[i]`` is 0, the density of all layers within a material are kept constant at the value given to this input parameter.
       
 ``Planet:Mass``
-    Array of floats, one for each material begining from the outside of the planet, that dictates the mass of that layer in some mass conservation options. This array also sets the mass of the planet when using some initilization (XXXXX) options, regardless of mass conservation option.
+    Array of floats, one for each material begining from the outside of the planet, that dictates the mass of that layer in some mass conservation options. This array also sets the mass of the planet when using some :ref:`initialization <HUG-sec-init>` options, regardless of mass conservation option.
 
 
 ``Iteration:nint_max``

@@ -10,7 +10,7 @@ HERCULES can solve for the structure of bodies with defined thermal profiles. Th
 ``Planet:flag_thermo_profile``
     Array of integers, one for each material, begining from the outside of the planet.
    
-      0: Fixed :math:`\rho`-:math:`p` profile as set by the EOS (XXXX)
+      0: Fixed :math:`\rho`-:math:`p` profile as set by the EOS (see :ref:`HUG-sec-EOS_files`)
       
       1: Given function of entropy as a function of integrated mass
 

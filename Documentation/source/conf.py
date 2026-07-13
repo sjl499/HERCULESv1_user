@@ -11,7 +11,11 @@
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 #
 from pathlib import Path
+import sys
 # sys.path.insert(0, os.path.abspath('.'))
+
+docs_source_dir = Path(__file__).resolve().parent
+sys.path.insert(0, str(docs_source_dir / "_extensions"))
 
 
 # -- Project information -----------------------------------------------------
@@ -32,7 +36,8 @@ release = 'v2.0alpha'
 extensions = [
     'sphinx_rtd_theme',
     'sphinxcontrib.bibtex',
-    'breathe'
+    'breathe',
+    'hercules_code_index'
 ]
 
 
@@ -84,6 +89,10 @@ bibtex_reference_style = 'author_year'
 # Enable numref
 numfig = True
 
+# Keep the checked-in HTML output focused on files needed for browsing.
+html_copy_source = False
+html_show_sourcelink = False
+
 html_css_files = ['css/custom.css',]
 
 #def setup(app):
@@ -98,6 +107,5 @@ html_css_files = ['css/custom.css',]
 
 # For the Breathe extension. Doxygen writes XML into this path before Sphinx is
 # run, and Breathe imports that XML into selected Sphinx pages.
-docs_source_dir = Path(__file__).resolve().parent
 breathe_projects = {"hercules": str(docs_source_dir / "doxygen_output" / "xml")}
 breathe_default_project = "hercules"

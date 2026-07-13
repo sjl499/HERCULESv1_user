@@ -187,7 +187,7 @@ and
 
 A subscript :math:`i` indicates the quantity was calculated for the :math:`i^{\mathrm{th}}` spheroid. We define :math:`\xi_i=r/a_i`, unlike :cite:t:`Hubbard2013`, who normalizes all the :math:`\xi` to the equatorial radius of the outermost spheroid. :math:`\mu_{r,i}=\mu_{r,i}(r)` is different for each spheroid, :math:`i`, and each point :math:`r`.
 Also note that the the :math:`J_{i,2k}` defined here for each spheroid are not the true gravitational moments as in :cite:t:`Hubbard2013`, but scaled versions of the moments.
-For a discussion of this see Section~\ref{HUG:sec:Js}.
+For a discussion of this see :ref:`HUG-sec-Js`.
 These changes have been made to allow the spheroids to remain independent of each other for ease of calculation.
 
 The Equations :eq:`HUG-eqn-all_start`-:eq:`HUG-eqn-Mi` are much more complicated than in :cite:t:`Hubbard2013`, however they correctly account for all the different regimes for gravitational potential calculation and non-synchronous rotation. 

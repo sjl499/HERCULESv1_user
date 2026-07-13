@@ -14,7 +14,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../_static/documentation_options.js?v=f22a2a9c"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -50,7 +50,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../Overview/acquiring.html">Acquiring HERCULES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/compiling.html">Compilation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/running.html">Running the code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Overview/input.html">Input options</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Overview/tutorial.html">Tutorial</a></li>
@@ -75,7 +74,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Integrals/index.html">Integrated quantities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Custom/index.html">Other functions and namespaces</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/Structures/index.html">Class objects</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Numerics/File_structure/index.html">Code structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/File_structure/index.html">Code file structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Numerics/known_issues.html">Known issues</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
@@ -112,7 +111,6 @@
           <li class="breadcrumb-item"><a href="index.html">Theoretical background</a></li>
       <li class="breadcrumb-item active">General concentric spheroid model</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/Theory/GCM_model.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
@@ -244,7 +242,7 @@ J_{i,2k}  {} &amp;=  - \left ( \frac{3}{2k+3} \right ) \frac{ \int_{0}^{1} \left
         \end{align}\]</div>
 <p>A subscript <span class="math notranslate nohighlight">\(i\)</span> indicates the quantity was calculated for the <span class="math notranslate nohighlight">\(i^{\mathrm{th}}\)</span> spheroid. We define <span class="math notranslate nohighlight">\(\xi_i=r/a_i\)</span>, unlike <span class="bibtex-citation" id="id3">Hubbard [<a class="reference internal" href="bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>, who normalizes all the <span class="math notranslate nohighlight">\(\xi\)</span> to the equatorial radius of the outermost spheroid. <span class="math notranslate nohighlight">\(\mu_{r,i}=\mu_{r,i}(r)\)</span> is different for each spheroid, <span class="math notranslate nohighlight">\(i\)</span>, and each point <span class="math notranslate nohighlight">\(r\)</span>.
 Also note that the the <span class="math notranslate nohighlight">\(J_{i,2k}\)</span> defined here for each spheroid are not the true gravitational moments as in <span class="bibtex-citation" id="id4">Hubbard [<a class="reference internal" href="bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>, but scaled versions of the moments.
-For a discussion of this see Section~ref{HUG:sec:Js}.
+For a discussion of this see <a class="reference internal" href="../Numerics/Integrals/J.html#hug-sec-js"><span class="std std-ref">Gravitational moments, J_{i,j}</span></a>.
 These changes have been made to allow the spheroids to remain independent of each other for ease of calculation.</p>
 <p>The Equations <a class="reference internal" href="#equation-hug-eqn-all-start">(95)</a>-<a class="reference internal" href="#equation-hug-eqn-mi">(107)</a> are much more complicated than in <span class="bibtex-citation" id="id5">Hubbard [<a class="reference internal" href="bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>, however they correctly account for all the different regimes for gravitational potential calculation and non-synchronous rotation.
 This allow HERCULES to calculate the structure of rapidly rotating and substantially more oblate structures.</p>

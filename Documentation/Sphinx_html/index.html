@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=3adaacca"></script>
+      <script src="_static/documentation_options.js?v=f22a2a9c"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -49,7 +49,6 @@
 <li class="toctree-l1"><a class="reference internal" href="Overview/acquiring.html">Acquiring HERCULES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/compiling.html">Compilation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/running.html">Running the code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Overview/input.html">Input options</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/tutorial.html">Tutorial</a></li>
@@ -74,7 +73,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Integrals/index.html">Integrated quantities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Custom/index.html">Other functions and namespaces</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/Structures/index.html">Class objects</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/File_structure/index.html">Code structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/File_structure/index.html">Code file structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/known_issues.html">Known issues</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
@@ -106,7 +105,6 @@
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
       <li class="breadcrumb-item active">Welcome to HERCULES: Highly Eccentric Rotating Concentric U Layers Equilibrium Structure’s documentation!</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
@@ -121,11 +119,11 @@ This code was originally developed to understand the corotation limit (CoRoL) <s
 <p>HERCULES cannot reach the level of accuracy in the gravitational moments needed for modern orbital mission data, but it has the advantage of being able to deal with many layered structures at a large range of rotation rates.
 It can also conserve mass and angular momentum, which is needed when modeling planets without an accurate determination of radius.
 The code is efficient, allowing for rapid exploration of phase space.</p>
-<p>This user guide contains the <a class="reference internal" href="Theory/index.html#sectheory"><span class="std std-ref">theoretical background</span></a> for the codeand a description of its <a class="reference internal" href="Numerics/algorithm.html#secnumalgo"><span class="std std-ref">numerical implementation</span></a>. Sections~ref{HUG:sec:structures} and ref{HUG:sec:file_structure} describe the structure of the code, Section~ref{HUG:sec:input} outlines the input file, Section~ref{HUG:sec:run} gives instructions as to how to run the code, and the output files are described in Section~ref{HUG:sec:output}.
-Notes on compiling HERCULES are given in Section~ref{HUG:sec:compiling}.
-We also include performance and accuracy tests (Section~ref{HUG:sec:testing}).
-The standard release of HERCULES includes scripts for the analysis of the output produced by the code and a simple tutorial for first-time users, the details of which are given in Sections~ref{HUG:sec:scripts} and ref{HUG:sec:tutorial}.
-Finally, notes on the different versions of HERCULES, including a list of known issues with the code, are given in Section~ref{HUG:sec:versions} and a list of published papers using HERCULES is given in Section~ref{HUG:sec:papers}.</p>
+<p>This user guide contains the <a class="reference internal" href="Theory/index.html#sectheory"><span class="std std-ref">theoretical background</span></a> for the code and a description of its <a class="reference internal" href="Numerics/algorithm.html#secnumalgo"><span class="std std-ref">numerical implementation</span></a>. The <a class="reference internal" href="Numerics/Structures/index.html#hug-sec-structures"><span class="std std-ref">class objects</span></a> and <a class="reference internal" href="Numerics/File_structure/index.html#hug-sec-file-structure"><span class="std std-ref">code file structure</span></a> sections describe the structure of the code, the <a class="reference internal" href="Numerics/Input/index.html#hug-sec-input"><span class="std std-ref">parameter file</span></a> section outlines the input file, <a class="reference internal" href="Overview/running.html#hug-sec-run"><span class="std std-ref">running the code</span></a> gives instructions as to how to run HERCULES, and the output files are described in <a class="reference internal" href="Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.
+Notes on compiling HERCULES are given in <a class="reference internal" href="Overview/compiling.html#hug-sec-compiling"><span class="std std-ref">Compiling the code</span></a>.
+We also include <a class="reference internal" href="Overview/Testing/index.html#hug-sec-testing"><span class="std std-ref">performance and accuracy tests</span></a>.
+The standard release of HERCULES includes scripts for the analysis of the output produced by the code and a simple tutorial for first-time users, the details of which are given in <a class="reference internal" href="Tools/Python/index.html#hug-sec-scripts"><span class="std std-ref">Python analysis package</span></a> and <a class="reference internal" href="Overview/tutorial.html#hug-sec-tutorial"><span class="std std-ref">Tutorial</span></a>.
+Finally, <a class="reference internal" href="Numerics/known_issues.html#hug-sec-known-issues"><span class="std std-ref">known issues</span></a> with the code and a list of <a class="reference internal" href="Overview/papers.html#hug-sec-papers"><span class="std std-ref">published papers using HERCULES</span></a> are included.</p>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul>
@@ -141,7 +139,6 @@ Finally, notes on the different versions of HERCULES, including a list of known 
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/running.html">Running the code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Overview/input.html">Input options</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Overview/Testing/index.html">Code performance</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="Overview/Testing/convergence.html">Parameter sensitivity</a></li>
@@ -229,7 +226,7 @@ Finally, notes on the different versions of HERCULES, including a list of known 
 <li class="toctree-l2"><a class="reference internal" href="Numerics/Structures/thermal.html">Thermal profile</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="Numerics/File_structure/index.html">Code structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/File_structure/index.html">Code file structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Numerics/known_issues.html">Known issues</a></li>
 </ul>
 </div>
@@ -266,7 +263,6 @@ Finally, notes on the different versions of HERCULES, including a list of known 
 <h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
 <ul class="simple">
 <li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
-<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
 <li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
 </ul>
 </section>

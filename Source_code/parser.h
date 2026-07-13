@@ -23,28 +23,42 @@
 #include <fstream>
 
 /* Some constants. */
+/** Maximum length for one parser line or stored string value. */
 #define PARSER_MAX_LINE_SIZE 256
+/** Maximum number of parameters stored from one input file. */
 #define PARSER_MAX_NO_OF_PARAMS 600
+/** Maximum number of sections stored from one input file. */
 #define PARSER_MAX_NO_OF_SECTIONS 64
 
-/* A parameter in the input file */
+/** \brief A parameter entry read from the input file. */
 struct parameter {
+  /** Full parameter name, including any section prefix. */
   char name[PARSER_MAX_LINE_SIZE];
+  /** Parameter value as read from the file. */
   char value[PARSER_MAX_LINE_SIZE];
+  /** Flag set when the parameter has been retrieved by the parser API. */
   int used;
+  /** Flag set when the value was generated from an optional default. */
   int is_default;
 };
 
+/** \brief A section heading read from the input file. */
 struct section {
+  /** Section name. */
   char name[PARSER_MAX_LINE_SIZE];
 };
 
-/* The array of parameters read from a file */
+/** \brief Full parser state for one input file. */
 struct input_params {
+  /** Sections found in the input file. */
   struct section section[PARSER_MAX_NO_OF_SECTIONS];
+  /** Parameters found in the input file. */
   struct parameter data[PARSER_MAX_NO_OF_PARAMS];
+  /** Number of stored sections. */
   int sectionCount;
+  /** Number of stored parameters. */
   int paramCount;
+  /** Name of the file being parsed. */
   char fileName[PARSER_MAX_LINE_SIZE];
 };
 
@@ -121,6 +135,7 @@ int parser_get_opt_param_string_array(struct input_params *params,
 void parser_free_param_string_array(int nval, char **values);
 
 //Also definining and error and message statement to avoid having to edit some functions. Modified so as not to need other parameters from rest of swift
+/** Print a parser error with file, function, and line information. */
 #define error(s, ...)                                                      \
   ({                                                                       \
     fflush(stdout);                                                        \
@@ -128,6 +143,7 @@ void parser_free_param_string_array(int nval, char **values);
             __FILE__, __FUNCTION__, __LINE__, ##__VA_ARGS__);              \
   })
 
+/** Print a parser status message with function information. */
 #define message(s, ...)                                                 \
   ({                                                                    \
     printf("%s %s: " s "\n", "", __FUNCTION__, \

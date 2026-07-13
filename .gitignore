@@ -27,9 +27,15 @@ Tutorial_beta/Analysis_scripts/__*
 Python_scripts/.*
 Python_scripts/__*
 *.DS_Store
+__pycache__/
 
 
 #Documentation
 Documentation/source/_build
+Documentation/source/.doctrees
 Documentation/source/doxygen_output
 Documentation/source/Figures/*.pdf
+Documentation/Sphinx_html/.buildinfo
+Documentation/Sphinx_html/.doctrees
+Documentation/Sphinx_html/_sources
+Documentation/Sphinx_html/objects.inv

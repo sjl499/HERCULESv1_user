@@ -2,6 +2,15 @@
 // Code to test adaptions to EOS function for HERCULES
 #include "header.h"
 
+/**
+ * \brief Test executable for EOS table reading and variable interpolation.
+ *
+ * \return Exit status.
+ *
+ * The routine reads example GADGET, SESAME, and Stewart et al. (2008) EOS
+ * tables, calls EOS::calc_var for several input/output variable combinations,
+ * and prints the requested thermodynamic quantities.
+ */
 int main()
 {
 

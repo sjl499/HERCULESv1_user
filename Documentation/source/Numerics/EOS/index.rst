@@ -6,7 +6,7 @@ Equations of state (EOS)
 =========================================================================================================
 
 In HERCULES, there are options to treat the concentric layers as being made of a real material with a defined EOS. 
-Generally this is done in the mass control routines that change the density of a layer depending on the pressure and material within that layer (see Section~\ref{HUG:sec:Mconc}). The EOS to be used is controlled by the following input parameters
+Generally this is done in the mass control routines that change the density of a layer depending on the pressure and material within that layer (see :ref:`HUG-sec-Mconc`). The EOS to be used is controlled by the following input parameters
 
 ``Planet:material_flag_EOS``
    Array of integers, one for each material, begining from the outside of the planet.

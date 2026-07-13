@@ -14,11 +14,11 @@ HERCULES cannot reach the level of accuracy in the gravitational moments needed 
 It can also conserve mass and angular momentum, which is needed when modeling planets without an accurate determination of radius. 
 The code is efficient, allowing for rapid exploration of phase space.
 
-This user guide contains the :ref:`theoretical background <SecTheory>` for the codeand a description of its :ref:`numerical implementation <SecNumAlgo>`. Sections~\ref{HUG:sec:structures} and \ref{HUG:sec:file_structure} describe the structure of the code, Section~\ref{HUG:sec:input} outlines the input file, Section~\ref{HUG:sec:run} gives instructions as to how to run the code, and the output files are described in Section~\ref{HUG:sec:output}.
-Notes on compiling HERCULES are given in Section~\ref{HUG:sec:compiling}.
-We also include performance and accuracy tests (Section~\ref{HUG:sec:testing}).
-The standard release of HERCULES includes scripts for the analysis of the output produced by the code and a simple tutorial for first-time users, the details of which are given in Sections~\ref{HUG:sec:scripts} and \ref{HUG:sec:tutorial}.
-Finally, notes on the different versions of HERCULES, including a list of known issues with the code, are given in Section~\ref{HUG:sec:versions} and a list of published papers using HERCULES is given in Section~\ref{HUG:sec:papers}.
+This user guide contains the :ref:`theoretical background <SecTheory>` for the code and a description of its :ref:`numerical implementation <SecNumAlgo>`. The :ref:`class objects <HUG-sec-structures>` and :ref:`code file structure <HUG-sec-file_structure>` sections describe the structure of the code, the :ref:`parameter file <HUG-sec-input>` section outlines the input file, :ref:`running the code <HUG-sec-run>` gives instructions as to how to run HERCULES, and the output files are described in :ref:`Output files <HUG-sec-output>`.
+Notes on compiling HERCULES are given in :ref:`Compiling the code <HUG-sec-compiling>`.
+We also include :ref:`performance and accuracy tests <HUG-sec-testing>`.
+The standard release of HERCULES includes scripts for the analysis of the output produced by the code and a simple tutorial for first-time users, the details of which are given in :ref:`Python analysis package <HUG-sec-scripts>` and :ref:`Tutorial <HUG-sec-tutorial>`.
+Finally, :ref:`known issues <HUG-sec-known-issues>` with the code and a list of :ref:`published papers using HERCULES <HUG-sec-papers>` are included.
 
 
 .. toctree::
@@ -29,7 +29,6 @@ Finally, notes on the different versions of HERCULES, including a list of known 
    Overview/acquiring
    Overview/compiling
    Overview/running
-   Overview/input
    Overview/output
    Overview/Testing/index
    Overview/tutorial
@@ -88,5 +87,4 @@ Indices and tables
 ==================
 
 * :ref:`genindex`
-* :ref:`modindex`
 * :ref:`search`

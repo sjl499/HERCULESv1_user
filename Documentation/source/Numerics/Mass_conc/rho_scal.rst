@@ -31,9 +31,8 @@ which can be solved sequentially for each :math:`\lambda_k`, starting from the o
 In this way, we require no prior knowledge of the other :math:`\lambda_k` that are yet to be determined. 
 
 The change in the density also feeds back to a change in the pressure structure and hence calculated densities. 
-The routine is therefore iterated over as part of the mass and AM control iteration until the convergence criteria are met (see Section~\ref{HUG:sec:convergence}). 
+The routine is therefore iterated over as part of the mass and AM control iteration until the convergence criteria are met (see :ref:`SecNumAlgo`). 
 
 This density scaling preserves the mass of the body, but results in a distortion of the EOS for each material.
 This was the approach taken by :cite:t:`Hubbard2013`, as for Jupiter the radius of the planet is better determined than the EOS of helium-hydrogen mixtures. 
 However, for other application the distortion of the EOS may not be acceptable. 
-

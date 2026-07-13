@@ -12,3 +12,5 @@ If you update the documentation source files, you can generate new documentation
     ./build_docs.sh
 
 The script builds Doxygen first, then Sphinx, so that Sphinx can include Doxygen-generated API documentation through Breathe. It removes old generated documentation before copying the new output into Documentation/Sphinx_html and Documentation/doxygen_html.
+
+Some Sphinx pages also use project-specific helpers. In particular, the code file structure page uses the local hercules-code-index directive in source/_extensions/hercules_code_index.py. This directive reads the Doxygen XML generated during the build and creates a compact file-by-file code index that links back to the Doxygen HTML output.

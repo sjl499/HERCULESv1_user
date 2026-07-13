@@ -1,5 +1,7 @@
 .. List of known issues with HERCULES
    
+.. _HUG-sec-known-issues:
+
 
 Known issues
 =========================================================================================================

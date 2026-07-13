@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Code structure &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+  <title>Code file structure &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
@@ -14,10 +14,9 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -50,7 +49,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../Overview/input.html">Input options</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
@@ -75,7 +73,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other functions and namespaces</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Structures/index.html">Class objects</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Code structure</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Code file structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
@@ -105,9 +103,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Code structure</li>
+      <li class="breadcrumb-item active">Code file structure</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="../../_sources/Numerics/File_structure/index.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
@@ -115,311 +112,194 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="code-structure">
-<span id="ug-sec-file-structure"></span><h1>Code structure<a class="headerlink" href="#code-structure" title="Link to this heading"></a></h1>
-<p>The code for HERCULES is split between several files.
-The table below outlines the contents of each of these files for easy reference.</p>
-<span id="hug-tab-files"></span><table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 4 </span><span class="caption-text">HERCULES file structure.</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
-<thead>
-<tr class="row-odd"><th class="head"><p>File name</p></th>
-<th class="head"><p>Item</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">concentric_layer_class.h</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv416concentric_layer" title="concentric_layer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">concentric_layer</span></code></a></p></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv416concentric_layer" title="concentric_layer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">concentric_layer</span></code></a> class.</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">concentric_layer_functions.cc</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer6calc_IERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_I"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_I()</span></code></a></p></td>
-<td><p>Function to calculate the moments of inertia, <span class="math notranslate nohighlight">\(I_i\)</span>, of the spheroid.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Mbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Mbar()</span></code></a></p></td>
-<td><p>Function to calculate <span class="math notranslate nohighlight">\(\bar{M}_i\)</span> for the spheroid.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer6calc_MEv" title="concentric_layer::calc_M"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_M()</span></code></a></p></td>
-<td><p>Function to calculate <span class="math notranslate nohighlight">\(M_i\)</span> for the spheroid. Requires the calculation of <span class="math notranslate nohighlight">\(\bar{M}_i\)</span> by <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Mbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Mbar()</span></code></a> before being called.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Nbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Nbar()</span></code></a></p></td>
-<td><p>Function to precalculate <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer7Nbar_muE" title="concentric_layer::Nbar_mu"><code class="xref cpp cpp-var docutils literal notranslate"><span class="pre">concentric_layer::Nbar_mu</span></code></a>  and <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer14Nbar_integrandE" title="concentric_layer::Nbar_integrand"><code class="xref cpp cpp-var docutils literal notranslate"><span class="pre">concentric_layer::Nbar_integrand</span></code></a>.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Kbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Kbar()</span></code></a></p></td>
-<td><p>Function to precalculate <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer7Kbar_muE" title="concentric_layer::Kbar_mu"><code class="xref cpp cpp-var docutils literal notranslate"><span class="pre">concentric_layer::Kbar_mu</span></code></a>  and <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer14Kbar_integrandE" title="concentric_layer::Kbar_integrand"><code class="xref cpp cpp-var docutils literal notranslate"><span class="pre">concentric_layer::Kbar_integrand</span></code></a>.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer9calc_PbarEid" title="concentric_layer::calc_Pbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Pbar()</span></code></a></p></td>
-<td><p>Function to calculate <span class="math notranslate nohighlight">\(\bar{P}_{2k}(\mu_r)\)</span>.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Js"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Js()</span></code></a></p></td>
-<td><p>Function to calculate <span class="math notranslate nohighlight">\(\bar{J}_{i,2k}\)</span> for the spheroid.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer10calc_VRegIERNSt6vectorINSt6vectorIdEEEEdi" title="concentric_layer::calc_VRegI"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_VRegI()</span></code></a></p></td>
-<td><p>Function to calculate the gravitational potential for a point in Regime I. Requires calling <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Nbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Nbar()</span></code></a>, <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Kbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Kbar()</span></code></a>, <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Mbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Mbar()</span></code></a> and <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Js"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Js()</span></code></a> before being called.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer11calc_VRegIIERNSt6vectorINSt6vectorIdEEEEdi" title="concentric_layer::calc_VRegII"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_VRegII()</span></code></a></p></td>
-<td><p>Function to calculate the gravitational potential for a point in Regime II or III. Requires calling <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Nbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Nbar()</span></code></a>, <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Kbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Kbar()</span></code></a>, <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Mbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Mbar()</span></code></a> and <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Js"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Js()</span></code></a> before being called.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer11calc_VRegIVERNSt6vectorINSt6vectorIdEEEEdi" title="concentric_layer::calc_VRegIV"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_VRegIV()</span></code></a></p></td>
-<td><p>Function to calculate the gravitational potential for a point in Regime IV. Requires calling <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Nbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Nbar()</span></code></a>, <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Kbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Kbar()</span></code></a>, <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Mbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Mbar()</span></code></a> and <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Js"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Js()</span></code></a> before being called.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer9calc_mu_rEdRNSt6vectorIdE8iteratorERi" title="concentric_layer::calc_mu_r"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_mu_r()</span></code></a></p></td>
-<td><p>Function to calculate <span class="math notranslate nohighlight">\(\mu_r\)</span> for a given point for this spheroid.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer6calc_NERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid" title="concentric_layer::calc_N"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_N()</span></code></a></p></td>
-<td><p>Function to calculate <span class="math notranslate nohighlight">\(N_{i,2k} (\tilde{\xi}_i (\mu), \mu)\)</span>. Requires calling <cite>:cpp:func:`concentric_layer::precalc_Nbar</cite> before being called.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer6calc_KERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid" title="concentric_layer::calc_K"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_K()</span></code></a></p></td>
-<td><p>Function to calculate <span class="math notranslate nohighlight">\(K_{i,2k} (\tilde{\xi}_i (\mu), \mu)\)</span>. Requires calling <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Kbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Kbar()</span></code></a> before being called.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12write_binaryERNSt8ofstreamEi" title="concentric_layer::write_binary"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::write_binary()</span></code></a></p></td>
-<td><p>Function to write out a layer to a binary file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer11read_binaryERNSt8ifstreamEi" title="concentric_layer::read_binary"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::read_binary()</span></code></a></p></td>
-<td><p>Function to read in a layer from a binary output file.</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">constants.h</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CONST</span></code></p></td>
-<td><p>Namespace used to store values not used in standard C++ libraries.</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">EOS_class.h</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/material.html#_CPPv43EOS" title="EOS"><code class="xref cpp cpp-struct docutils literal notranslate"><span class="pre">EOS</span></code></a></p></td>
-<td><p>Class for holding and processing the thermodynamic state of a given material. For description see Section <a class="reference internal" href="../Structures/material.html#hug-sec-eos-class"><span class="std std-ref">EOS/material class</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">EOS_functions.cc</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/material.html#_CPPv4N3EOS12read_EOSfileENSt6stringENSt6stringE" title="EOS::read_EOSfile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">EOS::read_EOSfile()</span></code></a></p></td>
-<td><p>Read in a HERCULES EOS file into the <a class="reference internal" href="../Structures/material.html#_CPPv43EOS" title="EOS"><code class="xref cpp cpp-struct docutils literal notranslate"><span class="pre">EOS</span></code></a> class.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/material.html#_CPPv4N3EOS12write_binaryERNSt8ofstreamEi" title="EOS::write_binary"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">EOS::write_binary()</span></code></a></p></td>
-<td><p>Function to write out a layer to a binary output file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/material.html#_CPPv4N3EOS11read_binaryERNSt8ifstreamEi" title="EOS::read_binary"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">EOS::read_binary()</span></code></a></p></td>
-<td><p>Function to read in a layer from a binary output file.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">EOS::calc_rho</span></code></p></td>
-<td><p>Calculate the density from a given pressure point by interpolating the EOS points.</p></td>
-</tr>
-<tr class="row-odd"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">general_functions.h</span></code></p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Custom/integrate.html#_CPPv49integrateRNSt6vectorIdEEdii" title="integrate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">integrate()</span></code></a></p></td>
-<td><p>See below.</p></td>
-</tr>
-<tr class="row-odd"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">general_functions.cc</span></code></p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Custom/integrate.html#_CPPv49integrateRNSt6vectorIdEEdii" title="integrate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">integrate()</span></code></a></p></td>
-<td><p>Function to integrate an array with equally spaced points between two given elements. Uses the most accurate method available for the number of points: Bode’s rule; Simpson’s ‘3/8’ths rule; Simpson’s rule; or the extended Simpson’s rule <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../Theory/bib.html#id743" title="Eric Ziegel, William Press, Brian Flannery, Saul Teukolsky, and William Vetterling. Numerical Recipes: The Art of Scientific Computing. Cambridge University Press, 3rd edition, 2007. ISBN 0521431085. doi:10.2307/1269484.">Ziegel <em>et al.</em>, 2007</a>]</span>.</p></td>
-</tr>
-<tr class="row-odd"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">header.h</span></code></p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">initialization</span></code></p></td>
-<td><p>See below.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">itterate</span></code></p></td>
-<td><p>See below.</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">hercules.cc</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">main</span></code></p></td>
-<td><p>Root for HERCULES. Initializes the data structures, calls both <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> and <code class="docutils literal notranslate"><span class="pre">itterate</span></code> and deals with the timing of the code.</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">initialisation.cc</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">initialisation</span></code></p></td>
-<td><p>Function that orchestrates the initialization of the structure depending on the start flag (see Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>).</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">io_routines.h</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">read_input</span></code></p></td>
-<td><p>See below.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">write_binary_structure</span></code></p></td>
-<td><p>See below.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">read_binary_structure</span></code></p></td>
-<td><p>See below.</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">io_routines.cc</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">read_input</span></code></p></td>
-<td><p>Read the HERCULES input file (see Section <a class="reference internal" href="../Input/index.html#hug-sec-input"><span class="std std-ref">Parameter file</span></a>).</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">write_binary_structure</span></code></p></td>
-<td><p>Writes the structure out to a binary output file. This function relies on the class specific write functions.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">read_binary_structure</span></code></p></td>
-<td><p>Read in a structure from a binary output file. This function relies on the class specific read functions.</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">itterate.cc</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">itterate</span></code></p></td>
-<td><p>Function that orchestrates the iteration section of the code. This includes the shape (see Section <a class="reference internal" href="../shape.html#hug-sec-shape"><span class="std std-ref">Iteration to find the shape</span></a>) and mass/AM control iterations (see Sections <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a> and <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>).</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">parameters_class.h</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/params.html#_CPPv410parameters" title="parameters"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">parameters</span></code></a></p></td>
-<td><p>For description of class see Section <a class="reference internal" href="../Structures/params.html#hug-sec-param-class"><span class="std std-ref">Parameters</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">parameters_functions.cc</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/params.html#_CPPv4N10parameters12write_binaryERNSt8ofstreamEi" title="parameters::write_binary"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">parameters::write_binary()</span></code></a></p></td>
-<td><p>Function to write out the <a class="reference internal" href="../Structures/params.html#_CPPv410parameters" title="parameters"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">parameters</span></code></a> class to a binary output file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/params.html#_CPPv4N10parameters11read_binaryERNSt8ifstreamEi" title="parameters::read_binary"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">parameters::read_binary()</span></code></a></p></td>
-<td><p>Function to read in a <a class="reference internal" href="../Structures/params.html#_CPPv410parameters" title="parameters"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">parameters</span></code></a> class from a binary output file.</p></td>
-</tr>
-<tr class="row-odd"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">planet_class.h</span></code></p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv46planet" title="planet"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">planet</span></code></a></p></td>
-<td><p>For description of class see Section <a class="reference internal" href="../Structures/planet.html#hug-sec-planet-class"><span class="std std-ref">Planet</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">planet_functions.cc</span></code></p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet17precalc_PlegendreEv" title="planet::precalc_Plegendre"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::precalc_Plegendre()</span></code></a></p></td>
-<td><p>Function to precalculate the Legendre polynomials.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet21initialise_ellipsoidsER10parameters" title="planet::initialise_ellipsoids"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::initialise_ellipsoids()</span></code></a></p></td>
-<td><p>Initialization routine for constant density ellipsoids.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet6calc_VEdi" title="planet::calc_V"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::calc_V()</span></code></a></p></td>
-<td><p>Function to calculate the gravitational potential at a point. Requires calculation of <span class="math notranslate nohighlight">\(\bar{M}_i\)</span>, <span class="math notranslate nohighlight">\(\bar{N}_{i,2k} (\tilde{\xi}_i (\mu_j), \mu_j)\)</span>, <span class="math notranslate nohighlight">\(\bar{K}_{i,2k} (\tilde{\xi}_i (\mu_j), \mu_j)\)</span>, <span class="math notranslate nohighlight">\(\bar{P}_{2k}\)</span> and <span class="math notranslate nohighlight">\(\bar{J}_{i,2k}\)</span> for each spheroid (<a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer6calc_MEv" title="concentric_layer::calc_M"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_M()</span></code></a>, <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Nbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Nbar()</span></code></a>, <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Kbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Kbar()</span></code></a> and <a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Js"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Js()</span></code></a>) before being called.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet6calc_QEdii" title="planet::calc_Q"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::calc_Q()</span></code></a></p></td>
-<td><p>Function to calculate the rotational potential at a point.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet6calc_XEdii" title="planet::calc_X"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::calc_X()</span></code></a></p></td>
-<td><p>Function to calculate <span class="math notranslate nohighlight">\(U(r, \mu)-U(a_i, 0)\)</span> for the shape iteration. Requires calculation of <span class="math notranslate nohighlight">\(U(a_i, 0)\)</span> before being called.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet9calc_MtotEv" title="planet::calc_Mtot"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::calc_Mtot()</span></code></a></p></td>
-<td><p>Function to calculate the present mass of the body. Requires calculation of <span class="math notranslate nohighlight">\(M_i\)</span> for each spheroid (<a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer6calc_MEv" title="concentric_layer::calc_M"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_M()</span></code></a>) before being called.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet9calc_LtotEv" title="planet::calc_Ltot"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::calc_Ltot()</span></code></a></p></td>
-<td><p>Function to calculate the total AM of the body. Requires calculation of <span class="math notranslate nohighlight">\(I_i\)</span> for each spheroid (<a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer6calc_IERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_I"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_I()</span></code></a>) before being called.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet9calc_MoutEv" title="planet::calc_Mout"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::calc_Mout()</span></code></a></p></td>
-<td><p>Function to calculate <span class="math notranslate nohighlight">\(M_{\rm out}^i\)</span> for each spheroid. Requires calculation of <span class="math notranslate nohighlight">\(M_i\)</span> for each spheroid (<a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer6calc_MEv" title="concentric_layer::calc_M"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_M()</span></code></a>) before being called.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet9calc_LoutEv" title="planet::calc_Lout"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::calc_Lout()</span></code></a></p></td>
-<td><p>Function to calculate <span class="math notranslate nohighlight">\(L_{\rm out}^i\)</span> for each spheroid. Requires calculation of <span class="math notranslate nohighlight">\(I_i\)</span> for each spheroid (<a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer6calc_IERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_I"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_I()</span></code></a>) before being called.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet7calc_JsEv" title="planet::calc_Js"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::calc_Js()</span></code></a></p></td>
-<td><p>Function to calculate the gravitational moments, <span class="math notranslate nohighlight">\(J_{2k}\)</span>, for the whole body. Requires calculation of <span class="math notranslate nohighlight">\(J_{i, 2k}\)</span> for each spheroid (<a class="reference internal" href="../Structures/layer.html#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Js"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Js()</span></code></a>) before being called.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet12write_binaryERNSt8ofstreamEiNSt6vectorINSt6stringEEE" title="planet::write_binary"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::write_binary()</span></code></a></p></td>
-<td><p>Function to write out the structure to a binary output file. See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference internal" href="../Structures/planet.html#_CPPv4N6planet11read_binaryERNSt8ifstreamEiNSt6vectorINSt6stringEEE" title="planet::read_binary"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">planet::read_binary()</span></code></a></p></td>
-<td><p>Function to read in a structure from a binary output file.</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">vector_operations.h</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub</span></code></p></td>
-<td><p>Namespace for vector operations</p></td>
-</tr>
-<tr class="row-even"><td colspan="3"><p><code class="file docutils literal notranslate"><span class="pre">vector_operations.cc</span></code></p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecMultiply</span></code></p></td>
-<td><p>A function to multiply two vectors of doubles element-wise.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecDivide</span></code></p></td>
-<td><p>A function to divide two vectors of doubles element-wise.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::ScalMultiply</span></code></p></td>
-<td><p>A function to multiply all the elements in a vector of doubles by a single scalar.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecExp</span></code></p></td>
-<td><p>A function to take the exponential of a vector of doubles element wise i.e. <span class="math notranslate nohighlight">\(e^{x_i}\)</span>.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecSum</span></code></p></td>
-<td><p>A function to sum an array of doubles.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecPow</span></code></p></td>
-<td><p>A function to take the elements of a vector of doubles to a given power (<span class="math notranslate nohighlight">\(\alpha\)</span>), i.e., <span class="math notranslate nohighlight">\(x_i^{\alpha}\)</span>.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecAdd</span></code></p></td>
-<td><p>A function to add two vectors of doubles element-wise.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecSubtract</span></code></p></td>
-<td><p>A function to subtract one vector of doubles from another element-wise.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecExponent</span></code></p></td>
-<td><p>A function to take a vector of doubles and put each element as the exponent of a constant to create a new vector of doubles i.e. <span class="math notranslate nohighlight">\(c^{x_i}\)</span>.</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::ScalAdd</span></code></p></td>
-<td><p>Add a scalar to each element of a vector of doubles.</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VecDoub::VecGrad2</span></code></p></td>
-<td><p>Take the gradient of an unevenly spaced vector of doubles to second order in <span class="math notranslate nohighlight">\(\mathrm{d}x\)</span>.</p></td>
-</tr>
-</tbody>
-</table>
+  <section id="code-file-structure">
+<span id="hug-sec-file-structure"></span><span id="ug-sec-file-structure"></span><h1>Code file structure<a class="headerlink" href="#code-file-structure" title="Link to this heading"></a></h1>
+<p>The code index below is generated from the Doxygen XML produced from the C++
+source files during the documentation build. It lists the files, namespaces,
+classes, structs, and functions that Doxygen extracts from <code class="file docutils literal notranslate"><span class="pre">Source_code</span></code>.
+Function entries are grouped by implementation file when Doxygen records a
+separate body file; class, struct, and namespace entries remain under their
+declaring header.</p>
+<div class="hercules-code-index docutils container">
+<dl class="simple">
+<dt><a class="reference external" href="../../../doxygen_html/concentric__layer__class_8h.html">concentric_layer_class.h</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">class</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html">concentric_layer</a> - Class to store the properties of a concentric layer/spheroid.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/concentric__layer__functions_8cc.html">concentric_layer_functions.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#ad4031b581ba09c0666e858ca3470226a">concentric_layer::calc_I</a> - Function to calculate the moment of inertia of the spheroid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#a43515aaccc4b484e6051d42187907d0b">concentric_layer::calc_Js</a> - Function to calculate the scaled gravitational moments for the spheroid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#a82f5de43a858ba9cd46026a71f34e62d">concentric_layer::calc_K</a> - Function to calculate K for a given point in Regime II or III.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#abb74ed1e2e45cdd6c7909f963e6cab51">concentric_layer::calc_M</a> - Function to calculate the mass and volume of the spheroid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#af46bec294d3044f4b05cad35f568324c">concentric_layer::calc_Mbar</a> - Function to calculate Mbar for the spheroid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#a4bbd1d8108db378b72518c9e9d9d3d5b">concentric_layer::calc_mu_r</a> - Function to calculate mu_r for a given point for this spheroid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#ad28d9d5ad323f32d1e33213a713a4c61">concentric_layer::calc_N</a> - Function to calculate N for a given point in Regime II or III.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#aaff56c4dba21c75b3d25b22cee9751c4">concentric_layer::calc_Pbar</a> - Function to calculate Pbar for a given harmonic degree and mu value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#ae5957f67fba1e2f0a289fed3277f0612">concentric_layer::calc_VRegI</a> - Function to calculate the gravitational potential for a point in Regime I.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#a38f487734f6dc78c7e338430338c2217">concentric_layer::calc_VRegII</a> - Function to calculate the gravitational potential for a point in Regime II or III.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#a787660a3aecc2bed0ba6fef12052c9d9">concentric_layer::calc_VRegIV</a> - Function to calculate the gravitational potential for a point in Regime IV.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#a8aaf1fdaddaf39e7910e8e2a62b9c6c2">concentric_layer::precalc_Kbar</a> - Function to precalculate Kbar values and their integrands.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#af1cb6e894770672ccda092a0be4e87a2">concentric_layer::precalc_Nbar</a> - Function to precalculate Nbar values and their integrands.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#ae4cc4c73f0249f35d598b154f87a23b8">concentric_layer::read_binary</a> - Function to read a layer from a binary file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classconcentric__layer.html#a68d065944b58166e69338194a5c441a4">concentric_layer::write_binary</a> - Function to write a layer to a binary file.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/constants_8h.html">constants.h</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">namespace</span></code> <a class="reference external" href="../../../doxygen_html/namespace_c_o_n_s_t.html">CONST</a> - Namespace used to store fixed constants.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/_e_o_s__class_8h.html">EOS_class.h</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">class</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html">EOS</a> - Class to store the information needed for a material EOS in HERCULES.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/_e_o_s__functions_8cc.html">EOS_functions.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html#a833870fbd9c67b070ca7c53052b8488a">EOS::calc_var</a> - Function to calculate thermodynamic properties from other properties.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html#ab211873785b44e5b4ee63ea518f20c77">EOS::read_binary</a> - Function to read an EOS record from a binary file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html#a7ebdc19c36b4f3f5e2b90f698848e395">EOS::read_EOSfile</a> - Function to read a HERCULES EOS file into the EOS class.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html#a92e3b0ca1f3f75410367bcbcc03da86a">EOS::write_binary</a> - Function to write an EOS record to a binary file.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/general__functions_8cc.html">general_functions.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/general__functions_8cc.html#a348574ba332d4df5b205585f93692069">integrate</a> - Function to integrate a vector sampled at evenly spaced points.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/general__functions_8h.html">general_functions.h</a></dt><dd><p>No separate class, namespace, struct, or implementation entries are shown for this file.</p>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/header_8h.html">header.h</a></dt><dd><p>No separate class, namespace, struct, or implementation entries are shown for this file.</p>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/hercules_8cc.html">hercules.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/hercules_8cc.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> - Entry point for the HERCULES executable.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/initialisation_8cc.html">initialisation.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/initialisation_8cc.html#a613509836d1adbf1f3fbc1ce8a46d1db">initialisation</a> - Initialize the HERCULES structure before iteration.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/io__routines_8cc.html">io_routines.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/io__routines_8cc.html#ab8f7c751a08aca6c90e71c4af7794241">read_binary_structure</a> - Function to read a full HERCULES structure from a binary file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/io__routines_8cc.html#ab222a176bcea3d7add2402e0390c6234">read_input</a> - Function to read the HERCULES parameter file and allocate run structures.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/io__routines_8cc.html#a8b2bd90443e26a7cfce2e4f74edc229b">write_binary_structure</a> - Function to write a full HERCULES structure to a binary file.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/io__routines_8h.html">io_routines.h</a></dt><dd><p>No separate class, namespace, struct, or implementation entries are shown for this file.</p>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/itterate_8cc.html">itterate.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/itterate_8cc.html#ac98f520f5183744d6050dac27354c8db">itterate</a> - Iterate the HERCULES structure toward equilibrium.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/parameters__class_8h.html">parameters_class.h</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">class</span></code> <a class="reference external" href="../../../doxygen_html/classparameters.html">parameters</a> - Class to store the parameters for an individual code run.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/parameters__functions_8cc.html">parameters_functions.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classparameters.html#a50859b3b299f982b93a94caf4c3c53ff">parameters::read_binary</a> - Function to read in a parameter class from a binary file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classparameters.html#ac538bf29fa72ff89a64d8bb82ddd3be5">parameters::write_binary</a> - Function to write out the parameter class to a binary file.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/parser_8cc.html">parser.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a2cff50070edd9ec87c4d980ca324ee58">parser_does_param_exist</a> - Checks whether a parameter is currently present in the params structure. Do not use this function to test if a parameter exists, and then provide an optional value instead. That can be achieved using the parser_get_opt_param_TYPE functions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a047c002c0f0197974285afdfca567403">parser_free_param_string_array</a> - Free string array allocated by parser_get_param_string_array.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a5f409ed27869ba87e09950d64ebe162c">parser_get_opt_param_char</a> - Retrieve optional char parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a3ffb97987214837b1de8e0908ad6efb7">parser_get_opt_param_char_array</a> - Retrieve optional char array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a361cbd4e3ff694a4a947675760e3973b">parser_get_opt_param_double</a> - Retrieve optional double parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#ad713de47b807a3d728d9675bc07645ee">parser_get_opt_param_double_array</a> - Retrieve optional double array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a1ee3636a17f559f6f42c49ae0094a26f">parser_get_opt_param_float</a> - Retrieve optional float parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a791b732b47f51f50bb53251edd02f741">parser_get_opt_param_float_array</a> - Retrieve optional float array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#ac86ea789c5dd075361b4d1ecf61ecf94">parser_get_opt_param_int</a> - Retrieve optional integer parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a3c6a41dfbb9fd3d140f6fdd3c39a563b">parser_get_opt_param_int_array</a> - Retrieve optional int array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#acd15b9d5b8d687fedaa2c9461bd96a18">parser_get_opt_param_longlong</a> - Retrieve optional long long parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#ac41f4b79ab19f32f728426dc04a38a06">parser_get_opt_param_longlong_array</a> - Retrieve optional long long array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a147548ed6be68b1ce1734dcec76fe9ea">parser_get_opt_param_string</a> - Retrieve string parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#afcc6caac8065090473e60408acc79518">parser_get_opt_param_string_array</a> - Retrieve optional string array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a56870d9056a4b91576b4a713af66c1f1">parser_get_param_char</a> - Retrieve char parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#aa63c8dc846efc9acc800d39a045a4569">parser_get_param_char_array</a> - Retrieve char array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#ac4181b77a99ca947bd3507f14a2b25ae">parser_get_param_double</a> - Retrieve double parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a7ca06672ef59b936a5d04132278a147b">parser_get_param_double_array</a> - Retrieve double array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#af81b9e29298f0077f129df339575c22a">parser_get_param_float</a> - Retrieve float parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a5eee70f1c4c63c5a6ec123a55a8d3cf8">parser_get_param_float_array</a> - Retrieve float array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#acec6a1a7c59344e67a87f48449443a3d">parser_get_param_int</a> - Retrieve integer parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a3bf4c22214ccce442d517c0028d57e82">parser_get_param_int_array</a> - Retrieve int array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a062963d0bdd6218f928b6e0390f4a60f">parser_get_param_longlong</a> - Retrieve long long parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#aaa30d9b26f4f59d4f0c6fe7f9ce02dfd">parser_get_param_longlong_array</a> - Retrieve long long array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#ac8d96b56173cff459f7a96fb5b58fbeb">parser_get_param_string</a> - Retrieve string parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#affa43ba002ca318db19d754ab984c0f8">parser_get_param_string_array</a> - Retrieve string array parameter from structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a9d09ef3c9e7b68db62c75a1d905f2034">parser_init</a> - Initialize the parser structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a6206716c6a467746fc8d119c56b90ee1">parser_print_params</a> - Prints the contents of the parameter structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a9fa3367be83a4b00e9862fd71d5d0316">parser_read_file</a> - Reads an input file and stores each parameter in a structure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a088c6f91e930ed62d11d662f7792831f">parser_set_param</a> - Set or update a parameter using a compressed format.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a8f32b8f109ef26f1c92edab3614551c8">trim_both</a> - trim leading and trailing white space from a string.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a9b9dd0af203fd8f1e4c0735e63e6798d">trim_leading</a> - trim leading white space from a string.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#aa0cc5500bd6d332da3b6e3b5d8befc9a">trim_trailing</a> - trim trailing white space from a string.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/parser_8h.html">parser.h</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span></code> <a class="reference external" href="../../../doxygen_html/structinput__params.html">input_params</a> - Full parser state for one input file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span></code> <a class="reference external" href="../../../doxygen_html/structparameter.html">parameter</a> - A parameter entry read from the input file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span></code> <a class="reference external" href="../../../doxygen_html/structsection.html">section</a> - A section heading read from the input file.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/planet__class_8h.html">planet_class.h</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">class</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html">planet</a> - Class to store a planetary structure and calculate its whole-body properties.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/planet__functions_8cc.html">planet_functions.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a2b6a10444e1d2087f239df31b13f3e29">planet::calc_Js</a> - Function to calculate the gravitational moments for the whole body.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a7345b93b8ce1f900a59c2557bfe5ece5">planet::calc_Lout</a> - Function to calculate L_out for each layer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a418f2bf2c56d6b897e18a8350ebebd6a">planet::calc_Ltot</a> - Function to calculate the total AM of the body.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a5d5ff91e2b15183fab7a11a101e17e46">planet::calc_Mint_material</a> - Function to calculate the integrated mass fraction of the current material.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#ac05b041bf1122b99f589a1bf06b7b9e1">planet::calc_Mout</a> - Function to calculate M_out for each layer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a12eb00a90a67676b88fe36fc70585217">planet::calc_Mtot</a> - Function to calculate the present mass of the body.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#add4a0bd12e92ca48eb0bc3812ce71b00">planet::calc_Q</a> - Function to calculate the rotational potential at a point.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a8d62b6658b87dd6a91afa930d693c2e4">planet::calc_V</a> - Function to calculate the gravitational potential at a point.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a077eca9713ab459f33d6963ff18c5390">planet::calc_X</a> - Function to calculate the value used in the shape iteration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#afcead91f5c7623922a7d597f23590276">planet::initialise_ellipsoids</a> - Initialization routine for constant density ellipsoids.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a27eab11634d46e9c218fdd841d24ccfc">planet::precalc_Plegendre</a> - Function to pre-calculate the Legendre polynomials for each mu point.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a361a81ff6ddf0491ca887e506f3dc3c0">planet::read_binary</a> - Function to read the structure from a binary file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a71ddc8a354f28335c71c9007fd7b32c0">planet::write_binary</a> - Function to write the structure to a binary file.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/test___e_o_s__functions_8cc.html">test_EOS_functions.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/test___e_o_s__functions_8cc.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> - Test executable for EOS table reading and variable interpolation.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/thermo__profile__class_8h.html">thermo_profile_class.h</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">class</span></code> <a class="reference external" href="../../../doxygen_html/classthermo__profile.html">thermo_profile</a> - Class to store the thermal profile for a material.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/thermo__profile__functions_8cc.html">thermo_profile_functions.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classthermo__profile.html#a8772abfbc7651b08c89afc8529aa984f">thermo_profile::calc_S_flag1</a> - Function to calculate entropy for a given integrated mass.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classthermo__profile.html#ad34deaca18787d1cc30b2aa463b8b871">thermo_profile::read_ascii</a> - Function to read a thermal profile structure from a given ASCII file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classthermo__profile.html#afe6c7bfb8d93888fa703fd175d46d6c2">thermo_profile::read_binary</a> - Function to read a thermal profile record from a binary file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classthermo__profile.html#aed525f888035d2c7bb89dc6672bb831a">thermo_profile::write_binary</a> - Function to write a thermal profile record to a binary file.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/vector__operations_8h.html">vector_operations.h</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">namespace</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html">VecDoub</a> - Namespace for operations on vectors of doubles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#a3193aa088476adfb0310979d1f0b7448">VecDoub::Mat2DRotate</a> - Function to transpose a 2D vector.</p></li>
+</ul>
+</dd>
+<dt><a class="reference external" href="../../../doxygen_html/vector__operators_8cc.html">vector_operators.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#acf29334afd884f4c93f38e45aa34c87e">VecDoub::ScalAdd</a> - Function to add a scalar to a vector.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#afafae7268fb045fb4c6081307021e1f1">VecDoub::ScalMultiply</a> - Function to multiply a scalar and a vector.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#acf4105a32484988ac6e43709ba991a0b">VecDoub::VecAdd</a> - Function to add two vectors element by element.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#ae1de7fb52101eb0c668a8d61e9ec41aa">VecDoub::VecDivide</a> - Function to divide two vectors element by element.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#a7b98cd53d8d0dc94c5ba493816b60513">VecDoub::VecExp</a> - Function to apply the exponential function to a vector.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#a9f48c488c73c674268f51811b99b9aac">VecDoub::VecExponent</a> - Function to raise a scalar base to vector-valued powers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#a87b3e35985a0fe872780b2667d5e6dda">VecDoub::VecGrad2</a> - Function to calculate the gradient of one vector with respect to another.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#a31870527c930800112f350d665f891d6">VecDoub::VecMultiply</a> - Function to multiply two vectors element by element.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#a1b45a7076413271878ea5126c2ebc47d">VecDoub::VecPow</a> - Function to raise each entry in a vector to a power.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#a4c3def6ad45f063874435f4dc0ba82fa">VecDoub::VecSubtract</a> - Function to subtract the second vector from the first.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/namespace_vec_doub.html#a9f9bc987d948d79c602d94b4377137b9">VecDoub::VecSum</a> - Function to sum the entries in a vector.</p></li>
+</ul>
+</dd>
+</dl>
+</div>
+<p>The full Doxygen indexes generated during the same build also provide complete
+lists of <a class="reference external" href="../../../doxygen_html/files.html">files</a>,
+<a class="reference external" href="../../../doxygen_html/classes.html">classes</a>,
+<a class="reference external" href="../../../doxygen_html/namespaces.html">namespaces</a>,
+<a class="reference external" href="../../../doxygen_html/functions_func.html">functions</a>, and
+<a class="reference external" href="../../../doxygen_html/functions_vars.html">variables</a>.</p>
 </section>
 
 

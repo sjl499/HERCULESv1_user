@@ -5,8 +5,6 @@
 Calculation of pressure
 =========================================================================================================
 
-.. \label{HUG:sec:press_calc}
-
 The pressure in the structure is calculated assuming hydrostatic equilibrium. 
 Given that each of the layers is of constant density, the pressure at the top of a layer can be calculated as follows :cite:`Hubbard2013`:
 
@@ -27,6 +25,6 @@ The pressure at the centre of the body is given by
    p_{\rm core}=p_{N_{\rm lay}-1}+\rho_{N_{\rm lay}-1}\left[ U(0, 0) - U(a_{N_{\rm lay}-1}, 0) \right ]\,.
       \end{align}
 
-which is calculated for reference and used for some convergence criteria (see Section~\ref{HUG:sec:convergence}).
+which is calculated for reference and used for some convergence criteria (see :ref:`SecNumAlgo`).
 
 To calculate the density, we use an approximation for the pressure in the middle of the layer by taking the average of the pressure at the top and bottom of the layer. This approximation amounts to assuming that the variation in potential is linear within each layer. The assumption of linear potential is a reasonably good one in most cases. 

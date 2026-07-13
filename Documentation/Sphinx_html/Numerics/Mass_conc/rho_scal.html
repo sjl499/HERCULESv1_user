@@ -14,7 +14,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=3adaacca"></script>
+      <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -50,7 +50,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../Overview/input.html">Input options</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
@@ -80,7 +79,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other functions and namespaces</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Structures/index.html">Class objects</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code file structure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
@@ -113,7 +112,6 @@
           <li class="breadcrumb-item"><a href="index.html">Mass control options</a></li>
       <li class="breadcrumb-item active">Density scaling</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="../../_sources/Numerics/Mass_conc/rho_scal.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
@@ -140,7 +138,7 @@ We can rewrite this to give</p>
 <p>which can be solved sequentially for each <span class="math notranslate nohighlight">\(\lambda_k\)</span>, starting from the outermost material layer.
 In this way, we require no prior knowledge of the other <span class="math notranslate nohighlight">\(\lambda_k\)</span> that are yet to be determined.</p>
 <p>The change in the density also feeds back to a change in the pressure structure and hence calculated densities.
-The routine is therefore iterated over as part of the mass and AM control iteration until the convergence criteria are met (see Section~ref{HUG:sec:convergence}).</p>
+The routine is therefore iterated over as part of the mass and AM control iteration until the convergence criteria are met (see <a class="reference internal" href="../algorithm.html#secnumalgo"><span class="std std-ref">Outline of algorithm</span></a>).</p>
 <p>This density scaling preserves the mass of the body, but results in a distortion of the EOS for each material.
 This was the approach taken by <span class="bibtex-citation" id="id1">Hubbard [<a class="reference internal" href="../../Theory/bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>, as for Jupiter the radius of the planet is better determined than the EOS of helium-hydrogen mixtures.
 However, for other application the distortion of the EOS may not be acceptable.</p>

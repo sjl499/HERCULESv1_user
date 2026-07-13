@@ -36,21 +36,21 @@ HERCULES has options to either calculate the structure of a single body or to ca
    
 
 ``Planet_array_calc:Ndiv_Xstep``
-    Integer. The number of times that the step size should be halved to attempt to reach the requested final value of :math:`X`. Each time the step size is reduced, the itteration routine restarts from the previous converged structure.
+    Integer. The number of times that the step size should be halved to attempt to reach the requested final value of :math:`X`. Each time the step size is reduced, the iteration routine restarts from the previous converged structure.
 
 
 ``Planet_array_calc:flag_array_toll``
-    Integer. Flag as to whether to use a different initial convergence tollerances when calculating an array of structures. If 1, the convergence tollerances for structures will be initially taken from inputs ``Planet_array_calc:toll_array`` and ``Planet_array_calc:xi_toll_array`` for the mass/AM itteration and shape itteration, respectively. If HERCULES fails to converge or crashes and the step size is reduced (which occurs in cases when ``Planet_array_calc:Ndiv_Xstep`` :math:`>0`), the tollerances revert to those specified by ``Iteration:toll`` and ``Iteration:xi_toll``, respectively. In this case, the last stable structure that HERCULES successfully calculated is recalculated with the new tollerances before the array calculation continues, using the newly calculated structure as the initial guess. This option is useful when calculating the limits of a potential class of structures, such as identifying the corotation limit :cite:`Lock2017`.
+    Integer. Flag as to whether to use different initial convergence tolerances when calculating an array of structures. If 1, the convergence tolerances for structures will be initially taken from inputs ``Planet_array_calc:toll_array`` and ``Planet_array_calc:xi_toll_array`` for the mass/AM iteration and shape iteration, respectively. If HERCULES fails to converge or crashes and the step size is reduced (which occurs in cases when ``Planet_array_calc:Ndiv_Xstep`` :math:`>0`), the tolerances revert to those specified by ``Iteration:toll`` and ``Iteration:xi_toll``, respectively. In this case, the last stable structure that HERCULES successfully calculated is recalculated with the new tolerances before the array calculation continues, using the newly calculated structure as the initial guess. This option is useful when calculating the limits of a potential class of structures, such as identifying the corotation limit :cite:`Lock2017`.
 
-    0: No change in tollerance during array calculation.
+    0: No change in tolerance during array calculation.
 
-    1: Different tollerances are used before any reduction in step size.
+    1: Different tolerances are used before any reduction in step size.
     
 
 ``Planet_array_calc:toll_array``
-    Float. If ``Planet_array_calc:flag_array_toll`` is 1, convergence tollerance for the mass/AM itteration used when calculating an array of structures before any reduction in step size.
+    Float. If ``Planet_array_calc:flag_array_toll`` is 1, convergence tolerance for the mass/AM iteration used when calculating an array of structures before any reduction in step size.
 
 
 ``Planet_array_calc:xi_toll_array``
-    Float. If ``Planet_array_calc:flag_array_toll`` is 1, convergence tollerance for the shape itteration used when calculating an array of structures before any reduction in step size.
+    Float. If ``Planet_array_calc:flag_array_toll`` is 1, convergence tolerance for the shape iteration used when calculating an array of structures before any reduction in step size.
    

@@ -107,7 +107,7 @@
 
   <rect x="70" y="1550" width="270" height="90" class="process"/>
   <text x="205" y="1585" text-anchor="middle" class="small">single structure</text>
-  <text x="205" y="1614" text-anchor="middle" class="tiny">one call to itterate</text>
+  <text x="205" y="1614" text-anchor="middle" class="tiny">one call to iterate</text>
 
   <rect x="455" y="1550" width="270" height="90" class="process"/>
   <text x="590" y="1585" text-anchor="middle" class="small">AM array</text>
@@ -127,7 +127,7 @@
   <text x="80" y="1765" class="groupLabel">Main iteration</text>
 
   <rect x="390" y="1785" width="400" height="66" class="processIter"/>
-  <text x="590" y="1826" text-anchor="middle" class="label">itterate</text>
+  <text x="590" y="1826" text-anchor="middle" class="label">iterate</text>
 
   <line x1="590" y1="1851" x2="590" y2="1905" class="arrow"/>
 

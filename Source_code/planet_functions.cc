@@ -247,7 +247,7 @@ double planet::calc_Q(double calc_r, int ind_mu, int ind_layer)
 }
 
 //////////////////////////////////////////////////////
-//Function to calculate the value of the itterative equation
+//Function to calculate the value of the iterative equation
  double planet::calc_X(double calc_r, int ind_mu, int ind_layer)
  {
    double X;

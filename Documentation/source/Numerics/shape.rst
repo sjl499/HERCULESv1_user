@@ -1,4 +1,4 @@
-.. Desription of shape itteration
+.. Desription of shape iteration
 
 .. _HUG-sec-shape:
 
@@ -8,7 +8,7 @@ Iteration to find the shape
 
 
 The shape iteration takes each :math:`\mu_j` point on a surface in turn and, using a Newton-Raphson method, solves :eq:`HUG-eqn-all_start` to find the location of the equipotential surface corresponding to the potential at the surface of that spheroid at the equator.
-This routine is in the function ``itterate``.
+This routine is in the function ``iterate``.
 The equation this routine is solving is :eq:`HUG-eqn-all_start` for a specific :math:`\mu_j`:
 
 .. math::
@@ -46,14 +46,14 @@ where :math:`n` indicates the current iteration and :math:`\chi_{\rm toll}^{\xi}
    While the equipotential surfaces are found, the structure used to calculate the gravitational and rotational potential is not changed. 
 
 
-The parameters that control the shape itteration
+The parameters that control the shape iteration
 
 ``Iteration:xi_nint_max``
-   Maximum number of itterations used in determining the radius of each shape point.
+   Maximum number of iterations used in determining the radius of each shape point.
 
 
 ``Iteration:xi_toll``
-   Float. Conergence tollerance that needs to be reached to terminate the shape itteration (:math:`\chi_{\rm toll}^{\xi}`, Equation :eq:`eqn-shape-conv`).
+   Float. Conergence tolerance that needs to be reached to terminate the shape iteration (:math:`\chi_{\rm toll}^{\xi}`, Equation :eq:`eqn-shape-conv`).
 
 
 ``Iteration:dxi``

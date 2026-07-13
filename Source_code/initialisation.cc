@@ -1,6 +1,6 @@
 //SJL: 10/15
 /*
-Function that sets up the HERCULES model before itteration
+Function that sets up the HERCULES model before iteration
 */
 
 #include "header.h"

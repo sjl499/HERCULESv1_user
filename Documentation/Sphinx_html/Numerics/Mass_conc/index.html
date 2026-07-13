@@ -119,22 +119,22 @@
              
   <section id="mass-control-options">
 <span id="hug-sec-mconc"></span><h1>Mass control options<a class="headerlink" href="#mass-control-options" title="Link to this heading"></a></h1>
-<p>HERCULES contains a number of different routines to alter the density of spheroids to control the mass of each material layer. Typically these routines attempt to conserve the mass in each material layer, and are applied in the mass/AM iteration after the shape iteration and are in the <code class="docutils literal notranslate"><span class="pre">itterate</span></code> function. The properties of the planet are recalculated after mass control. The parameters that determine the mass conservation options are</p>
+<p>HERCULES contains a number of different routines to alter the density of spheroids to control the mass of each material layer. Typically these routines attempt to conserve the mass in each material layer, and are applied in the mass/AM iteration after the shape iteration and are in the <code class="docutils literal notranslate"><span class="pre">iterate</span></code> function. The properties of the planet are recalculated after mass control. The parameters that determine the mass conservation options are</p>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">Iteration:flag_Mconc</span></code></dt><dd><p>Integer that sets the mass control routine used.</p>
 <blockquote>
 <div><p>0: Mass is not conserved. The density of each concentric layer is kept constant at the specified reference density <code class="docutils literal notranslate"><span class="pre">Planet:ref_rho</span></code>.</p>
-<p>1: Density scaling. The equitorial radius of each concentric layer is kept constant and the density of each concentric layer is scaled by a constant factor (one for each material) on each itteration to conserve the mass given in <code class="docutils literal notranslate"><span class="pre">Planet:Mass</span></code>. By using this option the final planetary structure is likely not consistent with the provided EOS.</p>
-<p>2: Radius/volume scaling. The equitorial radius of each concentric layer is scaled by a constant factor (one for each material) on each itteration to conserve the mass given in <code class="docutils literal notranslate"><span class="pre">Planet:Mass</span></code>. The density of each spheroid is given by the EOS used.</p>
+<p>1: Density scaling. The equitorial radius of each concentric layer is kept constant and the density of each concentric layer is scaled by a constant factor (one for each material) on each iteration to conserve the mass given in <code class="docutils literal notranslate"><span class="pre">Planet:Mass</span></code>. By using this option the final planetary structure is likely not consistent with the provided EOS.</p>
+<p>2: Radius/volume scaling. The equitorial radius of each concentric layer is scaled by a constant factor (one for each material) on each iteration to conserve the mass given in <code class="docutils literal notranslate"><span class="pre">Planet:Mass</span></code>. The density of each spheroid is given by the EOS used.</p>
 </div></blockquote>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Planet:ref_rho</span></code></dt><dd><p>Float. If <code class="docutils literal notranslate"><span class="pre">Iteration:flag_Mconc[i]</span></code> is 0, the density of all layers within a material are kept constant at the value given to this input parameter.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Planet:Mass</span></code></dt><dd><p>Array of floats, one for each material begining from the outside of the planet, that dictates the mass of that layer in some mass conservation options. This array also sets the mass of the planet when using some <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">initialization</span></a> options, regardless of mass conservation option.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">Iteration:nint_max</span></code></dt><dd><p>Integer that sets the maximum number of itterations used in implementing mass conservation options</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Iteration:nint_max</span></code></dt><dd><p>Integer that sets the maximum number of iterations used in implementing mass conservation options</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">Iteration:toll</span></code></dt><dd><p>Float that sets the tollerance used in implementing mass conservation options. The exact implementation depends on the mass conservation option.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Iteration:toll</span></code></dt><dd><p>Float that sets the tolerance used in implementing mass conservation options. The exact implementation depends on the mass conservation option.</p>
 </dd>
 </dl>
 <div class="toctree-wrapper compound">

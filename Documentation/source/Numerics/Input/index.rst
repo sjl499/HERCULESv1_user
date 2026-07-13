@@ -47,7 +47,7 @@ The main parameter file for HERCULES is in a modified `YAML <https://yaml.org/>`
    ``flag_naming``                                                     Flag for how to name the output files (Section :ref:`HUG-sec-output`).
    ``flag_output_format``                                              Flag that specifies the format of the output files (Section :ref:`HUG-sec-output`).
    ``output_dir``                                                      Output directory.
-   ``flag_iter_print``            :math:`\mathcal{F}_{\rm print}`      Flag as to whether to print the structure of the body at the end of each main itteration (Section :ref:`HUG-sec-output`).
+   ``flag_iter_print``            :math:`\mathcal{F}_{\rm print}`      Flag as to whether to print the structure of the body at the end of each main iteration (Section :ref:`HUG-sec-output`).
    ``thermo_var_output``                                               Array of additional thermodynamic variables to include in output files.
    
    
@@ -90,9 +90,9 @@ The main parameter file for HERCULES is in a modified `YAML <https://yaml.org/>`
    ``Xfinal``                                                          Final AM or mass if calculating an array of planets (Section :ref:`HUG-sec-mode`)
    ``Xstep``                      :math:`\Delta X`                     AM or mass step for calculating arrays of planets (Section :ref:`HUG-sec-mode`).
    ``Ndiv_Xstep``                                                      Number of times step can be divided when calcualting planet arrays (Section :ref:`HUG-sec-mode`).
-   ``flag_array_toll``                                                 Flag for whether to use a different initial tollerance for planet arrays before step division (Section :ref:`HUG-sec-mode`).
-   ``toll_array``                                                      Tollerance for main and mass/AM itterations (Section :ref:`SecNumAlgo`) to use when calculating planet arrays until step division begins (Section :ref:`HUG-sec-mode`).
-    ``xi_toll_array``                                                  Tollerance for shape iteration (Section :ref:`SecNumAlgo`) to use when calculating planet arrays until step division begins (Section :ref:`HUG-sec-mode`).
+   ``flag_array_toll``                                                 Flag for whether to use a different initial tolerance for planet arrays before step division (Section :ref:`HUG-sec-mode`).
+   ``toll_array``                                                      Tolerance for main and mass/AM iterations (Section :ref:`SecNumAlgo`) to use when calculating planet arrays until step division begins (Section :ref:`HUG-sec-mode`).
+    ``xi_toll_array``                                                  Tolerance for shape iteration (Section :ref:`SecNumAlgo`) to use when calculating planet arrays until step division begins (Section :ref:`HUG-sec-mode`).
 
    
    =============================  ===================================  =========================================================================================================

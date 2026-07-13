@@ -161,7 +161,7 @@ int main(int argc, char **argv)
   initialisation(p, param);
 
   ////////////////////////////////////////////////
-  //Itterate depending on the run mode
+  //Iterate depending on the run mode
   int Ndiv_Xstep=0;
   std::ifstream file_temp2;
   std::string fname_temp=param.output_dir+param.run_name+"_final";
@@ -179,14 +179,14 @@ int main(int argc, char **argv)
 	if (param.flag_verbosity!=0){
 	  std::cout << "Finding single equilibrium structure" << std::endl;
 	}
-	//Itterate to find the equilibrium structure
-	itterate(p,param);
+	//Iterate to find the equilibrium structure
+	iterate(p,param);
 
 	break;
       }
     case 1: case 2://Run an array of AM or mass (including finding the CoRoL)
       {
-	//If selected, use the array tollerances for the first steps of the array calculation before step division
+	//If selected, use the array tolerances for the first steps of the array calculation before step division
 	if (param.flag_array_toll==1){
 	  param.toll=param.toll_array;
 	  param.xi_toll=param.xi_toll_array;
@@ -206,7 +206,7 @@ int main(int argc, char **argv)
 		break;
 	      }
 	    }
-	  std::cout << "Itteration \t AM [L_EM] \t Mass [M_Earth] \t Ndiv_Xstep" << std::endl;
+	  std::cout << "Iteration \t AM [L_EM] \t Mass [M_Earth] \t Ndiv_Xstep" << std::endl;
 	}
 	    
 	//Loop until you either reach the final X or run out of X subdivisions
@@ -219,8 +219,8 @@ int main(int argc, char **argv)
 
 	  //Use try catch to allow for errors
 	  try {
-	    //Itterate to find the equilibrium structure
-	    itterate(p,param);
+	    //Iterate to find the equilibrium structure
+	    iterate(p,param);
 
 	    //Check for common issues
 	    if (((std::abs((p.Mtot-p.Mtot_tar)/p.Mtot_tar))>1E-13)
@@ -337,10 +337,10 @@ int main(int argc, char **argv)
 	    Ndiv_Xstep+=1;
 	    Xstep=Xstep/2.0;
 
-	    //If selected, now make the tollerance that desired for final structure
+	    //If selected, now use the tolerance desired for the final structure
 	    if ((param.flag_array_toll==1)&(Ndiv_Xstep==1)){
 	      if (param.flag_verbosity!=0){
-		std::cout << "\t \t Changing to final tollerances" << std::endl;
+		std::cout << "\t \t Changing to final tolerances" << std::endl;
 	      }
 	      param.toll=toll_final;
 	      param.xi_toll=xi_toll_final;

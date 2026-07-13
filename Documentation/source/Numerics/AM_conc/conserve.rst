@@ -4,7 +4,7 @@
 Angular momentum conservation
 =========================================================================================================
    
-If ``Iteration:flag_Lconc`` is 1, the angular velocity of the body is updated on each itteration to conserve the angular momentum of the body as specified in ``Planet:Ltot`` in the input file.
+If ``Iteration:flag_Lconc`` is 1, the angular velocity of the body is updated on each iteration to conserve the angular momentum of the body as specified in ``Planet:Ltot`` in the input file.
 
 .. Warning::
    Support for variable rotational profiles as implemenented in the original HERCULES depreciated after v1.1, as the implementation violated potential field theory. However, for completeness, the flawed implementation for variable rotation rates is given below. Future updates to HERCULES may include an updated, self-consistent version.

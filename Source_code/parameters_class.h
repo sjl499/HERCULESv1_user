@@ -110,7 +110,7 @@ class parameters
    * Symbol in theory: :math:`n_{\rm int}`
    * \endrst
    */
-  //max itterations of whole model itteration
+  //max iterations of whole model iteration
   int nint_max;
 
   /**
@@ -121,7 +121,7 @@ class parameters
    * Symbol in theory: :math:`\chi_{\rm toll}`
    * \endrst
    */
-  //tollerance for whole model itteration
+  //tolerance for whole model iteration
   double toll;
 
   /**
@@ -132,7 +132,7 @@ class parameters
    * Symbol in theory: :math:`n_{\rm int}^{\xi}`
    * \endrst
    */
-  //Max number of itterations for each xi point
+  //Max number of iterations for each xi point
   int xi_nint_max;
 
   /**
@@ -143,7 +143,7 @@ class parameters
    * Symbol in theory: :math:`\chi_{\rm toll}^{\xi}`
    * \endrst
    */
-  //tollerance as to when to stop itteration for xi
+  //tolerance as to when to stop iteration for xi
   double xi_toll;
 
   /**
@@ -247,10 +247,10 @@ class parameters
   /**
    * \var int parameters::flag_array_toll
    * \rst
-   * Flag as to use different tollerances (:cpp:var:`parameters::toll_array`, :cpp:var:`parameters::xi_toll_array`) for initial AM or mass array calculations (1) or not (0)
+   * Flag as to use different tolerances (:cpp:var:`parameters::toll_array`, :cpp:var:`parameters::xi_toll_array`) for initial AM or mass array calculations (1) or not (0)
    * \endrst
    */
-  int flag_array_toll=0; //whether to use a different tollerance for array before the step size is decreased
+  int flag_array_toll=0; //whether to use a different tolerance for array before the step size is decreased
 
   /**
    * \var double parameters::toll_array
@@ -264,7 +264,7 @@ class parameters
    * Desired value of convergence criterion for the shape iteration when calculating initial AM or mass arrays.
    * \endrst
    */
-  double toll_array, xi_toll_array; //tollerance for array calculation before step size is decreased
+  double toll_array, xi_toll_array; //tolerance for array calculation before step size is decreased
 
   /**
    * \var std::vector< double > parameters::omega_param

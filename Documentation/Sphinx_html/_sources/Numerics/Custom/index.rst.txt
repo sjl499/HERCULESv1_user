@@ -14,4 +14,5 @@ This section contains miscellaneous notes about the numerical implementation of 
    differentiation
    vector_math
    integrate
+   parser
    constants

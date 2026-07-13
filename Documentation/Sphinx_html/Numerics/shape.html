@@ -1,0 +1,185 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iteration to find the shape &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Equations of state (EOS)" href="EOS/index.html" />
+    <link rel="prev" title="From output file" href="Initialization/input_file.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Custom/index.html">Other functions and namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Structures/index.html">Class objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Iteration to find the shape</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="iteration-to-find-the-shape">
+<span id="hug-sec-shape"></span><h1>Iteration to find the shape<a class="headerlink" href="#iteration-to-find-the-shape" title="Link to this heading"></a></h1>
+<p>The shape iteration takes each <span class="math notranslate nohighlight">\(\mu_j\)</span> point on a surface in turn and, using a Newton-Raphson method, solves <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(95)</a> to find the location of the equipotential surface corresponding to the potential at the surface of that spheroid at the equator.
+This routine is in the function <code class="docutils literal notranslate"><span class="pre">itterate</span></code>.
+The equation this routine is solving is <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(95)</a> for a specific <span class="math notranslate nohighlight">\(\mu_j\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-tempr587sfdl93">
+<span class="eqno">(6)<a class="headerlink" href="#equation-tempr587sfdl93" title="Link to this equation"></a></span>\[        \begin{align}
+        X(\tilde{r}_i(\mu_j), \mu_j)= \Phi(\tilde{r}_i(\mu_j), \mu_j) + Q(\tilde{r}_i(\mu_j), \mu_j)-\Phi(a_i,0) - Q(a_i,0) = 0 \, .
+        \end{align}\]</div>
+<p>The current surface of spheroid <span class="math notranslate nohighlight">\(i\)</span> is used as an initial guess to the position of the equipotential surface, i.e., <span class="math notranslate nohighlight">\(\xi_i^0=\tilde{\xi}_i(\mu_j)\)</span>.
+The value of the function <span class="math notranslate nohighlight">\(X\)</span> is calculated at a point <span class="math notranslate nohighlight">\(\xi_i\)</span> and a point <span class="math notranslate nohighlight">\(\xi_i+\delta\xi\)</span>, to numerically determine the gradient of the function. <span class="math notranslate nohighlight">\(\delta\xi\)</span> is defined by the user.
+The approximation to the equipotential surface is then updated using the Newton-Raphson formula with a first order determination of the <span class="math notranslate nohighlight">\(X\)</span> function gradient</p>
+<div class="math notranslate nohighlight" id="equation-temp3sodg71">
+<span class="eqno">(7)<a class="headerlink" href="#equation-temp3sodg71" title="Link to this equation"></a></span>\[        \begin{align}
+        \xi_i^{n+1}=\xi_i^n-\frac{X(\xi_i^n, \mu_j) \delta\xi}{X(\xi_i^n+\delta\xi, \mu_j)-X(\xi_i^n, \mu_j)} \, .
+        \end{align}\]</div>
+<p>The Newton-Raphson method is repeated, with new determinations of <span class="math notranslate nohighlight">\(X\)</span>, until the fractional change in <span class="math notranslate nohighlight">\(\xi\)</span>, scaled by the fractional equatorial radius of the given spheroid, is less than a value <span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span>.
+In other words the iteration continues until</p>
+<div class="math notranslate nohighlight" id="equation-eqn-shape-conv">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eqn-shape-conv" title="Link to this equation"></a></span>\[        \begin{align}
+        \left | \left ( \xi_i^{n} -\xi_i^{n-1} \right ) \left ( \frac{a_i}{a_0} \right ) \right | &lt; \chi_{\rm toll}^{\xi} \,,
+        \end{align}\]</div>
+<p>where <span class="math notranslate nohighlight">\(n\)</span> indicates the current iteration and <span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span> is given in the input file. Note that each loop has a maximum number of iterations (<span class="math notranslate nohighlight">\(n_{\rm int}^{\xi}\)</span>) for the shape iteration.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>While the equipotential surfaces are found, the structure used to calculate the gravitational and rotational potential is not changed.</p>
+</div>
+<p>The parameters that control the shape itteration</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">Iteration:xi_nint_max</span></code></dt><dd><p>Maximum number of itterations used in determining the radius of each shape point.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Iteration:xi_toll</span></code></dt><dd><p>Float. Conergence tollerance that needs to be reached to terminate the shape itteration (<span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span>, Equation <a class="reference internal" href="#equation-eqn-shape-conv">(8)</a>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Iteration:dxi</span></code></dt><dd><p>The step used to calculate the gradient of the potential, <span class="math notranslate nohighlight">\(\mathrm{d}U/\mathrm{d}\xi\)</span>, used in the Newton-Raphson method.</p>
+</dd>
+</dl>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Initialization/input_file.html" class="btn btn-neutral float-left" title="From output file" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="EOS/index.html" class="btn btn-neutral float-right" title="Equations of state (EOS)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

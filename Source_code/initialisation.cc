@@ -5,9 +5,12 @@ Function that sets up the HERCULES model before itteration
 
 #include "header.h"
 
+
 void initialisation(planet& p, parameters& param)
 {
-  std::cout << "Intialising " <<  std::endl;
+  if (param.flag_verbosity!=0){
+    std::cout << "Intialising " <<  std::endl;
+  }
   //Read in the input data from the input file
   //This also reads in the EOS data
   read_input(p, param);
@@ -26,7 +29,9 @@ void initialisation(planet& p, parameters& param)
 	for (int count=p.Nlayer-1; count>=0; --count){
 	  p.layers[count].omega=p.omega_rot;
 	}
-	std::cout << "\t \t Constant rotation with omega = " << p.omega_rot << std::endl;
+	if (param.flag_verbosity!=0){
+	  std::cout << "\t \t Constant rotation with omega = " << p.omega_rot << std::endl;
+	}
       }
     else if (param.flag_Lconc==1)
       {
@@ -39,11 +44,15 @@ void initialisation(planet& p, parameters& param)
 	for (int count=p.Nlayer-1; count>=0; --count){
 	  p.layers[count].omega=p.omega_rot;
 	}
-	std::cout << "\t \t AM conservation selected"  << std::endl;
+	if (param.flag_verbosity!=0){
+	  std::cout << "\t \t AM conservation selected"  << std::endl;
+	}
       }
     else {
       // Print an error and exit
-      std::cerr << "Error in input. Unrecognised L conservation flag" << std::endl;
+      if (param.flag_verbosity!=0){
+	std::cerr << "Error in input. Unrecognised L conservation flag" << std::endl;
+      }
       std::exit(1);
     }
     
@@ -53,12 +62,21 @@ void initialisation(planet& p, parameters& param)
   ////////////////////////////////////////////////////////////////////////
   else if (param.flag_start==1){
     // Print the initialisation
-    std::cout << "\t Initialisation by reading start file " << param.start_file <<  std::endl;
+    if (param.flag_verbosity!=0){
+      std::cout << "\t Initialisation by reading start file " << param.start_file <<  " - format flag " << param.flag_format_start_file << std::endl;
+    }
 
+    
     //Create new planet and paramter file to read in file
     planet read_p;
     parameters read_param;
-    read_binary_structure(read_p, read_param, param.start_file);
+    std::string temp_str=param.start_file;
+    int temp_int=param.flag_format_start_file;
+    read_param.flag_verbosity=1*param.flag_verbosity; //set verbosity
+    read_binary_structure(read_p, read_param, temp_str, temp_int);
+
+    //std::cout << param.flag_version << "\t" << read_param.flag_version << std::endl;
+
 
     //Test to see if the number of layers and mu are the same
     if ((read_p.Nlayer==p.Nlayer) && (read_p.Nmu==p.Nmu)){
@@ -71,11 +89,10 @@ void initialisation(planet& p, parameters& param)
       p.dpdr=read_p.dpdr;
       p.mu=read_p.mu;
 
-
       //for the layers assign the whole layer and correct kmax
-      p.layers=read_p.layers;
       for (int count=0; count<p.Nlayer; ++count){
 	p.layers[count].kmax=p.kmax;
+	p.layers[count]=read_p.layers[count];
       }
 
       //now precompute the various parameters
@@ -99,20 +116,31 @@ void initialisation(planet& p, parameters& param)
     }
 
     else {
-      std::cerr << "Error in input. Start file not compatable. Needs to be coded." << std::endl;
+      if (param.flag_verbosity!=0){
+	std::cerr << "Error in input. Start file not compatable. Needs to be coded." << std::endl;
+      }
       std::exit(1);
     }
   }
   else {
     // Print an error and exit
-    std::cerr << "Error in input. Unrecognised start flag" << std::endl;
+    if (param.flag_verbosity!=0){
+      std::cerr << "Error in input. Unrecognised start flag" << std::endl;
+    }
     std::exit(1);
   }
 
+  //std::cout << "Counter " << p.Nlayer  << std::endl;
+
   for (int count=0; count<p.Nlayer; ++count){
+    //std::cout << "Classic " << count << std::endl;
     p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
+    //std::cout << "Timber " << count << std::endl;
     p.Ulayers[count]+=p.calc_Q(p.layers[count].a, 0, count);
+    //std::cout << "Lacing" << std::endl;
   }
-  
-  std::cout << "\t Initialisation complete" <<std::endl;
+  //std::cout << "Sled" << std::endl;
+  if (param.flag_verbosity!=0){
+    std::cout << "\t Initialisation complete" <<std::endl;
+  }
 }

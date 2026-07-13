@@ -1,0 +1,633 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planet &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Concentric layer" href="layer.html" />
+    <link rel="prev" title="Parameters" href="params.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other functions and namespaces</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Class objects</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="params.html">Parameters</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Planet</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv46planet"><code class="docutils literal notranslate"><span class="pre">planet</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet17precalc_PlegendreEv"><code class="docutils literal notranslate"><span class="pre">precalc_Plegendre()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet21initialise_ellipsoidsER10parameters"><code class="docutils literal notranslate"><span class="pre">initialise_ellipsoids()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet6calc_VEdi"><code class="docutils literal notranslate"><span class="pre">calc_V()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet6calc_QEdii"><code class="docutils literal notranslate"><span class="pre">calc_Q()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet6calc_XEdii"><code class="docutils literal notranslate"><span class="pre">calc_X()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet9calc_MtotEv"><code class="docutils literal notranslate"><span class="pre">calc_Mtot()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet9calc_LtotEv"><code class="docutils literal notranslate"><span class="pre">calc_Ltot()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet9calc_MoutEv"><code class="docutils literal notranslate"><span class="pre">calc_Mout()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet9calc_LoutEv"><code class="docutils literal notranslate"><span class="pre">calc_Lout()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet7calc_JsEv"><code class="docutils literal notranslate"><span class="pre">calc_Js()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet18calc_Mint_materialEv"><code class="docutils literal notranslate"><span class="pre">calc_Mint_material()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet12write_binaryERNSt8ofstreamEiNSt6vectorINSt6stringEEE"><code class="docutils literal notranslate"><span class="pre">write_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet11read_binaryERNSt8ifstreamEiNSt6vectorINSt6stringEEE"><code class="docutils literal notranslate"><span class="pre">read_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet3NmuE"><code class="docutils literal notranslate"><span class="pre">Nmu</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet6NlayerE"><code class="docutils literal notranslate"><span class="pre">Nlayer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet9NmaterialE"><code class="docutils literal notranslate"><span class="pre">Nmaterial</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet4kmaxE"><code class="docutils literal notranslate"><span class="pre">kmax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet4MtotE"><code class="docutils literal notranslate"><span class="pre">Mtot</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet4LtotE"><code class="docutils literal notranslate"><span class="pre">Ltot</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet9omega_rotE"><code class="docutils literal notranslate"><span class="pre">omega_rot</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet4pminE"><code class="docutils literal notranslate"><span class="pre">pmin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet4amaxE"><code class="docutils literal notranslate"><span class="pre">amax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet6aspectE"><code class="docutils literal notranslate"><span class="pre">aspect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet7ref_rhoE"><code class="docutils literal notranslate"><span class="pre">ref_rho</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet8Mtot_tarE"><code class="docutils literal notranslate"><span class="pre">Mtot_tar</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet8Ltot_tarE"><code class="docutils literal notranslate"><span class="pre">Ltot_tar</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet5UcoreE"><code class="docutils literal notranslate"><span class="pre">Ucore</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet5pcoreE"><code class="docutils literal notranslate"><span class="pre">pcore</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet8real_rhoE"><code class="docutils literal notranslate"><span class="pre">real_rho</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet5pressE"><code class="docutils literal notranslate"><span class="pre">press</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet4dpdrE"><code class="docutils literal notranslate"><span class="pre">dpdr</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet2muE"><code class="docutils literal notranslate"><span class="pre">mu</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet7UlayersE"><code class="docutils literal notranslate"><span class="pre">Ulayers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet13Mint_materialE"><code class="docutils literal notranslate"><span class="pre">Mint_material</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet13flag_materialE"><code class="docutils literal notranslate"><span class="pre">flag_material</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet11M_materialsE"><code class="docutils literal notranslate"><span class="pre">M_materials</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet12material_layE"><code class="docutils literal notranslate"><span class="pre">material_lay</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet6layersE"><code class="docutils literal notranslate"><span class="pre">layers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet9materialsE"><code class="docutils literal notranslate"><span class="pre">materials</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet15thermo_profilesE"><code class="docutils literal notranslate"><span class="pre">thermo_profiles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet9PlegendreE"><code class="docutils literal notranslate"><span class="pre">Plegendre</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet4MoutE"><code class="docutils literal notranslate"><span class="pre">Mout</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet4LoutE"><code class="docutils literal notranslate"><span class="pre">Lout</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6planet2JsE"><code class="docutils literal notranslate"><span class="pre">Js</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="layer.html">Concentric layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="material.html">EOS/material class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermal.html">Thermal profile</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Class objects</a></li>
+      <li class="breadcrumb-item active">Planet</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="planet">
+<span id="hug-sec-planet-class"></span><h1>Planet<a class="headerlink" href="#planet" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv46planet">
+<span id="_CPPv36planet"></span><span id="_CPPv26planet"></span><span class="target" id="classplanet"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">planet</span></span></span><a class="headerlink" href="#_CPPv46planet" title="Link to this definition"></a><br /></dt>
+<dd><p>Class to store a planetary structure and calculate its whole-body properties. </p>
+<p>The <code class="docutils literal notranslate"><span class="pre">planet</span></code> class stores the global properties of the structure, the arrays
+shared across all spheroids, and the vectors of <a class="reference internal" href="layer.html#_CPPv416concentric_layer" title="concentric_layer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">concentric_layer</span></code></a>,
+<a class="reference internal" href="material.html#_CPPv43EOS" title="EOS"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">EOS</span></code></a>, and <a class="reference internal" href="thermal.html#_CPPv414thermo_profile" title="thermo_profile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">thermo_profile</span></code></a> objects that define the
+layered body. It also contains the routines used to initialize a structure,
+calculate whole-body quantities, and read/write binary HERCULES structure files.</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet17precalc_PlegendreEv">
+<span id="_CPPv3N6planet17precalc_PlegendreEv"></span><span id="_CPPv2N6planet17precalc_PlegendreEv"></span><span id="planet::precalc_Plegendre"></span><span class="target" id="classplanet_1a27eab11634d46e9c218fdd841d24ccfc"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">precalc_Plegendre</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet17precalc_PlegendreEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to pre-calculate the Legendre polynomials for each mu point. </p>
+<p>Stores <span class="math notranslate nohighlight">\(P_{2k}(\mu_i)\)</span> in <a class="reference internal" href="#_CPPv4N6planet9PlegendreE" title="planet::Plegendre"><code class="xref cpp cpp-member docutils literal notranslate"><span class="pre">planet::Plegendre</span></code></a> for
+<span class="math notranslate nohighlight">\(0 \leq k \leq k_{\rm max}\)</span>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet21initialise_ellipsoidsER10parameters">
+<span id="_CPPv3N6planet21initialise_ellipsoidsER10parameters"></span><span id="_CPPv2N6planet21initialise_ellipsoidsER10parameters"></span><span id="planet::initialise_ellipsoids__parametersR"></span><span class="target" id="classplanet_1afcead91f5c7623922a7d597f23590276"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initialise_ellipsoids</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="params.html#_CPPv410parameters" title="parameters"><span class="n"><span class="pre">parameters</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet21initialise_ellipsoidsER10parameters" title="Link to this definition"></a><br /></dt>
+<dd><p>Initialization routine for constant density ellipsoids. </p>
+<p><p>Sets the <span class="math notranslate nohighlight">\(\mu\)</span> grid, layer radii, layer densities, precomputed layer
+quantities, and the initial mass, AM, and gravitational moments.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>params</strong> – Parameters for the current HERCULES run. The mass control flag controls how initial densities are assigned and the verbosity flag controls screen output.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet6calc_VEdi">
+<span id="_CPPv3N6planet6calc_VEdi"></span><span id="_CPPv2N6planet6calc_VEdi"></span><span id="planet::calc_V__double.i"></span><span class="target" id="classplanet_1a8d62b6658b87dd6a91afa930d693c2e4"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_V</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">calc_r</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_mu</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet6calc_VEdi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the gravitational potential at a point. </p>
+<p><p>Requires calculation of <span class="math notranslate nohighlight">\(\bar{M}_i\)</span>,
+<span class="math notranslate nohighlight">\(\bar{N}_{i,2k}(\tilde{\xi}_i(\mu_j), \mu_j)\)</span>,
+<span class="math notranslate nohighlight">\(\bar{K}_{i,2k}(\tilde{\xi}_i(\mu_j), \mu_j)\)</span>,
+<span class="math notranslate nohighlight">\(\bar{P}_{2k}\)</span>, and <span class="math notranslate nohighlight">\(\bar{J}_{i,2k}\)</span> for each spheroid before
+being called.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>calc_r</strong> – Radius at which to calculate the potential. </p></li>
+<li><p><strong>ind_mu</strong> – Index of the mu point at which to calculate the potential. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Gravitational potential at the requested point.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet6calc_QEdii">
+<span id="_CPPv3N6planet6calc_QEdii"></span><span id="_CPPv2N6planet6calc_QEdii"></span><span id="planet::calc_Q__double.i.i"></span><span class="target" id="classplanet_1add4a0bd12e92ca48eb0bc3812ce71b00"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Q</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">calc_r</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_mu</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_layer</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet6calc_QEdii" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the rotational potential at a point. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>calc_r</strong> – Radius at which to calculate the potential. </p></li>
+<li><p><strong>ind_mu</strong> – Index of the mu point at which to calculate the potential. </p></li>
+<li><p><strong>ind_layer</strong> – Index of the layer whose angular velocity and shape are used. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rotational potential at the requested point. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet6calc_XEdii">
+<span id="_CPPv3N6planet6calc_XEdii"></span><span id="_CPPv2N6planet6calc_XEdii"></span><span id="planet::calc_X__double.i.i"></span><span class="target" id="classplanet_1a077eca9713ab459f33d6963ff18c5390"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_X</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">calc_r</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_mu</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_layer</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet6calc_XEdii" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the value used in the shape iteration. </p>
+<p><p>Requires calculation of <span class="math notranslate nohighlight">\(U(a_i, 0)\)</span> before being called.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>calc_r</strong> – Radius at which to evaluate the shape-iteration residual. </p></li>
+<li><p><strong>ind_mu</strong> – Index of the mu point. </p></li>
+<li><p><strong>ind_layer</strong> – Index of the layer being updated. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>U(r, mu)-U(a_i, 0) for the requested layer and point.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet9calc_MtotEv">
+<span id="_CPPv3N6planet9calc_MtotEv"></span><span id="_CPPv2N6planet9calc_MtotEv"></span><span id="planet::calc_Mtot"></span><span class="target" id="classplanet_1a12eb00a90a67676b88fe36fc70585217"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Mtot</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet9calc_MtotEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the present mass of the body. </p>
+<p>Requires calculation of <span class="math notranslate nohighlight">\(M_i\)</span> for each spheroid before being called.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet9calc_LtotEv">
+<span id="_CPPv3N6planet9calc_LtotEv"></span><span id="_CPPv2N6planet9calc_LtotEv"></span><span id="planet::calc_Ltot"></span><span class="target" id="classplanet_1a418f2bf2c56d6b897e18a8350ebebd6a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Ltot</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet9calc_LtotEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the total AM of the body. </p>
+<p>Requires calculation of <span class="math notranslate nohighlight">\(I_i\)</span> for each spheroid before being called.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet9calc_MoutEv">
+<span id="_CPPv3N6planet9calc_MoutEv"></span><span id="_CPPv2N6planet9calc_MoutEv"></span><span id="planet::calc_Mout"></span><span class="target" id="classplanet_1ac05b041bf1122b99f589a1bf06b7b9e1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Mout</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet9calc_MoutEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate M_out for each layer. </p>
+<p>Requires calculation of <span class="math notranslate nohighlight">\(M_i\)</span> for each spheroid before being called.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet9calc_LoutEv">
+<span id="_CPPv3N6planet9calc_LoutEv"></span><span id="_CPPv2N6planet9calc_LoutEv"></span><span id="planet::calc_Lout"></span><span class="target" id="classplanet_1a7345b93b8ce1f900a59c2557bfe5ece5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Lout</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet9calc_LoutEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate L_out for each layer. </p>
+<p>Requires calculation of <span class="math notranslate nohighlight">\(I_i\)</span> for each spheroid before being called.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet7calc_JsEv">
+<span id="_CPPv3N6planet7calc_JsEv"></span><span id="_CPPv2N6planet7calc_JsEv"></span><span id="planet::calc_Js"></span><span class="target" id="classplanet_1a2b6a10444e1d2087f239df31b13f3e29"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Js</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet7calc_JsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the gravitational moments for the whole body. </p>
+<p>Requires calculation of <span class="math notranslate nohighlight">\(J_{i,2k}\)</span> for each layer before being called.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet18calc_Mint_materialEv">
+<span id="_CPPv3N6planet18calc_Mint_materialEv"></span><span id="_CPPv2N6planet18calc_Mint_materialEv"></span><span id="planet::calc_Mint_material"></span><span class="target" id="classplanet_1a5d5ff91e2b15183fab7a11a101e17e46"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Mint_material</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet18calc_Mint_materialEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the integrated mass fraction of the current material. </p>
+<p>Calculates <span class="math notranslate nohighlight">\(M_{{\rm int},i}^j\)</span>, the fraction of the current material
+layer, <span class="math notranslate nohighlight">\(j\)</span>, outside the given spheroid, <span class="math notranslate nohighlight">\(i\)</span>, for each layer. See
+Section <a class="reference internal" href="../../Tools/Internal/Mout.html#hug-sec-mout"><span class="std std-ref">Radial mass distribution</span></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet12write_binaryERNSt8ofstreamEiNSt6vectorINSt6stringEEE">
+<span id="_CPPv3N6planet12write_binaryERNSt8ofstreamEiNSt6vectorINSt6stringEEE"></span><span id="_CPPv2N6planet12write_binaryERNSt8ofstreamEiNSt6vectorINSt6stringEEE"></span><span id="planet::write_binary__std::ofstreamR.i.std::vector:ss:"></span><span class="target" id="classplanet_1a71ddc8a354f28335c71c9007fd7b32c0"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ofstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">thermo_var_output</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet12write_binaryERNSt8ofstreamEiNSt6vectorINSt6stringEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to write the structure to a binary file. </p>
+<p><p>See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – Open binary output stream positioned at the place where the planet record should be written. </p></li>
+<li><p><strong>flag_file_format</strong> – File format flag. If 1, use the current binary format, including material-layer counts, thermal profiles, and any requested extra thermodynamic variables. Other values use the legacy binary format. </p></li>
+<li><p><strong>thermo_var_output</strong> – Array of strings giving the thermodynamic variables to append when <code class="docutils literal notranslate"><span class="pre">flag_file_format</span></code> is 1. Recognised options include temperature, entropy, and internal energy aliases.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet11read_binaryERNSt8ifstreamEiNSt6vectorINSt6stringEEE">
+<span id="_CPPv3N6planet11read_binaryERNSt8ifstreamEiNSt6vectorINSt6stringEEE"></span><span id="_CPPv2N6planet11read_binaryERNSt8ifstreamEiNSt6vectorINSt6stringEEE"></span><span id="planet::read_binary__std::ifstreamR.i.std::vector:ss:"></span><span class="target" id="classplanet_1a361a81ff6ddf0491ca887e506f3dc3c0"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ifstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">thermo_var_output</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6planet11read_binaryERNSt8ifstreamEiNSt6vectorINSt6stringEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to read the structure from a binary file. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – Open binary input stream positioned at the start of the planet record. </p></li>
+<li><p><strong>flag_file_format</strong> – File format flag. If 1, read the current binary format, including material-layer counts, thermal profiles, and any requested extra thermodynamic variables. Other values read the legacy binary format. </p></li>
+<li><p><strong>thermo_var_output</strong> – Array of strings giving the extra thermodynamic variables expected in the file when <code class="docutils literal notranslate"><span class="pre">flag_file_format</span></code> is 1. These values are read to advance the stream but are not stored in the class. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet3NmuE">
+<span id="_CPPv3N6planet3NmuE"></span><span id="_CPPv2N6planet3NmuE"></span><span id="planet::Nmu__i"></span><span class="target" id="classplanet_1a3ad16682d8f556064e6eee6d1f985dcc"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Nmu</span></span></span><a class="headerlink" href="#_CPPv4N6planet3NmuE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Number of <span class="math notranslate nohighlight">\(\mu\)</span> points used to describe surfaces.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(N_{\mu}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet6NlayerE">
+<span id="_CPPv3N6planet6NlayerE"></span><span id="_CPPv2N6planet6NlayerE"></span><span id="planet::Nlayer__i"></span><span class="target" id="classplanet_1a2e15dc4be44f9da3d645addb370ef02b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Nlayer</span></span></span><a class="headerlink" href="#_CPPv4N6planet6NlayerE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Number of concentric layers/spheroids.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(N_{\rm lay}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet9NmaterialE">
+<span id="_CPPv3N6planet9NmaterialE"></span><span id="_CPPv2N6planet9NmaterialE"></span><span id="planet::Nmaterial__i"></span><span class="target" id="classplanet_1ac7025a4731737446fb287eef5dcfa10f"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Nmaterial</span></span></span><a class="headerlink" href="#_CPPv4N6planet9NmaterialE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Number of material layers.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(N_{\rm mat}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet4kmaxE">
+<span id="_CPPv3N6planet4kmaxE"></span><span id="_CPPv2N6planet4kmaxE"></span><span id="planet::kmax__i"></span><span class="target" id="classplanet_1a74194b1fd5d00199be5d738b775b6d7b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kmax</span></span></span><a class="headerlink" href="#_CPPv4N6planet4kmaxE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Maximum value of <span class="math notranslate nohighlight">\(k\)</span> considered. <span class="math notranslate nohighlight">\(2 k_{\rm max}\)</span> is the maximum
+spherical harmonic degree included in the calculation.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(k_{\rm max}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet4MtotE">
+<span id="_CPPv3N6planet4MtotE"></span><span id="_CPPv2N6planet4MtotE"></span><span id="planet::Mtot__double"></span><span class="target" id="classplanet_1a6b613853e1d6c9a3ceeb7e21553134f1"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Mtot</span></span></span><a class="headerlink" href="#_CPPv4N6planet4MtotE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Total mass of the body.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(M\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet4LtotE">
+<span id="_CPPv3N6planet4LtotE"></span><span id="_CPPv2N6planet4LtotE"></span><span id="planet::Ltot__double"></span><span class="target" id="classplanet_1abaf66d97dc5062d4735852676733fb8c"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Ltot</span></span></span><a class="headerlink" href="#_CPPv4N6planet4LtotE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Total AM of the body.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(L\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet9omega_rotE">
+<span id="_CPPv3N6planet9omega_rotE"></span><span id="_CPPv2N6planet9omega_rotE"></span><span id="planet::omega_rot__double"></span><span class="target" id="classplanet_1a19b840d9688d55dcc282a3179069667b"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">omega_rot</span></span></span><a class="headerlink" href="#_CPPv4N6planet9omega_rotE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Rotation rate of the corotating section of the planet.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\omega_{\rm rot}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet4pminE">
+<span id="_CPPv3N6planet4pminE"></span><span id="_CPPv2N6planet4pminE"></span><span id="planet::pmin__double"></span><span class="target" id="classplanet_1a2a843e8b1e5387874a3b8b26b3ac3f6f"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pmin</span></span></span><a class="headerlink" href="#_CPPv4N6planet4pminE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Imposed pressure at the outside of the outermost surface of the structure.
+See Section <a class="reference internal" href="../EOS/pcalc.html#hug-sec-press-calc"><span class="std std-ref">Calculation of pressure</span></a>.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(p_{\rm min}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet4amaxE">
+<span id="_CPPv3N6planet4amaxE"></span><span id="_CPPv2N6planet4amaxE"></span><span id="planet::amax__double"></span><span class="target" id="classplanet_1a81ffd38f7717a35531384f1931e33ac4"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">amax</span></span></span><a class="headerlink" href="#_CPPv4N6planet4amaxE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Equatorial radius of the outermost spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(a_0\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet6aspectE">
+<span id="_CPPv3N6planet6aspectE"></span><span id="_CPPv2N6planet6aspectE"></span><span id="planet::aspect__double"></span><span class="target" id="classplanet_1a758c57480bd2cb06d445865f936ae4ce"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">aspect</span></span></span><a class="headerlink" href="#_CPPv4N6planet6aspectE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Aspect ratio, <span class="math notranslate nohighlight">\(b/a\)</span>, of the outermost spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\mathcal{A}_0\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet7ref_rhoE">
+<span id="_CPPv3N6planet7ref_rhoE"></span><span id="_CPPv2N6planet7ref_rhoE"></span><span id="planet::ref_rho__double"></span><span class="target" id="classplanet_1a2db7bcdf227e41b4904e7759e8f2c868"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ref_rho</span></span></span><a class="headerlink" href="#_CPPv4N6planet7ref_rhoE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Reference density for some mass control routines. See Section <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a>.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\rho_{\rm ref}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet8Mtot_tarE">
+<span id="_CPPv3N6planet8Mtot_tarE"></span><span id="_CPPv2N6planet8Mtot_tarE"></span><span id="planet::Mtot_tar__double"></span><span class="target" id="classplanet_1a4c2dd266123f3734d8fcb6f6711c83cf"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Mtot_tar</span></span></span><a class="headerlink" href="#_CPPv4N6planet8Mtot_tarE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Target mass of the whole body for mass conservation routines.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\sum M_{\rm tar}^i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet8Ltot_tarE">
+<span id="_CPPv3N6planet8Ltot_tarE"></span><span id="_CPPv2N6planet8Ltot_tarE"></span><span id="planet::Ltot_tar__double"></span><span class="target" id="classplanet_1aec6d524307d4288577bba32e1f58a655"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Ltot_tar</span></span></span><a class="headerlink" href="#_CPPv4N6planet8Ltot_tarE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Target AM of the whole body for AM conservation routines.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\sum L_{\rm tar}^i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet5UcoreE">
+<span id="_CPPv3N6planet5UcoreE"></span><span id="_CPPv2N6planet5UcoreE"></span><span id="planet::Ucore__double"></span><span class="target" id="classplanet_1a596a7a7a52e08c4979cf949a2a62cf3c"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Ucore</span></span></span><a class="headerlink" href="#_CPPv4N6planet5UcoreE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Total potential at the centre of the body.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(U_{\rm core}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet5pcoreE">
+<span id="_CPPv3N6planet5pcoreE"></span><span id="_CPPv2N6planet5pcoreE"></span><span id="planet::pcore__double"></span><span class="target" id="classplanet_1a248db2f8741590cb838601001d70237d"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pcore</span></span></span><a class="headerlink" href="#_CPPv4N6planet5pcoreE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Pressure at the centre of the body.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(p_{\rm core}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet8real_rhoE">
+<span id="_CPPv3N6planet8real_rhoE"></span><span id="_CPPv2N6planet8real_rhoE"></span><span id="planet::real_rho__std::vector:double:"></span><span class="target" id="classplanet_1a20f6bc453e859129d81bd975ef1cfe4f"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">real_rho</span></span></span><a class="headerlink" href="#_CPPv4N6planet8real_rhoE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>The real densities of each layer, after summing over the superimposed
+spheroids that contribute to that layer.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\rho_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet5pressE">
+<span id="_CPPv3N6planet5pressE"></span><span id="_CPPv2N6planet5pressE"></span><span id="planet::press__std::vector:double:"></span><span class="target" id="classplanet_1ac2949429d73ed091e6d9f77c2cc6ca51"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">press</span></span></span><a class="headerlink" href="#_CPPv4N6planet5pressE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Pressure at the top of each layer.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(p_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet4dpdrE">
+<span id="_CPPv3N6planet4dpdrE"></span><span id="_CPPv2N6planet4dpdrE"></span><span id="planet::dpdr__std::vector:double:"></span><span class="target" id="classplanet_1a0208180be3d5a6ddf298e9577d865c0b"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dpdr</span></span></span><a class="headerlink" href="#_CPPv4N6planet4dpdrE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Equatorial pressure gradient.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\mathrm{d}p/\mathrm{d}r\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet2muE">
+<span id="_CPPv3N6planet2muE"></span><span id="_CPPv2N6planet2muE"></span><span id="planet::mu__std::vector:double:"></span><span class="target" id="classplanet_1a55e9ca3ed3a0d98e5cb1b866d2f5dfef"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mu</span></span></span><a class="headerlink" href="#_CPPv4N6planet2muE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Array of <span class="math notranslate nohighlight">\(\mu\)</span> points.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\mu_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet7UlayersE">
+<span id="_CPPv3N6planet7UlayersE"></span><span id="_CPPv2N6planet7UlayersE"></span><span id="planet::Ulayers__std::vector:double:"></span><span class="target" id="classplanet_1a4cdc14d8cdba0a5dac294a06b9ba25a3"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Ulayers</span></span></span><a class="headerlink" href="#_CPPv4N6planet7UlayersE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Total potential at the equator of each spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(U(a_i, 0)\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet13Mint_materialE">
+<span id="_CPPv3N6planet13Mint_materialE"></span><span id="_CPPv2N6planet13Mint_materialE"></span><span id="planet::Mint_material__std::vector:double:"></span><span class="target" id="classplanet_1a78091aad833b1e6011c3a054f0b63d98"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Mint_material</span></span></span><a class="headerlink" href="#_CPPv4N6planet13Mint_materialE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Integrated mass fraction of the current material, <span class="math notranslate nohighlight">\(j\)</span>, outside the
+current layer, <span class="math notranslate nohighlight">\(i\)</span>.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(M_{{\rm int}, i}^j\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet13flag_materialE">
+<span id="_CPPv3N6planet13flag_materialE"></span><span id="_CPPv2N6planet13flag_materialE"></span><span id="planet::flag_material__std::vector:i:"></span><span class="target" id="classplanet_1a204942827b3661a59eabfc5d67866ae7"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_material</span></span></span><a class="headerlink" href="#_CPPv4N6planet13flag_materialE" title="Link to this definition"></a><br /></dt>
+<dd><p>Flag for the material layer that each layer belongs to, starting from 0 for
+the outermost material layer.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet11M_materialsE">
+<span id="_CPPv3N6planet11M_materialsE"></span><span id="_CPPv2N6planet11M_materialsE"></span><span id="planet::M_materials__std::vector:double:"></span><span class="target" id="classplanet_1ab4b9cf0f7b6be108a7418089d9899aca"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">M_materials</span></span></span><a class="headerlink" href="#_CPPv4N6planet11M_materialsE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Target mass for each material layer so that material layers can be conserved
+separately.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(M_{\rm tar}^i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet12material_layE">
+<span id="_CPPv3N6planet12material_layE"></span><span id="_CPPv2N6planet12material_layE"></span><span id="planet::material_lay__std::vector:i:"></span><span class="target" id="classplanet_1acbc1fd7519a5a2f06f4a3b0f4cd345e0"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">material_lay</span></span></span><a class="headerlink" href="#_CPPv4N6planet12material_layE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Number of layers in each material.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(N_{\rm lay}^{\rm mat}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet6layersE">
+<span id="_CPPv3N6planet6layersE"></span><span id="_CPPv2N6planet6layersE"></span><span id="planet::layers__std::vector:concentric_layer:"></span><span class="target" id="classplanet_1a532e1ce81b3af4daa3fa1d5a617f3e18"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="layer.html#_CPPv416concentric_layer" title="concentric_layer"><span class="n"><span class="pre">concentric_layer</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">layers</span></span></span><a class="headerlink" href="#_CPPv4N6planet6layersE" title="Link to this definition"></a><br /></dt>
+<dd><p>Vector of <a class="reference internal" href="layer.html#_CPPv416concentric_layer" title="concentric_layer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">concentric_layer</span></code></a> classes containing the details of
+each of the layers/spheroids in the planet.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet9materialsE">
+<span id="_CPPv3N6planet9materialsE"></span><span id="_CPPv2N6planet9materialsE"></span><span id="planet::materials__std::vector:EOS:"></span><span class="target" id="classplanet_1ad99c051543471140ea9ac58d5c2af70a"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="material.html#_CPPv43EOS" title="EOS"><span class="n"><span class="pre">EOS</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">materials</span></span></span><a class="headerlink" href="#_CPPv4N6planet9materialsE" title="Link to this definition"></a><br /></dt>
+<dd><p>Vector of <a class="reference internal" href="material.html#_CPPv43EOS" title="EOS"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">EOS</span></code></a> classes containing the EOS for each material.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet15thermo_profilesE">
+<span id="_CPPv3N6planet15thermo_profilesE"></span><span id="_CPPv2N6planet15thermo_profilesE"></span><span id="planet::thermo_profiles__std::vector:thermo_profile:"></span><span class="target" id="classplanet_1a61c4286c07204f0c70dc5266d66d2864"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="thermal.html#_CPPv414thermo_profile" title="thermo_profile"><span class="n"><span class="pre">thermo_profile</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thermo_profiles</span></span></span><a class="headerlink" href="#_CPPv4N6planet15thermo_profilesE" title="Link to this definition"></a><br /></dt>
+<dd><p>Vector of <a class="reference internal" href="thermal.html#_CPPv414thermo_profile" title="thermo_profile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">thermo_profile</span></code></a> classes containing the thermal profile
+for each material.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet9PlegendreE">
+<span id="_CPPv3N6planet9PlegendreE"></span><span id="_CPPv2N6planet9PlegendreE"></span><span id="planet::Plegendre__std::vector:std::vector:double::"></span><span class="target" id="classplanet_1aa161e9cf916e971dff327b0ab01088c6"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Plegendre</span></span></span><a class="headerlink" href="#_CPPv4N6planet9PlegendreE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Array of precomputed Legendre polynomials for each <span class="math notranslate nohighlight">\(\mu\)</span> point.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(P_{2k}(\mu_i)\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet4MoutE">
+<span id="_CPPv3N6planet4MoutE"></span><span id="_CPPv2N6planet4MoutE"></span><span id="planet::Mout__std::vector:double:"></span><span class="target" id="classplanet_1a2523a73dc4c7c1f28ff23a1861bd7516"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Mout</span></span></span><a class="headerlink" href="#_CPPv4N6planet4MoutE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Mass of material at cylindrical radii greater than the equatorial radius of
+each spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(M_{\rm out}^i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet4LoutE">
+<span id="_CPPv3N6planet4LoutE"></span><span id="_CPPv2N6planet4LoutE"></span><span id="planet::Lout__std::vector:double:"></span><span class="target" id="classplanet_1a7033a08999ca9984a6d60fac86c694ed"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Lout</span></span></span><a class="headerlink" href="#_CPPv4N6planet4LoutE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>AM at cylindrical radii greater than the equatorial radius of each spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(L_{\rm out}^i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6planet2JsE">
+<span id="_CPPv3N6planet2JsE"></span><span id="_CPPv2N6planet2JsE"></span><span id="planet::Js__std::vector:double:"></span><span class="target" id="classplanet_1a9ac14801cec213dc599f611bfacb95c1"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Js</span></span></span><a class="headerlink" href="#_CPPv4N6planet2JsE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Gravitational moments for the whole structure.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(J_{2k}\)</span></p>
+</p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="params.html" class="btn btn-neutral float-left" title="Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="layer.html" class="btn btn-neutral float-right" title="Concentric layer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

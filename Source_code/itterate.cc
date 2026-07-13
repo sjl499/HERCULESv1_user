@@ -8,16 +8,34 @@ Function that itterates to find the equilibrium structure in the HERCULES code
 
 void itterate(planet& p, parameters& params) 
 {
-  std::cout << "Itterating" << std::endl;
+  if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))) {
+    std::cout << "Itterating" << std::endl;
+  }
 
   //print the pre-itteration structure
   //EDIT FOR ODYSSEY
-  std::ostringstream temp_ostring;
-  temp_ostring << 0;
-  write_binary_structure(p, params, temp_ostring.str());
+  if (params.flag_run_mode==0){
+    std::ostringstream temp_ostring;
+    temp_ostring << 0;
+    
+    //calculate the pressure 
+    p.press[0]=p.pmin;
+    for (int count=1; count<p.Nlayer; ++count){
+      p.press[count]=p.press[count-1]+p.real_rho[count-1]*(p.Ulayers[count]-p.Ulayers[count-1]);
+    }
+
+    //and find the core potential and pressure
+    p.Ucore=p.calc_V(0.0, 0);
+    p.pcore=p.press[p.Nlayer-1]+p.real_rho[p.Nlayer-1]*(p.Ucore-p.Ulayers[p.Nlayer-1]);
+
+    //write the structure
+    write_binary_structure(p, params, temp_ostring.str(), params.flag_output_format);
+  }
 
   //set up the column headings for main itteration
-  std::cout << "\t Main Itteration # \t convergence \t a \t aspect \t ellipticity \t l \t omega_rot \t Mass error \t AM error " << std::endl;
+  if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))){
+    std::cout << "\t Main Itteration # \t convergence \t a \t aspect \t ellipticity \t l \t omega_rot \t Mass error \t AM error " << std::endl;
+  }
   
   //set up the counters and convergence test
   int counter=0;
@@ -135,7 +153,9 @@ void itterate(planet& p, parameters& params)
     if (params.flag_Mconc==0){
       //do nothing, your job here is done
       if (params.flag_Lconc!=0){
-	std::cerr << "Lconc!=0 and Mconc=0 combination not yet programmed"  << std::endl;
+	if (params.flag_verbosity!=0){
+	  std::cerr << "Lconc!=0 and Mconc=0 combination not yet programmed"  << std::endl;
+	}
 	std::exit(1);
       }
     }
@@ -150,12 +170,18 @@ void itterate(planet& p, parameters& params)
       ///////////////////////////////////////////////////////////////////////////////////
 
        //set up the column headings for mass itteration
-      std::cout << "\t\t Mass/AM Itteration # \t convergence \t p_core \t a \t omega_rot \t edge corot \t AM error " << std::endl;
+      if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))){
+	std::cout << "\t\t Mass/AM Itteration # \t convergence \t p_core \t a \t omega_rot \t edge corot \t AM error " << std::endl;
+      }
 
       //Need to itterate until the change in central pressure is small
       int counter_M=0;
       double converge_M=1E99;
       double pcore_old=0.0, omega_rot_old=0.0;
+      std::vector<double> var_rhocalc=std::vector<double>(2,0.0);
+      std::vector<std::string> var_in_rhocalc=std::vector<std::string>(2,"");
+      std::vector<std::string> var_out_rhocalc=std::vector<std::string>(5,"");
+      var_out_rhocalc[0]="rho";
       while ((converge_M>params.toll) && (counter_M<params.xi_nint_max))
 	{
 	  ++counter_M;
@@ -173,18 +199,119 @@ void itterate(planet& p, parameters& params)
 	  p.Ucore=p.calc_V(0.0, 0);
 	  p.pcore=p.press[p.Nlayer-1]+p.real_rho[p.Nlayer-1]*(p.Ucore-p.Ulayers[p.Nlayer-1]);
 
-	  //Now use the pressure to recalculate the density 
-	  //Pressure is calculated as the average of the two neighbouring zone
-	  for (int count=0; count<p.Nlayer-1; ++count){
-	    p.real_rho[count]=p.materials[p.flag_material[count]].calc_rho(0.5*(p.press[count]+p.press[count+1]));
+	  //Now use the pressure and thermal profile to recalculate the density
+	  //Do seperately for each layer to allow layers to have different thermal profiles
+	  int Ntemp=0;
+	  for (int kk=0; kk<p.Nmaterial; ++kk){
+	    switch(p.thermo_profiles[kk].flag_type)
+	      {
+	      case 0://If the thermal profile is given as a rho-p relation as the EOS
+		{
+		  //Pressure is calculated as the average of the two neighbouring zone
+		  var_in_rhocalc[0]="p";
+		  if (kk==(p.Nmaterial-1)){
+		      for (int count=Ntemp; count<Ntemp+p.material_lay[kk]-1; ++count){
+			var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
+			p.real_rho[count]=p.materials[p.flag_material[count]].calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		      }
+		      var_rhocalc[0]=0.5*(p.press[p.Nlayer-1]+p.pcore);
+		      p.real_rho[p.Nlayer-1]=p.materials[p.flag_material[p.Nlayer-1]].calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		    }
+		  else {
+		    for (int count=Ntemp; count<Ntemp+p.material_lay[kk]; ++count){
+		      var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
+		      p.real_rho[count]=p.materials[p.flag_material[count]].calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		    }
+		  }
+
+		  Ntemp+=p.material_lay[kk];
+		  
+		}
+	      case 1: //If the profiles are given as M-S relations
+		{
+
+		  // // XXXXXX
+		  // // Currently forcing this function to test before read in
+		  // if ((counter==1)&(counter_M==1)){
+		  //   p.thermo_profiles.resize(p.Nmaterial);
+		  //   p.thermo_profiles.at(0).m.resize(3,1.0);
+		  //   p.thermo_profiles.at(0).m[0]=0.0;
+		  //   p.thermo_profiles.at(0).m[1]=0.5;
+		  //   p.thermo_profiles.at(0).S.resize(3,5.0E3);
+		  //   p.thermo_profiles.at(0).S[0]=4.0E3;
+		  //   p.thermo_profiles.at(0).S[1]=7.0E3;
+
+
+		  //   p.thermo_profiles.at(1).m.resize(3,1.0);
+		  //   p.thermo_profiles.at(1).m[0]=0.0;
+		  //   p.thermo_profiles.at(1).m[1]=0.5;
+		  //   p.thermo_profiles.at(1).S.resize(3,1.5E3);
+
+		  //   if (kk==0){
+		  //     std::string GEOS_fo_fname="/Users/vq21447/Dropbox/Research/Code_repository/EOS/Gadget_EOS_forsterite.txt";
+		  //     p.materials[0].flag_EOS=2;
+		  //     p.materials[0].read_EOSfile(GEOS_fo_fname, "");
+		  //   }
+		  //   else {
+		  //     std::string GEOS_Fe_fname="/Users/vq21447/Dropbox/Research/Code_repository/EOS/Gadget_Fe_EOS.txt";
+		  //     p.materials[1].flag_EOS=2;
+		  //     p.materials[1].read_EOSfile(GEOS_Fe_fname, "");
+		  //   }
+		  // }
+
+		  // //XXXXXXX
+
+		  
+		  var_in_rhocalc[0]="p";
+		  var_in_rhocalc[1]="S";
+
+		  p.calc_Mint_material();
+		  if (kk==(p.Nmaterial-1)){
+		    for (int count=Ntemp; count<Ntemp+p.material_lay[kk]-1; ++count){
+		      
+		      var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
+		      
+		      if (p.flag_material[count]==p.flag_material[count+1]){
+			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+p.Mint_material[count+1]));
+		      }
+		      else {
+			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+1.0));
+		      }
+		      p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		    }
+
+		    var_rhocalc[0]=0.5*(p.press[p.Nlayer-1]+p.pcore);
+		    var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[p.Nlayer-1]).calc_S_flag1(0.5*(p.Mint_material[p.Nlayer-1]+1.0));
+		    p.real_rho[p.Nlayer-1]=p.materials.at(p.flag_material[p.Nlayer-1]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		
+		  }
+		  else {
+		    for (int count=Ntemp; count<Ntemp+p.material_lay[kk]; ++count){
+		      var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
+		      if (p.flag_material[count]==p.flag_material[count+1]){
+			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+p.Mint_material[count+1]));
+		      }
+		      else {
+			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+1.0));
+		      }
+		      p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		    }
+		
+		    
+		  }
+
+		  Ntemp+=p.material_lay[kk];
+
+		}
+	      }
 	  }
-	  p.real_rho[p.Nlayer-1]=p.materials[p.flag_material[p.Nlayer-1]].calc_rho(0.5*(p.press[p.Nlayer-1]+p.pcore));
 	  
 	  //Distribute the density over the layers
 	  p.layers[0].rho=p.real_rho[0];
 	  for (int count=1; count<p.Nlayer; ++count){
 	    p.layers[count].rho=p.real_rho[count]-p.real_rho[count-1];
 	  }
+
 	  
 	  ////////////////////////////////////////////////////////////////////////////////////
 	  //4a) Mass conservation by scaling density
@@ -428,7 +555,9 @@ void itterate(planet& p, parameters& params)
 	  pcore_old=p.pcore;
 	  omega_rot_old=p.omega_rot;
 
-	  std::cout << "\t \t \t" << counter_M << "\t" << converge_M << "\t" << pcore_old << "\t" << p.amax << "\t" << omega_rot_old << "\t" << ind_orb << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl; 
+	  if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))){
+	    std::cout << "\t \t \t" << counter_M << "\t" << converge_M << "\t" << pcore_old << "\t" << p.amax << "\t" << omega_rot_old << "\t" << ind_orb << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl;
+	  }
 	}
 
     }
@@ -444,7 +573,9 @@ void itterate(planet& p, parameters& params)
     temp_U=VecDoub::VecSubtract(p.Ulayers,Ulayers_old);
     converge=VecDoub::VecSum(temp_U)/(p.Nlayer*p.Ulayers[0]);
     converge=std::abs(converge);
-    std::cout << "\t "<< counter <<"\t" << converge << "\t" << p.amax << "\t" << p.aspect << "\t" << sqrt(1.0-pow(p.aspect,2.0)) << "\t" << sqrt(pow(p.aspect, -2.0)-1) << "\t" << p.omega_rot << "\t" << (p.Mtot-p.Mtot_tar)/p.Mtot_tar << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl;
+    if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))){
+      std::cout << "\t "<< counter <<"\t" << converge << "\t" << p.amax << "\t" << p.aspect << "\t" << sqrt(1.0-pow(p.aspect,2.0)) << "\t" << sqrt(pow(p.aspect, -2.0)-1) << "\t" << p.omega_rot << "\t" << (p.Mtot-p.Mtot_tar)/p.Mtot_tar << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl;
+    }
 
     //If wanted print the structure after each itteration
     if (params.flag_iter_print==1){
@@ -456,17 +587,22 @@ void itterate(planet& p, parameters& params)
       //Print out file
       std::ostringstream temp_ostring;
       temp_ostring<<counter; 
-      write_binary_structure(p, params, temp_ostring.str()); 
+      write_binary_structure(p, params, temp_ostring.str(), params.flag_output_format); 
     }
     
     }
   
   //If not selected to print each itteration print the final structure
-  if (params.flag_iter_print!=1){
+  if ((params.flag_iter_print!=1)&(params.flag_run_mode==0)){
     p.calc_Mout();
     p.calc_Lout();
     p.calc_Js();
     std::string temp_name="final";
-    write_binary_structure(p, params, temp_name);
+    write_binary_structure(p, params, temp_name, params.flag_output_format);
   }
+
+
+  // for (int i=0; i<p.Nlayer; i++){
+  //   std::cout << i << "\t"<< p.press[i] << "\t" << p.layers.at(i).rho  << "\t" << p.real_rho[i] << "\t" << std::endl;
+  // }
 }

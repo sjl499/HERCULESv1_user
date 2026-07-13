@@ -1,0 +1,603 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concentric layer &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="EOS/material class" href="material.html" />
+    <link rel="prev" title="Planet" href="planet.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other functions and namespaces</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Class objects</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="params.html">Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="planet.html">Planet</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Concentric layer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv416concentric_layer"><code class="docutils literal notranslate"><span class="pre">concentric_layer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer6calc_IERNSt6vectorINSt6vectorIdEEEE"><code class="docutils literal notranslate"><span class="pre">calc_I()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE"><code class="docutils literal notranslate"><span class="pre">calc_Mbar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer6calc_MEv"><code class="docutils literal notranslate"><span class="pre">calc_M()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE"><code class="docutils literal notranslate"><span class="pre">calc_Js()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE"><code class="docutils literal notranslate"><span class="pre">precalc_Nbar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE"><code class="docutils literal notranslate"><span class="pre">precalc_Kbar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer9calc_PbarEid"><code class="docutils literal notranslate"><span class="pre">calc_Pbar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer10calc_VRegIERNSt6vectorINSt6vectorIdEEEEdi"><code class="docutils literal notranslate"><span class="pre">calc_VRegI()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer11calc_VRegIIERNSt6vectorINSt6vectorIdEEEEdi"><code class="docutils literal notranslate"><span class="pre">calc_VRegII()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer11calc_VRegIVERNSt6vectorINSt6vectorIdEEEEdi"><code class="docutils literal notranslate"><span class="pre">calc_VRegIV()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer9calc_mu_rEdRNSt6vectorIdE8iteratorERi"><code class="docutils literal notranslate"><span class="pre">calc_mu_r()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer6calc_NERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid"><code class="docutils literal notranslate"><span class="pre">calc_N()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer6calc_KERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid"><code class="docutils literal notranslate"><span class="pre">calc_K()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer12write_binaryERNSt8ofstreamEi"><code class="docutils literal notranslate"><span class="pre">write_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer11read_binaryERNSt8ifstreamEi"><code class="docutils literal notranslate"><span class="pre">read_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer3NmuE"><code class="docutils literal notranslate"><span class="pre">Nmu</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer4kmaxE"><code class="docutils literal notranslate"><span class="pre">kmax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer5omegaE"><code class="docutils literal notranslate"><span class="pre">omega</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer3rhoE"><code class="docutils literal notranslate"><span class="pre">rho</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer1ME"><code class="docutils literal notranslate"><span class="pre">M</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer3VolE"><code class="docutils literal notranslate"><span class="pre">Vol</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer1aE"><code class="docutils literal notranslate"><span class="pre">a</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer1bE"><code class="docutils literal notranslate"><span class="pre">b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer1IE"><code class="docutils literal notranslate"><span class="pre">I</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer2muE"><code class="docutils literal notranslate"><span class="pre">mu</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer2xiE"><code class="docutils literal notranslate"><span class="pre">xi</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer4MbarE"><code class="docutils literal notranslate"><span class="pre">Mbar</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer2JsE"><code class="docutils literal notranslate"><span class="pre">Js</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer7Nbar_muE"><code class="docutils literal notranslate"><span class="pre">Nbar_mu</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer7Kbar_muE"><code class="docutils literal notranslate"><span class="pre">Kbar_mu</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer14Nbar_integrandE"><code class="docutils literal notranslate"><span class="pre">Nbar_integrand</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer14Kbar_integrandE"><code class="docutils literal notranslate"><span class="pre">Kbar_integrand</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="material.html">EOS/material class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermal.html">Thermal profile</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Class objects</a></li>
+      <li class="breadcrumb-item active">Concentric layer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="concentric-layer">
+<span id="hug-sec-layer-class"></span><h1>Concentric layer<a class="headerlink" href="#concentric-layer" title="Link to this heading"></a></h1>
+<dl class="cpp class" id="hug-tab-concentric-layer-class">
+<dt class="sig sig-object cpp" id="_CPPv416concentric_layer">
+<span id="_CPPv316concentric_layer"></span><span id="_CPPv216concentric_layer"></span><span id="concentric_layer"></span><span class="target" id="classconcentric__layer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">concentric_layer</span></span></span><a class="headerlink" href="#_CPPv416concentric_layer" title="Link to this definition"></a><br /></dt>
+<dd><p>Class to store the properties of a concentric layer/spheroid. </p>
+<p>The <code class="docutils literal notranslate"><span class="pre">concentric_layer</span></code> class stores the properties of one layer/spheroid
+in the HERCULES structure and contains the functions used to calculate its
+mass, moment of inertia, gravitational moments, and contribution to the
+gravitational potential. The properties of the layer and the spheroid that
+share an exterior surface are stored in the same structure.</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer6calc_IERNSt6vectorINSt6vectorIdEEEE">
+<span id="_CPPv3N16concentric_layer6calc_IERNSt6vectorINSt6vectorIdEEEE"></span><span id="_CPPv2N16concentric_layer6calc_IERNSt6vectorINSt6vectorIdEEEE"></span><span id="concentric_layer::calc_I__std::vector:std::vector:double::R"></span><span class="target" id="classconcentric__layer_1ad4031b581ba09c0666e858ca3470226a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_I</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">Plegendre</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer6calc_IERNSt6vectorINSt6vectorIdEEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the moment of inertia of the spheroid. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Plegendre</strong> – Precomputed Legendre polynomial array from the planet class. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE">
+<span id="_CPPv3N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE"></span><span id="_CPPv2N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE"></span><span id="concentric_layer::calc_Mbar__std::vector:std::vector:double::R"></span><span class="target" id="classconcentric__layer_1af46bec294d3044f4b05cad35f568324c"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Mbar</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">Plegendre</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate Mbar for the spheroid. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Plegendre</strong> – Precomputed Legendre polynomial array from the planet class. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer6calc_MEv">
+<span id="_CPPv3N16concentric_layer6calc_MEv"></span><span id="_CPPv2N16concentric_layer6calc_MEv"></span><span id="concentric_layer::calc_M"></span><span class="target" id="classconcentric__layer_1abb74ed1e2e45cdd6c7909f963e6cab51"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_M</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer6calc_MEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the mass and volume of the spheroid. </p>
+<p>Requires calculation of <span class="math notranslate nohighlight">\(\bar{M}_i\)</span> before being called.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE">
+<span id="_CPPv3N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE"></span><span id="_CPPv2N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE"></span><span id="concentric_layer::calc_Js__std::vector:std::vector:double::R"></span><span class="target" id="classconcentric__layer_1a43515aaccc4b484e6051d42187907d0b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Js</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">Plegendre</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the scaled gravitational moments for the spheroid. </p>
+<p><p>Requires calculation of <span class="math notranslate nohighlight">\(\bar{M}_i\)</span> before being called.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Plegendre</strong> – Precomputed Legendre polynomial array from the planet class.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE">
+<span id="_CPPv3N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE"></span><span id="_CPPv2N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE"></span><span id="concentric_layer::precalc_Nbar__std::vector:std::vector:double::R"></span><span class="target" id="classconcentric__layer_1af1cb6e894770672ccda092a0be4e87a2"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">precalc_Nbar</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">Plegendre</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to precalculate Nbar values and their integrands. </p>
+<p><p>Populates <a class="reference internal" href="#_CPPv4N16concentric_layer7Nbar_muE" title="concentric_layer::Nbar_mu"><code class="xref cpp cpp-member docutils literal notranslate"><span class="pre">concentric_layer::Nbar_mu</span></code></a> and
+<a class="reference internal" href="#_CPPv4N16concentric_layer14Nbar_integrandE" title="concentric_layer::Nbar_integrand"><code class="xref cpp cpp-member docutils literal notranslate"><span class="pre">concentric_layer::Nbar_integrand</span></code></a>.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Plegendre</strong> – Precomputed Legendre polynomial array from the planet class.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE">
+<span id="_CPPv3N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE"></span><span id="_CPPv2N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE"></span><span id="concentric_layer::precalc_Kbar__std::vector:std::vector:double::R"></span><span class="target" id="classconcentric__layer_1a8aaf1fdaddaf39e7910e8e2a62b9c6c2"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">precalc_Kbar</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">Plegendre</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to precalculate Kbar values and their integrands. </p>
+<p><p>Populates <a class="reference internal" href="#_CPPv4N16concentric_layer7Kbar_muE" title="concentric_layer::Kbar_mu"><code class="xref cpp cpp-member docutils literal notranslate"><span class="pre">concentric_layer::Kbar_mu</span></code></a> and
+<a class="reference internal" href="#_CPPv4N16concentric_layer14Kbar_integrandE" title="concentric_layer::Kbar_integrand"><code class="xref cpp cpp-member docutils literal notranslate"><span class="pre">concentric_layer::Kbar_integrand</span></code></a>.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Plegendre</strong> – Precomputed Legendre polynomial array from the planet class.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer9calc_PbarEid">
+<span id="_CPPv3N16concentric_layer9calc_PbarEid"></span><span id="_CPPv2N16concentric_layer9calc_PbarEid"></span><span id="concentric_layer::calc_Pbar__i.double"></span><span class="target" id="classconcentric__layer_1aaff56c4dba21c75b3d25b22cee9751c4"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Pbar</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">k</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">mu_r</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer9calc_PbarEid" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate Pbar for a given harmonic degree and mu value. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>k</strong> – Index of the even harmonic degree. The function returns the value associated with degree 2k. </p></li>
+<li><p><strong>mu_r</strong> – Value of mu at the surface intersection radius. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pbar for the requested k and mu value. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer10calc_VRegIERNSt6vectorINSt6vectorIdEEEEdi">
+<span id="_CPPv3N16concentric_layer10calc_VRegIERNSt6vectorINSt6vectorIdEEEEdi"></span><span id="_CPPv2N16concentric_layer10calc_VRegIERNSt6vectorINSt6vectorIdEEEEdi"></span><span id="concentric_layer::calc_VRegI__std::vector:std::vector:double::R.double.i"></span><span class="target" id="classconcentric__layer_1ae5957f67fba1e2f0a289fed3277f0612"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_VRegI</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">Plegendre</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">calc_r</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_mu</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer10calc_VRegIERNSt6vectorINSt6vectorIdEEEEdi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the gravitational potential for a point in Regime I. </p>
+<p><p>Regime I corresponds to <span class="math notranslate nohighlight">\(r \leq b\)</span>. Requires calling
+<a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Nbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Nbar()</span></code></a>,
+<a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Kbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Kbar()</span></code></a>,
+<a class="reference internal" href="#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Mbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Mbar()</span></code></a>, and
+<a class="reference internal" href="#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Js"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Js()</span></code></a> before being called.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Plegendre</strong> – Precomputed Legendre polynomial array from the planet class. </p></li>
+<li><p><strong>calc_r</strong> – Radius at which to calculate the potential. </p></li>
+<li><p><strong>ind_mu</strong> – Index of the mu point at which to calculate the potential. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Contribution of this spheroid to the gravitational potential.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer11calc_VRegIIERNSt6vectorINSt6vectorIdEEEEdi">
+<span id="_CPPv3N16concentric_layer11calc_VRegIIERNSt6vectorINSt6vectorIdEEEEdi"></span><span id="_CPPv2N16concentric_layer11calc_VRegIIERNSt6vectorINSt6vectorIdEEEEdi"></span><span id="concentric_layer::calc_VRegII__std::vector:std::vector:double::R.double.i"></span><span class="target" id="classconcentric__layer_1a38f487734f6dc78c7e338430338c2217"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_VRegII</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">Plegendre</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">calc_r</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_mu</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer11calc_VRegIIERNSt6vectorINSt6vectorIdEEEEdi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the gravitational potential for a point in Regime II or III. </p>
+<p><p>Regimes II and III correspond to <span class="math notranslate nohighlight">\(b &lt; r &lt; a\)</span>. Requires calling
+<a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Nbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Nbar()</span></code></a>,
+<a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Kbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Kbar()</span></code></a>,
+<a class="reference internal" href="#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Mbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Mbar()</span></code></a>, and
+<a class="reference internal" href="#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Js"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Js()</span></code></a> before being called.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Plegendre</strong> – Precomputed Legendre polynomial array from the planet class. </p></li>
+<li><p><strong>calc_r</strong> – Radius at which to calculate the potential. </p></li>
+<li><p><strong>ind_mu</strong> – Index of the mu point at which to calculate the potential. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Contribution of this spheroid to the gravitational potential.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer11calc_VRegIVERNSt6vectorINSt6vectorIdEEEEdi">
+<span id="_CPPv3N16concentric_layer11calc_VRegIVERNSt6vectorINSt6vectorIdEEEEdi"></span><span id="_CPPv2N16concentric_layer11calc_VRegIVERNSt6vectorINSt6vectorIdEEEEdi"></span><span id="concentric_layer::calc_VRegIV__std::vector:std::vector:double::R.double.i"></span><span class="target" id="classconcentric__layer_1a787660a3aecc2bed0ba6fef12052c9d9"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_VRegIV</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">Plegendre</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">calc_r</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_mu</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer11calc_VRegIVERNSt6vectorINSt6vectorIdEEEEdi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate the gravitational potential for a point in Regime IV. </p>
+<p><p>Regime IV corresponds to <span class="math notranslate nohighlight">\(r \geq a\)</span>. Requires calling
+<a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Nbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Nbar()</span></code></a>,
+<a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Kbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Kbar()</span></code></a>,
+<a class="reference internal" href="#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Mbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Mbar()</span></code></a>, and
+<a class="reference internal" href="#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::calc_Js"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::calc_Js()</span></code></a> before being called.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Plegendre</strong> – Precomputed Legendre polynomial array from the planet class. </p></li>
+<li><p><strong>calc_r</strong> – Radius at which to calculate the potential. </p></li>
+<li><p><strong>ind_mu</strong> – Index of the mu point at which to calculate the potential. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Contribution of this spheroid to the gravitational potential.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer9calc_mu_rEdRNSt6vectorIdE8iteratorERi">
+<span id="_CPPv3N16concentric_layer9calc_mu_rEdRNSt6vectorIdE8iteratorERi"></span><span id="_CPPv2N16concentric_layer9calc_mu_rEdRNSt6vectorIdE8iteratorERi"></span><span id="concentric_layer::calc_mu_r__double.std::vector:double:::iteratorR.iR"></span><span class="target" id="classconcentric__layer_1a4bbd1d8108db378b72518c9e9d9d3d5b"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_mu_r</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">xi_calc</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">iterator</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mu_r_pos</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mu_r_ind</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer9calc_mu_rEdRNSt6vectorIdE8iteratorERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate mu_r for a given point for this spheroid. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>xi_calc</strong> – Dimensionless radius, r/a, of the point being evaluated. </p></li>
+<li><p><strong>mu_r_pos</strong> – Iterator set to the surface grid point used for interpolation. </p></li>
+<li><p><strong>mu_r_ind</strong> – Index set to the surface grid point used for interpolation. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of mu where the observation radius intersects the spheroid surface. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer6calc_NERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid">
+<span id="_CPPv3N16concentric_layer6calc_NERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid"></span><span id="_CPPv2N16concentric_layer6calc_NERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid"></span><span id="concentric_layer::calc_N__std::vector:std::vector:double::R.double.std::vector:double:::iteratorR.iR.double"></span><span class="target" id="classconcentric__layer_1ad28d9d5ad323f32d1e33213a713a4c61"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_N</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">Plegendre</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">mu_r</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">iterator</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mu_r_pos</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mu_r_ind</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">xi_cal</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer6calc_NERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate N for a given point in Regime II or III. </p>
+<p><p>Calculates <span class="math notranslate nohighlight">\(N_{i,2k}(\tilde{\xi}_i(\mu), \mu)\)</span>. Requires calling
+<a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Nbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Nbar()</span></code></a> before being called.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Plegendre</strong> – Precomputed Legendre polynomial array from the planet class. </p></li>
+<li><p><strong>mu_r</strong> – Value of mu where the observation radius intersects the spheroid surface. </p></li>
+<li><p><strong>mu_r_pos</strong> – Iterator to the surface grid point used for interpolation. </p></li>
+<li><p><strong>mu_r_ind</strong> – Index of the surface grid point used for interpolation. </p></li>
+<li><p><strong>xi_cal</strong> – Dimensionless radius, r/a, of the point being evaluated. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array of N values for the harmonic degrees used in the calculation.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer6calc_KERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid">
+<span id="_CPPv3N16concentric_layer6calc_KERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid"></span><span id="_CPPv2N16concentric_layer6calc_KERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid"></span><span id="concentric_layer::calc_K__std::vector:std::vector:double::R.double.std::vector:double:::iteratorR.iR.double"></span><span class="target" id="classconcentric__layer_1a82f5de43a858ba9cd46026a71f34e62d"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_K</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">Plegendre</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">mu_r</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">iterator</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mu_r_pos</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mu_r_ind</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">xi_cal</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer6calc_KERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate K for a given point in Regime II or III. </p>
+<p><p>Calculates <span class="math notranslate nohighlight">\(K_{i,2k}(\tilde{\xi}_i(\mu), \mu)\)</span>. Requires calling
+<a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE" title="concentric_layer::precalc_Kbar"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">concentric_layer::precalc_Kbar()</span></code></a> before being called.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Plegendre</strong> – Precomputed Legendre polynomial array from the planet class. </p></li>
+<li><p><strong>mu_r</strong> – Value of mu where the observation radius intersects the spheroid surface. </p></li>
+<li><p><strong>mu_r_pos</strong> – Iterator to the surface grid point used for interpolation. </p></li>
+<li><p><strong>mu_r_ind</strong> – Index of the surface grid point used for interpolation. </p></li>
+<li><p><strong>xi_cal</strong> – Dimensionless radius, r/a, of the point being evaluated. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array of K values for the harmonic degrees used in the calculation.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer12write_binaryERNSt8ofstreamEi">
+<span id="_CPPv3N16concentric_layer12write_binaryERNSt8ofstreamEi"></span><span id="_CPPv2N16concentric_layer12write_binaryERNSt8ofstreamEi"></span><span id="concentric_layer::write_binary__std::ofstreamR.i"></span><span class="target" id="classconcentric__layer_1a68d065944b58166e69338194a5c441a4"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ofstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer12write_binaryERNSt8ofstreamEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to write a layer to a binary file. </p>
+<p><p>See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – Open binary output stream positioned at the place where the layer record should be written. </p></li>
+<li><p><strong>flag_file_format</strong> – File format flag. Supported values are 0 and 1.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer11read_binaryERNSt8ifstreamEi">
+<span id="_CPPv3N16concentric_layer11read_binaryERNSt8ifstreamEi"></span><span id="_CPPv2N16concentric_layer11read_binaryERNSt8ifstreamEi"></span><span id="concentric_layer::read_binary__std::ifstreamR.i"></span><span class="target" id="classconcentric__layer_1ae4cc4c73f0249f35d598b154f87a23b8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ifstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer11read_binaryERNSt8ifstreamEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to read a layer from a binary file. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – Open binary input stream positioned at the start of the layer record. </p></li>
+<li><p><strong>flag_file_format</strong> – File format flag. Supported values are 0 and 1. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer3NmuE">
+<span id="_CPPv3N16concentric_layer3NmuE"></span><span id="_CPPv2N16concentric_layer3NmuE"></span><span id="concentric_layer::Nmu__i"></span><span class="target" id="classconcentric__layer_1a49b84ad503dc9d407b351d355635bf60"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Nmu</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer3NmuE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Number of <span class="math notranslate nohighlight">\(\mu\)</span> points used to describe the surface of the spheroid.
+Same as in <a class="reference internal" href="planet.html#_CPPv46planet" title="planet"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">planet</span></code></a> class.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(N_{\mu}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer4kmaxE">
+<span id="_CPPv3N16concentric_layer4kmaxE"></span><span id="_CPPv2N16concentric_layer4kmaxE"></span><span id="concentric_layer::kmax__i"></span><span class="target" id="classconcentric__layer_1acdf985b005081bf458dc858fc0b62d2c"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kmax</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer4kmaxE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Maximum value of <span class="math notranslate nohighlight">\(k\)</span> considered. <span class="math notranslate nohighlight">\(2 k_{\rm max}\)</span> is the maximum
+spherical harmonic degree included in the calculation. Same as in
+<a class="reference internal" href="planet.html#_CPPv46planet" title="planet"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">planet</span></code></a> class.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(k_{\rm max}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer5omegaE">
+<span id="_CPPv3N16concentric_layer5omegaE"></span><span id="_CPPv2N16concentric_layer5omegaE"></span><span id="concentric_layer::omega__double"></span><span class="target" id="classconcentric__layer_1ae223b9e90416117ce942a61f6255b2ec"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">omega</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer5omegaE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Rotation rate of the layer.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\omega_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer3rhoE">
+<span id="_CPPv3N16concentric_layer3rhoE"></span><span id="_CPPv2N16concentric_layer3rhoE"></span><span id="concentric_layer::rho__double"></span><span class="target" id="classconcentric__layer_1a8b17d0fd2f386468c04fde952341c9a0"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rho</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer3rhoE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Density of the concentric spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\delta \rho_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer1ME">
+<span id="_CPPv3N16concentric_layer1ME"></span><span id="_CPPv2N16concentric_layer1ME"></span><span id="concentric_layer::M__double"></span><span class="target" id="classconcentric__layer_1af977a5695f360c4a182d6e22e3071034"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">M</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer1ME" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Mass of the concentric spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(M_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer3VolE">
+<span id="_CPPv3N16concentric_layer3VolE"></span><span id="_CPPv2N16concentric_layer3VolE"></span><span id="concentric_layer::Vol__double"></span><span class="target" id="classconcentric__layer_1ab4f1b5272d5b8af3731d2b5f2520eef2"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Vol</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer3VolE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Volume of the concentric spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(V_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer1aE">
+<span id="_CPPv3N16concentric_layer1aE"></span><span id="_CPPv2N16concentric_layer1aE"></span><span id="concentric_layer::a__double"></span><span class="target" id="classconcentric__layer_1a43b71ca3abc129819d1d0f8f876acc85"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">a</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer1aE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Equatorial radius of the spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(a_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer1bE">
+<span id="_CPPv3N16concentric_layer1bE"></span><span id="_CPPv2N16concentric_layer1bE"></span><span id="concentric_layer::b__double"></span><span class="target" id="classconcentric__layer_1acb53aa1023fac65ff1aa3183bec6186f"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">b</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer1bE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Polar radius of the spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(b_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer1IE">
+<span id="_CPPv3N16concentric_layer1IE"></span><span id="_CPPv2N16concentric_layer1IE"></span><span id="concentric_layer::I__double"></span><span class="target" id="classconcentric__layer_1a2684b1f657fddfac3660b4888819bfb9"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">I</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer1IE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Moment of inertia of the spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(I_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer2muE">
+<span id="_CPPv3N16concentric_layer2muE"></span><span id="_CPPv2N16concentric_layer2muE"></span><span id="concentric_layer::mu__std::vector:double:"></span><span class="target" id="classconcentric__layer_1a51ed6e6034d998454a1b8951a692a99b"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mu</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer2muE" title="Link to this definition"></a><br /></dt>
+<dd><p><p><span class="math notranslate nohighlight">\(\mu\)</span> for each of the points on the surface of the spheroid.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\mu_j\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer2xiE">
+<span id="_CPPv3N16concentric_layer2xiE"></span><span id="_CPPv2N16concentric_layer2xiE"></span><span id="concentric_layer::xi__std::vector:double:"></span><span class="target" id="classconcentric__layer_1a24e7502e17f1e6c236872f26470dbc5d"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xi</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer2xiE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Array of <span class="math notranslate nohighlight">\(\xi_i\)</span> for each <span class="math notranslate nohighlight">\(\mu_j\)</span> point.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\tilde{\xi}_i(\mu_j)\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer4MbarE">
+<span id="_CPPv3N16concentric_layer4MbarE"></span><span id="_CPPv2N16concentric_layer4MbarE"></span><span id="concentric_layer::Mbar__double"></span><span class="target" id="classconcentric__layer_1a7b51fc8bef0bb6fac05aa2da1898bf48"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Mbar</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer4MbarE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Precomputed integral for the spheroid. See Section <a class="reference internal" href="../Integrals/index.html#hug-sec-precalc"><span class="std std-ref">Integrated quantities</span></a>.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\bar{M}_i\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer2JsE">
+<span id="_CPPv3N16concentric_layer2JsE"></span><span id="_CPPv2N16concentric_layer2JsE"></span><span id="concentric_layer::Js__std::vector:double:"></span><span class="target" id="classconcentric__layer_1a721ada4a4ff75a2f18f2d4001a76c112"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Js</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer2JsE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Scaled gravitational moments for the spheroid. See Section <a class="reference internal" href="../Integrals/J.html#hug-sec-js"><span class="std std-ref">Gravitational moments, J_{i,j}</span></a>.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(J_{2k}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer7Nbar_muE">
+<span id="_CPPv3N16concentric_layer7Nbar_muE"></span><span id="_CPPv2N16concentric_layer7Nbar_muE"></span><span id="concentric_layer::Nbar_mu__std::vector:std::vector:double::"></span><span class="target" id="classconcentric__layer_1ad44e634cce35adb6bbc0669609c23271"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Nbar_mu</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer7Nbar_muE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Array of <span class="math notranslate nohighlight">\(\bar{N}_{i,2k}\)</span> for each surface point.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\bar{N}_{i,2k}(\tilde{\xi}_i(\mu_j), \mu_j)\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer7Kbar_muE">
+<span id="_CPPv3N16concentric_layer7Kbar_muE"></span><span id="_CPPv2N16concentric_layer7Kbar_muE"></span><span id="concentric_layer::Kbar_mu__std::vector:std::vector:double::"></span><span class="target" id="classconcentric__layer_1ae1976d42dceda4616f6b3f513dc4ec4a"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Kbar_mu</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer7Kbar_muE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Array of <span class="math notranslate nohighlight">\(\bar{K}_{i,2k}\)</span> for each surface point.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\bar{K}_{i,2k}(\tilde{\xi}_i(\mu_j), \mu_j)\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer14Nbar_integrandE">
+<span id="_CPPv3N16concentric_layer14Nbar_integrandE"></span><span id="_CPPv2N16concentric_layer14Nbar_integrandE"></span><span id="concentric_layer::Nbar_integrand__std::vector:std::vector:double::"></span><span class="target" id="classconcentric__layer_1a73e120e93a04581a9ebe72af6d6a33f7"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Nbar_integrand</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer14Nbar_integrandE" title="Link to this definition"></a><br /></dt>
+<dd><p>Array of the integrand used to calculate <span class="math notranslate nohighlight">\(\bar{N}_{i,2k}\)</span>,
+evaluated at each surface point.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer14Kbar_integrandE">
+<span id="_CPPv3N16concentric_layer14Kbar_integrandE"></span><span id="_CPPv2N16concentric_layer14Kbar_integrandE"></span><span id="concentric_layer::Kbar_integrand__std::vector:std::vector:double::"></span><span class="target" id="classconcentric__layer_1a67a8c715c8866af66cedfa62157134bd"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Kbar_integrand</span></span></span><a class="headerlink" href="#_CPPv4N16concentric_layer14Kbar_integrandE" title="Link to this definition"></a><br /></dt>
+<dd><p>Array of the integrand used to calculate <span class="math notranslate nohighlight">\(\bar{K}_{i,2k}\)</span>,
+evaluated at each surface point.</p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="planet.html" class="btn btn-neutral float-left" title="Planet" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="material.html" class="btn btn-neutral float-right" title="EOS/material class" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

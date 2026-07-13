@@ -1,5 +1,5 @@
-# HERCULESv1_user
-Principal developer: Simon Lock (slock@caltech.edu)
+# HERCULESv1
+Principal developer: Simon Lock (s.lock@bristol.ac.uk)
 
 
 Welcome to HERCULES! HERCULES models the structure of planets using a potential field method, initially published as part of Lock & Stewart 2017. HERCULES can be used to tackle a range of astrophysical, planetary science and geophysics problems.

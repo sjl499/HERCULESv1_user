@@ -1,0 +1,393 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parameter file &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="HERCULES v1 Input format" href="v1_input.html" />
+    <link rel="prev" title="Top-level program flow" href="../program_flow.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Parameter file</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#reading-the-parameter-file">Reading the parameter file</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv410read_inputR6planetR10parameters"><code class="docutils literal notranslate"><span class="pre">read_input()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="v1_input.html">HERCULES v1 Input format</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other functions and namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Structures/index.html">Class objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Parameter file</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parameter-file">
+<span id="hug-sec-input"></span><h1>Parameter file<a class="headerlink" href="#parameter-file" title="Link to this heading"></a></h1>
+<p>The main parameter file for HERCULES is in a modified <a class="reference external" href="https://yaml.org/">YAML</a> format, as used in the <a class="reference external" href="https://swift.dur.ac.uk/">SWIFT</a> smoothed particle hydrodynamics code <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../Theory/bib.html#id659" title="Matthieu Schaller, Pedro Gonnet, Peter W. Draper, Aidan B. G. Chalk, Richard G. Bower, James Willis, and Loïc Hausammann. SWIFT: SPH With Inter-dependent Fine-grained Tasking. Astrophysics Source Code Library, pages ascl:1805.020, May 2018. ADS Bibcode: 2018ascl.soft05020S. URL: https://ui.adsabs.harvard.edu/abs/2018ascl.soft05020S (visited on 2022-10-06).">Schaller <em>et al.</em>, 2018</a>]</span>. We have adapted some modules from SWIFT for reading the parameter file, as permitted under the <a class="reference external" href="https://www.gnu.org/licenses/lgpl-3.0-standalone.html">LGPL version 3</a> license. The input parameters are divided into sections with each option listed in an indented column, followed by a colon and the value of that parameter. For example, the input parameters <code class="docutils literal notranslate"><span class="pre">Nlegs</span></code> and <code class="docutils literal notranslate"><span class="pre">leg_length</span></code> in section <code class="docutils literal notranslate"><span class="pre">Legs</span></code> would be given as:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">Legs</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">Nlegs</span><span class="p">:</span><span class="w">          </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">   </span><span class="nt">leg_length</span><span class="p">:</span><span class="w">    </span><span class="p p-Indicator">[</span><span class="nv">3.6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">5.2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<span id="hug-tab-input"></span><table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">HERCULES input file</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Input parameter</p></th>
+<th class="head"><p>Symbol (if applicable)</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>Main:</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_version</span></code></p></td>
+<td></td>
+<td><p>Version of HERCULES to use. Defaults to most recent stable version.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_subversion</span></code></p></td>
+<td></td>
+<td><p>Subversion of HERCULES to use.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_run_mode</span></code></p></td>
+<td></td>
+<td><p>Flag to determine whether to calculate a single structure, multiple planets etc. (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Initialization:</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_start</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{F}_{\rm start}\)</span></p></td>
+<td><p>Start flag (see Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start_file</span></code></p></td>
+<td></td>
+<td><p>HERCULES structure file to use to initialize the structure if <code class="docutils literal notranslate"><span class="pre">flag_start</span></code> is 1. Unused otherwise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_format_start_file</span></code></p></td>
+<td></td>
+<td><p>If using a start file, what format is that HERCULES output file in (Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aspect_init</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{A}\)</span></p></td>
+<td><p>The initial aspect ratio used for some body initialization options (Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">material_amax_init</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(a_{\rm mat}\)</span></p></td>
+<td><p>The outer equatorial radii of each material layer used in some initialization options (Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>). Units [m].</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Output:</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">run_name_base</span></code></p></td>
+<td></td>
+<td><p>Root of the run name. All output files are labelled with this run name and (optionally) a string describing the parameters of the run (Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_naming</span></code></p></td>
+<td></td>
+<td><p>Flag for how to name the output files (Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_output_format</span></code></p></td>
+<td></td>
+<td><p>Flag that specifies the format of the output files (Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_dir</span></code></p></td>
+<td></td>
+<td><p>Output directory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_iter_print</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{F}_{\rm print}\)</span></p></td>
+<td><p>Flag as to whether to print the structure of the body at the end of each main itteration (Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thermo_var_output</span></code></p></td>
+<td></td>
+<td><p>Array of additional thermodynamic variables to include in output files.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Iteration:</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nint_max</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(n_{\rm int}\)</span></p></td>
+<td><p>Maximum number of iterations for both the main iteration and the mass and AM iteration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">toll</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\chi_{\rm toll}\)</span></p></td>
+<td><p>Desired value of the convergence criterion for both the main iteration and the mass and AM iteration.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xi_nint_max</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(n_{\rm int}^{\xi}\)</span></p></td>
+<td><p>Maximum number of iterations allowed for each point in the shape iteration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xi_toll</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span></p></td>
+<td><p>Desired value of convergence criterion for the shape iteration.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dxi</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\delta\xi\)</span></p></td>
+<td><p>Step size for calculation of the potential gradient in the shape iteration (Section <a class="reference internal" href="../shape.html#hug-sec-shape"><span class="std std-ref">Iteration to find the shape</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_Mconc</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{F}_{\rm Mconc}\)</span></p></td>
+<td><p>Mass control flag (see Section <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_Lconc</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{F}_{\rm Lconc}\)</span></p></td>
+<td><p>AM control flag (see Section <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">omega_param</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\Omega_i\)</span></p></td>
+<td><p>Depreciated. Array of parameters used to set the angular velocity profile.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Planet:</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Nlayers</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(N_{\rm lay}\)</span></p></td>
+<td><p>Total number of layers/spheroids.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Nmaterial</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(N_{\rm mat}\)</span></p></td>
+<td><p>Number of material layers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Nmaterial_lay</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(N_{\rm lay}^{\rm mat}\)</span></p></td>
+<td><p>Array of the number of layers in each material layer. Values are given with the upper most material layer first.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">material_flag_EOS</span></code></p></td>
+<td></td>
+<td><p>Flags for the type of EOS for each material. Flags are given with the upper most material layer first.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EOS_files_std</span></code></p></td>
+<td></td>
+<td><p>An array of the standard EOS files to be read in for each material (Section <a class="reference internal" href="../EOS/rhop.html#hug-sec-eos-files"><span class="std std-ref">Fixed \rho-p relationship</span></a>). Upper most material layer first.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EOS_files_ext</span></code></p></td>
+<td></td>
+<td><p>An array of the extended EOS files that are required for some EOS (Section <a class="reference internal" href="../EOS/rhop.html#hug-sec-eos-files"><span class="std std-ref">Fixed \rho-p relationship</span></a>). Upper most material layer first.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_thermo_profile</span></code></p></td>
+<td></td>
+<td><p>Array of flags for which thermal profile options to use for each material, upper most material first (Section <a class="reference internal" href="../Thermal_pro/index.html#hug-sec-thermo"><span class="std std-ref">Thermal profile options</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thermo_profile_files</span></code></p></td>
+<td></td>
+<td><p>Array of files needed for some thermal profile options (Section <a class="reference internal" href="../Thermal_pro/index.html#hug-sec-thermo"><span class="std std-ref">Thermal profile options</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Mass</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(M_{\rm tar}^i\)</span></p></td>
+<td><p>An array of the desired masses for each material layer, used in many mass control options (Section <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a>). Units [kg].</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ref_rho</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho_{\rm ref}\)</span></p></td>
+<td><p>The reference density for the structure, used in some mass control options (Section <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a>). Units [kg m <span class="math notranslate nohighlight">\(^{-3}\)</span>].</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kmax</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(k_{\rm max}\)</span></p></td>
+<td><p>The maximum <span class="math notranslate nohighlight">\(k\)</span> to use in calculating the structure. This corresponds to a maximum spherical harmonic degree of <span class="math notranslate nohighlight">\(2k_{\rm max}\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Nmu</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(N_{\mu}\)</span></p></td>
+<td><p>The number of <span class="math notranslate nohighlight">\(\mu\)</span> points to describe each surface.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">omega_rot</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\omega_{\rm rot}\)</span></p></td>
+<td><p>The corotating angular velocity of the planet, used to set the rotation rate in some AM control options (Section <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>). Units [rad s <span class="math notranslate nohighlight">\(^{-1}\)</span>].</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ltot</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(L_{\rm tot}\)</span></p></td>
+<td><p>Total desired AM of the planet used in some AM control options (Section <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>). Units [kg m <span class="math notranslate nohighlight">\(^2\)</span> s <span class="math notranslate nohighlight">\(^{-1}\)</span>].</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pmin</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(p_{\rm min}\)</span></p></td>
+<td><p>Pressure at the outside of the outermost surface of the structure. Units [Pa].</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Planet_array_calc:</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Xfinal</span></code></p></td>
+<td></td>
+<td><p>Final AM or mass if calculating an array of planets (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Xstep</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta X\)</span></p></td>
+<td><p>AM or mass step for calculating arrays of planets (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ndiv_Xstep</span></code></p></td>
+<td></td>
+<td><p>Number of times step can be divided when calcualting planet arrays (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_array_toll</span></code></p></td>
+<td></td>
+<td><p>Flag for whether to use a different initial tollerance for planet arrays before step division (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">toll_array</span></code></p></td>
+<td></td>
+<td><p>Tollerance for main and mass/AM itterations (Section <a class="reference internal" href="../algorithm.html#secnumalgo"><span class="std std-ref">Outline of algorithm</span></a>) to use when calculating planet arrays until step division begins (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xi_toll_array</span></code></p></td>
+<td></td>
+<td><p>Tollerance for shape iteration (Section <a class="reference internal" href="../algorithm.html#secnumalgo"><span class="std std-ref">Outline of algorithm</span></a>) to use when calculating planet arrays until step division begins (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
+</tr>
+</tbody>
+</table>
+<section id="reading-the-parameter-file">
+<h2>Reading the parameter file<a class="headerlink" href="#reading-the-parameter-file" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">read_input</span></code> routine reads the parameter file named by <code class="docutils literal notranslate"><span class="pre">parameters::input_file</span></code> and populates the main <code class="docutils literal notranslate"><span class="pre">parameters</span></code> and <code class="docutils literal notranslate"><span class="pre">planet</span></code> structures. The selected input format is controlled by <code class="docutils literal notranslate"><span class="pre">parameters::flag_input_version</span></code>; the current default is the modified YAML format described above, while the legacy v1 format is retained for older input files.</p>
+<p>In addition to reading the scalar and array input parameters, <code class="docutils literal notranslate"><span class="pre">read_input</span></code> reads the EOS files and thermal profile files needed by the material layers, constructs <code class="docutils literal notranslate"><span class="pre">parameters::run_name</span></code> from the selected naming option, checks basic consistency conditions, and allocates the main planet and layer arrays.</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410read_inputR6planetR10parameters">
+<span id="_CPPv310read_inputR6planetR10parameters"></span><span id="_CPPv210read_inputR6planetR10parameters"></span><span id="read_input__planetR.parametersR"></span><span class="target" id="io__routines_8h_1ab222a176bcea3d7add2402e0390c6234"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_input</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../Structures/planet.html#_CPPv46planet" title="planet"><span class="n"><span class="pre">planet</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p</span></span>, <a class="reference internal" href="../Structures/params.html#_CPPv410parameters" title="parameters"><span class="n"><span class="pre">parameters</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">param</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410read_inputR6planetR10parameters" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to read the HERCULES parameter file and allocate run structures. </p>
+<p><p><p><code class="docutils literal notranslate"><span class="pre">param.flag_input_version</span></code> selects the input format:</p>
+<p>1: legacy v1 input format.</p>
+<p>2: modified YAML format described in Section <a class="reference internal" href="#hug-sec-input"><span class="std std-ref">Parameter file</span></a>.</p>
+<p>The routine also constructs <code class="docutils literal notranslate"><span class="pre">param.run_name</span></code> from <code class="docutils literal notranslate"><span class="pre">param.flag_naming</span></code>
+and allocates the planet and layer arrays once <code class="docutils literal notranslate"><span class="pre">p.Nlayer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">p.Nmaterial</span></code>, <code class="docutils literal notranslate"><span class="pre">p.Nmu</span></code>, and <code class="docutils literal notranslate"><span class="pre">p.kmax</span></code> have been read. It exits if
+required values or input files are missing or inconsistent.</p>
+</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p</strong> – <strong>[inout]</strong> Planet structure populated from the parameter file. </p></li>
+<li><p><strong>param</strong> – <strong>[inout]</strong> Parameters structure containing <code class="docutils literal notranslate"><span class="pre">input_file</span></code>, <code class="docutils literal notranslate"><span class="pre">flag_input_version</span></code>, and <code class="docutils literal notranslate"><span class="pre">flag_verbosity</span></code> on entry. The routine populates the run, initialization, output, iteration, and planet-array options.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Depreciated input format</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="v1_input.html">HERCULES v1 Input format</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../program_flow.html" class="btn btn-neutral float-left" title="Top-level program flow" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="v1_input.html" class="btn btn-neutral float-right" title="HERCULES v1 Input format" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

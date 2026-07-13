@@ -1,0 +1,258 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>\(N_{i,j}(\xi,\mu_r)\) &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="\(K_{i,j}\)" href="K.html" />
+    <link rel="prev" title="Integrated quantities" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Integrated quantities</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#"><span class="math notranslate nohighlight">\(N_{i,j}(\xi,\mu_r)\)</span></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#n-i-0-xi-mu-r"><span class="math notranslate nohighlight">\(N_{i,0}(\xi,\mu_r)\)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#n-i-2-xi-mu-r"><span class="math notranslate nohighlight">\(N_{i,2}(\xi,\mu_r)\)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#n-i-2k-xi-mu-r-mathrm-for-k-ge-2"><span class="math notranslate nohighlight">\(N_{i,2k}(\xi,\mu_r) \; \mathrm{for} \; k \ge 2\)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="K.html"><span class="math notranslate nohighlight">\(K_{i,j}\)</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="J.html">Gravitational moments, <span class="math notranslate nohighlight">\(J_{i,j}\)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other functions and namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Structures/index.html">Class objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Integrated quantities</a></li>
+      <li class="breadcrumb-item active"><span class="math notranslate nohighlight">\(N_{i,j}(\xi,\mu_r)\)</span></li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="n-i-j-xi-mu-r">
+<h1><span class="math notranslate nohighlight">\(N_{i,j}(\xi,\mu_r)\)</span><a class="headerlink" href="#n-i-j-xi-mu-r" title="Link to this heading"></a></h1>
+<section id="n-i-0-xi-mu-r">
+<span id="hug-sec-ni0"></span><h2><span class="math notranslate nohighlight">\(N_{i,0}(\xi,\mu_r)\)</span><a class="headerlink" href="#n-i-0-xi-mu-r" title="Link to this heading"></a></h2>
+<p>We can recast Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ni0">(101)</a>,</p>
+<div class="math notranslate nohighlight" id="equation-temp435897dsfklj">
+<span class="eqno">(31)<a class="headerlink" href="#equation-temp435897dsfklj" title="Link to this equation"></a></span>\[        \begin{align}
+        N_{i,0}(\xi,\mu_r)  = {} &amp; \left (  \frac{3}{2} \right ) \frac{ \int_{0}^{\mu_r} \left [ (\tilde{\xi_i}(\mu'))^2 - \xi^2 \right ] \mathrm{d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' } \,,
+        \end{align}\]</div>
+<p>as</p>
+<div class="math notranslate nohighlight" id="equation-tempwefjs358u">
+<span class="eqno">(32)<a class="headerlink" href="#equation-tempwefjs358u" title="Link to this equation"></a></span>\[        \begin{align}
+        N_{i,0}(\xi,\mu_r)  = {} &amp; \left (  \frac{3}{2} \right ) \frac{ \int_{0}^{\mu_r}  (\tilde{\xi_i}(\mu'))^2   \mathrm{d}\mu' - \xi^2 \mu_r }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' } \,.
+        \end{align}\]</div>
+<p>The integral in the denominator is constant for a given structure and can be precomputed.
+The integral in the numerator varies depending on <span class="math notranslate nohighlight">\(\mu_r\)</span>, but HERCULES precomputes the integral evaluated using <span class="math notranslate nohighlight">\(\mu_r=\mu_i\)</span> for each <span class="math notranslate nohighlight">\(\mu_i\)</span> point on each surface. The value of the integrand is also precomputed at each <span class="math notranslate nohighlight">\(\mu\)</span> point.
+For clarity we write</p>
+<div class="math notranslate nohighlight" id="equation-temp3497uaskfj3">
+<span class="eqno">(33)<a class="headerlink" href="#equation-temp3497uaskfj3" title="Link to this equation"></a></span>\[        \begin{align}
+        N_{i,0}(\xi,\mu_r)  = {} &amp; \left (  \frac{3}{2} \right ) \frac{ \bar{N}_{i,0}(\mu_r)- \xi^2 \mu_r }{\bar{M}_i} \,,
+        \end{align}\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight" id="equation-temp397548dsfu">
+<span class="eqno">(34)<a class="headerlink" href="#equation-temp397548dsfu" title="Link to this equation"></a></span>\[        \begin{align}
+        \bar{N}_{i,0}(\mu_r)=\int_{0}^{\mu_r}  (\tilde{\xi_i}(\mu'))^2   \mathrm{d}\mu'
+        \end{align}\]</div>
+<p>is partially precomputed and</p>
+<div class="math notranslate nohighlight" id="equation-temp3295847sdfka">
+<span class="eqno">(35)<a class="headerlink" href="#equation-temp3295847sdfka" title="Link to this equation"></a></span>\[        \begin{align}
+        \bar{M}_i=\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' \,.
+        \end{align}\]</div>
+<p><span class="math notranslate nohighlight">\(\bar{M}_i\)</span> can be precomputed in full each time we update the structure. Note that</p>
+<div class="math notranslate nohighlight" id="equation-temp359sjk1">
+<span class="eqno">(36)<a class="headerlink" href="#equation-temp359sjk1" title="Link to this equation"></a></span>\[        \begin{align}
+        M_i=\frac{4\pi \delta\rho_i a_i^3}{3} \bar{M}_i \,.
+        \end{align}\]</div>
+<p><span class="math notranslate nohighlight">\(\bar{N}_{i,0}(\mu_r)\)</span> can be found from the precomputed values as</p>
+<div class="math notranslate nohighlight" id="equation-temp193845kfsdj">
+<span class="eqno">(37)<a class="headerlink" href="#equation-temp193845kfsdj" title="Link to this equation"></a></span>\[        \begin{align}
+        \bar{N}_{i,0}(\mu_r)=\bar{N}_{i,0}(\mu_j)+\int_{\mu_j}^{\mu_r}  (\tilde{\xi_i}(\mu'))^2 \mathrm{d}\mu' \,,
+        \end{align}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu_j\)</span> is the <span class="math notranslate nohighlight">\(\mu\)</span> point below <span class="math notranslate nohighlight">\(\mu_r\)</span>.
+Using a first order trapezium rule</p>
+<div class="math notranslate nohighlight" id="equation-temp-tey18ysfglkjj">
+<span class="eqno">(38)<a class="headerlink" href="#equation-temp-tey18ysfglkjj" title="Link to this equation"></a></span>\[        \begin{align}
+        \bar{N}_{i,0}(\mu_r)=\bar{N}_{i,0}(\mu_j)+ \frac{1}{2} \left [(\xi_i)^2 + (\tilde{\xi_i}(\mu_j))^2 \right ] \left [\mu_r-\mu_j \right ] \,.
+        \end{align}\]</div>
+<p>Note that the substitution <span class="math notranslate nohighlight">\(\tilde{\xi_i}(\mu_r)=\xi_i\)</span>, where <span class="math notranslate nohighlight">\(\xi_i\)</span> is the point at which the function is being evaluated, is allowed by definition at <span class="math notranslate nohighlight">\(\mu_r\)</span>. We use the same approach for all of the precomputed integrals that depend on <span class="math notranslate nohighlight">\(\mu_r\)</span>.</p>
+</section>
+<section id="n-i-2-xi-mu-r">
+<span id="hug-sec-ni2"></span><h2><span class="math notranslate nohighlight">\(N_{i,2}(\xi,\mu_r)\)</span><a class="headerlink" href="#n-i-2-xi-mu-r" title="Link to this heading"></a></h2>
+<p>Similarly we can rewrite Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ni2">(102)</a>,</p>
+<div class="math notranslate nohighlight" id="equation-temp32589usdlkfj">
+<span class="eqno">(39)<a class="headerlink" href="#equation-temp32589usdlkfj" title="Link to this equation"></a></span>\[        \begin{align}
+        N_{i,2}(\xi,\mu_r) =   {} &amp;- \frac{ 3 \int_{0}^{\mu_r} \left [ \ln \left ( \tilde{\xi_i}(\mu') / \xi \right ) P_2(\mu') \right ] \mathrm{d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' } \,,
+        \end{align}\]</div>
+<p>as</p>
+<div class="math notranslate nohighlight" id="equation-temp3587sjkha">
+<span class="eqno">(40)<a class="headerlink" href="#equation-temp3587sjkha" title="Link to this equation"></a></span>\[        \begin{align}
+        N_{i,2}(\xi,\mu_r) =   {} &amp;-3 \frac{ \left [\bar{N}_{i,2}(\mu_r) -  \bar{P}_2 (\mu_r) \ln \xi  \right ]}{\bar{M}_i} \,,
+        \end{align}\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight" id="equation-temp329587sjhfa">
+<span class="eqno">(41)<a class="headerlink" href="#equation-temp329587sjhfa" title="Link to this equation"></a></span>\[\begin{split}        \begin{align}
+        \bar{N}_{i,2}(\mu_r) = {} &amp; \int_{0}^{\mu_r} P_2(\mu')  \ln  \tilde{\xi_i}(\mu')  \mathrm{d}\mu' \,, \\
+        \bar{P}_{2k}(\mu_r)= {} &amp; \int_{0}^{\mu_r} P_{2k}(\mu')\mathrm{d}\mu' = \frac{P_{2k+1}(\mu_r) - P_{2k-1}(\mu_r)}{4k+1},\; \;\;\; k&gt;0 \,,
+        \end{align}\end{split}\]</div>
+<p>and <span class="math notranslate nohighlight">\(2k\)</span> is the spherical harmonic degree. We can pre-calculate partial integrals and the integrand for <span class="math notranslate nohighlight">\(\bar{N}_{i,1}(\mu_r)\)</span> and calculate <span class="math notranslate nohighlight">\(\bar{P}_{2k}(\mu_r)\)</span> on the fly as it is needed.</p>
+<p>Note that <span class="math notranslate nohighlight">\(\bar{P}_{2k}(1)=0\)</span> so</p>
+<div class="math notranslate nohighlight" id="equation-temp354a97sf">
+<span class="eqno">(42)<a class="headerlink" href="#equation-temp354a97sf" title="Link to this equation"></a></span>\[        \begin{align}
+        N_{i,2}(\xi,1) =   {} &amp;-3 \frac{ \bar{N}_{i,2}(1)  }{\bar{M}_i} \,.
+        \end{align}\]</div>
+</section>
+<section id="n-i-2k-xi-mu-r-mathrm-for-k-ge-2">
+<span id="hug-sec-ni2k"></span><h2><span class="math notranslate nohighlight">\(N_{i,2k}(\xi,\mu_r) \; \mathrm{for} \; k \ge 2\)</span><a class="headerlink" href="#n-i-2k-xi-mu-r-mathrm-for-k-ge-2" title="Link to this heading"></a></h2>
+<p>We write Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ni2k">(103)</a>,</p>
+<div class="math notranslate nohighlight" id="equation-temp3958uslkjsf">
+<span class="eqno">(43)<a class="headerlink" href="#equation-temp3958uslkjsf" title="Link to this equation"></a></span>\[        \begin{align}
+        N_{i,2k}(\xi,\mu_r) = -\left ( \frac{3}{2k-2} \right ) \frac{ \int_{0}^{\mu_r} \left [ \left ( \xi^{\, 2-2k} - (\tilde{\xi_i}(\mu'))^{\, 2-2k} \right ) P_{2k}(\mu') \right ] \mathrm{d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' }, \; \;\;\; k \ge 2 \,,
+        \end{align}\]</div>
+<p>as</p>
+<div class="math notranslate nohighlight" id="equation-temp23o48uaosf">
+<span class="eqno">(44)<a class="headerlink" href="#equation-temp23o48uaosf" title="Link to this equation"></a></span>\[        \begin{align}
+        N_{i,2k}(\xi,\mu_r) = -\left ( \frac{3}{2k-2} \right ) \frac{  \bar{P}_{2k}(\mu_r) \xi^{\, 2-2k}  - \bar{N}_{i,2k}(\mu_r)  }{\bar{M}_i }, \; \;\;\; k \ge 2 \,,
+        \end{align}\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight" id="equation-temp32af872423">
+<span class="eqno">(45)<a class="headerlink" href="#equation-temp32af872423" title="Link to this equation"></a></span>\[        \begin{align}
+        \bar{N}_{i,2k}(\mu_r) = {} &amp; \int_{0}^{\mu_r} \left [ \left ( (\tilde{\xi_i}(\mu'))^{\, 2-2k} \right ) P_{2k}(\mu') \right ] \mathrm{d}\mu' , \; \;\;\; k \ge 2 \,.
+        \end{align}\]</div>
+<p><span class="math notranslate nohighlight">\(\bar{N}_{i,2k}(\mu_r)\)</span> is precomputed.</p>
+<p>Note that <span class="math notranslate nohighlight">\(\bar{P}_{2k}(1)=0\)</span> so</p>
+<div class="math notranslate nohighlight" id="equation-temp3549uqaf">
+<span class="eqno">(46)<a class="headerlink" href="#equation-temp3549uqaf" title="Link to this equation"></a></span>\[        \begin{align}
+        N_{i,2k}(\xi,1) = \left ( \frac{3}{2k-2} \right ) \frac{  \bar{N}_{i,2k}(1)  }{\bar{M}_i }, \; \;\;\; k \ge 2 \,.
+        \end{align}\]</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Integrated quantities" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="K.html" class="btn btn-neutral float-right" title="\(K_{i,j}\)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

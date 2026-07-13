@@ -1,0 +1,11 @@
+name: hercules-docs
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - doxygen>=1.9
+  - sphinx>=7.2,<9
+  - sphinx_rtd_theme>=2,<4
+  - docutils>=0.20,<0.22
+  - sphinxcontrib-bibtex
+  - breathe>=4.36,<5

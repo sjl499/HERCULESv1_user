@@ -1,0 +1,326 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Potential due to single constant-density spheroid &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="General concentric spheroid model" href="GCM_model.html" />
+    <link rel="prev" title="Theoretical background" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Custom/index.html">Other functions and namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Structures/index.html">Class objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Theoretical background</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Potential due to single constant-density spheroid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#regime-i-r-leq-b">Regime I: <span class="math notranslate nohighlight">\(r\leq b\)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#regime-ii-interior-point-with-b-r-a">Regime II: interior point with <span class="math notranslate nohighlight">\(b&lt;r&lt;a\)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#regime-iii-exterior-point-with-b-r-a">Regime III: exterior point with <span class="math notranslate nohighlight">\(b&lt;r&lt;a\)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#regime-iv-r-geq-a">Regime IV: <span class="math notranslate nohighlight">\(r\geq a\)</span></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GCM_model.html">General concentric spheroid model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Theoretical background</a></li>
+      <li class="breadcrumb-item active">Potential due to single constant-density spheroid</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="potential-due-to-single-constant-density-spheroid">
+<h1>Potential due to single constant-density spheroid<a class="headerlink" href="#potential-due-to-single-constant-density-spheroid" title="Link to this heading"></a></h1>
+<p>Here we extend the work of <span class="bibtex-citation" id="id1">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span> to consider the potential both within and without an oblate spheroid. The gravitational potential at a point, <span class="math notranslate nohighlight">\(\Phi(r, \mu, \phi)\)</span>, due to a body is given by</p>
+<div class="math notranslate nohighlight" id="equation-temp245745">
+<span class="eqno">(73)<a class="headerlink" href="#equation-temp245745" title="Link to this equation"></a></span>\[\Phi(r, \mu, \phi) = G \int_{\mathcal{V}} \frac{\rho(r', \mu', \phi') \mathrm{d}V' }{ | \vec{r} - \vec{r}' |} \, ,\]</div>
+<p>where <span class="math notranslate nohighlight">\((r, \theta, \phi)\)</span> are the standard spherical coordinates: radius, angle from the rotation axis, and angle in the equatorial plane. <span class="math notranslate nohighlight">\(\mu=\cos{(\theta)}\)</span> for <span class="math notranslate nohighlight">\(\theta\)</span> between 0 and <span class="math notranslate nohighlight">\(\pi/2\)</span>. <span class="math notranslate nohighlight">\(\vec{r}\)</span> is the position vector at the point <span class="math notranslate nohighlight">\((r, \mu, \phi)\)</span>, <span class="math notranslate nohighlight">\(\vec{r}'=(r', \mu', \phi')\)</span> is the position vector of the mass described by the density distribution <span class="math notranslate nohighlight">\(\rho(r', \mu', \phi')\)</span>. <span class="math notranslate nohighlight">\(G\)</span> is the gravitational constant, <span class="math notranslate nohighlight">\(V\)</span> is volume, and <span class="math notranslate nohighlight">\(\mathcal{V}\)</span> is the volume in which there is mass. Note that previous studies have typically used <span class="math notranslate nohighlight">\(V\)</span> for gravitational potential, but here we use <span class="math notranslate nohighlight">\(\Phi\)</span> to avoid confusion with volume.
+We can expand the denominator in terms of spherical harmonics depending on the relative magnitude of <span class="math notranslate nohighlight">\(r\)</span> and <span class="math notranslate nohighlight">\(r'\)</span> (Equations 9 and 10 in <span class="bibtex-citation" id="id2">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span>). Here we will only consider axisymmetric bodies for which</p>
+<div class="math notranslate nohighlight" id="equation-temp24574dkfjh">
+<span class="eqno">(74)<a class="headerlink" href="#equation-temp24574dkfjh" title="Link to this equation"></a></span>\[\begin{split}\frac{1}{ | \vec{r} - \vec{r'} |} = \begin{cases}
+\sum_{l=0}^{\infty}  \frac{ \left(r' \right )^l}{r^{l+1}} P_l(\mu) P_l(\mu')   &amp; \mathrm{when}  \; \; r &gt; r' \\
+\sum_{l=0}^{\infty}  \frac{ r^l}{\left ( r' \right )^{l+1}} P_l(\mu) P_l(\mu')   &amp;  \mathrm{when} \; \; r &lt; r'       \; \; ,
+\end{cases}\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(P_l(\mu)\)</span> is the Legendre polynomial of degree <span class="math notranslate nohighlight">\(l\)</span>.
+The expression for the potential therefore changes depending on the position at which we are trying to calculate the potential relative to the body.</p>
+<p><span class="bibtex-citation" id="id3">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span> derived expressions for the potential in the exterior of a Maclaurin spheroid of constant density.
+Here we will consider the potential both inside and outside of a constant density body with a more general shape, the only condition being that the radius of the surface of the body is increasing monotonically from the pole to the equator.</p>
+<p>We consider four regimes for calculating the potential: <span class="math notranslate nohighlight">\(r\leq b\)</span>; <span class="math notranslate nohighlight">\(b&lt;r&lt;a\)</span> with the evaluation point within the body; <span class="math notranslate nohighlight">\(b&lt;r&lt;a\)</span> with the evaluation point outside the body; and <span class="math notranslate nohighlight">\(r\geq a\)</span> (see <a class="reference internal" href="#sup-fig-regimes"><span class="std std-numref">Fig. 14</span></a>).
+Note that these regimes are not the same as the domains used by <span class="bibtex-citation" id="id4">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span>. We consider each of the regimes for calculating the potential for a body of uniform density, <span class="math notranslate nohighlight">\(\rho\)</span>, in turn.
+This body is assumed to be rotationally symmetric and symmetric across the equatorial plane.
+Additionally, the expressions given here assume that the radius of the surface of the body is monotonically increasing from pole to equator, but there is no requirement for the body to be a Maclaurin spheroid as in <span class="bibtex-citation" id="id5">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span>.</p>
+<figure class="align-left" id="id19">
+<span id="sup-fig-regimes"></span><img alt="../_images/HERCULES_regime_diagram2.png" src="../_images/HERCULES_regime_diagram2.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">- Schematic of the four regimes for calculating the potential of a constant density spheroid, see text for details. Black solid line shows a cross section through the spheroid, with the rotation axis vertical. The equatorial radius, <span class="math notranslate nohighlight">\(a\)</span>, and polar radius, <span class="math notranslate nohighlight">\(b\)</span>, are labeled. The point at which the potential is being evaluated, <span class="math notranslate nohighlight">\((r,\mu)\)</span>, is marked by the point at the end of the dashed line. The dashed circle indicates the locus of all other points with a radius <span class="math notranslate nohighlight">\(r\)</span> from the origin, O. The points on the spheroid where the radius of the surface is equal to <span class="math notranslate nohighlight">\(r\)</span>, i.e. <span class="math notranslate nohighlight">\(\tilde{r}(\mu)\)</span> where <span class="math notranslate nohighlight">\(\mu=\pm \mu_r\)</span>, are labelled A and B.</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="regime-i-r-leq-b">
+<span id="hug-sec-r1"></span><h2>Regime I: <span class="math notranslate nohighlight">\(r\leq b\)</span><a class="headerlink" href="#regime-i-r-leq-b" title="Link to this heading"></a></h2>
+<p>The first regime is that for calculating the potential at a point within the spheroid, where the volume interior to the radius <span class="math notranslate nohighlight">\(r\)</span> is all within the spheroid.
+This case was considered by <span class="bibtex-citation" id="id6">Hubbard [<a class="reference internal" href="bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span> but we rederive it here.
+In this regime the potential is a sum of two terms: the first due to the mass within a sphere with radius <span class="math notranslate nohighlight">\(r\)</span>; and the second an integral over the mass in the ellipsoidal shell exterior to <span class="math notranslate nohighlight">\(r\)</span>.
+Assuming that the body is axisymmetric and symmetrical relative to the equatorial plane, the potential function can be written as</p>
+<div class="math notranslate nohighlight" id="equation-temp24574dfls">
+<span class="eqno">(75)<a class="headerlink" href="#equation-temp24574dfls" title="Link to this equation"></a></span>\[\begin{align}
+\begin{aligned}
+{} &amp; \Phi^I(r,\mu)= \frac{4\pi}{3} \rho G r^2
++ 2\pi \rho G \int_{-1}^{1} \int_{r}^{\tilde{r} (\mu')} \left [ \sum_{l=0}^{\infty} \frac{r^{l}}{(r')^{l+1}} P_{l}(\mu)P_{l}(\mu') (r')^2 \mathrm{d}r' \right ] \mathrm{d}\mu' \,,
+  \end{aligned}
+  \end{align}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\rho\)</span> is the density of the spheroid and <span class="math notranslate nohighlight">\(\tilde{r}(\mu)\)</span> is the radius of the surface of the body at <span class="math notranslate nohighlight">\(\mu\)</span>.
+Using the symmetry properties of the integrals, the expression simplifies to</p>
+<div class="math notranslate nohighlight" id="equation-temp24sdfkj5745">
+<span class="eqno">(76)<a class="headerlink" href="#equation-temp24sdfkj5745" title="Link to this equation"></a></span>\[\begin{align}
+\begin{aligned}
+{} &amp; \Phi^I(r,\mu)=  4\pi \rho G \left \{ \frac{r^2}{3} \right.
+\left. + \int_{0}^{1} \int_{r}^{\tilde{r}(\mu')} \left [ \sum_{k=0}^{\infty} \frac{r^{2k}}{(r')^{2k+1}} P_{2k}(\mu)P_{2k}(\mu') (r')^2 {\rm d}r' \right ] {\rm d}\mu' \right \} \,.
+\end{aligned}
+\end{align}\]</div>
+<p>Now we integrate over the radial direction, considering the <span class="math notranslate nohighlight">\(k=0,1\)</span> terms separately</p>
+<div class="math notranslate nohighlight" id="equation-temp24574dfkjh5">
+<span class="eqno">(77)<a class="headerlink" href="#equation-temp24574dfkjh5" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
+\begin{aligned}
+\Phi^I(r,\mu) =    4\pi \rho G  {} &amp; \left \{ \frac{r^2}{3} \right .  \left . + \frac{1}{2} \int_{0}^{1} \left [ (\tilde{r}(\mu'))^2 - r^2 \right ] {\rm d}\mu' \right . \\
+&amp; \left. + r^2 P_{2}(\mu)  \int_{0}^{1} \left [ \ln \left ( \frac{\tilde{r}(\mu')}{r}\right ) P_{2}(\mu') \right ] {\rm d}\mu' \right . \\
+&amp; \left. + \sum_{k=2}^{\infty} \frac{r^{2k} P_{2k}(\mu)}{2-2k}  \int_{0}^{1} \left [ (\tilde{r}(\mu'))^{\, 2-2k} - r^{\, 2-2k} ) P_{2k}(\mu')  \right ] {\rm d}\mu'  \right \} \,.
+\end{aligned}
+\end{align}\end{split}\]</div>
+<p>This is similar in form to the expression found in <span class="bibtex-citation" id="id7">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span> for Regimes II and III.
+Therefore we use notation similar to that of <span class="bibtex-citation" id="id8">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span> and rewrite</p>
+<div class="math notranslate nohighlight" id="equation-temp-10234">
+<span class="eqno">(78)<a class="headerlink" href="#equation-temp-10234" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
+\begin{aligned}
+\Phi^I(r,\mu) = \frac{4\pi}{3} \rho G r^2  {} &amp; + \frac{G M}{r} \left [ \left ( \frac{r}{a} \right ) N_0(\xi, 1) \right. \left. -  \left ( \frac{r}{a} \right )^3 N_2(\xi,1) P_2(\mu) \right . \\
+&amp; \left . - \sum_{k=2}^{\infty}  \left ( \frac{r}{a} \right )^{2k+1} N_{2k}(\xi,1) P_{2k}(\mu) \right ] \,,
+\end{aligned}
+\end{align}\end{split}\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-1lay-m">
+<span class="eqno">(79)<a class="headerlink" href="#equation-hug-eqn-1lay-m" title="Link to this equation"></a></span>\[\begin{align}
+\begin{aligned}
+M= \frac{4 \pi \rho}{3}  \int_{0}^{1} \left [ \tilde{r}(\mu') \right ]^3 {\rm d}\mu'  = \frac{4 \pi \rho}{3} a^3  \int_{0}^{1} \left [ \tilde{\xi}(\mu') \right ]^3 {\rm d}\mu' \,
+\end{aligned}
+\end{align}\]</div>
+<p>is the mass of the spheroid,</p>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-1lay-n0">
+<span class="eqno">(80)<a class="headerlink" href="#equation-hug-eqn-1lay-n0" title="Link to this equation"></a></span>\[\begin{align}
+&amp; \begin{aligned}
+N_0(\xi,\mu_r)  {} &amp;=  \left (  \frac{3}{2} \right ) \frac{ \int_{0}^{\mu_r} \left [ (\tilde{\xi}(\mu'))^2 - \xi^2 \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi}(\mu') \right ]^3 {\rm d}\mu' } \,,
+\end{aligned}
+\end{align}\]</div>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-1lay-n1">
+<span class="eqno">(81)<a class="headerlink" href="#equation-hug-eqn-1lay-n1" title="Link to this equation"></a></span>\[\begin{align}
+&amp; \begin{aligned}
+N_2(\xi,\mu_r) {} &amp;= - \frac{ 3 \int_{0}^{\mu_r} \left [ \ln \left ( \tilde{\xi}(\mu') / \xi \right ) P_2(\mu') \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi}(\mu') \right ]^3 {\rm d}\mu' } \,,
+\end{aligned}
+\end{align}\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-1lay-n2k">
+<span class="eqno">(82)<a class="headerlink" href="#equation-hug-eqn-1lay-n2k" title="Link to this equation"></a></span>\[\begin{align}
+&amp; \begin{aligned}
+N_{2k}(\xi,\mu_r) {} &amp; =  -\left ( \frac{3}{2k-2} \right )  \frac{ \int_{0}^{\mu_r} \left [ \left ( \xi^{\, 2-2k} - (\tilde{\xi}(\mu'))^{\, 2-2k} \right ) P_{2k}(\mu') \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi}(\mu') \right ]^3 {\rm d}\mu' }  \;\;\;   \textrm{for} \; k \ge 2 \,.
+\end{aligned}
+\end{align}\]</div>
+<p><span class="math notranslate nohighlight">\(\tilde{\xi}(\mu)=\tilde{r}(\mu)/a\)</span> is the normalized radius on the surface of the body, <span class="math notranslate nohighlight">\(\xi=r/a\)</span> is the normalized radius at which we are calculating the potential, and <span class="math notranslate nohighlight">\(a\)</span> is the equatorial radius of the spheroid. We define <span class="math notranslate nohighlight">\(N_2\)</span> with the opposite sign from that used in cite{Kong2013} to be consistent with the definition of <span class="math notranslate nohighlight">\(N_{2k}\)</span>. This definition makes the expression for regimes II and III simpler.</p>
+<p>The notation used here is similar to <span class="bibtex-citation" id="id9">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span>, but not exactly the same. <span class="bibtex-citation" id="id10">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span> use <span class="math notranslate nohighlight">\(\xi_0=r/a\)</span> (which we denote <span class="math notranslate nohighlight">\(\xi\)</span>) and use <span class="math notranslate nohighlight">\(\xi(\mu)\)</span> to denote the normalized radius at a point on the surface for which we have used <span class="math notranslate nohighlight">\(\tilde{\xi}(\mu')\)</span>.
+We feel that the notation used in <span class="bibtex-citation" id="id11">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span> is confusing when considering multiple spheroids and so have adopted this new notation for clarity.</p>
+</section>
+<section id="regime-ii-interior-point-with-b-r-a">
+<span id="hug-sec-r2"></span><h2>Regime II: interior point with <span class="math notranslate nohighlight">\(b&lt;r&lt;a\)</span><a class="headerlink" href="#regime-ii-interior-point-with-b-r-a" title="Link to this heading"></a></h2>
+<p>This case is the same as that considered by <span class="bibtex-citation" id="id12">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span>, but with the point at which the potential is being calculated within the body.
+However, the location of the evaluation point relative to the surface does not change the expression for the potential in this regime and</p>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-kong15">
+<span class="eqno">(83)<a class="headerlink" href="#equation-hug-eqn-kong15" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
+\begin{aligned}
+\Phi^{II}(r,\mu) = {}  &amp; 2\pi \rho G \int_{-\mu_r}^{+\mu_r} \int_0^r \left [ \sum_{l=0}^{\infty} \frac{(r')^l}{r^{l+1}} P_l(\mu)P_l(\mu') (r')^2 {\rm d}r' \right ] {\rm d}\mu' \\
+&amp; + 2\pi \rho G \int_{-\mu_r}^{+\mu_r} \int_{r}^{\tilde{r}(\mu')} \left [ \sum_{l=0}^{\infty} \frac{r^l}{(r')^{l+1}} P_l(\mu)P_l(\mu') (r')^2 {\rm d}r' \right ] {\rm d}\mu' \\
+&amp; +2\pi \rho G \int_{\mu_r}^{1} \int_0^{\tilde{r}(\mu')} \left [ \sum_{l=0}^{\infty} \frac{(r')^l}{r^{l+1}} P_l(\mu)P_l(\mu') (r')^2 {\rm d}r' \right ] {\rm d}\mu' \\
+&amp; +2\pi \rho G \int_{-1}^{-\mu_r} \int_0^{\tilde{r}(\mu')} \left [ \sum_{l=0}^{\infty} \frac{(r')^l}{r^{l+1}} P_l(\mu)P_l(\mu') (r')^2 {\rm d}r' \right ] {\rm d}\mu' \,.
+\end{aligned}
+\end{align}\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\mu_r=\cos\, \theta_r\)</span> (<a class="reference internal" href="#sup-fig-regimes"><span class="std std-numref">Fig. 14</span></a>) is the value of <span class="math notranslate nohighlight">\(\mu\)</span> for which the observation radius and the surface intersect, i.e. <span class="math notranslate nohighlight">\(\tilde{r}(\mu_r)=r\)</span>, in the upper hemisphere.
+This can be integrated to give</p>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-regii">
+<span class="eqno">(84)<a class="headerlink" href="#equation-hug-eqn-regii" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
+\begin{aligned}
+\Phi^{II}(r,\mu) = \frac{G M}{r}  {} &amp; \left \{ \left [ 1 - K_0(\xi, \mu_r) + \left ( \frac{r}{a} \right ) N_0 (\xi, \mu_r) \right ] \right . \\
+&amp; \left . - \sum_{k=1}^{\infty} \left [   \left (\frac{r}{a} \right )^{ \, 2 k + 1} N_{2k}(\xi, \mu_r) \right . \right. \left.\left.  + \left (\frac{a}{r} \right )^{2 k} (J_{2k}- K_{2k}(\xi, \mu_r) )\right ] P_{2k}(\mu) \right \} \,,
+\end{aligned}
+\end{align}\end{split}\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-1lay-k0">
+<span class="eqno">(85)<a class="headerlink" href="#equation-hug-eqn-1lay-k0" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
+&amp; \begin{aligned}
+K_0(\xi,\mu_r)  {} &amp;=   \frac{ \int_{0}^{\mu_r} \left [ (\tilde{\xi}(\mu'))^3 - \xi^3 \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi}(\mu') \right ]^3 {\rm d}\mu' } \,,
+\end{aligned} \\[4ex]
+\end{align}\end{split}\]</div>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-1lay-k2k">
+<span class="eqno">(86)<a class="headerlink" href="#equation-hug-eqn-1lay-k2k" title="Link to this equation"></a></span>\[\begin{align}
+&amp; \begin{aligned}
+K_{2k}(\xi,\mu_r) {} &amp;= - \left ( \frac{3}{2k+3} \right ) \frac{ \int_{0}^{\mu_r} \left [ \left ( (\tilde{\xi}(\mu'))^{\, 2k+3} - \xi^{\, 2k+3} \right ) P_{2k}(\mu') \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi}(\mu') \right ]^3 {\rm d}\mu' }  \;\; \textrm{for}\; k \ge 1 \, ,
+\end{aligned}
+\end{align}\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-1lay-j2k">
+<span class="eqno">(87)<a class="headerlink" href="#equation-hug-eqn-1lay-j2k" title="Link to this equation"></a></span>\[\begin{align}
+J_{2k}  {} &amp;=  - \left ( \frac{3}{2k+3} \right ) \frac{ \int_{0}^{1} \left [ (\tilde{\xi}(\mu'))^{\, 2k+3}  P_{2k}(\mu') \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi}(\mu') \right ]^3 {\rm d}\mu' } \,.
+\end{align}\]</div>
+<p><span class="math notranslate nohighlight">\(J_{2k}\)</span> are the gravitational moments and are not dependent on <span class="math notranslate nohighlight">\(r\)</span>. This is the same expression found by <span class="bibtex-citation" id="id13">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span>.</p>
+<p>In dealing with single Maclaurin spheroids, <span class="bibtex-citation" id="id14">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span> could assume that</p>
+<div class="math notranslate nohighlight" id="equation-temp245sdfasfjkh745">
+<span class="eqno">(88)<a class="headerlink" href="#equation-temp245sdfasfjkh745" title="Link to this equation"></a></span>\[\begin{align}
+\mu_r=\frac{\sqrt{a^2-r^2}}{r \sqrt{\left (\frac{a}{b} \right )^2 -1}} \,.
+\end{align}\]</div>
+<p>For a general surface this is not the case and we find <span class="math notranslate nohighlight">\(\mu_r\)</span> for each potential surface numerically.</p>
+</section>
+<section id="regime-iii-exterior-point-with-b-r-a">
+<span id="hug-sec-r3"></span><h2>Regime III: exterior point with <span class="math notranslate nohighlight">\(b&lt;r&lt;a\)</span><a class="headerlink" href="#regime-iii-exterior-point-with-b-r-a" title="Link to this heading"></a></h2>
+<p>This is the exact case that was considered by <span class="bibtex-citation" id="id15">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span>.
+The expression in Equation <a class="reference internal" href="#equation-hug-eqn-regii">(84)</a> for the potential applies and <span class="math notranslate nohighlight">\(\Phi^{III}(r,\mu)=\Phi^{II}(r,\mu)\)</span>.</p>
+</section>
+<section id="regime-iv-r-geq-a">
+<span id="hug-sec-r4"></span><h2>Regime IV: <span class="math notranslate nohighlight">\(r\geq a\)</span><a class="headerlink" href="#regime-iv-r-geq-a" title="Link to this heading"></a></h2>
+<p>This regime was considered previously by <span class="bibtex-citation" id="id16">Hubbard [<a class="reference internal" href="bib.html#id1269" title="W. B. Hubbard. High-precision Maclaurin-based models of rotating liquid planets. The Astrophysical Journal, 756(1):L15, 2012. doi:10.1088/2041-8205/756/1/L15.">2012</a>]</span> and <span class="bibtex-citation" id="id17">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span>.
+Since all the mass of the spheroid is interior to the evaluation point we need only consider a single term</p>
+<div class="math notranslate nohighlight" id="equation-sup-eqn-v4-1">
+<span class="eqno">(89)<a class="headerlink" href="#equation-sup-eqn-v4-1" title="Link to this equation"></a></span>\[\begin{align}
+\Phi^{IV} {} &amp; (r,\mu)= 2\pi \rho G \int_{-1}^{1} \int_0^{\tilde{r}} \left [ \sum_{l=0}^{\infty} \frac{(r')^l}{r^{l+1}} P_l(\mu)P_l(\mu') (r')^2 {\rm d}r' \right ] {\rm d}\mu' \,.
+\end{align}\]</div>
+<p>Note that this expression in Equation 13 of <span class="bibtex-citation" id="id18">Kong <em>et al.</em> [<a class="reference internal" href="bib.html#id1395" title="Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. The Astrophysical Journal, 764(1):67, 2013. doi:10.1088/0004-637X/764/1/67.">2013</a>]</span> is missing the <span class="math notranslate nohighlight">\(2\pi\)</span> prefactor.
+Integrating Equation~ref{sup:eqn:V4_1} radially we get the expression</p>
+<div class="math notranslate nohighlight" id="equation-tempeyuesknfe">
+<span class="eqno">(90)<a class="headerlink" href="#equation-tempeyuesknfe" title="Link to this equation"></a></span>\[\begin{align}
+\Phi^{IV}(r,\mu) {} &amp;= \frac{G M}{r} \left [ 1-\sum_{k=1}^{\infty} \left ( \frac{a}{r} \right )^{2k} J_{2k} P_{2k}(\mu) \right ] \,,
+\end{align}\]</div>
+<p>which is the general expression for the potential outside of an axisymmetric body.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Theoretical background" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="GCM_model.html" class="btn btn-neutral float-right" title="General concentric spheroid model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equations of state (EOS) &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Calculation of pressure" href="pcalc.html" />
+    <link rel="prev" title="Iteration to find the shape" href="../shape.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Equations of state (EOS)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pcalc.html">Calculation of pressure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rhop.html">Fixed <span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(p\)</span> relationship</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SESAME.html">Standard SESAME (<span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(T\)</span>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GADGET.html">Standard GADGET-2 (<span class="math notranslate nohighlight">\(p\)</span>-<span class="math notranslate nohighlight">\(S\)</span>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SS08.html">Senft &amp; Stewart 2008 modified SESAME</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other functions and namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Structures/index.html">Class objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Equations of state (EOS)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="equations-of-state-eos">
+<span id="hug-sec-eos"></span><h1>Equations of state (EOS)<a class="headerlink" href="#equations-of-state-eos" title="Link to this heading"></a></h1>
+<p>In HERCULES, there are options to treat the concentric layers as being made of a real material with a defined EOS.
+Generally this is done in the mass control routines that change the density of a layer depending on the pressure and material within that layer (see <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a>). The EOS to be used is controlled by the following input parameters</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">Planet:material_flag_EOS</span></code></dt><dd><p>Array of integers, one for each material, begining from the outside of the planet.</p>
+<blockquote>
+<div><p>0: Fixed <span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(p\)</span> profile</p>
+<p>1: SESAME format <span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(T\)</span> tabulated EOS</p>
+<p>2: GADGET format <span class="math notranslate nohighlight">\(p\)</span>-<span class="math notranslate nohighlight">\(S\)</span> tabulated EOS</p>
+<p>3: <span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(T\)</span> tabulated EOS in the format of <span class="bibtex-citation" id="id1">Senft and Stewart [<a class="reference internal" href="../../Theory/bib.html#id106" title="Laurel E. Senft and Sarah T. Stewart. Impact crater formation in icy layered terrains on Mars. Meteoritics &amp;, Planetary Science, 43(12):1993–2013, 2008. doi:10.1111/j.1945-5100.2008.tb00657.x.">2008</a>]</span></p>
+</div></blockquote>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Planet:EOS_files_std</span></code></dt><dd><p>Array of EOS files, one for each material begining from the outside of the planet.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Planet:EOS_files_ext</span></code></dt><dd><p>Array of additional EOS files used for some EOS options, one for each material begining from the outside of the planet.</p>
+</dd>
+</dl>
+<p>In the following sections we outline how the pressure of a given layer is calculated from the equatorial potential and density, and then describe the structure of the EOSs that HERCULES can use.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">EOS options</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pcalc.html">Calculation of pressure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rhop.html">Fixed <span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(p\)</span> relationship</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SESAME.html">Standard SESAME (<span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(T\)</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GADGET.html">Standard GADGET-2 (<span class="math notranslate nohighlight">\(p\)</span>-<span class="math notranslate nohighlight">\(S\)</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SS08.html">Senft &amp; Stewart 2008 modified SESAME</a></li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../shape.html" class="btn btn-neutral float-left" title="Iteration to find the shape" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pcalc.html" class="btn btn-neutral float-right" title="Calculation of pressure" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

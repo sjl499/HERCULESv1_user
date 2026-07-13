@@ -1,0 +1,204 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bibliography &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Table of variables" href="table_of_var.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Custom/index.html">Other functions and namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/Structures/index.html">Class objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Numerics/known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Bibliography</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bibliography">
+<h1>Bibliography<a class="headerlink" href="#bibliography" title="Link to this heading"></a></h1>
+<div class="docutils container" id="id1">
+<div role="list" class="citation-list">
+<div class="citation" id="id260" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Robin M. Canup. Forming a Moon with an Earth-like composition via a giant impact. <em>Science</em>, 338(6110):1052–1055, 2012. <a class="reference external" href="https://doi.org/10.1126/science.1226073">doi:10.1126/science.1226073</a>.</p>
+</div>
+<div class="citation" id="id1269" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<p>W. B. Hubbard. High-precision Maclaurin-based models of rotating liquid planets. <em>The Astrophysical Journal</em>, 756(1):L15, 2012. <a class="reference external" href="https://doi.org/10.1088/2041-8205/756/1/L15">doi:10.1088/2041-8205/756/1/L15</a>.</p>
+</div>
+<div class="citation" id="id1366" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<p>W.B. Hubbard, G. Schubert, D. Kong, and K. Zhang. On the convergence of the theory of figures. <em>Icarus</em>, 242:138–141, 2014. <a class="reference external" href="https://doi.org/10.1016/j.icarus.2014.08.014">doi:10.1016/j.icarus.2014.08.014</a>.</p>
+</div>
+<div class="citation" id="id1916" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></span>
+<p>WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. <em>The Astrophysical Journal</em>, 768(1):43, 2013. <a class="reference external" href="https://doi.org/10.1088/0004-637X/768/1/43">doi:10.1088/0004-637X/768/1/43</a>.</p>
+</div>
+<div class="citation" id="id1395" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></span>
+<p>Dali Kong, Keke Zhang, and Gerald Schubert. On the gravitational fields of Maclaurin spheroid models of rotating fluid planets. <em>The Astrophysical Journal</em>, 764(1):67, 2013. <a class="reference external" href="https://doi.org/10.1088/0004-637X/764/1/67">doi:10.1088/0004-637X/764/1/67</a>.</p>
+</div>
+<div class="citation" id="id2297" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<p>Simon J. Lock and Sarah T. Stewart. The structure of terrestrial bodies: Impact heating, corotation limits, and synestias. <em>Journal of Geophysical Research: Planets</em>, 122(5):950–982, 2017. <a class="reference external" href="https://doi.org/10.1002/2016JE005239">doi:10.1002/2016JE005239</a>.</p>
+</div>
+<div class="citation" id="id2053" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
+<p>Simon J. Lock and Sarah T. Stewart. Giant impacts stochastically change the internal pressures of terrestrial planets. <em>Science Advances</em>, 5(9):eaav3746, 2019. <a class="reference external" href="https://doi.org/10.1126/sciadv.aav3746">doi:10.1126/sciadv.aav3746</a>.</p>
+</div>
+<div class="citation" id="id2296" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></span>
+<p>Simon J. Lock, Sarah T. Stewart, Michail I. Petaev, Zoë Leinhardt, Mia T. Mace, Stein B. Jacobsen, and Matija Ćuk. The origin of the Moon within a terrestrial synestia. <em>Journal of Geophysical Research: Planets</em>, 123(4):910–951, 2018. <a class="reference external" href="https://doi.org/10.1002/2017JE005333">doi:10.1002/2017JE005333</a>.</p>
+</div>
+<div class="citation" id="id1605" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></span>
+<p>Simon J. Lock, Sarah T. Stewart, and Matija Ćuk. The energy budget and figure of Earth during recovery from the Moon-forming giant impact. <em>Earth and Planetary Science Letters</em>, 530:115885, 2020. <a class="reference external" href="https://doi.org/10.1016/j.epsl.2019.115885">doi:10.1016/j.epsl.2019.115885</a>.</p>
+</div>
+<div class="citation" id="id1194" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></span>
+<p>H. J. Melosh. A hydrocode equation of state for SiO$_2$. <em>Meteoritics &amp;, Planetary Science</em>, 42(12):2079–2098, 2007. <a class="reference external" href="https://doi.org/10.1111/j.1945-5100.2007.tb01009.x">doi:10.1111/j.1945-5100.2007.tb01009.x</a>.</p>
+</div>
+<div class="citation" id="id659" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></span>
+<p>Matthieu Schaller, Pedro Gonnet, Peter W. Draper, Aidan B. G. Chalk, Richard G. Bower, James Willis, and Loïc Hausammann. SWIFT: SPH With Inter-dependent Fine-grained Tasking. <em>Astrophysics Source Code Library</em>, pages ascl:1805.020, May 2018. ADS Bibcode: 2018ascl.soft05020S. URL: <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2018ascl.soft05020S">https://ui.adsabs.harvard.edu/abs/2018ascl.soft05020S</a> (visited on 2022-10-06).</p>
+</div>
+<div class="citation" id="id106" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></span>
+<p>Laurel E. Senft and Sarah T. Stewart. Impact crater formation in icy layered terrains on Mars. <em>Meteoritics &amp;, Planetary Science</em>, 43(12):1993–2013, 2008. <a class="reference external" href="https://doi.org/10.1111/j.1945-5100.2008.tb00657.x">doi:10.1111/j.1945-5100.2008.tb00657.x</a>.</p>
+</div>
+<div class="citation" id="id743" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></span>
+<p>Eric Ziegel, William Press, Brian Flannery, Saul Teukolsky, and William Vetterling. <em>Numerical Recipes: The Art of Scientific Computing</em>. Cambridge University Press, 3rd edition, 2007. ISBN 0521431085. <a class="reference external" href="https://doi.org/10.2307/1269484">doi:10.2307/1269484</a>.</p>
+</div>
+</div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="table_of_var.html" class="btn btn-neutral float-left" title="Table of variables" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

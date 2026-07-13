@@ -1,0 +1,791 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input parser routines &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Fixed constants" href="constants.html" />
+    <link rel="prev" title="Adaptive integration routine" href="integrate.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Other functions and namespaces</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="differentiation.html">Custom differentiation routine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vector_math.html">C++ std::vector operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="integrate.html">Adaptive integration routine</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Input parser routines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#public-parser-api">Public parser API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv412input_params"><code class="docutils literal notranslate"><span class="pre">input_params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv411parser_initPKcP12input_params"><code class="docutils literal notranslate"><span class="pre">parser_init()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv416parser_read_filePKcP12input_params"><code class="docutils literal notranslate"><span class="pre">parser_read_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv419parser_print_paramsPK12input_params"><code class="docutils literal notranslate"><span class="pre">parser_print_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv423parser_does_param_existP12input_paramsPKc"><code class="docutils literal notranslate"><span class="pre">parser_does_param_exist()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#required-single-value-accessors">Required single-value accessors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv421parser_get_param_charP12input_paramsPKc"><code class="docutils literal notranslate"><span class="pre">parser_get_param_char()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv420parser_get_param_intP12input_paramsPKc"><code class="docutils literal notranslate"><span class="pre">parser_get_param_int()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv422parser_get_param_floatP12input_paramsPKc"><code class="docutils literal notranslate"><span class="pre">parser_get_param_float()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv423parser_get_param_doubleP12input_paramsPKc"><code class="docutils literal notranslate"><span class="pre">parser_get_param_double()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv425parser_get_param_longlongP12input_paramsPKc"><code class="docutils literal notranslate"><span class="pre">parser_get_param_longlong()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv423parser_get_param_stringP12input_paramsPKcPc"><code class="docutils literal notranslate"><span class="pre">parser_get_param_string()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#optional-single-value-accessors">Optional single-value accessors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv425parser_get_opt_param_charP12input_paramsPKcc"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_char()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv424parser_get_opt_param_intP12input_paramsPKci"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_int()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv426parser_get_opt_param_floatP12input_paramsPKcf"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_float()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv427parser_get_opt_param_doubleP12input_paramsPKcd"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_double()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv429parser_get_opt_param_longlongP12input_paramsPKcx"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_longlong()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv427parser_get_opt_param_stringP12input_paramsPKcPcPKc"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_string()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#array-accessors">Array accessors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv427parser_get_param_char_arrayP12input_paramsPKciPc"><code class="docutils literal notranslate"><span class="pre">parser_get_param_char_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv426parser_get_param_int_arrayP12input_paramsPKciPi"><code class="docutils literal notranslate"><span class="pre">parser_get_param_int_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv428parser_get_param_float_arrayP12input_paramsPKciPf"><code class="docutils literal notranslate"><span class="pre">parser_get_param_float_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv429parser_get_param_double_arrayP12input_paramsPKciPd"><code class="docutils literal notranslate"><span class="pre">parser_get_param_double_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv431parser_get_param_longlong_arrayP12input_paramsPKciPx"><code class="docutils literal notranslate"><span class="pre">parser_get_param_longlong_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv431parser_get_opt_param_char_arrayP12input_paramsPKciPc"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_char_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv430parser_get_opt_param_int_arrayP12input_paramsPKciPi"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_int_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv432parser_get_opt_param_float_arrayP12input_paramsPKciPf"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_float_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv433parser_get_opt_param_double_arrayP12input_paramsPKciPd"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_double_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv435parser_get_opt_param_longlong_arrayP12input_paramsPKciPx"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_longlong_array()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#string-array-accessors">String array accessors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv429parser_get_param_string_arrayP12input_paramsPKcPiPPPc"><code class="docutils literal notranslate"><span class="pre">parser_get_param_string_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv433parser_get_opt_param_string_arrayP12input_paramsPKcPiPPPciA_PKc"><code class="docutils literal notranslate"><span class="pre">parser_get_opt_param_string_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv430parser_free_param_string_arrayiPPc"><code class="docutils literal notranslate"><span class="pre">parser_free_param_string_array()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#string-helpers">String helpers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv412trim_leadingPc"><code class="docutils literal notranslate"><span class="pre">trim_leading()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv413trim_trailingPc"><code class="docutils literal notranslate"><span class="pre">trim_trailing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv49trim_bothPc"><code class="docutils literal notranslate"><span class="pre">trim_both()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#implementation-notes">Implementation notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="constants.html">Fixed constants</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Structures/index.html">Class objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Other functions and namespaces</a></li>
+      <li class="breadcrumb-item active">Input parser routines</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="input-parser-routines">
+<h1>Input parser routines<a class="headerlink" href="#input-parser-routines" title="Link to this heading"></a></h1>
+<p>The HERCULES parameter file is read through a small parser layer defined in
+<code class="docutils literal notranslate"><span class="pre">parser.h</span></code> and <code class="docutils literal notranslate"><span class="pre">parser.cc</span></code>. These routines store the input file in an
+<code class="docutils literal notranslate"><span class="pre">input_params</span></code> structure and provide typed accessors for required and optional
+parameters.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The parser files are only slightly adapted from a similar set of functions
+in SWIFT. The source comments credit James Willis, 2016, and Peter W.
+Draper, 2017. Redistribution and modification are under the terms of the GNU
+Lesser General Public License, either version 3 of the License, or any later
+version.</p>
+</div>
+<section id="public-parser-api">
+<h2>Public parser API<a class="headerlink" href="#public-parser-api" title="Link to this heading"></a></h2>
+<p>These functions are declared in <code class="docutils literal notranslate"><span class="pre">parser.h</span></code> and are used by <code class="docutils literal notranslate"><span class="pre">read_input</span></code> in
+<code class="docutils literal notranslate"><span class="pre">io_routines.cc</span></code> to read the modified YAML HERCULES parameter file.</p>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv412input_params">
+<span id="_CPPv312input_params"></span><span id="_CPPv212input_params"></span><span id="input_params"></span><span class="target" id="structinput__params"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">input_params</span></span></span><a class="headerlink" href="#_CPPv412input_params" title="Link to this definition"></a><br /></dt>
+<dd><p>Full parser state for one input file. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv411parser_initPKcP12input_params">
+<span id="_CPPv311parser_initPKcP12input_params"></span><span id="_CPPv211parser_initPKcP12input_params"></span><span id="parser_init__cCP.input_paramsP"></span><span class="target" id="parser_8h_1a9d09ef3c9e7b68db62c75a1d905f2034"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_init</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">file_name</span></span>, <span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411parser_initPKcP12input_params" title="Link to this definition"></a><br /></dt>
+<dd><p>Initialize the parser structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file_name</strong> – Name of file to be read </p></li>
+<li><p><strong>params</strong> – Structure to be populated from file </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv416parser_read_filePKcP12input_params">
+<span id="_CPPv316parser_read_filePKcP12input_params"></span><span id="_CPPv216parser_read_filePKcP12input_params"></span><span id="parser_read_file__cCP.input_paramsP"></span><span class="target" id="parser_8h_1a9fa3367be83a4b00e9862fd71d5d0316"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_read_file</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">file_name</span></span>, <span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416parser_read_filePKcP12input_params" title="Link to this definition"></a><br /></dt>
+<dd><p>Reads an input file and stores each parameter in a structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file_name</strong> – Name of file to be read </p></li>
+<li><p><strong>params</strong> – Structure to be populated from file </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv419parser_print_paramsPK12input_params">
+<span id="_CPPv319parser_print_paramsPK12input_params"></span><span id="_CPPv219parser_print_paramsPK12input_params"></span><span id="parser_print_params__input_paramsCP"></span><span class="target" id="parser_8h_1a6206716c6a467746fc8d119c56b90ee1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_print_params</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv419parser_print_paramsPK12input_params" title="Link to this definition"></a><br /></dt>
+<dd><p>Prints the contents of the parameter structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>params</strong> – Structure that holds the parameters </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv423parser_does_param_existP12input_paramsPKc">
+<span id="_CPPv323parser_does_param_existP12input_paramsPKc"></span><span id="_CPPv223parser_does_param_existP12input_paramsPKc"></span><span id="parser_does_param_exist__input_paramsP.cCP"></span><span class="target" id="parser_8h_1a2cff50070edd9ec87c4d980ca324ee58"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_does_param_exist</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423parser_does_param_existP12input_paramsPKc" title="Link to this definition"></a><br /></dt>
+<dd><p>Checks whether a parameter is currently present in the params structure. Do not use this function to test if a parameter exists, and then provide an optional value instead. That can be achieved using the parser_get_opt_param_TYPE functions. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether or not the parameter exists as a boolean. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="required-single-value-accessors">
+<h2>Required single-value accessors<a class="headerlink" href="#required-single-value-accessors" title="Link to this heading"></a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv421parser_get_param_charP12input_paramsPKc">
+<span id="_CPPv321parser_get_param_charP12input_paramsPKc"></span><span id="_CPPv221parser_get_param_charP12input_paramsPKc"></span><span id="parser_get_param_char__input_paramsP.cCP"></span><span class="target" id="parser_8h_1a56870d9056a4b91576b4a713af66c1f1"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_char</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421parser_get_param_charP12input_paramsPKc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve char parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the parameter found </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv420parser_get_param_intP12input_paramsPKc">
+<span id="_CPPv320parser_get_param_intP12input_paramsPKc"></span><span id="_CPPv220parser_get_param_intP12input_paramsPKc"></span><span id="parser_get_param_int__input_paramsP.cCP"></span><span class="target" id="parser_8h_1acec6a1a7c59344e67a87f48449443a3d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_int</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420parser_get_param_intP12input_paramsPKc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve integer parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the parameter found </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv422parser_get_param_floatP12input_paramsPKc">
+<span id="_CPPv322parser_get_param_floatP12input_paramsPKc"></span><span id="_CPPv222parser_get_param_floatP12input_paramsPKc"></span><span id="parser_get_param_float__input_paramsP.cCP"></span><span class="target" id="parser_8h_1af81b9e29298f0077f129df339575c22a"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_float</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv422parser_get_param_floatP12input_paramsPKc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve float parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the parameter found </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv423parser_get_param_doubleP12input_paramsPKc">
+<span id="_CPPv323parser_get_param_doubleP12input_paramsPKc"></span><span id="_CPPv223parser_get_param_doubleP12input_paramsPKc"></span><span id="parser_get_param_double__input_paramsP.cCP"></span><span class="target" id="parser_8h_1ac4181b77a99ca947bd3507f14a2b25ae"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_double</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423parser_get_param_doubleP12input_paramsPKc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve double parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the parameter found </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425parser_get_param_longlongP12input_paramsPKc">
+<span id="_CPPv325parser_get_param_longlongP12input_paramsPKc"></span><span id="_CPPv225parser_get_param_longlongP12input_paramsPKc"></span><span id="parser_get_param_longlong__input_paramsP.cCP"></span><span class="target" id="parser_8h_1a062963d0bdd6218f928b6e0390f4a60f"></span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_longlong</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425parser_get_param_longlongP12input_paramsPKc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve long long parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the parameter found </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv423parser_get_param_stringP12input_paramsPKcPc">
+<span id="_CPPv323parser_get_param_stringP12input_paramsPKcPc"></span><span id="_CPPv223parser_get_param_stringP12input_paramsPKcPc"></span><span id="parser_get_param_string__input_paramsP.cCP.cP"></span><span class="target" id="parser_8h_1ac8d96b56173cff459f7a96fb5b58fbeb"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_string</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">retParam</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423parser_get_param_stringP12input_paramsPKcPc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve string parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>retParam</strong> – (return) Value of the parameter found </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="optional-single-value-accessors">
+<h2>Optional single-value accessors<a class="headerlink" href="#optional-single-value-accessors" title="Link to this heading"></a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425parser_get_opt_param_charP12input_paramsPKcc">
+<span id="_CPPv325parser_get_opt_param_charP12input_paramsPKcc"></span><span id="_CPPv225parser_get_opt_param_charP12input_paramsPKcc"></span><span id="parser_get_opt_param_char__input_paramsP.cCP.c"></span><span class="target" id="parser_8h_1a5f409ed27869ba87e09950d64ebe162c"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_char</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">def</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425parser_get_opt_param_charP12input_paramsPKcc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional char parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>def</strong> – Default value of the parameter of not found. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the parameter found </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv424parser_get_opt_param_intP12input_paramsPKci">
+<span id="_CPPv324parser_get_opt_param_intP12input_paramsPKci"></span><span id="_CPPv224parser_get_opt_param_intP12input_paramsPKci"></span><span id="parser_get_opt_param_int__input_paramsP.cCP.i"></span><span class="target" id="parser_8h_1ac86ea789c5dd075361b4d1ecf61ecf94"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_int</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">def</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv424parser_get_opt_param_intP12input_paramsPKci" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional integer parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>def</strong> – Default value of the parameter of not found. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the parameter found </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426parser_get_opt_param_floatP12input_paramsPKcf">
+<span id="_CPPv326parser_get_opt_param_floatP12input_paramsPKcf"></span><span id="_CPPv226parser_get_opt_param_floatP12input_paramsPKcf"></span><span id="parser_get_opt_param_float__input_paramsP.cCP.float"></span><span class="target" id="parser_8h_1a1ee3636a17f559f6f42c49ae0094a26f"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_float</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">def</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426parser_get_opt_param_floatP12input_paramsPKcf" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional float parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>def</strong> – Default value of the parameter of not found. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the parameter found </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427parser_get_opt_param_doubleP12input_paramsPKcd">
+<span id="_CPPv327parser_get_opt_param_doubleP12input_paramsPKcd"></span><span id="_CPPv227parser_get_opt_param_doubleP12input_paramsPKcd"></span><span id="parser_get_opt_param_double__input_paramsP.cCP.double"></span><span class="target" id="parser_8h_1a361cbd4e3ff694a4a947675760e3973b"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_double</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">def</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427parser_get_opt_param_doubleP12input_paramsPKcd" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional double parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>def</strong> – Default value of the parameter of not found. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the parameter found </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv429parser_get_opt_param_longlongP12input_paramsPKcx">
+<span id="_CPPv329parser_get_opt_param_longlongP12input_paramsPKcx"></span><span id="_CPPv229parser_get_opt_param_longlongP12input_paramsPKcx"></span><span id="parser_get_opt_param_longlong__input_paramsP.cCP.l-l"></span><span class="target" id="parser_8h_1acd15b9d5b8d687fedaa2c9461bd96a18"></span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_longlong</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">def</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv429parser_get_opt_param_longlongP12input_paramsPKcx" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional long long parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>def</strong> – Default value of the parameter of not found. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the parameter found </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427parser_get_opt_param_stringP12input_paramsPKcPcPKc">
+<span id="_CPPv327parser_get_opt_param_stringP12input_paramsPKcPcPKc"></span><span id="_CPPv227parser_get_opt_param_stringP12input_paramsPKcPcPKc"></span><span id="parser_get_opt_param_string__input_paramsP.cCP.cP.cCP"></span><span class="target" id="parser_8h_1a147548ed6be68b1ce1734dcec76fe9ea"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_string</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">retParam</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">def</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427parser_get_opt_param_stringP12input_paramsPKcPcPKc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve string parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>def</strong> – Default value of the parameter of not found. </p></li>
+<li><p><strong>retParam</strong> – (return) Value of the parameter found </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="array-accessors">
+<h2>Array accessors<a class="headerlink" href="#array-accessors" title="Link to this heading"></a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427parser_get_param_char_arrayP12input_paramsPKciPc">
+<span id="_CPPv327parser_get_param_char_arrayP12input_paramsPKciPc"></span><span id="_CPPv227parser_get_param_char_arrayP12input_paramsPKciPc"></span><span id="parser_get_param_char_array__input_paramsP.cCP.i.cP"></span><span class="target" id="parser_8h_1aa63c8dc846efc9acc800d39a045a4569"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_char_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427parser_get_param_char_arrayP12input_paramsPKciPc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve char array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values expected. </p></li>
+<li><p><strong>values</strong> – Values of the parameter found, of size at least nvals. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426parser_get_param_int_arrayP12input_paramsPKciPi">
+<span id="_CPPv326parser_get_param_int_arrayP12input_paramsPKciPi"></span><span id="_CPPv226parser_get_param_int_arrayP12input_paramsPKciPi"></span><span id="parser_get_param_int_array__input_paramsP.cCP.i.iP"></span><span class="target" id="parser_8h_1a3bf4c22214ccce442d517c0028d57e82"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_int_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426parser_get_param_int_arrayP12input_paramsPKciPi" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve int array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values expected. </p></li>
+<li><p><strong>values</strong> – Values of the parameter found, of size at least nvals. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428parser_get_param_float_arrayP12input_paramsPKciPf">
+<span id="_CPPv328parser_get_param_float_arrayP12input_paramsPKciPf"></span><span id="_CPPv228parser_get_param_float_arrayP12input_paramsPKciPf"></span><span id="parser_get_param_float_array__input_paramsP.cCP.i.floatP"></span><span class="target" id="parser_8h_1a5eee70f1c4c63c5a6ec123a55a8d3cf8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_float_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428parser_get_param_float_arrayP12input_paramsPKciPf" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve float array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values expected. </p></li>
+<li><p><strong>values</strong> – Values of the parameter found, of size at least nvals. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv429parser_get_param_double_arrayP12input_paramsPKciPd">
+<span id="_CPPv329parser_get_param_double_arrayP12input_paramsPKciPd"></span><span id="_CPPv229parser_get_param_double_arrayP12input_paramsPKciPd"></span><span id="parser_get_param_double_array__input_paramsP.cCP.i.doubleP"></span><span class="target" id="parser_8h_1a7ca06672ef59b936a5d04132278a147b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_double_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv429parser_get_param_double_arrayP12input_paramsPKciPd" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve double array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values expected. </p></li>
+<li><p><strong>values</strong> – Values of the parameter found, of size at least nvals. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv431parser_get_param_longlong_arrayP12input_paramsPKciPx">
+<span id="_CPPv331parser_get_param_longlong_arrayP12input_paramsPKciPx"></span><span id="_CPPv231parser_get_param_longlong_arrayP12input_paramsPKciPx"></span><span id="parser_get_param_longlong_array__input_paramsP.cCP.i.l-lP"></span><span class="target" id="parser_8h_1aaa30d9b26f4f59d4f0c6fe7f9ce02dfd"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_longlong_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv431parser_get_param_longlong_arrayP12input_paramsPKciPx" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve long long array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values expected. </p></li>
+<li><p><strong>values</strong> – Values of the parameter found, of size at least nvals. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv431parser_get_opt_param_char_arrayP12input_paramsPKciPc">
+<span id="_CPPv331parser_get_opt_param_char_arrayP12input_paramsPKciPc"></span><span id="_CPPv231parser_get_opt_param_char_arrayP12input_paramsPKciPc"></span><span id="parser_get_opt_param_char_array__input_paramsP.cCP.i.cP"></span><span class="target" id="parser_8h_1a3ffb97987214837b1de8e0908ad6efb7"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_char_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv431parser_get_opt_param_char_arrayP12input_paramsPKciPc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional char array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values expected. </p></li>
+<li><p><strong>values</strong> – Values of the parameter found, of size at least nvals. If the parameter is not found these values will be returned unmodified, so should be set to the default values. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>whether the parameter has been found. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv430parser_get_opt_param_int_arrayP12input_paramsPKciPi">
+<span id="_CPPv330parser_get_opt_param_int_arrayP12input_paramsPKciPi"></span><span id="_CPPv230parser_get_opt_param_int_arrayP12input_paramsPKciPi"></span><span id="parser_get_opt_param_int_array__input_paramsP.cCP.i.iP"></span><span class="target" id="parser_8h_1a3c6a41dfbb9fd3d140f6fdd3c39a563b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_int_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv430parser_get_opt_param_int_arrayP12input_paramsPKciPi" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional int array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values expected. </p></li>
+<li><p><strong>values</strong> – Values of the parameter found, of size at least nvals. If the parameter is not found these values will be returned unmodified, so should be set to the default values. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>whether the parameter has been found. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv432parser_get_opt_param_float_arrayP12input_paramsPKciPf">
+<span id="_CPPv332parser_get_opt_param_float_arrayP12input_paramsPKciPf"></span><span id="_CPPv232parser_get_opt_param_float_arrayP12input_paramsPKciPf"></span><span id="parser_get_opt_param_float_array__input_paramsP.cCP.i.floatP"></span><span class="target" id="parser_8h_1a791b732b47f51f50bb53251edd02f741"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_float_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv432parser_get_opt_param_float_arrayP12input_paramsPKciPf" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional float array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values expected. </p></li>
+<li><p><strong>values</strong> – Values of the parameter found, of size at least nvals. If the parameter is not found these values will be returned unmodified, so should be set to the default values. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>whether the parameter has been found. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv433parser_get_opt_param_double_arrayP12input_paramsPKciPd">
+<span id="_CPPv333parser_get_opt_param_double_arrayP12input_paramsPKciPd"></span><span id="_CPPv233parser_get_opt_param_double_arrayP12input_paramsPKciPd"></span><span id="parser_get_opt_param_double_array__input_paramsP.cCP.i.doubleP"></span><span class="target" id="parser_8h_1ad713de47b807a3d728d9675bc07645ee"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_double_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv433parser_get_opt_param_double_arrayP12input_paramsPKciPd" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional double array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values expected. </p></li>
+<li><p><strong>values</strong> – Values of the parameter found, of size at least nvals. If the parameter is not found these values will be returned unmodified, so should be set to the default values. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>whether the parameter has been found. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv435parser_get_opt_param_longlong_arrayP12input_paramsPKciPx">
+<span id="_CPPv335parser_get_opt_param_longlong_arrayP12input_paramsPKciPx"></span><span id="_CPPv235parser_get_opt_param_longlong_arrayP12input_paramsPKciPx"></span><span id="parser_get_opt_param_longlong_array__input_paramsP.cCP.i.l-lP"></span><span class="target" id="parser_8h_1ac41f4b79ab19f32f728426dc04a38a06"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_longlong_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="kt"><span class="pre">long</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv435parser_get_opt_param_longlong_arrayP12input_paramsPKciPx" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional long long array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values expected. </p></li>
+<li><p><strong>values</strong> – Values of the parameter found, of size at least nvals. If the parameter is not found these values will be returned unmodified, so should be set to the default values. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>whether the parameter has been found. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="string-array-accessors">
+<h2>String array accessors<a class="headerlink" href="#string-array-accessors" title="Link to this heading"></a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv429parser_get_param_string_arrayP12input_paramsPKcPiPPPc">
+<span id="_CPPv329parser_get_param_string_arrayP12input_paramsPKcPiPPPc"></span><span id="_CPPv229parser_get_param_string_arrayP12input_paramsPKcPiPPPc"></span><span id="parser_get_param_string_array__input_paramsP.cCP.iP.cPPP"></span><span class="target" id="parser_8h_1affa43ba002ca318db19d754ab984c0f8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_param_string_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv429parser_get_param_string_arrayP12input_paramsPKcPiPPPc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve string array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values located. </p></li>
+<li><p><strong>values</strong> – pointer to an array of [nval] pointers to the strings. Note this must be freed by a call to parser_free_param_string_array when no longer required. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv433parser_get_opt_param_string_arrayP12input_paramsPKcPiPPPciA_PKc">
+<span id="_CPPv333parser_get_opt_param_string_arrayP12input_paramsPKcPiPPPciA_PKc"></span><span id="_CPPv233parser_get_opt_param_string_arrayP12input_paramsPKcPiPPPciA_PKc"></span><span id="parser_get_opt_param_string_array__input_paramsP.cCP.iP.cPPP.i.cCPA"></span><span class="target" id="parser_8h_1afcc6caac8065090473e60408acc79518"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_get_opt_param_string_array</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv412input_params" title="input_params"><span class="n"><span class="pre">input_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ndef</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">def</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv433parser_get_opt_param_string_arrayP12input_paramsPKcPiPPPciA_PKc" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieve optional string array parameter from structure. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> – Structure that holds the parameters </p></li>
+<li><p><strong>name</strong> – Name of the parameter to be found </p></li>
+<li><p><strong>nval</strong> – number of values located. </p></li>
+<li><p><strong>values</strong> – pointer to an array of [nval] pointers to the strings. Note this must be freed by a call to parser_free_param_string_array when no longer required. </p></li>
+<li><p><strong>ndef</strong> – the number of default values. </p></li>
+<li><p><strong>def</strong> – the default values as an array of pointers to strings. Note copied to values if used. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>whether the parameter was found or not. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv430parser_free_param_string_arrayiPPc">
+<span id="_CPPv330parser_free_param_string_arrayiPPc"></span><span id="_CPPv230parser_free_param_string_arrayiPPc"></span><span id="parser_free_param_string_array__i.cPP"></span><span class="target" id="parser_8h_1a047c002c0f0197974285afdfca567403"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parser_free_param_string_array</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nval</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv430parser_free_param_string_arrayiPPc" title="Link to this definition"></a><br /></dt>
+<dd><p>Free string array allocated by parser_get_param_string_array. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nval</strong> – number of strings returned. </p></li>
+<li><p><strong>values</strong> – pointer to the returned values. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="string-helpers">
+<h2>String helpers<a class="headerlink" href="#string-helpers" title="Link to this heading"></a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv412trim_leadingPc">
+<span id="_CPPv312trim_leadingPc"></span><span id="_CPPv212trim_leadingPc"></span><span id="trim_leading__cP"></span><span class="target" id="parser_8h_1a9b9dd0af203fd8f1e4c0735e63e6798d"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">trim_leading</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">s</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412trim_leadingPc" title="Link to this definition"></a><br /></dt>
+<dd><p>trim leading white space from a string. </p>
+<p>Returns pointer to first character.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>s</strong> – the string. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the result. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv413trim_trailingPc">
+<span id="_CPPv313trim_trailingPc"></span><span id="_CPPv213trim_trailingPc"></span><span id="trim_trailing__cP"></span><span class="target" id="parser_8h_1aa0cc5500bd6d332da3b6e3b5d8befc9a"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">trim_trailing</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">s</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413trim_trailingPc" title="Link to this definition"></a><br /></dt>
+<dd><p>trim trailing white space from a string. </p>
+<p>Modifies the string by adding a NULL to the end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>s</strong> – the string. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the result. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv49trim_bothPc">
+<span id="_CPPv39trim_bothPc"></span><span id="_CPPv29trim_bothPc"></span><span id="trim_both__cP"></span><span class="target" id="parser_8h_1a8f32b8f109ef26f1c92edab3614551c8"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">trim_both</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">s</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49trim_bothPc" title="Link to this definition"></a><br /></dt>
+<dd><p>trim leading and trailing white space from a string. </p>
+<p>Can modify the string by adding a NULL to the end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>s</strong> – the string. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the result. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="implementation-notes">
+<h2>Implementation notes<a class="headerlink" href="#implementation-notes" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">parser.cc</span></code> also contains file-local helper routines and macro-generated
+functions used by the public API above. They are treated as implementation
+details here. The comments already present in <code class="docutils literal notranslate"><span class="pre">parser.cc</span></code> are available in
+the raw Doxygen output, but they are not pulled into this Sphinx page to avoid
+including undocumented macro-generated entries.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="integrate.html" class="btn btn-neutral float-left" title="Adaptive integration routine" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="constants.html" class="btn btn-neutral float-right" title="Fixed constants" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

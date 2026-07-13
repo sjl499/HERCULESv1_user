@@ -1,0 +1,329 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermal profile &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Code file structure" href="../File_structure/index.html" />
+    <link rel="prev" title="EOS/material class" href="material.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Custom/index.html">Other functions and namespaces</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Class objects</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="params.html">Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="planet.html">Planet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layer.html">Concentric layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="material.html">EOS/material class</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Thermal profile</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv414thermo_profile"><code class="docutils literal notranslate"><span class="pre">thermo_profile</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile12write_binaryERNSt8ofstreamEi"><code class="docutils literal notranslate"><span class="pre">write_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile11read_binaryERNSt8ifstreamEi"><code class="docutils literal notranslate"><span class="pre">read_binary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile10read_asciiEv"><code class="docutils literal notranslate"><span class="pre">read_ascii()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile12calc_S_flag1Ed"><code class="docutils literal notranslate"><span class="pre">calc_S_flag1()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile9flag_typeE"><code class="docutils literal notranslate"><span class="pre">flag_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile7NpointsE"><code class="docutils literal notranslate"><span class="pre">Npoints</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile9file_nameE"><code class="docutils literal notranslate"><span class="pre">file_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile1mE"><code class="docutils literal notranslate"><span class="pre">m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile1SE"><code class="docutils literal notranslate"><span class="pre">S</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile3rhoE"><code class="docutils literal notranslate"><span class="pre">rho</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile3GPEE"><code class="docutils literal notranslate"><span class="pre">GPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile1UE"><code class="docutils literal notranslate"><span class="pre">U</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile2KEE"><code class="docutils literal notranslate"><span class="pre">KE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N14thermo_profile4EtotE"><code class="docutils literal notranslate"><span class="pre">Etot</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Class objects</a></li>
+      <li class="breadcrumb-item active">Thermal profile</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="thermal-profile">
+<h1>Thermal profile<a class="headerlink" href="#thermal-profile" title="Link to this heading"></a></h1>
+<dl class="cpp class" id="hug-tab-thermo-profile-class">
+<dt class="sig sig-object cpp" id="_CPPv414thermo_profile">
+<span id="_CPPv314thermo_profile"></span><span id="_CPPv214thermo_profile"></span><span id="thermo_profile"></span><span class="target" id="classthermo__profile"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thermo_profile</span></span></span><a class="headerlink" href="#_CPPv414thermo_profile" title="Link to this definition"></a><br /></dt>
+<dd><p>Class to store the thermal profile for a material. </p>
+<p>The <code class="docutils literal notranslate"><span class="pre">thermo_profile</span></code> class stores the data needed to set the thermal state
+of a material layer. The profile option is selected by
+<code class="docutils literal notranslate"><span class="pre">Planet:flag_thermo_profile</span></code> and the profile file, if used, is specified
+by <code class="docutils literal notranslate"><span class="pre">Planet:thermo_profile_files</span></code>. See Section <a class="reference internal" href="../Thermal_pro/index.html#hug-sec-thermo"><span class="std std-ref">Thermal profile options</span></a>.</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile12write_binaryERNSt8ofstreamEi">
+<span id="_CPPv3N14thermo_profile12write_binaryERNSt8ofstreamEi"></span><span id="_CPPv2N14thermo_profile12write_binaryERNSt8ofstreamEi"></span><span id="thermo_profile::write_binary__std::ofstreamR.i"></span><span class="target" id="classthermo__profile_1aed525f888035d2c7bb89dc6672bb831a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ofstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile12write_binaryERNSt8ofstreamEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to write a thermal profile record to a binary file. </p>
+<p><p>See Section <a class="reference internal" href="../../Tools/output.html#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – Open binary output stream positioned at the place where the thermal profile record should be written. </p></li>
+<li><p><strong>flag_file_format</strong> – File format flag. If 1, write the current binary format, including the profile type, number of points, and file name.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile11read_binaryERNSt8ifstreamEi">
+<span id="_CPPv3N14thermo_profile11read_binaryERNSt8ifstreamEi"></span><span id="_CPPv2N14thermo_profile11read_binaryERNSt8ifstreamEi"></span><span id="thermo_profile::read_binary__std::ifstreamR.i"></span><span class="target" id="classthermo__profile_1afe6c7bfb8d93888fa703fd175d46d6c2"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_binary</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ifstream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">file</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile11read_binaryERNSt8ifstreamEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to read a thermal profile record from a binary file. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – Open binary input stream positioned at the start of the thermal profile record. </p></li>
+<li><p><strong>flag_file_format</strong> – File format flag. If 1, read the current binary format. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile10read_asciiEv">
+<span id="_CPPv3N14thermo_profile10read_asciiEv"></span><span id="_CPPv2N14thermo_profile10read_asciiEv"></span><span id="thermo_profile::read_ascii"></span><span class="target" id="classthermo__profile_1ad34deaca18787d1cc30b2aa463b8b871"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_ascii</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile10read_asciiEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to read a thermal profile structure from a given ASCII file. </p>
+<p>Reads the file specified by <a class="reference internal" href="#_CPPv4N14thermo_profile9file_nameE" title="thermo_profile::file_name"><code class="xref cpp cpp-member docutils literal notranslate"><span class="pre">thermo_profile::file_name</span></code></a>. For
+<code class="docutils literal notranslate"><span class="pre">flag_type</span></code> 1, the file is expected to contain nine header lines followed
+by comma-separated columns for <code class="docutils literal notranslate"><span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">S</span></code>, <code class="docutils literal notranslate"><span class="pre">rho</span></code>, <code class="docutils literal notranslate"><span class="pre">GPE</span></code>, <code class="docutils literal notranslate"><span class="pre">U</span></code>,
+<code class="docutils literal notranslate"><span class="pre">KE</span></code>, and <code class="docutils literal notranslate"><span class="pre">Etot</span></code>. The function populates the corresponding arrays and
+sets <a class="reference internal" href="#_CPPv4N14thermo_profile7NpointsE" title="thermo_profile::Npoints"><code class="xref cpp cpp-member docutils literal notranslate"><span class="pre">thermo_profile::Npoints</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile12calc_S_flag1Ed">
+<span id="_CPPv3N14thermo_profile12calc_S_flag1Ed"></span><span id="_CPPv2N14thermo_profile12calc_S_flag1Ed"></span><span id="thermo_profile::calc_S_flag1__double"></span><span class="target" id="classthermo__profile_1a8772abfbc7651b08c89afc8529aa984f"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_S_flag1</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">m</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14thermo_profile12calc_S_flag1Ed" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate entropy for a given integrated mass. </p>
+<p><p>Used for <code class="docutils literal notranslate"><span class="pre">flag_type</span></code> 1, the mass-entropy relation described in
+Section <a class="reference internal" href="../Thermal_pro/index.html#hug-sec-thermo"><span class="std std-ref">Thermal profile options</span></a>.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>m</strong> – Integrated mass at which to calculate entropy. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Entropy interpolated from the stored mass-entropy profile, or the nearest endpoint value if the input lies outside the tabulated range.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile9flag_typeE">
+<span id="_CPPv3N14thermo_profile9flag_typeE"></span><span id="_CPPv2N14thermo_profile9flag_typeE"></span><span id="thermo_profile::flag_type__i"></span><span class="target" id="classthermo__profile_1ab938e0065a6affdd6724f2ef53b257de"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N14thermo_profile9flag_typeE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Flag for determining the type of thermal profile used.</p>
+<p>0: Fixed <span class="math notranslate nohighlight">\(\rho\)</span>-<span class="math notranslate nohighlight">\(p\)</span> profile as set by the EOS.</p>
+<p>1: Entropy as a function of integrated mass.</p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile7NpointsE">
+<span id="_CPPv3N14thermo_profile7NpointsE"></span><span id="_CPPv2N14thermo_profile7NpointsE"></span><span id="thermo_profile::Npoints__i"></span><span class="target" id="classthermo__profile_1ae93acf41a9af4d371eef86e80a4f29c2"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Npoints</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N14thermo_profile7NpointsE" title="Link to this definition"></a><br /></dt>
+<dd><p>Number of points describing the thermal profile.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile9file_nameE">
+<span id="_CPPv3N14thermo_profile9file_nameE"></span><span id="_CPPv2N14thermo_profile9file_nameE"></span><span id="thermo_profile::file_name__ss"></span><span class="target" id="classthermo__profile_1aba5aad3e681d46336c6def36a7117467"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">file_name</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile9file_nameE" title="Link to this definition"></a><br /></dt>
+<dd><p>File name and location for the thermal profile, if used.</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile1mE">
+<span id="_CPPv3N14thermo_profile1mE"></span><span id="_CPPv2N14thermo_profile1mE"></span><span id="thermo_profile::m__std::vector:double:"></span><span class="target" id="classthermo__profile_1a990a215aab27e469f22325b140e79029"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">m</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile1mE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Integrated mass that defines the thermal profile for some options.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(M_{\rm int}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile1SE">
+<span id="_CPPv3N14thermo_profile1SE"></span><span id="_CPPv2N14thermo_profile1SE"></span><span id="thermo_profile::S__std::vector:double:"></span><span class="target" id="classthermo__profile_1a361e3e28939a2d56a7270aed7101b7b2"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile1SE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Entropy points for the thermal profile.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(S\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile3rhoE">
+<span id="_CPPv3N14thermo_profile3rhoE"></span><span id="_CPPv2N14thermo_profile3rhoE"></span><span id="thermo_profile::rho__std::vector:double:"></span><span class="target" id="classthermo__profile_1a2c5316bbb75c977a1afc43e39598ff72"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rho</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile3rhoE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Density points for the thermal profile.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(\rho\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile3GPEE">
+<span id="_CPPv3N14thermo_profile3GPEE"></span><span id="_CPPv2N14thermo_profile3GPEE"></span><span id="thermo_profile::GPE__std::vector:double:"></span><span class="target" id="classthermo__profile_1a27d0514368ac9239333fe5008c2b5996"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GPE</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile3GPEE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Gravitational potential energy.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(E_{\rm g}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile1UE">
+<span id="_CPPv3N14thermo_profile1UE"></span><span id="_CPPv2N14thermo_profile1UE"></span><span id="thermo_profile::U__std::vector:double:"></span><span class="target" id="classthermo__profile_1a7e39fad3b178bb45a519c6a9eff5de04"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile1UE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Internal energy.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(E\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile2KEE">
+<span id="_CPPv3N14thermo_profile2KEE"></span><span id="_CPPv2N14thermo_profile2KEE"></span><span id="thermo_profile::KE__std::vector:double:"></span><span class="target" id="classthermo__profile_1a061b05610160fd6e38c86b84bfce60b5"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KE</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile2KEE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Kinetic energy.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(E_{\rm K}\)</span></p>
+</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N14thermo_profile4EtotE">
+<span id="_CPPv3N14thermo_profile4EtotE"></span><span id="_CPPv2N14thermo_profile4EtotE"></span><span id="thermo_profile::Etot__std::vector:double:"></span><span class="target" id="classthermo__profile_1a450a97655ca0c99baf5165e77022dd69"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Etot</span></span></span><a class="headerlink" href="#_CPPv4N14thermo_profile4EtotE" title="Link to this definition"></a><br /></dt>
+<dd><p><p>Total energy.</p>
+<p>Symbol in theory: <span class="math notranslate nohighlight">\(E_{\rm tot}\)</span></p>
+</p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="material.html" class="btn btn-neutral float-left" title="EOS/material class" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../File_structure/index.html" class="btn btn-neutral float-right" title="Code file structure" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

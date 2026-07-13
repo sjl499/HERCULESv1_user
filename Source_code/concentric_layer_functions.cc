@@ -4,6 +4,12 @@ Functions for the class structure for a layer for the HERCULES code
 */
 #include "header.h"
 
+//Constructor and destructor
+// concentric_layer::concentric_layer(){
+// }
+// concentric_layer::~concentric_layer(){
+// }
+
 /////////////////////////////////////////////////////
 //Function to calculate the moment of inertia of a layer
 void concentric_layer::calc_I(std::vector< std::vector<double> >& Plegendre)
@@ -333,27 +339,33 @@ std::vector<double> concentric_layer::calc_K(std::vector< std::vector<double> >&
 
 ///////////////////////////////////////////////////////////////
 //Function to write planer to binary
-void concentric_layer::write_binary(std::ofstream& file)
+void concentric_layer::write_binary(std::ofstream& file, int flag_file_format)
 {
-  //write out the size constraining parameters
-  file.write ((char*)&Nmu, sizeof (int));
-  file.write ((char*)&kmax, sizeof (int));
+  switch (flag_file_format)
+    {
+    case 0: case 1:
+      {
+	//write out the size constraining parameters
+	file.write ((char*)&Nmu, sizeof (int));
+	file.write ((char*)&kmax, sizeof (int));
 
-  //write single parameter values
-  file.write ((char*)&omega, sizeof(double));
-  file.write ((char*)&rho, sizeof(double));
-  file.write ((char*)&M, sizeof(double));
-  file.write ((char*)&Vol, sizeof(double));
-  file.write ((char*)&a, sizeof(double));
-  file.write ((char*)&b, sizeof(double));
-  file.write ((char*)&I, sizeof(double));
+	//write single parameter values
+	file.write ((char*)&omega, sizeof(double));
+	file.write ((char*)&rho, sizeof(double));
+	file.write ((char*)&M, sizeof(double));
+	file.write ((char*)&Vol, sizeof(double));
+	file.write ((char*)&a, sizeof(double));
+	file.write ((char*)&b, sizeof(double));
+	file.write ((char*)&I, sizeof(double));
 
-  //write the vector of mu's and xi's
-  file.write (reinterpret_cast<const char*>(&mu[0]), Nmu*sizeof(double));
-  file.write (reinterpret_cast<const char*>(&xi[0]), Nmu*sizeof (double));
+	//write the vector of mu's and xi's
+	file.write (reinterpret_cast<const char*>(&mu[0]), Nmu*sizeof(double));
+	file.write (reinterpret_cast<const char*>(&xi[0]), Nmu*sizeof (double));
 
-  //write the Js
-  file.write (reinterpret_cast<const char*>(&Js[0]), (kmax+1)*sizeof(double));
+	//write the Js
+	file.write (reinterpret_cast<const char*>(&Js[0]), (kmax+1)*sizeof(double));
+      }
+    }
   
 }
 
@@ -361,41 +373,49 @@ void concentric_layer::write_binary(std::ofstream& file)
 
 ///////////////////////////////////////////////////////////////
 //Function to read planet from binary
-void concentric_layer::read_binary(std::ifstream& file)
+void concentric_layer::read_binary(std::ifstream& file, int flag_file_format)
 {
-  //read in the size defining parameters
-  file.read ((char*)&Nmu, sizeof (int));
-  file.read ((char*)&kmax, sizeof (int));
+  switch (flag_file_format)
+    {
+    case 0: case 1:
+      {
+	//read in the size defining parameters
+	file.read ((char*)&Nmu, sizeof (int));
+	file.read ((char*)&kmax, sizeof (int));
 
-  //write single parameter values
-  file.read ((char*)&omega, sizeof(double));
-  file.read ((char*)&rho, sizeof(double));
-  file.read ((char*)&M, sizeof(double));
-  file.read ((char*)&Vol, sizeof(double));
-  file.read ((char*)&a, sizeof(double));
-  file.read ((char*)&b, sizeof(double));
-  file.read ((char*)&I, sizeof(double));
+	//write single parameter values
+	file.read ((char*)&omega, sizeof(double));
+	file.read ((char*)&rho, sizeof(double));
+	file.read ((char*)&M, sizeof(double));
+	file.read ((char*)&Vol, sizeof(double));
+	file.read ((char*)&a, sizeof(double));
+	file.read ((char*)&b, sizeof(double));
+	file.read ((char*)&I, sizeof(double));
 
-  //resize and read the vector of mu's and xi's
-  mu.resize(Nmu);
-  file.read (reinterpret_cast<char*>(&mu[0]), Nmu*sizeof(double));
-  xi.resize(Nmu);
-  file.read (reinterpret_cast<char*>(&xi[0]), Nmu*sizeof(double));
+	//resize and read the vector of mu's and xi's
+	mu.resize(Nmu);
+	file.read (reinterpret_cast<char*>(&mu[0]), Nmu*sizeof(double));
+	xi.resize(Nmu);
+	file.read (reinterpret_cast<char*>(&xi[0]), Nmu*sizeof(double));
 
-  //read in the Js
-  Js.resize(kmax+1);
-  file.read (reinterpret_cast<char*>(&Js[0]), (kmax+1)*sizeof(double));
+	//read in the Js
+	Js.resize(kmax+1);
+	file.read (reinterpret_cast<char*>(&Js[0]), (kmax+1)*sizeof(double));
 
-  //define the size of the other arrays
-  Nbar_mu.resize(kmax+1);
-  Kbar_mu.resize(kmax+1);
-  Nbar_integrand.resize(kmax+1);
-  Kbar_integrand.resize(kmax+1);
-  for (int k=0; k<(kmax+1); ++k){
-    Nbar_integrand[k].resize(Nmu);
-    Kbar_integrand[k].resize(Nmu);
-    Nbar_mu[k].resize(Nmu);
-    Kbar_mu[k].resize(Nmu);
-  }	
+	//define the size of the other arrays
+	Nbar_mu.resize(kmax+1);
+	Kbar_mu.resize(kmax+1);
+	Nbar_integrand.resize(kmax+1);
+	Kbar_integrand.resize(kmax+1);
+	for (int k=0; k<(kmax+1); ++k){
+	  Nbar_integrand[k].resize(Nmu);
+	  Kbar_integrand[k].resize(Nmu);
+	  Nbar_mu[k].resize(Nmu);
+	  Kbar_mu[k].resize(Nmu);
+	}
+      }
+    }
+
+  return;
 
 }

@@ -41,17 +41,47 @@ The header file for the HERCULES code
 #include "parameters_class.h"
 #include "concentric_layer_class.h"
 #include "EOS_class.h"
+#include "thermo_profile_class.h"
 #include "planet_class.h"
-
 
 //include the io functions
 #include "io_routines.h"
+#include "parser.h"
 
-//For developmetn only
+
+//For development only
 #include <ctime>
+#include <typeinfo>
 
 //functions defined in other files
+/**
+ * \brief Initialize the HERCULES structure before iteration.
+ *
+ * \param p Planet structure populated during initialization.
+ * \param params Parameters controlling the run.
+ *
+ * \rst
+ * The initialization routine reads the parameter file, sets up the starting
+ * structure according to ``Initialization:flag_start``, calculates the initial
+ * structure properties, and prepares the potential at each spheroid equator.
+ * See Section :ref:`HUG-sec-program-flow`.
+ * \endrst
+ */
 void initialisation(planet& p, parameters& params);
+
+/**
+ * \brief Iterate the HERCULES structure toward equilibrium.
+ *
+ * \param p Planet structure to update.
+ * \param params Parameters controlling convergence, output, mass control, and
+ * AM control.
+ *
+ * \rst
+ * This routine performs the main shape iteration and the nested mass/AM control
+ * iteration until the convergence criterion or iteration limit is reached. See
+ * Section :ref:`HUG-sec-program-flow`.
+ * \endrst
+ */
 void itterate(planet& p, parameters& params);
 
 

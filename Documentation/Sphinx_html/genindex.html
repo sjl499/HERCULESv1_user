@@ -1,0 +1,666 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Index &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=bdd9a24e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f22a2a9c"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/acquiring.html">Acquiring HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/compiling.html">Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/running.html">Running the code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/output.html">Understanding the output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/Testing/index.html">Code performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/citing.html">Citing HERCULES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/papers.html">Example research outputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Overview/acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Options and functions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/index.html">Numerical implementation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/algorithm.html">Outline of algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/program_flow.html">Top-level program flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Input/index.html">Parameter file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Setup/index.html">Planet model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Initialization/index.html">Initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/shape.html">Iteration to find the shape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/EOS/index.html">Equations of state (EOS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Thermal_pro/index.html">Thermal profile options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Mass_conc/index.html">Mass control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/AM_conc/index.html">Rotation control options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/planet_arrays.html">Calculating arrays of bodies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Integrals/index.html">Integrated quantities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Custom/index.html">Other functions and namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/Structures/index.html">Class objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/File_structure/index.html">Code file structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Numerics/known_issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Tools/output.html">Output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tools/Python/index.html">Python analysis package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tools/Internal/index.html">Internally computed derived values</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theoretical background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Theory/index.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Theory/table_of_var.html">Table of variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Theory/bib.html">Bibliography</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Index</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#C"><strong>C</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Structures/layer.html#_CPPv416concentric_layer">concentric_layer (C++ class)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer1aE">concentric_layer::a (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer1bE">concentric_layer::b (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer6calc_IERNSt6vectorINSt6vectorIdEEEE">concentric_layer::calc_I (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer7calc_JsERNSt6vectorINSt6vectorIdEEEE">concentric_layer::calc_Js (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer6calc_KERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid">concentric_layer::calc_K (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer6calc_MEv">concentric_layer::calc_M (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer9calc_MbarERNSt6vectorINSt6vectorIdEEEE">concentric_layer::calc_Mbar (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer9calc_mu_rEdRNSt6vectorIdE8iteratorERi">concentric_layer::calc_mu_r (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer6calc_NERNSt6vectorINSt6vectorIdEEEEdRNSt6vectorIdE8iteratorERid">concentric_layer::calc_N (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer9calc_PbarEid">concentric_layer::calc_Pbar (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer10calc_VRegIERNSt6vectorINSt6vectorIdEEEEdi">concentric_layer::calc_VRegI (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer11calc_VRegIIERNSt6vectorINSt6vectorIdEEEEdi">concentric_layer::calc_VRegII (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer11calc_VRegIVERNSt6vectorINSt6vectorIdEEEEdi">concentric_layer::calc_VRegIV (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer1IE">concentric_layer::I (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer2JsE">concentric_layer::Js (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer14Kbar_integrandE">concentric_layer::Kbar_integrand (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer7Kbar_muE">concentric_layer::Kbar_mu (C++ member)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer4kmaxE">concentric_layer::kmax (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer1ME">concentric_layer::M (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer4MbarE">concentric_layer::Mbar (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer2muE">concentric_layer::mu (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer14Nbar_integrandE">concentric_layer::Nbar_integrand (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer7Nbar_muE">concentric_layer::Nbar_mu (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer3NmuE">concentric_layer::Nmu (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer5omegaE">concentric_layer::omega (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE">concentric_layer::precalc_Kbar (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE">concentric_layer::precalc_Nbar (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer11read_binaryERNSt8ifstreamEi">concentric_layer::read_binary (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer3rhoE">concentric_layer::rho (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer3VolE">concentric_layer::Vol (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer12write_binaryERNSt8ofstreamEi">concentric_layer::write_binary (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/layer.html#_CPPv4N16concentric_layer2xiE">concentric_layer::xi (C++ member)</a>
+</li>
+      <li><a href="Numerics/Custom/constants.html#_CPPv45CONST">CONST (C++ type)</a>
+</li>
+      <li><a href="Numerics/Custom/constants.html#_CPPv4N5CONST1GE">CONST::G (C++ member)</a>
+</li>
+      <li><a href="Numerics/Custom/constants.html#_CPPv4N5CONST3LEME">CONST::LEM (C++ member)</a>
+</li>
+      <li><a href="Numerics/Custom/constants.html#_CPPv4N5CONST6MEarthE">CONST::MEarth (C++ member)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Structures/material.html#_CPPv43EOS">EOS (C++ class)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS8calc_varENSt6vectorIdEENSt6vectorINSt6stringEEENSt6vectorINSt6stringEEE">EOS::calc_var (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS4carrE">EOS::carr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS5carrTE">EOS::carrT (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS5cvarrE">EOS::cvarr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS6cvarrTE">EOS::cvarrT (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS4EarrE">EOS::Earr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS5EarrTE">EOS::EarrT (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS8EOS_typeE">EOS::EOS_type (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS9ext_fnameE">EOS::ext_fname (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS4FarrE">EOS::Farr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS5FarrTE">EOS::FarrT (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS8flag_EOSE">EOS::flag_EOS (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS8flag_extE">EOS::flag_ext (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS11flag_interpE">EOS::flag_interp (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS11KPAflag_arrE">EOS::KPAflag_arr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS12KPAflag_arrTE">EOS::KPAflag_arrT (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS11MDQflag_arrE">EOS::MDQflag_arr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS12MDQflag_arrTE">EOS::MDQflag_arrT (C++ member)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS5NdataE">EOS::Ndata (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS6Ndata2E">EOS::Ndata2 (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS1pE">EOS::p (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS4parrE">EOS::parr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS5parrTE">EOS::parrT (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS11read_binaryERNSt8ifstreamEi">EOS::read_binary (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS12read_EOSfileENSt6stringENSt6stringE">EOS::read_EOSfile (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS3rhoE">EOS::rho (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS14rho_interp_minE">EOS::rho_interp_min (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS6rhoarrE">EOS::rhoarr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS7rhoarrTE">EOS::rhoarrT (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS1SE">EOS::S (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS4SarrE">EOS::Sarr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS5SarrTE">EOS::SarrT (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS9std_fnameE">EOS::std_fname (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS1TE">EOS::T (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS4TarrE">EOS::Tarr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS5TarrTE">EOS::TarrT (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/material.html#_CPPv4N3EOS12write_binaryERNSt8ofstreamEi">EOS::write_binary (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/program_flow.html#_CPPv414initialisationR6planetR10parameters">initialisation (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv412input_params">input_params (C++ struct)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Custom/integrate.html#_CPPv49integrateRNSt6vectorIdEEdii">integrate (C++ function)</a>
+</li>
+      <li><a href="Numerics/program_flow.html#_CPPv48itterateR6planetR10parameters">itterate (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/program_flow.html#_CPPv44mainiPPc">main (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Structures/params.html#_CPPv410parameters">parameters (C++ class)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters3dxiE">parameters::dxi (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters15flag_array_tollE">parameters::flag_array_toll (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters22flag_format_start_fileE">parameters::flag_format_start_file (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters18flag_input_versionE">parameters::flag_input_version (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters15flag_iter_printE">parameters::flag_iter_print (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters10flag_LconcE">parameters::flag_Lconc (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters10flag_MconcE">parameters::flag_Mconc (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters11flag_namingE">parameters::flag_naming (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters18flag_output_formatE">parameters::flag_output_format (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters13flag_run_modeE">parameters::flag_run_mode (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters10flag_startE">parameters::flag_start (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters15flag_subversionE">parameters::flag_subversion (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters14flag_verbosityE">parameters::flag_verbosity (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters12flag_versionE">parameters::flag_version (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters10input_fileE">parameters::input_file (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters10Ndiv_XstepE">parameters::Ndiv_Xstep (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters8nint_maxE">parameters::nint_max (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters11omega_paramE">parameters::omega_param (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters10output_dirE">parameters::output_dir (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters11read_binaryERNSt8ifstreamEi">parameters::read_binary (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters8run_nameE">parameters::run_name (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters13run_name_baseE">parameters::run_name_base (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters10start_fileE">parameters::start_file (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters17thermo_var_outputE">parameters::thermo_var_output (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters4tollE">parameters::toll (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters10toll_arrayE">parameters::toll_array (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters12write_binaryERNSt8ofstreamEi">parameters::write_binary (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters6XfinalE">parameters::Xfinal (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters11xi_nint_maxE">parameters::xi_nint_max (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters7xi_tollE">parameters::xi_toll (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters13xi_toll_arrayE">parameters::xi_toll_array (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/params.html#_CPPv4N10parameters5XstepE">parameters::Xstep (C++ member)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv423parser_does_param_existP12input_paramsPKc">parser_does_param_exist (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv430parser_free_param_string_arrayiPPc">parser_free_param_string_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv425parser_get_opt_param_charP12input_paramsPKcc">parser_get_opt_param_char (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv431parser_get_opt_param_char_arrayP12input_paramsPKciPc">parser_get_opt_param_char_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv427parser_get_opt_param_doubleP12input_paramsPKcd">parser_get_opt_param_double (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv433parser_get_opt_param_double_arrayP12input_paramsPKciPd">parser_get_opt_param_double_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv426parser_get_opt_param_floatP12input_paramsPKcf">parser_get_opt_param_float (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv432parser_get_opt_param_float_arrayP12input_paramsPKciPf">parser_get_opt_param_float_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv424parser_get_opt_param_intP12input_paramsPKci">parser_get_opt_param_int (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv430parser_get_opt_param_int_arrayP12input_paramsPKciPi">parser_get_opt_param_int_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv429parser_get_opt_param_longlongP12input_paramsPKcx">parser_get_opt_param_longlong (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv435parser_get_opt_param_longlong_arrayP12input_paramsPKciPx">parser_get_opt_param_longlong_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv427parser_get_opt_param_stringP12input_paramsPKcPcPKc">parser_get_opt_param_string (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv433parser_get_opt_param_string_arrayP12input_paramsPKcPiPPPciA_PKc">parser_get_opt_param_string_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv421parser_get_param_charP12input_paramsPKc">parser_get_param_char (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv427parser_get_param_char_arrayP12input_paramsPKciPc">parser_get_param_char_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv423parser_get_param_doubleP12input_paramsPKc">parser_get_param_double (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv429parser_get_param_double_arrayP12input_paramsPKciPd">parser_get_param_double_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv422parser_get_param_floatP12input_paramsPKc">parser_get_param_float (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv428parser_get_param_float_arrayP12input_paramsPKciPf">parser_get_param_float_array (C++ function)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Custom/parser.html#_CPPv420parser_get_param_intP12input_paramsPKc">parser_get_param_int (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv426parser_get_param_int_arrayP12input_paramsPKciPi">parser_get_param_int_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv425parser_get_param_longlongP12input_paramsPKc">parser_get_param_longlong (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv431parser_get_param_longlong_arrayP12input_paramsPKciPx">parser_get_param_longlong_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv423parser_get_param_stringP12input_paramsPKcPc">parser_get_param_string (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv429parser_get_param_string_arrayP12input_paramsPKcPiPPPc">parser_get_param_string_array (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv411parser_initPKcP12input_params">parser_init (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv419parser_print_paramsPK12input_params">parser_print_params (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv416parser_read_filePKcP12input_params">parser_read_file (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv46planet">planet (C++ class)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet4amaxE">planet::amax (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet6aspectE">planet::aspect (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet7calc_JsEv">planet::calc_Js (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet9calc_LoutEv">planet::calc_Lout (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet9calc_LtotEv">planet::calc_Ltot (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet18calc_Mint_materialEv">planet::calc_Mint_material (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet9calc_MoutEv">planet::calc_Mout (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet9calc_MtotEv">planet::calc_Mtot (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet6calc_QEdii">planet::calc_Q (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet6calc_VEdi">planet::calc_V (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet6calc_XEdii">planet::calc_X (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet4dpdrE">planet::dpdr (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet13flag_materialE">planet::flag_material (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet21initialise_ellipsoidsER10parameters">planet::initialise_ellipsoids (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet2JsE">planet::Js (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet4kmaxE">planet::kmax (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet6layersE">planet::layers (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet4LoutE">planet::Lout (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet4LtotE">planet::Ltot (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet8Ltot_tarE">planet::Ltot_tar (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet11M_materialsE">planet::M_materials (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet12material_layE">planet::material_lay (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet9materialsE">planet::materials (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet13Mint_materialE">planet::Mint_material (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet4MoutE">planet::Mout (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet4MtotE">planet::Mtot (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet8Mtot_tarE">planet::Mtot_tar (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet2muE">planet::mu (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet6NlayerE">planet::Nlayer (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet9NmaterialE">planet::Nmaterial (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet3NmuE">planet::Nmu (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet9omega_rotE">planet::omega_rot (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet5pcoreE">planet::pcore (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet9PlegendreE">planet::Plegendre (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet4pminE">planet::pmin (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet17precalc_PlegendreEv">planet::precalc_Plegendre (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet5pressE">planet::press (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet11read_binaryERNSt8ifstreamEiNSt6vectorINSt6stringEEE">planet::read_binary (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet8real_rhoE">planet::real_rho (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet7ref_rhoE">planet::ref_rho (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet15thermo_profilesE">planet::thermo_profiles (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet5UcoreE">planet::Ucore (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet7UlayersE">planet::Ulayers (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/planet.html#_CPPv4N6planet12write_binaryERNSt8ofstreamEiNSt6vectorINSt6stringEEE">planet::write_binary (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Tools/output.html#_CPPv421read_binary_structureR6planetR10parametersNSt6stringEi">read_binary_structure (C++ function)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Input/index.html#_CPPv410read_inputR6planetR10parameters">read_input (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv414thermo_profile">thermo_profile (C++ class)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile12calc_S_flag1Ed">thermo_profile::calc_S_flag1 (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile4EtotE">thermo_profile::Etot (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile9file_nameE">thermo_profile::file_name (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile9flag_typeE">thermo_profile::flag_type (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile3GPEE">thermo_profile::GPE (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile2KEE">thermo_profile::KE (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile1mE">thermo_profile::m (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile7NpointsE">thermo_profile::Npoints (C++ member)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile10read_asciiEv">thermo_profile::read_ascii (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile11read_binaryERNSt8ifstreamEi">thermo_profile::read_binary (C++ function)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile3rhoE">thermo_profile::rho (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile1SE">thermo_profile::S (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile1UE">thermo_profile::U (C++ member)</a>
+</li>
+      <li><a href="Numerics/Structures/thermal.html#_CPPv4N14thermo_profile12write_binaryERNSt8ofstreamEi">thermo_profile::write_binary (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv49trim_bothPc">trim_both (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv412trim_leadingPc">trim_leading (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/parser.html#_CPPv413trim_trailingPc">trim_trailing (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv47VecDoub">VecDoub (C++ type)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4I0EN7VecDoub11Mat2DRotateENSt6vectorINSt6vectorI1TEEEERNSt6vectorINSt6vectorI1TEEEE">VecDoub::Mat2DRotate (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub7ScalAddEdRNSt6vectorIdEE">VecDoub::ScalAdd (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub12ScalMultiplyEdRNSt6vectorIdEE">VecDoub::ScalMultiply (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub6VecAddERNSt6vectorIdEERNSt6vectorIdEE">VecDoub::VecAdd (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub9VecDivideERNSt6vectorIdEERNSt6vectorIdEE">VecDoub::VecDivide (C++ function)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub6VecExpERNSt6vectorIdEE">VecDoub::VecExp (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub11VecExponentEdRNSt6vectorIdEE">VecDoub::VecExponent (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub8VecGrad2ERNSt6vectorIdEERNSt6vectorIdEE">VecDoub::VecGrad2 (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub11VecMultiplyERNSt6vectorIdEERNSt6vectorIdEE">VecDoub::VecMultiply (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub6VecPowERNSt6vectorIdEEd">VecDoub::VecPow (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub11VecSubtractERNSt6vectorIdEERNSt6vectorIdEE">VecDoub::VecSubtract (C++ function)</a>
+</li>
+      <li><a href="Numerics/Custom/vector_math.html#_CPPv4N7VecDoub6VecSumERNSt6vectorIdEE">VecDoub::VecSum (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="Tools/output.html#_CPPv422write_binary_structureR6planetR10parametersNSt6stringEi">write_binary_structure (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Simon J. Lock.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

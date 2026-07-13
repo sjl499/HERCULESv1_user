@@ -1,0 +1,7 @@
+name: hercules-build
+channels:
+  - conda-forge
+dependencies:
+  - cxx-compiler
+  - make
+  - libboost-headers=1.90.0

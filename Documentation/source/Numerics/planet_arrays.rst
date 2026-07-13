@@ -23,7 +23,7 @@ HERCULES has options to either calculate the structure of a single body or to ca
 
     
 ``Planet:Mtot``
-    Float. If an array of different mass structures is to be calculated (i.e., ``Main:flag_run_mode`` is 2) then the value of this parameter gives the initial mass of each layer for the intial body in the array. For other options, this parameter can be used to set the mass for all bodies if ``Iteration:flag_Mconc`` is 1 or 2.
+    Float. If an array of different mass structures is to be calculated (i.e., ``Main:flag_run_mode`` is 2) then the value of this parameter gives the initial mass of each layer for the initial body in the array. For other options, this parameter can be used to set the mass for all bodies if ``Iteration:flag_Mconc`` is 1 or 2.
 
     
 ``Planet_array_calc:Xfinal``

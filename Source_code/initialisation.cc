@@ -9,7 +9,7 @@ Function that sets up the HERCULES model before iteration
 void initialisation(planet& p, parameters& param)
 {
   if (param.flag_verbosity!=0){
-    std::cout << "Intialising " <<  std::endl;
+    std::cout << "Initialising " <<  std::endl;
   }
   //Read in the input data from the input file
   //This also reads in the EOS data

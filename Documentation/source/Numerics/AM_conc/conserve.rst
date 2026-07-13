@@ -7,7 +7,7 @@ Angular momentum conservation
 If ``Iteration:flag_Lconc`` is 1, the angular velocity of the body is updated on each iteration to conserve the angular momentum of the body as specified in ``Planet:Ltot`` in the input file.
 
 .. Warning::
-   Support for variable rotational profiles as implemenented in the original HERCULES depreciated after v1.1, as the implementation violated potential field theory. However, for completeness, the flawed implementation for variable rotation rates is given below. Future updates to HERCULES may include an updated, self-consistent version.
+   Support for variable rotational profiles as implemented in the original HERCULES was deprecated after v1.1, as the implementation violated potential field theory. However, for completeness, the flawed implementation for variable rotation rates is given below. Future updates to HERCULES may include an updated, self-consistent version.
 
   
 In potential theory, a conserved field is achieved only if the angular velocity is purely a function of distance from the rotation axis. In the current version of HERCULES, each layer has its own rotation rate. To have a conservative field each layer must have the same angular velocity. However, while iterating to find the equilibrium structure, the angular velocity of the body may exceed the angular velocity of a Keplerian orbit at the equator, i.e., the body may exceed the CoRoL. A super-Keplerian angular velocity leads to negative pressure gradients in the structure which breaks the requirement for a monotonically decreasing density with radius. It is hence helpful to allow the outer layers of the structure to be on sub-Keplerian orbits at intermediate iteration steps to allow the iteration to continue, as long as the final body is corotating. Otherwise, the structure of the final body is not accurately determined using a potential field method. 
@@ -178,5 +178,4 @@ Then the :math:`\omega_{\rm orb}` are compared with the present :math:`\omega_{\
 The :math:`\omega` of the non-corotating layers are then set to :math:`\omega_{\rm orb, i}`.
 Equation :eq:`HUG-eqn-AMconc` is then solved to give the new :math:`\omega_{\rm rot}` that conserves AM.
 The scheme is then iterated over to find an AM conserving angular velocity profile.
-
 

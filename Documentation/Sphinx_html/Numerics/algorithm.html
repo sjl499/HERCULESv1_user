@@ -115,7 +115,7 @@
              
   <section id="outline-of-algorithm">
 <span id="secnumalgo"></span><h1>Outline of algorithm<a class="headerlink" href="#outline-of-algorithm" title="Link to this heading"></a></h1>
-<p>Finding the equilibrium planetary structure in HERCULES is divided into a number of steps, outlined below and in <a class="reference internal" href="#hug-fig-algorythm"><span class="std std-numref">Fig. 12</span></a>.</p>
+<p>Finding the equilibrium planetary structure in HERCULES is divided into a number of steps, outlined below and in <a class="reference internal" href="#hug-fig-algorithm"><span class="std std-numref">Fig. 12</span></a>.</p>
 <ol class="arabic">
 <li><p><strong>Initialization</strong>: This section reads in the input files and initializes the structure before the iteration routine begins. The root for this section is the <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> function.</p>
 <blockquote>
@@ -126,7 +126,7 @@
 </ol>
 </div></blockquote>
 </li>
-<li><p><strong>Iteration:</strong> The main body of the code is a single iteration to find the equilibrium structure with two nested iterations for calculating the shape of each of the spheroids and controlling the mass and AM of the body. A schematic of the iteration is given in <a class="reference internal" href="#hug-fig-algorythm"><span class="std std-numref">Fig. 12</span></a> and we will describe the main steps below. The root for the iteration section of the code is the function <code class="docutils literal notranslate"><span class="pre">iterate</span></code>.</p>
+<li><p><strong>Iteration:</strong> The main body of the code is a single iteration to find the equilibrium structure with two nested iterations for calculating the shape of each of the spheroids and controlling the mass and AM of the body. A schematic of the iteration is given in <a class="reference internal" href="#hug-fig-algorithm"><span class="std std-numref">Fig. 12</span></a> and we will describe the main steps below. The root for the iteration section of the code is the function <code class="docutils literal notranslate"><span class="pre">iterate</span></code>.</p>
 <blockquote>
 <div><ol class="arabic">
 <li><p><strong>Shape iteration:</strong> The shape of the equipotential surfaces, corresponding to the potential at the equator of each of the spheroids from the previous iteration/initialization, is found. A Newton-Raphson method is used to find the <span class="math notranslate nohighlight">\(\xi_i\)</span> point corresponding to the solution for Equation <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(95)</a> at each <span class="math notranslate nohighlight">\(\mu_i\)</span> point on each surface (see <a class="reference internal" href="shape.html#hug-sec-shape"><span class="std std-ref">Iteration to find the shape</span></a>). The gradient of the function given in Equation <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(95)</a> is determined numerically by calculating the potential at <span class="math notranslate nohighlight">\(\xi\)</span> points separated by <span class="math notranslate nohighlight">\(\delta \xi\)</span>. This process is repeated for all the surface points. The structure of the body is kept constant throughout this process and only updated in the next step.</p></li>
@@ -153,7 +153,7 @@
 <li><p><strong>Output:</strong> The final structure is output to a binary file. A file containing the initial structure is also output at the end of the initialization step, and additional files can be output at the end of each full iteration.</p></li>
 </ol>
 <figure class="align-left" id="id1">
-<span id="hug-fig-algorythm"></span><img alt="../_images/HERCULES_algorythm2.png" src="../_images/HERCULES_algorythm2.png" />
+<span id="hug-fig-algorithm"></span><img alt="../_images/HERCULES_algorithm2.png" src="../_images/HERCULES_algorithm2.png" />
 <figcaption>
 <p><span class="caption-number">Fig. 12 </span><span class="caption-text">- Outline of HERCULES algorithm. Red indicates the shape iteration and blue the mass and AM control iteration.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>

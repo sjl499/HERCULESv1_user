@@ -19,7 +19,7 @@ integrand.resize(Nmu);
 for (int i=0; i<Nmu-1; ++i){
   integrand[i]=(8.0*M_PI/15.0)*rho*pow((xi[i]*a),5.0)*(1-Plegendre[1][i]);
   }
-integrand[Nmu-1]=0.0; //in case of rounding error do last term seperately
+integrand[Nmu-1]=0.0; //in case of rounding error do last term separately
 
  I=integrate(integrand, 1.0/(Nmu-1), 0, Nmu-1);
 
@@ -51,7 +51,7 @@ void concentric_layer::calc_M()
 
 
 /////////////////////////////////////////////////////
-//Function to precalcualte the Nbar integrand
+//Function to precalculate the Nbar integrand
 void concentric_layer::precalc_Nbar(std::vector< std::vector<double> >& Plegendre)
 {
   // for k=0
@@ -71,7 +71,7 @@ void concentric_layer::precalc_Nbar(std::vector< std::vector<double> >& Plegendr
   }
   }
 
-  //Calcualte the Nbar_mu values (i.e. the integral to each mu)
+  //Calculate the Nbar_mu values (i.e. the integral to each mu)
   int ind_mid=(int)(Nmu/2.0);
   for (int k=0; k<(kmax+1); ++k){
     //set the zero value and set the integral from 0 to 1
@@ -89,7 +89,7 @@ void concentric_layer::precalc_Nbar(std::vector< std::vector<double> >& Plegendr
 }
 
 /////////////////////////////////////////////////////
-//Function to precalcualte the Kbar integrand
+//Function to precalculate the Kbar integrand
 void concentric_layer::precalc_Kbar(std::vector< std::vector<double> >& Plegendre)
 {
   // for k=0
@@ -104,7 +104,7 @@ void concentric_layer::precalc_Kbar(std::vector< std::vector<double> >& Plegendr
     }
   }  
 
-  //Calcualte the Kbar_mu values (i.e. the integral to each mu)
+  //Calculate the Kbar_mu values (i.e. the integral to each mu)
   int ind_mid=(int)(Nmu/2.0);
   for (int k=0; k<(kmax+1); ++k){
     //set the zero value and set the integral from 0 to 1

@@ -30,7 +30,7 @@ Iteration:
     dxi:        1E-2    #Change in xi for calculating dQdxi
     flag_Mconc:    2    #Mass conservation flag (0=constant density, 1=density scaling, 2=radius scaling)
     flag_Lconc:    1    #AM conservation flag (0=constant omega, 1=conserve)
-    omega_param:    [0.92,0.1,2.0]         #Flag for setting non-uniform rotation. DEPRECIATED V1.1
+    omega_param:    [0.92,0.1,2.0]         #Flag for setting non-uniform rotation. DEPRECATED V1.1
 
 Planet:
     Nlayers:    30    #Number of layers in model

@@ -61,7 +61,7 @@ The main parameter file for HERCULES is in a modified `YAML <https://yaml.org/>`
    ``dxi``                        :math:`\delta\xi`                    Step size for calculation of the potential gradient in the shape iteration (Section :ref:`HUG-sec-shape`).
    ``flag_Mconc``                 :math:`\mathcal{F}_{\rm Mconc}`      Mass control flag (see Section :ref:`HUG-sec-Mconc`). 
    ``flag_Lconc``                 :math:`\mathcal{F}_{\rm Lconc}`      AM control flag (see Section :ref:`HUG-sec-AMconc`). 
-   ``omega_param``                :math:`\Omega_i`                     Depreciated. Array of parameters used to set the angular velocity profile.
+   ``omega_param``                :math:`\Omega_i`                     Deprecated. Array of parameters used to set the angular velocity profile.
    
    
    Planet:
@@ -89,7 +89,7 @@ The main parameter file for HERCULES is in a modified `YAML <https://yaml.org/>`
 
    ``Xfinal``                                                          Final AM or mass if calculating an array of planets (Section :ref:`HUG-sec-mode`)
    ``Xstep``                      :math:`\Delta X`                     AM or mass step for calculating arrays of planets (Section :ref:`HUG-sec-mode`).
-   ``Ndiv_Xstep``                                                      Number of times step can be divided when calcualting planet arrays (Section :ref:`HUG-sec-mode`).
+   ``Ndiv_Xstep``                                                      Number of times step can be divided when calculating planet arrays (Section :ref:`HUG-sec-mode`).
    ``flag_array_toll``                                                 Flag for whether to use a different initial tolerance for planet arrays before step division (Section :ref:`HUG-sec-mode`).
    ``toll_array``                                                      Tolerance for main and mass/AM iterations (Section :ref:`SecNumAlgo`) to use when calculating planet arrays until step division begins (Section :ref:`HUG-sec-mode`).
     ``xi_toll_array``                                                  Tolerance for shape iteration (Section :ref:`SecNumAlgo`) to use when calculating planet arrays until step division begins (Section :ref:`HUG-sec-mode`).
@@ -111,6 +111,6 @@ In addition to reading the scalar and array input parameters, ``read_input`` rea
 
 .. toctree::
    :maxdepth: 2
-   :caption: Depreciated input format
+   :caption: Deprecated input format
 	     
    v1_input

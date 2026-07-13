@@ -53,7 +53,7 @@ The parameters that control the shape iteration
 
 
 ``Iteration:xi_toll``
-   Float. Conergence tolerance that needs to be reached to terminate the shape iteration (:math:`\chi_{\rm toll}^{\xi}`, Equation :eq:`eqn-shape-conv`).
+   Float. Convergence tolerance that needs to be reached to terminate the shape iteration (:math:`\chi_{\rm toll}^{\xi}`, Equation :eq:`eqn-shape-conv`).
 
 
 ``Iteration:dxi``

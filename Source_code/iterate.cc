@@ -137,7 +137,7 @@ void iterate(planet& p, parameters& params)
       p.layers[count].calc_Js(p.Plegendre);
     }
 
-    //calculate the new equitorial gravity
+    //calculate the new equatorial gravity
     for (int count=0; count<p.Nlayer; ++count){
       p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
       p.Ulayers[count]+=p.calc_Q(p.layers[count].a, 0, count);
@@ -200,7 +200,7 @@ void iterate(planet& p, parameters& params)
 	  p.pcore=p.press[p.Nlayer-1]+p.real_rho[p.Nlayer-1]*(p.Ucore-p.Ulayers[p.Nlayer-1]);
 
 	  //Now use the pressure and thermal profile to recalculate the density
-	  //Do seperately for each layer to allow layers to have different thermal profiles
+	  //Do separately for each layer to allow layers to have different thermal profiles
 	  int Ntemp=0;
 	  for (int kk=0; kk<p.Nmaterial; ++kk){
 	    switch(p.thermo_profiles[kk].flag_type)
@@ -319,7 +319,7 @@ void iterate(planet& p, parameters& params)
 	  //Now these conservation options split
 	  if (params.flag_Mconc==1){
 	    //In this case we now scale the densities to give the total mass
-	    //There is a seperate scaling factor for each material layer
+	    //There is a separate scaling factor for each material layer
 	    std::vector<double> rho_scale;
 	    std::vector<int>::iterator pos;
 	    double temp_denominator, temp_numerator;
@@ -385,7 +385,7 @@ void iterate(planet& p, parameters& params)
 	  
 	  else {
 	    //In this case we change the radii to conserve mass
-	    //There is a seperate scaling factor for each material layer
+	    //There is a separate scaling factor for each material layer
 	    std::vector<double> a_scale;
 	    std::vector<int>::iterator pos;
 	    double temp_denominator, temp_numerator;
@@ -495,7 +495,7 @@ void iterate(planet& p, parameters& params)
 	    p.layers[count].calc_Js(p.Plegendre);
 	  }
 
-	  //calculate the new equitorial gravity
+	  //calculate the new equatorial gravity
 	  for (int count=0; count<p.Nlayer; ++count){
 	    p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
 	    p.Ulayers[count]+=p.calc_Q(p.layers[count].a, 0, count);
@@ -534,7 +534,7 @@ void iterate(planet& p, parameters& params)
 	    //calculate the new AM of the planet
 	    p.calc_Ltot();
 	    
-	    //Finally then update the equitorial potentials
+	    //Finally then update the equatorial potentials
 	    for (int count=0; count<p.Nlayer; ++count){
 	      p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
 	      p.Ulayers[count]+=p.calc_Q(p.layers[count].a, 0, count);

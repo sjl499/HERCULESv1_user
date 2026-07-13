@@ -269,7 +269,7 @@ class parameters
   /**
    * \var std::vector< double > parameters::omega_param
    * \rst
-   * Depreciated after v1. Parameters for angular velocity profile used in some AM control options. See Section :ref:`HUG-sec-AMconc`.
+   * Deprecated after v1. Parameters for angular velocity profile used in some AM control options. See Section :ref:`HUG-sec-AMconc`.
    *
    * Symbol in theory: :math:`\lambda_i`
    * \endrst

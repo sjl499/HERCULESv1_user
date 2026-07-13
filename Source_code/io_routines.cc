@@ -135,7 +135,7 @@ void read_input(planet& p, parameters& param)
       p.amax=material_amax.at(0);
 
   
-      //Read in the EOS files for materials and intialise EOS classes
+      //Read in the EOS files for materials and initialise EOS classes
       std::string file_name; //define temporary arrays to read vectors 
 				 p.materials.resize(p.Nmaterial);
       input >> temp >> temp >> temp; //read input definition
@@ -283,7 +283,7 @@ void read_input(planet& p, parameters& param)
 	param.dxi=parser_get_opt_param_double(iparams, "Iteration:dxi",1E-2);
 	param.flag_Mconc=parser_get_opt_param_int(iparams, "Iteration:flag_Mconc",0);
 	param.flag_Lconc=parser_get_opt_param_int(iparams, "Iteration:flag_Lconc",0);
-	//Omega params //Depreciated
+	//Omega params //Deprecated
 	temp_dbl_arr=(double *)malloc(3 * sizeof(double));
 	temp_flag_found=parser_get_opt_param_double_array(iparams, "Iteration:omega_param", 3,temp_dbl_arr);
 	param.omega_param.resize(3);

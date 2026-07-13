@@ -289,7 +289,7 @@ void planet::calc_Ltot()
 		  (layers[j].rho/layers[count+1].rho)*layers[count+1].I)*layers[count].omega;
     }
   }
-  //Need to deal with inner layer seperately
+  //Need to deal with inner layer separately
   for (int j=0; j<Nlayer; ++j){
     temp_Ltot+=(layers[j].rho/layers[Nlayer-1].rho)*layers[Nlayer-1].I*layers[Nlayer-1].omega;
   }
@@ -299,7 +299,7 @@ void planet::calc_Ltot()
 
 
 ///////////////////////////////////////////////////////
-//Function to calculate the mass beyond the equitorial radii of each layer
+//Function to calculate the mass beyond the equatorial radii of each layer
 void planet::calc_Mout()
 {
   //loop over all the layers
@@ -346,7 +346,7 @@ void planet::calc_Mout()
 
 
 ///////////////////////////////////////////////////////
-//Function to calculate the AM beyond the equitorial radii of each layer
+//Function to calculate the AM beyond the equatorial radii of each layer
 void planet::calc_Lout()
 {
   //loop over all the layers

@@ -13,9 +13,9 @@ HERCULES contains a number of different routines to alter the density of spheroi
    
       0: Mass is not conserved. The density of each concentric layer is kept constant at the specified reference density ``Planet:ref_rho``.
       
-      1: Density scaling. The equitorial radius of each concentric layer is kept constant and the density of each concentric layer is scaled by a constant factor (one for each material) on each iteration to conserve the mass given in ``Planet:Mass``. By using this option the final planetary structure is likely not consistent with the provided EOS.
+      1: Density scaling. The equatorial radius of each concentric layer is kept constant and the density of each concentric layer is scaled by a constant factor (one for each material) on each iteration to conserve the mass given in ``Planet:Mass``. By using this option the final planetary structure is likely not consistent with the provided EOS.
 
-      2: Radius/volume scaling. The equitorial radius of each concentric layer is scaled by a constant factor (one for each material) on each iteration to conserve the mass given in ``Planet:Mass``. The density of each spheroid is given by the EOS used.
+      2: Radius/volume scaling. The equatorial radius of each concentric layer is scaled by a constant factor (one for each material) on each iteration to conserve the mass given in ``Planet:Mass``. The density of each spheroid is given by the EOS used.
 
 ``Planet:ref_rho``
     Float. If ``Iteration:flag_Mconc[i]`` is 0, the density of all layers within a material are kept constant at the value given to this input parameter.

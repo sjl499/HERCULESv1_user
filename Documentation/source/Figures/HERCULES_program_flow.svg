@@ -1,123 +1,247 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1760" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 4050" role="img" aria-labelledby="title desc">
   <title id="title">Top-level HERCULES program flow</title>
-  <desc id="desc">Flow diagram showing command-line input, initialization, run mode dispatch, the main iteration routine, and final binary output.</desc>
+  <desc id="desc">Standard flowchart showing HERCULES input, initialization, run-mode decisions, iteration, output, and AM or mass array loops.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#485465"/>
     </marker>
+    <marker id="arrayArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+    </marker>
     <style>
-      .box { fill: #ffffff; stroke: #485465; stroke-width: 2.5; rx: 8; }
-      .main { fill: #e9f4f2; stroke: #2f6f67; }
-      .init { fill: #f7f2df; stroke: #927328; }
-      .mode { fill: #eef0fb; stroke: #5862a5; }
-      .iter { fill: #f2ecf7; stroke: #7a5a8d; }
-      .out { fill: #eef5e8; stroke: #5f7f43; }
+      .terminal { fill: #e9f4f2; stroke: #2f6f67; stroke-width: 2.5; }
+      .process { fill: #ffffff; stroke: #485465; stroke-width: 2.5; }
+      .processInit { fill: #f7f2df; stroke: #927328; stroke-width: 2.5; }
+      .processIter { fill: #f2ecf7; stroke: #7a5a8d; stroke-width: 2.5; }
+      .data { fill: #eef5e8; stroke: #5f7f43; stroke-width: 2.5; }
+      .decision { fill: #eef0fb; stroke: #5862a5; stroke-width: 2.5; }
+      .group { fill: none; stroke: #b5bdc9; stroke-width: 2; stroke-dasharray: 10 8; rx: 14; }
       .label { font-family: Arial, Helvetica, sans-serif; font-size: 26px; font-weight: 700; fill: #1f2933; }
       .small { font-family: Arial, Helvetica, sans-serif; font-size: 20px; fill: #26323f; }
       .tiny { font-family: Arial, Helvetica, sans-serif; font-size: 18px; fill: #374151; }
+      .groupLabel { font-family: Arial, Helvetica, sans-serif; font-size: 19px; font-weight: 700; fill: #4b5563; }
+      .loopLabel { font-family: Arial, Helvetica, sans-serif; font-size: 17px; font-weight: 700; fill: #4b5563; }
+      .arrayLoopLabel { font-family: Arial, Helvetica, sans-serif; font-size: 17px; font-weight: 700; fill: #0f766e; }
       .arrow { fill: none; stroke: #485465; stroke-width: 2.5; marker-end: url(#arrow); }
       .dash { fill: none; stroke: #6b7280; stroke-width: 2.2; stroke-dasharray: 8 8; marker-end: url(#arrow); }
-      .group { fill: none; stroke: #b5bdc9; stroke-width: 2; stroke-dasharray: 10 8; rx: 14; }
-      .groupLabel { font-family: Arial, Helvetica, sans-serif; font-size: 19px; font-weight: 700; fill: #4b5563; }
+      .arrayDash { fill: none; stroke: #0f766e; stroke-width: 2.5; stroke-dasharray: 12 5 3 5; marker-end: url(#arrayArrow); }
+      .arrayLine { fill: none; stroke: #0f766e; stroke-width: 2.5; stroke-dasharray: 12 5 3 5; }
     </style>
   </defs>
 
-  <rect x="120" y="35" width="940" height="72" class="box main"/>
-  <text x="590" y="79" text-anchor="middle" class="label">HERCULES executable</text>
-  <text x="590" y="101" text-anchor="middle" class="tiny">Command-line options and parameter file select the calculation</text>
+  <rect x="310" y="35" width="560" height="82" rx="41" class="terminal"/>
+  <text x="590" y="70" text-anchor="middle" class="label">HERCULES executable</text>
+  <text x="590" y="101" text-anchor="middle" class="tiny">Start of top-level program flow</text>
 
-  <rect x="110" y="145" width="380" height="108" class="box"/>
-  <text x="300" y="186" text-anchor="middle" class="label">Command line</text>
-  <text x="300" y="216" text-anchor="middle" class="small">verbosity, input version,</text>
-  <text x="300" y="242" text-anchor="middle" class="small">input file name</text>
+  <polygon points="120,165 505,165 470,275 70,275" class="data"/>
+  <text x="288" y="203" text-anchor="middle" class="label">Command line</text>
+  <text x="288" y="233" text-anchor="middle" class="small">verbosity, input version,</text>
+  <text x="288" y="259" text-anchor="middle" class="small">input file name</text>
 
-  <rect x="690" y="145" width="380" height="108" class="box"/>
-  <text x="880" y="186" text-anchor="middle" class="label">Parameter file</text>
-  <text x="880" y="216" text-anchor="middle" class="small">run mode, initialization,</text>
-  <text x="880" y="242" text-anchor="middle" class="small">materials, iteration controls</text>
+  <polygon points="710,165 1095,165 1060,275 660,275" class="data"/>
+  <text x="878" y="203" text-anchor="middle" class="label">Parameter file</text>
+  <text x="878" y="233" text-anchor="middle" class="small">run mode, initialization,</text>
+  <text x="878" y="259" text-anchor="middle" class="small">materials, iteration controls</text>
 
-  <line x1="300" y1="253" x2="430" y2="317" class="arrow"/>
-  <line x1="880" y1="253" x2="750" y2="317" class="arrow"/>
+  <path d="M 288 275 L 430 340" class="arrow"/>
+  <path d="M 878 275 L 750 340" class="arrow"/>
 
-  <rect x="380" y="317" width="420" height="92" class="box main"/>
-  <text x="590" y="357" text-anchor="middle" class="label">main</text>
-  <text x="590" y="388" text-anchor="middle" class="small">Construct planet and parameters</text>
+  <rect x="380" y="340" width="420" height="88" class="process"/>
+  <text x="590" y="377" text-anchor="middle" class="label">main</text>
+  <text x="590" y="408" text-anchor="middle" class="small">construct planet and parameters</text>
 
-  <line x1="590" y1="409" x2="590" y2="462" class="arrow"/>
+  <line x1="590" y1="428" x2="590" y2="492" class="arrow"/>
 
-  <rect x="65" y="462" width="1050" height="285" class="group"/>
-  <text x="89" y="493" class="groupLabel">Initialization</text>
+  <rect x="55" y="492" width="1070" height="765" class="group"/>
+  <text x="80" y="522" class="groupLabel">Initialization</text>
 
-  <rect x="390" y="515" width="400" height="72" class="box init"/>
-  <text x="590" y="558" text-anchor="middle" class="label">initialisation</text>
+  <rect x="390" y="545" width="400" height="72" class="processInit"/>
+  <text x="590" y="588" text-anchor="middle" class="label">initialisation</text>
 
-  <line x1="590" y1="587" x2="590" y2="624" class="arrow"/>
+  <line x1="590" y1="617" x2="590" y2="655" class="arrow"/>
 
-  <rect x="390" y="624" width="400" height="62" class="box init"/>
-  <text x="590" y="662" text-anchor="middle" class="small">read_input</text>
+  <polygon points="365,655 835,655 805,735 335,735" class="data"/>
+  <text x="590" y="688" text-anchor="middle" class="small">read_input</text>
+  <text x="590" y="715" text-anchor="middle" class="tiny">read parameter and EOS data</text>
 
-  <path d="M 590 686 L 590 710 L 335 710 L 335 735" class="arrow"/>
-  <path d="M 590 686 L 590 710 L 845 710 L 845 735" class="arrow"/>
+  <line x1="590" y1="735" x2="590" y2="782" class="arrow"/>
 
-  <rect x="130" y="735" width="410" height="86" class="box init"/>
-  <text x="335" y="771" text-anchor="middle" class="small">flag_start = 0</text>
-  <text x="335" y="799" text-anchor="middle" class="tiny">initialize concentric spheroids</text>
+  <polygon points="590,782 850,842 590,902 330,842" class="decision"/>
+  <text x="590" y="835" text-anchor="middle" class="small">Initialization:</text>
+  <text x="590" y="861" text-anchor="middle" class="small">flag_start?</text>
 
-  <rect x="640" y="735" width="410" height="86" class="box init"/>
-  <text x="845" y="771" text-anchor="middle" class="small">flag_start = 1</text>
-  <text x="845" y="799" text-anchor="middle" class="tiny">read binary start file</text>
+  <path d="M 330 842 L 305 842 L 305 960" class="arrow"/>
+  <text x="286" y="905" text-anchor="middle" class="tiny">0</text>
 
-  <path d="M 335 821 L 335 847 L 590 847 L 590 873" class="arrow"/>
-  <path d="M 845 821 L 845 847 L 590 847 L 590 873" class="arrow"/>
+  <path d="M 850 842 L 875 842 L 875 960" class="arrow"/>
+  <text x="894" y="905" text-anchor="middle" class="tiny">1</text>
 
-  <rect x="315" y="873" width="550" height="88" class="box init"/>
-  <text x="590" y="908" text-anchor="middle" class="small">Precompute structure properties</text>
-  <text x="590" y="936" text-anchor="middle" class="tiny">mass, AM, moments, gravity terms, potentials</text>
+  <rect x="90" y="960" width="430" height="90" class="processInit"/>
+  <text x="305" y="996" text-anchor="middle" class="small">Initialize spheroids</text>
+  <text x="305" y="1024" text-anchor="middle" class="tiny">from parameter file values</text>
 
-  <line x1="590" y1="961" x2="590" y2="1018" class="arrow"/>
+  <polygon points="680,960 1090,960 1055,1050 645,1050" class="data"/>
+  <text x="868" y="996" text-anchor="middle" class="small">Read binary start file</text>
+  <text x="868" y="1024" text-anchor="middle" class="tiny">using read_binary_structure</text>
 
-  <rect x="340" y="1018" width="500" height="82" class="box mode"/>
-  <text x="590" y="1053" text-anchor="middle" class="label">Run-mode dispatch</text>
-  <text x="590" y="1082" text-anchor="middle" class="small">Main:flag_run_mode</text>
+  <path d="M 305 1050 L 305 1095 L 590 1095 L 590 1138" class="arrow"/>
+  <path d="M 868 1050 L 868 1095 L 590 1095 L 590 1138" class="arrow"/>
 
-  <path d="M 590 1100 L 590 1135 L 205 1135 L 205 1165" class="arrow"/>
-  <path d="M 590 1100 L 590 1165" class="arrow"/>
-  <path d="M 590 1100 L 590 1135 L 975 1135 L 975 1165" class="arrow"/>
+  <rect x="285" y="1138" width="610" height="84" class="processInit"/>
+  <text x="590" y="1171" text-anchor="middle" class="small">Precompute structure properties</text>
+  <text x="590" y="1198" text-anchor="middle" class="tiny">mass, AM, moments, gravity terms, potentials</text>
 
-  <rect x="50" y="1165" width="310" height="88" class="box mode"/>
-  <text x="205" y="1200" text-anchor="middle" class="small">0: single structure</text>
-  <text x="205" y="1228" text-anchor="middle" class="tiny">one call to itterate</text>
+  <line x1="590" y1="1222" x2="590" y2="1275" class="arrow"/>
 
-  <rect x="435" y="1165" width="310" height="88" class="box mode"/>
-  <text x="590" y="1200" text-anchor="middle" class="small">1: AM array</text>
-  <text x="590" y="1228" text-anchor="middle" class="tiny">advance target AM</text>
+  <polygon points="590,1275 850,1340 590,1405 330,1340" class="decision"/>
+  <text x="590" y="1332" text-anchor="middle" class="small">Main:</text>
+  <text x="590" y="1358" text-anchor="middle" class="small">flag_run_mode?</text>
 
-  <rect x="820" y="1165" width="310" height="88" class="box mode"/>
-  <text x="975" y="1200" text-anchor="middle" class="small">2: mass array</text>
-  <text x="975" y="1228" text-anchor="middle" class="tiny">advance target mass</text>
+  <path d="M 330 1340 L 205 1340 L 205 1550" class="arrow"/>
+  <path d="M 590 1405 L 590 1550" class="arrow"/>
+  <path d="M 850 1340 L 975 1340 L 975 1550" class="arrow"/>
+  <text x="188" y="1450" text-anchor="middle" class="tiny">0</text>
+  <text x="620" y="1480" text-anchor="middle" class="tiny">1</text>
+  <text x="992" y="1450" text-anchor="middle" class="tiny">2</text>
 
-  <path d="M 205 1253 L 205 1285 L 590 1285" class="dash"/>
-  <line x1="590" y1="1253" x2="590" y2="1285" class="dash"/>
-  <path d="M 975 1253 L 975 1285 L 590 1285" class="dash"/>
+  <rect x="70" y="1550" width="270" height="90" class="process"/>
+  <text x="205" y="1585" text-anchor="middle" class="small">single structure</text>
+  <text x="205" y="1614" text-anchor="middle" class="tiny">one call to itterate</text>
 
-  <line x1="590" y1="1285" x2="590" y2="1332" class="arrow"/>
+  <rect x="455" y="1550" width="270" height="90" class="process"/>
+  <text x="590" y="1585" text-anchor="middle" class="small">AM array</text>
+  <text x="590" y="1614" text-anchor="middle" class="tiny">advance target AM</text>
 
-  <rect x="65" y="1322" width="1050" height="310" class="group"/>
-  <text x="89" y="1353" class="groupLabel">Main iteration</text>
+  <rect x="840" y="1550" width="270" height="90" class="process"/>
+  <text x="975" y="1585" text-anchor="middle" class="small">mass array</text>
+  <text x="975" y="1614" text-anchor="middle" class="tiny">advance target mass</text>
 
-  <rect x="390" y="1368" width="400" height="72" class="box iter"/>
-  <text x="590" y="1411" text-anchor="middle" class="label">itterate</text>
+  <path d="M 205 1640 L 205 1685 L 590 1685" class="dash"/>
+  <line x1="590" y1="1640" x2="590" y2="1685" class="arrayDash"/>
+  <path d="M 975 1640 L 975 1685 L 590 1685" class="arrayDash"/>
 
-  <line x1="590" y1="1440" x2="590" y2="1484" class="arrow"/>
+  <line x1="590" y1="1685" x2="590" y2="1735" class="arrow"/>
 
-  <rect x="115" y="1484" width="950" height="110" class="box iter"/>
-  <text x="590" y="1519" text-anchor="middle" class="small">Repeat until convergence or iteration limit</text>
-  <text x="590" y="1547" text-anchor="middle" class="tiny">shape iteration - update structure - mass control - AM control</text>
-  <text x="590" y="1573" text-anchor="middle" class="tiny">recalculate convergence and write iteration output if requested</text>
+  <rect x="55" y="1735" width="1435" height="2105" class="group"/>
+  <text x="80" y="1765" class="groupLabel">Main iteration</text>
 
-  <line x1="590" y1="1594" x2="590" y2="1662" class="arrow"/>
+  <rect x="390" y="1785" width="400" height="66" class="processIter"/>
+  <text x="590" y="1826" text-anchor="middle" class="label">itterate</text>
 
-  <rect x="350" y="1662" width="480" height="74" class="box out"/>
-  <text x="590" y="1705" text-anchor="middle" class="label">Final binary output</text>
+  <line x1="590" y1="1851" x2="590" y2="1905" class="arrow"/>
+
+  <polygon points="350,1905 860,1905 830,1985 320,1985" class="data"/>
+  <text x="590" y="1938" text-anchor="middle" class="small">Write initial binary output</text>
+  <text x="590" y="1966" text-anchor="middle" class="tiny">single-structure runs</text>
+
+  <line x1="590" y1="1985" x2="590" y2="2040" class="arrow"/>
+
+  <rect x="300" y="2040" width="580" height="70" class="processIter"/>
+  <text x="590" y="2070" text-anchor="middle" class="small">1. Shape iteration</text>
+  <text x="590" y="2097" text-anchor="middle" class="tiny">calculate the new equipotential surface of each spheroid</text>
+
+  <line x1="590" y1="2110" x2="590" y2="2170" class="arrow"/>
+
+  <rect x="300" y="2170" width="580" height="70" class="processIter"/>
+  <text x="590" y="2200" text-anchor="middle" class="small">2. Update density surfaces</text>
+  <text x="590" y="2227" text-anchor="middle" class="tiny">assign equipotential surfaces as the new density surfaces</text>
+
+  <line x1="590" y1="2240" x2="590" y2="2300" class="arrow"/>
+
+  <rect x="300" y="2300" width="580" height="70" class="processIter"/>
+  <text x="590" y="2330" text-anchor="middle" class="small">3. Recalculate structure properties</text>
+  <text x="590" y="2357" text-anchor="middle" class="tiny">update layer and planet properties</text>
+
+  <line x1="590" y1="2370" x2="590" y2="2430" class="arrow"/>
+
+  <rect x="300" y="2430" width="580" height="70" class="processIter"/>
+  <text x="590" y="2460" text-anchor="middle" class="small">4. Apply mass control</text>
+  <text x="590" y="2487" text-anchor="middle" class="tiny">selected by Iteration:flag_Mconc</text>
+
+  <line x1="590" y1="2500" x2="590" y2="2560" class="arrow"/>
+
+  <rect x="300" y="2560" width="580" height="70" class="processIter"/>
+  <text x="590" y="2590" text-anchor="middle" class="small">5. Apply AM control</text>
+  <text x="590" y="2617" text-anchor="middle" class="tiny">selected by Iteration:flag_Lconc</text>
+
+  <line x1="590" y1="2630" x2="590" y2="2690" class="arrow"/>
+
+  <polygon points="590,2690 825,2755 590,2820 355,2755" class="decision"/>
+  <text x="590" y="2748" text-anchor="middle" class="small">Mass/AM iteration</text>
+  <text x="590" y="2774" text-anchor="middle" class="small">converged?</text>
+
+  <path d="M 355 2755 L 145 2755 L 145 2465 L 300 2465" class="dash"/>
+  <text x="235" y="2734" text-anchor="middle" class="loopLabel">no: repeat mass/AM</text>
+
+  <line x1="590" y1="2820" x2="590" y2="2885" class="arrow"/>
+  <text x="620" y="2858" class="tiny">yes</text>
+
+  <polygon points="350,2885 860,2885 830,2965 320,2965" class="data"/>
+  <text x="590" y="2918" text-anchor="middle" class="small">Write iteration output</text>
+  <text x="590" y="2946" text-anchor="middle" class="tiny">if requested</text>
+
+  <line x1="590" y1="2965" x2="590" y2="3035" class="arrow"/>
+
+  <polygon points="590,3035 815,3100 590,3165 365,3100" class="decision"/>
+  <text x="590" y="3081" text-anchor="middle" class="small">Main iteration</text>
+  <text x="590" y="3106" text-anchor="middle" class="small">converged or</text>
+  <text x="590" y="3131" text-anchor="middle" class="small">limit reached?</text>
+
+  <path d="M 365 3100 L 95 3100 L 95 2075 L 300 2075" class="dash"/>
+  <text x="230" y="3080" text-anchor="middle" class="loopLabel">no: continue main iteration</text>
+
+  <line x1="590" y1="3165" x2="590" y2="3230" class="arrow"/>
+  <text x="620" y="3203" class="tiny">yes</text>
+
+  <polygon points="340,3230 880,3230 840,3310 300,3310" class="data"/>
+  <text x="590" y="3278" text-anchor="middle" class="label">Final binary output</text>
+
+  <line x1="590" y1="3310" x2="590" y2="3370" class="arrow"/>
+
+  <polygon points="590,3370 750,3425 590,3480 430,3425" class="decision"/>
+  <text x="590" y="3418" text-anchor="middle" class="small">Array</text>
+  <text x="590" y="3444" text-anchor="middle" class="small">mode?</text>
+
+  <path d="M 750 3425 L 860 3425" class="arrayDash"/>
+  <text x="815" y="3405" class="tiny">yes</text>
+
+  <polygon points="1020,3370 1180,3425 1020,3480 860,3425" class="decision"/>
+  <text x="1020" y="3418" text-anchor="middle" class="small">Xfinal</text>
+  <text x="1020" y="3444" text-anchor="middle" class="small">reached?</text>
+
+  <path d="M 1180 3425 L 1470 3425 L 1470 3920 L 590 3920 L 590 3955" class="arrayDash"/>
+  <text x="1202" y="3405" class="tiny">yes</text>
+
+  <path d="M 1020 3480 L 1020 3520" class="arrayDash"/>
+  <text x="1048" y="3505" class="tiny">no</text>
+
+  <polygon points="1020,3520 1170,3580 1020,3640 870,3580" class="decision"/>
+  <text x="1020" y="3573" text-anchor="middle" class="small">Array trial</text>
+  <text x="1020" y="3599" text-anchor="middle" class="small">failed?</text>
+
+  <path d="M 1020 3640 L 1020 3660 L 950 3660 L 950 3685" class="arrayDash"/>
+  <text x="1048" y="3658" class="tiny">no</text>
+
+  <rect x="800" y="3685" width="300" height="90" class="process"/>
+  <text x="950" y="3721" text-anchor="middle" class="small">Next array target</text>
+  <text x="950" y="3749" text-anchor="middle" class="tiny">advance AM or mass</text>
+
+  <path d="M 1170 3580 L 1255 3580 L 1255 3685" class="arrayDash"/>
+  <text x="1195" y="3563" class="tiny">yes</text>
+
+  <rect x="1125" y="3685" width="260" height="90" class="process"/>
+  <text x="1255" y="3721" text-anchor="middle" class="small">Reload last success</text>
+  <text x="1255" y="3749" text-anchor="middle" class="tiny">divide Xstep and retry</text>
+
+  <path d="M 950 3775 L 950 3820 L 1415 3820 L 1415 1818" class="arrayLine"/>
+  <path d="M 1255 3775 L 1255 3820" class="arrayLine"/>
+  <path d="M 1415 1818 L 790 1818" class="arrayDash"/>
+  <text x="1405" y="2720" text-anchor="end" class="arrayLoopLabel">AM/mass array loop</text>
+
+  <path d="M 590 3480 L 590 3955" class="arrow"/>
+  <text x="620" y="3560" class="tiny">no</text>
+
+  <rect x="410" y="3955" width="360" height="80" rx="40" class="terminal"/>
+  <text x="590" y="4003" text-anchor="middle" class="label">HERCULES run complete</text>
 </svg>

@@ -108,15 +108,22 @@ document.addEventListener('DOMContentLoaded', () => {
 </div><!--header-->
 <div class="contents">
 
+<p>Input and output routines for the HERCULES code.  
+<a href="#details">More...</a></p>
+
 <p><a href="io__routines_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ab222a176bcea3d7add2402e0390c6234" id="r_ab222a176bcea3d7add2402e0390c6234"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab222a176bcea3d7add2402e0390c6234">read_input</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;param)</td></tr>
 <tr class="memitem:a8b2bd90443e26a7cfce2e4f74edc229b" id="r_a8b2bd90443e26a7cfce2e4f74edc229b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8b2bd90443e26a7cfce2e4f74edc229b">write_binary_structure</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params, std::string fileID, int flag_file_format)</td></tr>
+<tr class="memdesc:a8b2bd90443e26a7cfce2e4f74edc229b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to write a full HERCULES structure to a binary file.  <br /></td></tr>
 <tr class="memitem:ab8f7c751a08aca6c90e71c4af7794241" id="r_ab8f7c751a08aca6c90e71c4af7794241"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab8f7c751a08aca6c90e71c4af7794241">read_binary_structure</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params, std::string file_name, int flag_file_format)</td></tr>
+<tr class="memdesc:ab8f7c751a08aca6c90e71c4af7794241"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to read a full HERCULES structure from a binary file.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Input and output routines for the HERCULES code. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ab8f7c751a08aca6c90e71c4af7794241" name="ab8f7c751a08aca6c90e71c4af7794241"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab8f7c751a08aca6c90e71c4af7794241">&#9670;&#160;</a></span>read_binary_structure()</h2>
 
@@ -146,6 +153,23 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Function to read a full HERCULES structure from a binary file. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p</td><td>Planet structure to populate from the binary file. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">params</td><td>Parameters structure to populate from the binary file. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">file_name</td><td>Name of the binary structure file to read. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">flag_file_format</td><td>Binary file format flag. Use 0 for the legacy v1-compatible format, which has no stored format identifier. For later formats, pass the expected format; the routine reads the stored format identifier from the file and uses that value for the remaining read.</td></tr>
+  </table>
+  </dd>
+</dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* If the stored format identifier differs from the supplied non-zero
+* ``flag_file_format``, HERCULES prints a warning when verbosity is enabled
+* and then uses the stored value. Legacy format 0 files must be identified by
+* the caller because they do not contain this leading format identifier. See
+* Section :ref:`HUG-sec-output`.
+* </pre> 
 </div>
 </div>
 <a id="ab222a176bcea3d7add2402e0390c6234" name="ab222a176bcea3d7add2402e0390c6234"></a>
@@ -198,6 +222,24 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Function to write a full HERCULES structure to a binary file. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Planet structure to write. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">params</td><td>Parameters for the run and binary output. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">fileID</td><td>String appended to <span class="tt">params.run_name</span> to form the output file name. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">flag_file_format</td><td>Binary file format flag. Use 0 for the legacy v1-compatible format, which does not write a stored format identifier. Use the same non-zero value as <span class="tt">params.flag_output_format</span> for later formats, which write the format identifier at the start of the file.</td></tr>
+  </table>
+  </dd>
+</dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* The output file is written to ``params.output_dir`` with the name
+* ``params.run_name`` + ``"_"`` + ``fileID``. The directory must already
+* exist. The full structure file contains the parameter block followed by the
+* planet structure, and the planet writer calls the class-specific binary
+* writers for layers, materials, and thermal profiles. See Section
+* :ref:`HUG-sec-output`.
+* </pre> 
 </div>
 </div>
 </div><!-- contents -->

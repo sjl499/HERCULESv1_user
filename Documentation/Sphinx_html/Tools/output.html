@@ -79,7 +79,15 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Output files</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Output files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#output-file-names">Output file names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reading-writing-hercules-binary">Reading/writing HERCULES binary</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv422write_binary_structureR6planetR10parametersNSt6stringEi"><code class="docutils literal notranslate"><span class="pre">write_binary_structure()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv421read_binary_structureR6planetR10parametersNSt6stringEi"><code class="docutils literal notranslate"><span class="pre">read_binary_structure()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="Python/index.html">Python analysis package</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Internal/index.html">Internally computed derived values</a></li>
 </ul>
@@ -116,8 +124,16 @@
              
   <section id="output-files">
 <span id="hug-sec-output"></span><h1>Output files<a class="headerlink" href="#output-files" title="Link to this heading"></a></h1>
-<p>The intial, final, and/or intermediate HERCULES structures can be output as bespoke binary planetary structure files. This file contains metadata about the run and the properties of the body e.g., the position of all the surface points, the thermodynamic properties of all the layers, etc. Each of the class structures in the code (Section <a class="reference internal" href="../Numerics/Structures/index.html#hug-sec-structures"><span class="std std-ref">Class objects</span></a>) have <code class="docutils literal notranslate"><span class="pre">write_binary</span></code> and <code class="docutils literal notranslate"><span class="pre">read_binary</span></code> structures which are used to read and write these file.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>HERCULES uses a custom binary file to store planetary structures.
+These files are intended to be read with the HERCULES binary readers or
+compatible analysis scripts.</p>
+</div>
+<p>The initial, final, and/or intermediate HERCULES structures can be output as bespoke binary planetary structure files. This file contains metadata about the run and the properties of the body e.g., the position of all the surface points, the thermodynamic properties of all the layers, etc. Each of the class structures in the code (Section <a class="reference internal" href="../Numerics/Structures/index.html#hug-sec-structures"><span class="std std-ref">Class objects</span></a>) have <code class="docutils literal notranslate"><span class="pre">write_binary</span></code> and <code class="docutils literal notranslate"><span class="pre">read_binary</span></code> structures which are used to read and write these files.</p>
 <p>The structure of the output file changes markedly between v1 (output format 0) and later versions. There is therefore an input parameter, <code class="docutils literal notranslate"><span class="pre">Output:flag_output_format</span></code>, that determines what format the code should output in. There is a corresponding parameter, <code class="docutils literal notranslate"><span class="pre">Initialization:flag_format_start_file</span></code>, that can be used to specify the format of a file if the code is starting from a previously calculated structure (i.e., <code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> is 1), but this is identified automatically from output format 1 onwards. Both default to the most recent output format.</p>
+<section id="output-file-names">
+<h2>Output file names<a class="headerlink" href="#output-file-names" title="Link to this heading"></a></h2>
 <p>There are a number of options for how the filenames of output files are constructed, and it is straightforward to add more conventions to the <code class="docutils literal notranslate"><span class="pre">read_input</span></code> function in <code class="docutils literal notranslate"><span class="pre">io_routines.cc</span></code>.</p>
 <blockquote>
 <div><p>0: The file name is taken as that given in the parameter file as <code class="docutils literal notranslate"><span class="pre">Output:run_name_base</span></code>.</p>
@@ -129,6 +145,58 @@
 </div></blockquote>
 <p>In all cases the itteration number, or <code class="docutils literal notranslate"><span class="pre">final</span></code> for the converged structure, is appended to the file name. When calculating mass of AM arrays (Section <a class="reference internal" href="../Numerics/planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>), the mass of AM is additionally appended.</p>
 <p>The output files are written to a directory <code class="docutils literal notranslate"><span class="pre">Output</span></code> in the run directory or in a directory specified in the parameter file as <code class="docutils literal notranslate"><span class="pre">Output:output_dir</span></code>. The output directory must be created before running the code.</p>
+</section>
+<section id="reading-writing-hercules-binary">
+<h2>Reading/writing HERCULES binary<a class="headerlink" href="#reading-writing-hercules-binary" title="Link to this heading"></a></h2>
+<p>HERCULES binary structure files contain the parameters of the run followed by the planet structure. The planet structure then contains the layer, material, and thermal profile data needed to restart a calculation or analyse the final state. The routines below are the top-level read/write functions for these files; they call the binary read/write functions attached to the relevant class structures.</p>
+<p>The legacy v1-compatible format, format 0, does not store the file-format flag at the start of the file and must therefore be identified by the caller. Later formats write the file-format flag as the first item in the file, allowing <code class="docutils literal notranslate"><span class="pre">read_binary_structure</span></code> to check and use the stored format.</p>
+<p>Extra thermodynamic variables requested through <code class="docutils literal notranslate"><span class="pre">params.thermo_var_output</span></code> are included in later-format files and should be read with matching HERCULES readers.</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv422write_binary_structureR6planetR10parametersNSt6stringEi">
+<span id="_CPPv322write_binary_structureR6planetR10parametersNSt6stringEi"></span><span id="_CPPv222write_binary_structureR6planetR10parametersNSt6stringEi"></span><span id="write_binary_structure__planetR.parametersR.ss.i"></span><span class="target" id="io__routines_8h_1a8b2bd90443e26a7cfce2e4f74edc229b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_binary_structure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../Numerics/Structures/planet.html#_CPPv46planet" title="planet"><span class="n"><span class="pre">planet</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p</span></span>, <a class="reference internal" href="../Numerics/Structures/params.html#_CPPv410parameters" title="parameters"><span class="n"><span class="pre">parameters</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">fileID</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv422write_binary_structureR6planetR10parametersNSt6stringEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to write a full HERCULES structure to a binary file. </p>
+<p><p>The output file is written to <code class="docutils literal notranslate"><span class="pre">params.output_dir</span></code> with the name
+<code class="docutils literal notranslate"><span class="pre">params.run_name</span></code> + <code class="docutils literal notranslate"><span class="pre">&quot;_&quot;</span></code> + <code class="docutils literal notranslate"><span class="pre">fileID</span></code>. The directory must already
+exist. The full structure file contains the parameter block followed by the
+planet structure, and the planet writer calls the class-specific binary
+writers for layers, materials, and thermal profiles. See Section
+<a class="reference internal" href="#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p</strong> – <strong>[in]</strong> Planet structure to write. </p></li>
+<li><p><strong>params</strong> – <strong>[in]</strong> Parameters for the run and binary output. </p></li>
+<li><p><strong>fileID</strong> – <strong>[in]</strong> String appended to <code class="docutils literal notranslate"><span class="pre">params.run_name</span></code> to form the output file name. </p></li>
+<li><p><strong>flag_file_format</strong> – <strong>[in]</strong> Binary file format flag. Use 0 for the legacy v1-compatible format, which does not write a stored format identifier. Use the same non-zero value as <code class="docutils literal notranslate"><span class="pre">params.flag_output_format</span></code> for later formats, which write the format identifier at the start of the file.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv421read_binary_structureR6planetR10parametersNSt6stringEi">
+<span id="_CPPv321read_binary_structureR6planetR10parametersNSt6stringEi"></span><span id="_CPPv221read_binary_structureR6planetR10parametersNSt6stringEi"></span><span id="read_binary_structure__planetR.parametersR.ss.i"></span><span class="target" id="io__routines_8h_1ab8f7c751a08aca6c90e71c4af7794241"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_binary_structure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../Numerics/Structures/planet.html#_CPPv46planet" title="planet"><span class="n"><span class="pre">planet</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p</span></span>, <a class="reference internal" href="../Numerics/Structures/params.html#_CPPv410parameters" title="parameters"><span class="n"><span class="pre">parameters</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">params</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">file_name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag_file_format</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421read_binary_structureR6planetR10parametersNSt6stringEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to read a full HERCULES structure from a binary file. </p>
+<p><p>If the stored format identifier differs from the supplied non-zero
+<code class="docutils literal notranslate"><span class="pre">flag_file_format</span></code>, HERCULES prints a warning when verbosity is enabled
+and then uses the stored value. Legacy format 0 files must be identified by
+the caller because they do not contain this leading format identifier. See
+Section <a class="reference internal" href="#hug-sec-output"><span class="std std-ref">Output files</span></a>.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p</strong> – <strong>[inout]</strong> Planet structure to populate from the binary file. </p></li>
+<li><p><strong>params</strong> – <strong>[inout]</strong> Parameters structure to populate from the binary file. </p></li>
+<li><p><strong>file_name</strong> – <strong>[in]</strong> Name of the binary structure file to read. </p></li>
+<li><p><strong>flag_file_format</strong> – <strong>[in]</strong> Binary file format flag. Use 0 for the legacy v1-compatible format, which has no stored format identifier. For later formats, pass the expected format; the routine reads the stored format identifier from the file and uses that value for the remaining read.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
 </section>
 
 

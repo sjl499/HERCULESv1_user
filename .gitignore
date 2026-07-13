@@ -39,3 +39,5 @@ Documentation/Sphinx_html/.buildinfo
 Documentation/Sphinx_html/.doctrees
 Documentation/Sphinx_html/_sources
 Documentation/Sphinx_html/objects.inv
+#Make file
+Source_code/Makefile

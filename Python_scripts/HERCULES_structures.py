@@ -36,11 +36,11 @@ class HERCULES_parameters(object):
         #Output directory
         self.output_dir="Output/"
 
-        #max itterations and tollerance
+        #max iterations and tolerance
         self.nint_max=0
         self.toll=0.0
         
-        #max itterations and tollerance for xi calculation
+        #max iterations and tolerance for xi calculation
         self.xi_nint_max=0
         self.xi_toll=0.0
         #xi step for differential calc
@@ -59,8 +59,8 @@ class HERCULES_parameters(object):
         self.Ndiv_Xstep=0
         self.Xstep=0.
         self.Xfinal=0.
-        self.flag_array_toll=0 #whether to use a different tollerance for array before the step size is decreased
-        #tollerances for array calculation before step size is decreased
+        self.flag_array_toll=0 #whether to use a different tolerance for array before the step size is decreased
+        #tolerances for array calculation before step size is decreased
         self.toll_array=0.
         self.xi_toll_array=0. 
 
@@ -176,15 +176,15 @@ class HERCULES_planet(object):
         #various properties of planet
         self.omega_rot=0.0    #solid body rotation rate
         self.pmin=0.0         #pressure of outermost layer
-        self.amax=0.0         #maximum equitorial radius
+        self.amax=0.0         #maximum equatorial radius
         self.aspect=0.0       #aspect ratio
         self.ref_rho=0.0      #constant density layers if needed
-        self.Mtot_tar=0.0     #mass target for itteration
-        self.Ltot_tar=0.0     #AM target for itteration
+        self.Mtot_tar=0.0     #mass target for iteration
+        self.Ltot_tar=0.0     #AM target for iteration
         self.Ucore=0.0        #Potential at the centre of body
         self.pcore=0.0        #pressure at centre of body
 
-        #Vectors of real density, pressure, dpdr and equitorial potetnail of the layers
+        #Vectors of real density, pressure, dpdr and equatorial potential of the layers
         self.real_rho=np.empty(0)
         self.press=np.empty(0)
         self.dpdr=np.empty(0)
@@ -412,7 +412,7 @@ class HERCULES_concentric_layer(object):
         self.M=0.0
         self.Vol=0.0
 
-        #equitorial and polar radius
+        #equatorial and polar radius
         self.a=0.0 
         self.b=0.0
         

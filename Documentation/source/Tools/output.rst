@@ -31,7 +31,7 @@ There are a number of options for how the filenames of output files are construc
 
       where the :darkorchid:`purple items` are obtained from the parameters of the run.
 
-In all cases the itteration number, or ``final`` for the converged structure, is appended to the file name. When calculating mass of AM arrays (Section :ref:`HUG-sec-mode`), the mass of AM is additionally appended.
+In all cases the iteration number, or ``final`` for the converged structure, is appended to the file name. When calculating mass of AM arrays (Section :ref:`HUG-sec-mode`), the mass of AM is additionally appended.
 
 The output files are written to a directory ``Output`` in the run directory or in a directory specified in the parameter file as ``Output:output_dir``. The output directory must be created before running the code.
 

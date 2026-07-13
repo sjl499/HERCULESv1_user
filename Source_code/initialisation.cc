@@ -1,6 +1,6 @@
 //SJL: 10/15
 /*
-Function that sets up the HERCULES model before itteration
+Function that sets up the HERCULES model before iteration
 */
 
 #include "header.h"
@@ -9,7 +9,7 @@ Function that sets up the HERCULES model before itteration
 void initialisation(planet& p, parameters& param)
 {
   if (param.flag_verbosity!=0){
-    std::cout << "Intialising " <<  std::endl;
+    std::cout << "Initialising " <<  std::endl;
   }
   //Read in the input data from the input file
   //This also reads in the EOS data

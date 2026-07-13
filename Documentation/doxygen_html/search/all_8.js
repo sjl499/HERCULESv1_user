@@ -10,6 +10,6 @@ var searchData=
   ['io_5froutines_2ecc_7',['io_routines.cc',['../io__routines_8cc.html',1,'']]],
   ['io_5froutines_2eh_8',['io_routines.h',['../io__routines_8h.html',1,'']]],
   ['is_5fdefault_9',['is_default',['../structparameter.html#a05ce03cf83ea40e7bca197766179900a',1,'parameter']]],
-  ['itterate_10',['itterate',['../header_8h.html#ac98f520f5183744d6050dac27354c8db',1,'itterate(planet &amp;p, parameters &amp;params):&#160;itterate.cc'],['../itterate_8cc.html#ac98f520f5183744d6050dac27354c8db',1,'itterate(planet &amp;p, parameters &amp;params):&#160;itterate.cc']]],
-  ['itterate_2ecc_11',['itterate.cc',['../itterate_8cc.html',1,'']]]
+  ['iterate_10',['iterate',['../header_8h.html#a6c92645b23f17f5ac12bf0cb840ee416',1,'iterate(planet &amp;p, parameters &amp;params):&#160;iterate.cc'],['../iterate_8cc.html#a6c92645b23f17f5ac12bf0cb840ee416',1,'iterate(planet &amp;p, parameters &amp;params):&#160;iterate.cc']]],
+  ['iterate_2ecc_11',['iterate.cc',['../iterate_8cc.html',1,'']]]
 ];

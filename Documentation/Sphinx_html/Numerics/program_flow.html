@@ -69,7 +69,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#api-reference">API reference</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#_CPPv44mainiPPc"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#_CPPv414initialisationR6planetR10parameters"><code class="docutils literal notranslate"><span class="pre">initialisation()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#_CPPv48itterateR6planetR10parameters"><code class="docutils literal notranslate"><span class="pre">itterate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv47iterateR6planetR10parameters"><code class="docutils literal notranslate"><span class="pre">iterate()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -130,7 +130,7 @@
 <p>This page describes the code-level flow through the HERCULES executable.
 It complements the <a class="reference internal" href="algorithm.html#secnumalgo"><span class="std std-ref">numerical algorithm</span></a> page, which describes the physical and numerical method used to find the equilibrium structure.</p>
 <p>The top-level routines are deliberately simple roots for the larger workflows.
-The <code class="docutils literal notranslate"><span class="pre">main</span></code> function handles command-line options and run-mode selection, <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> prepares the starting structure, and <code class="docutils literal notranslate"><span class="pre">itterate</span></code> advances the structure toward equilibrium.</p>
+The <code class="docutils literal notranslate"><span class="pre">main</span></code> function handles command-line options and run-mode selection, <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> prepares the starting structure, and <code class="docutils literal notranslate"><span class="pre">iterate</span></code> advances the structure toward equilibrium.</p>
 <figure class="align-center" id="id1">
 <span id="hug-fig-program-flow"></span><a class="reference internal image-reference" href="../_images/HERCULES_program_flow.svg"><img alt="../_images/HERCULES_program_flow.svg" src="../_images/HERCULES_program_flow.svg" style="width: 100%;" />
 </a>
@@ -168,7 +168,7 @@ This includes the mass, AM, gravitational moments, moments of inertia, and poten
 <p>The <code class="docutils literal notranslate"><span class="pre">Main:flag_run_mode</span></code> option controls how many structures are calculated.</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">Main:flag_run_mode</span> <span class="pre">=</span> <span class="pre">0</span></code></dt><dd><p>Find a single equilibrium structure.
-The executable calls <code class="docutils literal notranslate"><span class="pre">itterate</span></code> once and writes the final binary output.</p>
+The executable calls <code class="docutils literal notranslate"><span class="pre">iterate</span></code> once and writes the final binary output.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Main:flag_run_mode</span> <span class="pre">=</span> <span class="pre">1</span></code></dt><dd><p>Calculate an array of structures with different target AM.
 After each successful structure, the target AM is advanced by <code class="docutils literal notranslate"><span class="pre">Main:Xstep</span></code> until <code class="docutils literal notranslate"><span class="pre">Main:Xfinal</span></code> is reached.
@@ -184,7 +184,7 @@ If <code class="docutils literal notranslate"><span class="pre">Iteration:flag_a
 </section>
 <section id="main-iteration">
 <h2>Main iteration<a class="headerlink" href="#main-iteration" title="Link to this heading"></a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">itterate</span></code> function contains the main equilibrium iteration.
+<p>The <code class="docutils literal notranslate"><span class="pre">iterate</span></code> function contains the main equilibrium iteration.
 For a single-structure run, it first writes the initial structure to a binary output file.
 It then repeats the following sequence until the convergence criterion is met or the iteration limit is reached:</p>
 <ol class="arabic simple">
@@ -245,8 +245,8 @@ See Section <a class="reference internal" href="#hug-sec-program-flow"><span cla
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv48itterateR6planetR10parameters">
-<span id="_CPPv38itterateR6planetR10parameters"></span><span id="_CPPv28itterateR6planetR10parameters"></span><span id="itterate__planetR.parametersR"></span><span class="target" id="header_8h_1ac98f520f5183744d6050dac27354c8db"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">itterate</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="Structures/planet.html#_CPPv46planet" title="planet"><span class="n"><span class="pre">planet</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p</span></span>, <a class="reference internal" href="Structures/params.html#_CPPv410parameters" title="parameters"><span class="n"><span class="pre">parameters</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv48itterateR6planetR10parameters" title="Link to this definition"></a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv47iterateR6planetR10parameters">
+<span id="_CPPv37iterateR6planetR10parameters"></span><span id="_CPPv27iterateR6planetR10parameters"></span><span id="iterate__planetR.parametersR"></span><span class="target" id="header_8h_1a6c92645b23f17f5ac12bf0cb840ee416"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">iterate</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="Structures/planet.html#_CPPv46planet" title="planet"><span class="n"><span class="pre">planet</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p</span></span>, <a class="reference internal" href="Structures/params.html#_CPPv410parameters" title="parameters"><span class="n"><span class="pre">parameters</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv47iterateR6planetR10parameters" title="Link to this definition"></a><br /></dt>
 <dd><p>Iterate the HERCULES structure toward equilibrium. </p>
 <p><p>This routine performs the main shape iteration and the nested mass/AM control
 iteration until the convergence criterion or iteration limit is reached. See

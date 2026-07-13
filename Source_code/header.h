@@ -82,7 +82,7 @@ void initialisation(planet& p, parameters& params);
  * Section :ref:`HUG-sec-program-flow`.
  * \endrst
  */
-void itterate(planet& p, parameters& params);
+void iterate(planet& p, parameters& params);
 
 
 

@@ -28,7 +28,7 @@ LIBS = -l stdc++ -lm
 ifeq ($(origin CXX),default)
 CXX = g++
 endif
-OBJECTS= hercules.o initialisation.o EOS_functions.o thermo_profile_functions.o vector_operators.o planet_functions.o concentric_layer_functions.o general_functions.o itterate.o parameters_functions.o io_routines.o parser.o
+OBJECTS= hercules.o initialisation.o EOS_functions.o thermo_profile_functions.o vector_operators.o planet_functions.o concentric_layer_functions.o general_functions.o iterate.o parameters_functions.o io_routines.o parser.o
 
 # These lines define what each file depends on, and how to make it
 all: hercules #clean #add clean if needed

@@ -5,3 +5,5 @@ dependencies:
   - cxx-compiler
   - make
   - libboost-headers=1.90.0
+  - python>=3.10
+  - numpy

@@ -5,7 +5,7 @@
 Main:
     flag_version:    2    #Version of HERCULES
     flag_subversion:    0    #Subversion for HERCULES
-    flag_run_mode:    1    #Run mode: 0: single structure; 1: AM array; 2: M array
+    flag_run_mode:    0    #Run mode: 0: single structure; 1: AM array; 2: M array
 
 Initialization:
     flag_start:    0    #Start flag (0=spheroids, 1=restart file)

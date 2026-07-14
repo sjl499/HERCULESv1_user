@@ -1,0 +1,34 @@
+# HERCULES regression tests
+
+Run the complete regression suite from the repository root:
+
+```console
+make test
+```
+
+This builds the current HERCULES executable, runs each calculation in a temporary
+directory, and compares its output with the files in the case's `Output_ref`
+directory. Output files are read with `Python_scripts/HERCULES_structures.py`.
+Floating-point values are compared with a relative tolerance of `1e-8` and an
+absolute tolerance of `1e-10`.
+
+## Add a calculation
+
+1. Create a directory under `Tests` containing the input file and any EOS or
+   thermal-profile data needed by the calculation.
+2. Put the accepted output files in an `Output_ref` directory inside the case.
+3. Add a `RegressionCase` entry to `CASES` in `run_regression_tests.py`.
+4. Run `make test` before committing the case.
+
+Do not commit a copied `hercules` executable, a generated `Output` directory, or
+editor backup files. Update `Output_ref` only when a change in the scientific
+result is intentional and has been reviewed.
+
+To preserve the temporary calculation for debugging, run:
+
+```console
+python3 Tests/run_regression_tests.py --keep-workdir
+```
+
+The calculation is copied to `_last_test_run` inside its case directory. The
+comparison tolerances can be changed with `--rtol` and `--atol`.

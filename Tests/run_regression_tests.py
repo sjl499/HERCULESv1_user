@@ -24,15 +24,7 @@ PYTHON_SCRIPTS = REPO_ROOT / "Python_scripts"
 sys.path.insert(0, str(PYTHON_SCRIPTS))
 
 from HERCULES_structures import HERCULES_parameters, HERCULES_planet  # noqa: E402
-
-
-@dataclass(frozen=True)
-class RegressionCase:
-    name: str
-    path: Path
-    input_file: str = "HERCULES_input.yml"
-    input_version: str = "2"
-    timeout_seconds: int = 300
+from regression_cases import CASES, RegressionCase  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -40,13 +32,6 @@ class HerculesOutput:
     params: HERCULES_parameters
     planet: HERCULES_planet
 
-
-CASES = (
-    RegressionCase(
-        name="single_structure/simple_rho-p_profile",
-        path=REPO_ROOT / "Tests" / "single_structure" / "simple_rho-p_profile",
-    ),
-)
 
 IGNORED_FIELDS = {
     "params.flag_verbosity",

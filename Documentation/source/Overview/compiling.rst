@@ -21,8 +21,8 @@ The active :file:`Makefile` now forces this version: it reads :file:`boost/versi
 For new installations, use boost 1.90. Older boost versions may also work if they provide the required special functions, but they are not accepted by the current default build.
 The *boost* libraries are used to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.
 
-A conda environment file for compiling the C++ code is provided at :file:`Source_code/environment.yaml`.
-It installs a C++ compiler, :code:`make`, and the boost headers pinned to version 1.90.0.
+A conda environment file for compiling and testing the C++ code is provided at :file:`Source_code/environment.yaml`.
+It installs a C++ compiler, :code:`make`, the boost headers pinned to version 1.90.0, Python, and NumPy.
 From the top-level HERCULES directory, the environment can be created using
 
 .. code:: bash
@@ -76,3 +76,43 @@ Note that a flag to the location of the boost libraries might be required on oth
 
 The build on Odyssey required some minor alterations to the code to run with the new compiler. 
 The corrections were well flagged by the compiler and simple to make.
+
+
+Regression tests
+-------------------------------
+
+HERCULES includes regression calculations in :file:`Tests` that check whether a code change alters established results.
+Each calculation is run in a temporary directory and its generated files are compared with the accepted files in its :file:`Output_ref` directory.
+The binary outputs are read using :file:`Python_scripts/HERCULES_structures.py` and all quantities exposed by those structures are compared, except for the verbosity and output-directory settings.
+Floating-point values use a relative tolerance of :math:`10^{-8}` and an absolute tolerance of :math:`10^{-10}`; integer and text values must match exactly.
+
+With the ``hercules-build`` environment active, run all tests from the top-level HERCULES directory using
+
+.. code:: bash
+
+      make test
+
+This builds the current executable before running the calculations.
+A single test can be run by passing its name to the test runner, for example
+
+.. code:: bash
+
+      python3 Tests/run_regression_tests.py single_structure/simple_rho-p_profile
+
+To retain the temporary calculation for inspection after the comparison, add ``--keep-workdir``.
+The calculation is then copied to :file:`_last_test_run` within its test directory.
+
+Available tests
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following list is generated from the same case definitions used by the test runner:
+
+.. hercules-test-index::
+
+Adding a test
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Create a directory under :file:`Tests` containing :file:`HERCULES_input.yml` and any required EOS or thermal-profile files, and place the reviewed output files in an :file:`Output_ref` directory.
+Add the calculation and its description to :file:`Tests/regression_cases.py`.
+The available-test list above is updated automatically when the documentation is rebuilt.
+Run :code:`make test` before committing a new case, and update reference outputs only when a change in the expected scientific result is intentional.

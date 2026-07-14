@@ -17,8 +17,12 @@ absolute tolerance of `1e-10`.
 1. Create a directory under `Tests` containing the input file and any EOS or
    thermal-profile data needed by the calculation.
 2. Put the accepted output files in an `Output_ref` directory inside the case.
-3. Add a `RegressionCase` entry to `CASES` in `run_regression_tests.py`.
+3. Add a `RegressionCase` entry to `CASES` in `regression_cases.py`, including a
+   short description of the calculation.
 4. Run `make test` before committing the case.
+
+The Sphinx documentation reads the same case definitions, so its list of
+available tests is updated when the documentation is rebuilt.
 
 Do not commit a copied `hercules` executable, a generated `Output` directory, or
 editor backup files. Update `Output_ref` only when a change in the scientific

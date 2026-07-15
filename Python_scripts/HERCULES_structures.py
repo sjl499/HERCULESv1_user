@@ -482,7 +482,6 @@ class HERCULES_EOS(object):
             temp=struct.unpack('i', f.read(4))[0]
             temp2=struct.unpack('i', f.read(4))[0]
             if temp!=0:
-                temp2=struct.unpack('i', f.read(4))[0]
                 self.ext_fname=f.read(temp).decode('ascii')
             else:
                 self.ext_fname=""

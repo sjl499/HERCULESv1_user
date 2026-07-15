@@ -42,10 +42,8 @@ void planet::initialise_ellipsoids(parameters& params)
   //For now assume linearly spaced in mu
     std::cout<< "\t \t Using evenly spaced mu points"  << std::endl;
   }
-  double Deltamu=1.0/(Nmu-1);
-  mu[0]=0.0;
-  for (int count=1; count<Nmu; ++count){
-    mu[count]=mu[count-1]+Deltamu;
+  for (int count=0; count<Nmu; ++count){
+    mu[count]=static_cast<double>(count)/(Nmu-1);
   }
 
   //Now precompute the Legendre polynomials at the mu points

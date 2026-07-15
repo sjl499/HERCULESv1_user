@@ -11,6 +11,14 @@ The header file for the HERCULES code
 #include <cstdlib>
 #include <sstream>
 
+//Standard algorithms and iterators
+#include <algorithm>
+#include <iterator>
+
+//Numeric limits and standard exceptions
+#include <limits>
+#include <stdexcept>
+
 //include io
 #include <iostream>
 #include <fstream>

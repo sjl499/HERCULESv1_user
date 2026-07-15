@@ -255,15 +255,81 @@ double concentric_layer::calc_mu_r(double xi_calc, std::vector<double>::iterator
 {
   double mu_r=0.0;
 
-  //SJL 11/15
-  //Initially find mu_r by linear interpolation
+  //Check that the surface arrays contain enough points
+  if ((xi.size()<2)||(mu.size()!=xi.size())){
+    throw std::domain_error("Invalid surface arrays in calc_mu_r");
+  }
 
-  //find the elements below mu_r
-  pos=std::find_if(xi.begin(), xi.end(), std::bind2nd(std::less<double>(),xi_calc));
-  pos=pos-1;
-  ind=std::distance(xi.begin(), pos);
-  //and linearly interp
-  mu_r=mu[ind]+(xi_calc-xi[ind])*(mu[ind+1]-mu[ind])/(xi[ind+1] - xi[ind]);
+  //Check that the values needed to define the surface are finite
+  if ((!std::isfinite(xi_calc))||(!std::isfinite(xi.front()))||
+      (!std::isfinite(xi.back()))){
+    throw std::domain_error("Invalid surface value in calc_mu_r");
+  }
+
+  //Define a local tolerance scaled to the values of xi
+  double xi_scale=std::max(1.0,std::max(std::abs(xi_calc),
+      std::max(std::abs(xi.front()),std::abs(xi.back()))));
+  double xi_toll_local=16.0*std::numeric_limits<double>::epsilon()*xi_scale;
+
+  //Check whether the point lies at the equatorial endpoint
+  if (xi_calc>=xi.front()-xi_toll_local){
+    //A larger difference indicates an invalid point rather than rounding
+    if (xi_calc>xi.front()+xi_toll_local){
+      throw std::domain_error("xi_calc lies outside the equatorial surface in calc_mu_r");
+    }
+
+    pos=xi.begin();
+    ind=0;
+    return mu.front();
+  }
+
+  //Check whether the point lies at the polar endpoint
+  if (xi_calc<=xi.back()+xi_toll_local){
+    //A larger difference indicates an invalid point rather than rounding
+    if (xi_calc<xi.back()-xi_toll_local){
+      throw std::domain_error("xi_calc lies outside the polar surface in calc_mu_r");
+    }
+
+    pos=std::prev(xi.end());
+    ind=static_cast<int>(xi.size())-1;
+    return mu.back();
+  }
+
+  //Find the first surface point below xi_calc
+  std::vector<double>::iterator inner=std::find_if(std::next(xi.begin()),xi.end(),
+      [xi_calc](double xi_value){return xi_value<xi_calc;});
+
+  //Check that a valid interpolation interval was found
+  if (inner==xi.end()){
+    throw std::domain_error("Unable to bracket xi_calc in calc_mu_r");
+  }
+
+  //Set the position and index of the point above xi_calc
+  pos=std::prev(inner);
+  ind=static_cast<int>(std::distance(xi.begin(),pos));
+
+  //Check that xi decreases across the interpolation interval
+  double denominator=xi[ind+1]-xi[ind];
+  if ((!std::isfinite(denominator))||(denominator>=0.0)){
+    throw std::domain_error("Invalid xi interpolation interval in calc_mu_r");
+  }
+
+  //Linearly interpolate to calculate mu_r
+  mu_r=mu[ind]+(xi_calc-xi[ind])*(mu[ind+1]-mu[ind])/denominator;
+
+  //Check that the interpolated value is finite
+  if (!std::isfinite(mu_r)){
+    throw std::domain_error("Invalid interpolated mu in calc_mu_r");
+  }
+
+  //Allow for rounding at the limits of the mu interval
+  double mu_toll_local=16.0*std::numeric_limits<double>::epsilon();
+  if ((mu_r<-mu_toll_local)||(mu_r>1.0+mu_toll_local)){
+    throw std::domain_error("Interpolated mu lies outside its valid range");
+  }
+
+  //Clamp values that differ from an endpoint only through rounding
+  mu_r=std::max(0.0,std::min(1.0,mu_r));
 
   return mu_r;
 }

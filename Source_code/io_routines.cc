@@ -201,8 +201,8 @@ void read_input(planet& p, parameters& param)
       {
 	//Variables needed for parsing
 	char *temp_char=(char *)malloc(1000*sizeof(char));
-	const char *temp_def;
-	char** matrix;
+	char** matrix=nullptr;
+	int temp_Nfiles=0;
 	int *temp_int_arr;
 	int temp_flag_found=0;
 	double *temp_dbl_arr;
@@ -352,21 +352,33 @@ void read_input(planet& p, parameters& param)
 	  p.materials.at(i).flag_EOS=temp_int_arr[i];
 	}
 	// Standard EOS files
-	matrix=new char*[p.Nmaterial];
-	for (int i=0;i<p.Nmaterial;i++){
-	  matrix[i]=new char[1000];
+	matrix=nullptr;
+	temp_Nfiles=0;
+	parser_get_param_string_array(iparams,"Planet:EOS_files_std",&temp_Nfiles,&matrix);
+	//Check that one standard EOS file is specified for each material
+	if (temp_Nfiles!=p.Nmaterial){
+	  parser_free_param_string_array(temp_Nfiles,matrix);
+	  throw std::domain_error("Number of standard EOS files does not equal number of materials");
 	}
-	parser_get_param_string_array(iparams,"Planet:EOS_files_std",&p.Nmaterial,&matrix);
+	//Record the standard EOS file for each material
 	for (int i=0;i<p.Nmaterial; i++){
 	  p.materials.at(i).std_fname=std::string(matrix[i]);
 	}
+	//Free the string array allocated by the parser
+	parser_free_param_string_array(temp_Nfiles,matrix);
+	matrix=nullptr;
+
 	//Extended EOS files
-	matrix=new char*[p.Nmaterial];
-	temp_def=(char *)malloc(p.Nmaterial*sizeof(char[1000]));
-	for (int i=0;i<p.Nmaterial;i++){
-	  matrix[i]=new char[1000];
+	//Use an empty file name for each material if no extended files are specified
+	std::vector<const char*> temp_def(p.Nmaterial,"");
+	temp_Nfiles=p.Nmaterial;
+	temp_flag_found=parser_get_opt_param_string_array(iparams,"Planet:EOS_files_ext",&temp_Nfiles,&matrix,p.Nmaterial,temp_def.data());
+	//Check that one extended EOS file is specified for each material
+	if (temp_Nfiles!=p.Nmaterial){
+	  parser_free_param_string_array(temp_Nfiles,matrix);
+	  throw std::domain_error("Number of extended EOS files does not equal number of materials");
 	}
-	temp_flag_found=parser_get_opt_param_string_array(iparams,"Planet:EOS_files_ext",&p.Nmaterial,&matrix,p.Nmaterial,&temp_def);
+	//Record the extended EOS file for each material
 	if (temp_flag_found==1){
 	  for (int i=0;i<p.Nmaterial; i++){
 	    p.materials.at(i).ext_fname=std::string(matrix[i]);
@@ -377,6 +389,10 @@ void read_input(planet& p, parameters& param)
 	    p.materials.at(i).ext_fname="";
 	  }
 	}
+	//Free the string array allocated by the parser
+	parser_free_param_string_array(temp_Nfiles,matrix);
+	matrix=nullptr;
+
 	//Read in EOS
 	for (int i=0;i<p.Nmaterial; i++){
 	  p.materials.at(i).read_EOSfile(p.materials.at(i).std_fname,p.materials.at(i).ext_fname);
@@ -398,24 +414,28 @@ void read_input(planet& p, parameters& param)
 	}
 	
 	// Record thermo profile files (if required) and read in
-	matrix=new char*[p.Nmaterial];
-	temp_def=(char *)malloc(p.Nmaterial*sizeof(char[1000]));
-	for (int i=0;i<p.Nmaterial;i++){
-	  matrix[i]=new char[1000];
+	temp_Nfiles=p.Nmaterial;
+	temp_flag_found=parser_get_opt_param_string_array(iparams,"Planet:thermo_profile_files",&temp_Nfiles,&matrix,p.Nmaterial,temp_def.data());
+	//Check that one thermal profile file is specified for each material
+	if (temp_Nfiles!=p.Nmaterial){
+	  parser_free_param_string_array(temp_Nfiles,matrix);
+	  throw std::domain_error("Number of thermal profile files does not equal number of materials");
 	}
-	temp_flag_found=parser_get_opt_param_string_array(iparams,"Planet:thermo_profile_files",&p.Nmaterial,&matrix,p.Nmaterial,&temp_def);
-	
-	if (temp_flag_found==1){
-	  for (int i=0;i<p.Nmaterial; i++){
-	    p.thermo_profiles.at(i).file_name=std::string(matrix[i]); //set file
+	//Record the thermal profile files and read those that are required
+	for (int i=0;i<p.Nmaterial; i++){
+	  p.thermo_profiles.at(i).file_name=std::string(matrix[i]);
+	  if (p.thermo_profiles.at(i).flag_type==1){
+	    //Check that a file is specified for an M-S thermal profile
+	    if (p.thermo_profiles.at(i).file_name.empty()){
+	      parser_free_param_string_array(temp_Nfiles,matrix);
+	      throw std::domain_error("Thermal profile file not specified for flag_thermo_profile=1");
+	    }
 	    p.thermo_profiles.at(i).read_ascii();
 	  }
 	}
-	else {
-	  for (int i=0;i<p.Nmaterial; i++){
-	    p.thermo_profiles.at(i).file_name="";
-	  }
-	}
+	//Free the string array allocated by the parser
+	parser_free_param_string_array(temp_Nfiles,matrix);
+	matrix=nullptr;
 	
 	//Layer masses
 	temp_dbl_arr=(double *)malloc(p.Nmaterial * sizeof(double));
@@ -462,8 +482,6 @@ void read_input(planet& p, parameters& param)
 	}
 	delete[] iparams;
 	delete[] temp_char;
-	delete[] temp_def;
-	delete[] matrix;
 	delete[] temp_int_arr;
 	delete[] temp_dbl_arr;
 	

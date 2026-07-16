@@ -428,13 +428,28 @@ void planet::calc_Mint_material()
       pos=std::find(flag_material.begin(), flag_material.end(), i);
       outside=std::distance(flag_material.begin(), pos);
 
+      //Check that the material contains at least one layer
+      if (outside>=inside){
+	throw std::domain_error("Invalid material range in calc_Mint_material");
+      }
+
       //Run between the inside and outside and find the total mass
       M_materials_temp=0.0;
       for (int j=outside; j<inside; j++){
-	M_materials_temp+=(layers[j].Vol-layers[j+1].Vol)*real_rho[j];
+	//Use zero enclosed volume for the inner boundary of the central layer
+	double inner_V=0.0;
+	if (j<Nlayer-1){
+	  inner_V=layers[j+1].Vol;
+	}
+	M_materials_temp+=(layers[j].Vol-inner_V)*real_rho[j];
       }
 
-      //No go through and find the integrated mass
+      //Check that the total material mass can be used for normalisation
+      if ((!std::isfinite(M_materials_temp))||(M_materials_temp<=0.0)){
+	throw std::domain_error("Invalid material mass in calc_Mint_material");
+      }
+
+      //Now go through and find the integrated mass
       Mint_material[outside]=0.0;
       for (int j=outside+1; j<inside; j++){
 	Mint_material[j]=Mint_material[j-1]+

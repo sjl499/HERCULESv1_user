@@ -17,6 +17,7 @@ The header file for the HERCULES code
 
 //Numeric limits and standard exceptions
 #include <limits>
+#include <memory>
 #include <stdexcept>
 
 //include io

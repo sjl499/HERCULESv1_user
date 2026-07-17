@@ -200,17 +200,17 @@ void read_input(planet& p, parameters& param)
     case 2:
       {
 	//Variables needed for parsing
-	char *temp_char=(char *)malloc(1000*sizeof(char));
+	std::vector<char> temp_char(1000);
 	char** matrix=nullptr;
 	int temp_Nfiles=0;
-	int *temp_int_arr;
+	std::vector<int> temp_int_arr;
 	int temp_flag_found=0;
-	double *temp_dbl_arr;
+	std::vector<double> temp_dbl_arr(3,0.0);
 	std::string temp_str;
 	
 	//Initialize the parser structure
-	struct input_params *iparams =
-	  (struct input_params *)malloc(sizeof(struct input_params));
+	std::unique_ptr<input_params> iparams_owner=std::make_unique<input_params>();
+	input_params *iparams=iparams_owner.get();
 	
 	//Read the input file into the parser
 	parser_read_file(param.input_file.c_str(), iparams);
@@ -224,12 +224,12 @@ void read_input(planet& p, parameters& param)
 	
 
 	//Output options
-	parser_get_opt_param_string(iparams, "Output:run_name_base",temp_char,"HERCULES");
-	param.run_name_base=std::string(temp_char);
+	parser_get_opt_param_string(iparams, "Output:run_name_base",temp_char.data(),"HERCULES");
+	param.run_name_base=std::string(temp_char.data());
 	param.flag_naming=parser_get_opt_param_int(iparams, "Output:flag_naming",1);
 	param.flag_output_format=parser_get_opt_param_int(iparams, "Output:flag_output_format",1);
-	parser_get_opt_param_string(iparams, "Output:output_dir",temp_char,"Output");
-	temp_str = std::string(temp_char);
+	parser_get_opt_param_string(iparams, "Output:output_dir",temp_char.data(),"Output");
+	temp_str = std::string(temp_char.data());
 	param.output_dir=temp_str;
 	if (param.output_dir.back()!=std::string("/").back()){ //Make sure the last character is a /
 	  param.output_dir.append("/");
@@ -238,10 +238,10 @@ void read_input(planet& p, parameters& param)
 	
 	//Read in the thermo output flags and allocate
 	std::string defalt="None";
-	parser_get_opt_param_string(iparams, "Output:thermo_var_output",temp_char,"None");
-	temp_str=std::string(temp_char);
+	parser_get_opt_param_string(iparams, "Output:thermo_var_output",temp_char.data(),"None");
+	temp_str=std::string(temp_char.data());
 	
-	if (temp_char!=defalt){
+	if (temp_str!=defalt){
 	  temp_str.erase(0, 1);
 	  temp_str.erase(temp_str.length()-1, temp_str.length());
 
@@ -284,8 +284,7 @@ void read_input(planet& p, parameters& param)
 	param.flag_Mconc=parser_get_opt_param_int(iparams, "Iteration:flag_Mconc",0);
 	param.flag_Lconc=parser_get_opt_param_int(iparams, "Iteration:flag_Lconc",0);
 	//Omega params //Deprecated
-	temp_dbl_arr=(double *)malloc(3 * sizeof(double));
-	temp_flag_found=parser_get_opt_param_double_array(iparams, "Iteration:omega_param", 3,temp_dbl_arr);
+	temp_flag_found=parser_get_opt_param_double_array(iparams, "Iteration:omega_param", 3,temp_dbl_arr.data());
 	param.omega_param.resize(3);
 	if (temp_flag_found==1){
 	  for (int i=0;i<3; i++){
@@ -299,8 +298,8 @@ void read_input(planet& p, parameters& param)
 	//Read the start file if it is present without creating an empty parser default
 	temp_flag_found=parser_does_param_exist(iparams, "Initialization:start_file");
 	if (temp_flag_found==1){
-	  parser_get_param_string(iparams, "Initialization:start_file",temp_char);
-	  param.start_file=std::string(temp_char);
+	  parser_get_param_string(iparams, "Initialization:start_file",temp_char.data());
+	  param.start_file=std::string(temp_char.data());
 	}
 	else {
 	  param.start_file.clear();
@@ -325,14 +324,14 @@ void read_input(planet& p, parameters& param)
 	  std::exit(1);
 	}
 	//Number of layers in materials
-	temp_int_arr=(int *)malloc(p.Nmaterial * sizeof(int));
-	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:material_lay", p.Nmaterial,temp_int_arr);
+	temp_int_arr.assign(p.Nmaterial,0);
+	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:material_lay", p.Nmaterial,temp_int_arr.data());
 	if ((param.flag_start!=1)&(temp_flag_found!=true)){
 	  std::cout << "Number of layers in materials not specfied. \nExiting." << std::endl;
 	  std::exit(1);
 	}
-	else if (std::accumulate(temp_int_arr, temp_int_arr+p.Nmaterial, temp_int)!=p.Nlayer){
-	  std::cout << "Number of layers in materials not equal to total number of layers.\t" <<  std::accumulate(temp_int_arr, temp_int_arr+p.Nmaterial, temp_int) << "\t"  << p.Nlayer << "\nExiting." << std::endl;
+	else if (std::accumulate(temp_int_arr.begin(), temp_int_arr.end(), temp_int)!=p.Nlayer){
+	  std::cout << "Number of layers in materials not equal to total number of layers.\t" <<  std::accumulate(temp_int_arr.begin(), temp_int_arr.end(), temp_int) << "\t"  << p.Nlayer << "\nExiting." << std::endl;
 	  std::exit(1);
 	}
 	else {
@@ -342,8 +341,8 @@ void read_input(planet& p, parameters& param)
 	  }
 	}
 	//p.amax
-	temp_dbl_arr=(double *)malloc(p.Nmaterial * sizeof(double));
-	temp_flag_found=parser_get_opt_param_double_array(iparams, "Initialization:material_amax_init", p.Nmaterial,temp_dbl_arr);
+	temp_dbl_arr.assign(p.Nmaterial,0.0);
+	temp_flag_found=parser_get_opt_param_double_array(iparams, "Initialization:material_amax_init", p.Nmaterial,temp_dbl_arr.data());
 	if ((param.flag_start!=1)&(temp_flag_found!=true)){
 	  std::cout << "Initial outer radius of materials not specfied. \nExiting." << std::endl;
 	  std::exit(1);
@@ -356,8 +355,8 @@ void read_input(planet& p, parameters& param)
 	  p.amax=material_amax[0];
 	}
 	// EOS flags
-	temp_int_arr=(int *)malloc(p.Nmaterial * sizeof(int));
-	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:material_flag_EOS", p.Nmaterial,temp_int_arr);
+	temp_int_arr.assign(p.Nmaterial,0);
+	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:material_flag_EOS", p.Nmaterial,temp_int_arr.data());
 	p.materials.resize(p.Nmaterial);
 	for (int i=0;i<p.Nmaterial; i++){
 	  p.materials.at(i).flag_EOS=temp_int_arr[i];
@@ -411,8 +410,8 @@ void read_input(planet& p, parameters& param)
 	
 	// Thermal profile flags
 	p.thermo_profiles.resize(p.Nmaterial);
-	temp_int_arr=(int *)malloc(p.Nmaterial * sizeof(int));
-	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:flag_thermo_profile", p.Nmaterial,temp_int_arr);
+	temp_int_arr.assign(p.Nmaterial,0);
+	temp_flag_found=parser_get_opt_param_int_array(iparams, "Planet:flag_thermo_profile", p.Nmaterial,temp_int_arr.data());
 	if (temp_flag_found==1){
 	  for (int i=0;i<p.Nmaterial; i++){
 	    p.thermo_profiles.at(i).flag_type=temp_int_arr[i];
@@ -449,8 +448,8 @@ void read_input(planet& p, parameters& param)
 	matrix=nullptr;
 	
 	//Layer masses
-	temp_dbl_arr=(double *)malloc(p.Nmaterial * sizeof(double));
-	temp_flag_found=parser_get_opt_param_double_array(iparams, "Planet:Mass", p.Nmaterial,temp_dbl_arr);
+	temp_dbl_arr.assign(p.Nmaterial,0.0);
+	temp_flag_found=parser_get_opt_param_double_array(iparams, "Planet:Mass", p.Nmaterial,temp_dbl_arr.data());
 	if ((param.flag_start!=1)&(temp_flag_found!=true)){
 	  std::cout << "Mass of layers not specfied. \nExiting." << std::endl;
 	  std::exit(1);
@@ -491,10 +490,6 @@ void read_input(planet& p, parameters& param)
 	if (param.flag_verbosity!=0){
 	  std::cout << "\t Input file read successful" <<std::endl;
 	}
-	delete[] iparams;
-	delete[] temp_char;
-	delete[] temp_int_arr;
-	delete[] temp_dbl_arr;
 	
 	
 

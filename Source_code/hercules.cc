@@ -210,6 +210,78 @@ int main(int argc, char **argv)
 	    }
 	  std::cout << "Iteration \t AM [L_EM] \t Mass [M_Earth] \t Ndiv_Xstep" << std::endl;
 	}
+
+	//Recover from a failed array calculation using the previous successful structure
+	auto recover_failed_array_run = [&](const std::string& failure_message){
+	  if (param.flag_verbosity!=0){
+	    std::cout << "\t Run failed. Reduce X step and try again? \t"
+		      << failure_message << "\t" << p.Ltot_tar/CONST::LEM << "\t"
+		      << p.Mtot_tar/CONST::MEarth << std::endl;
+	  }
+
+	  //Read in the previous successful run to start from
+	  file_temp2.open(fname_temp, std::ios::in | std::ios::binary);
+	  if (!file_temp2){
+	    // Print an error and exit
+	    if (param.flag_verbosity!=0){
+	      std::cerr << "Input file " << fname_temp << " unreadable" << std::endl;
+	    }
+	    std::exit(1);
+	  }
+	  int temp;
+	  file_temp2.read ((char*)&temp, sizeof(int));
+	  param_temp.read_binary(file_temp2, temp);
+	  p.read_binary(file_temp2, temp, param_temp.thermo_var_output);
+	  file_temp2.close();
+
+	  //Just to be sure precompute the various parameters
+	  p.precalc_Plegendre();
+	  for (int count=0; count<p.Nlayer; ++count){
+	    //precompute values
+	    p.layers[count].calc_Mbar(p.Plegendre);
+	    p.layers[count].calc_M();
+	    p.layers[count].precalc_Nbar(p.Plegendre);
+	    p.layers[count].precalc_Kbar(p.Plegendre);
+
+	    //body constants
+	    p.layers[count].calc_I(p.Plegendre);
+	    p.layers[count].calc_Js(p.Plegendre);
+	  }
+	  p.calc_Mtot();
+	  p.calc_Ltot();
+
+	  //Reduce the AM step and try again
+	  Ndiv_Xstep+=1;
+	  Xstep=Xstep/2.0;
+
+	  //If selected, now use the tolerance desired for the final structure
+	  if ((param.flag_array_toll==1)&(Ndiv_Xstep==1)){
+	    if (param.flag_verbosity!=0){
+	      std::cout << "\t \t Changing to final tolerances" << std::endl;
+	    }
+	    param.toll=toll_final;
+	    param.xi_toll=xi_toll_final;
+	  }
+	  //Otherwise, go ahead and reduce the AM step and
+	  else{
+	    switch(param.flag_run_mode)
+	      {
+	      case 1:
+		{
+		  p.Ltot_tar=Xlast_success+Xstep;
+		  break;
+		}
+	      case 2:
+		{
+		  for(int i=0; i<p.Nmaterial; i++){
+		    p.M_materials[i]=p.M_materials[i]*(Xlast_success)/Xlast_success;
+		  }
+		  p.Mtot_tar=Xlast_success+Xstep;
+		  break;
+		}
+	      }
+	  }
+	};
 	    
 	//Loop until you either reach the final X or run out of X subdivisions
 	while(test) {
@@ -299,81 +371,11 @@ int main(int argc, char **argv)
 
 	  }
 	  
+	  catch (const EOS_bounds_error& error){
+	    recover_failed_array_run(error.what());
+	  }
 	  catch (int flag_catch){
-	    if (param.flag_verbosity!=0){
-	      std::cout << "\t Run failed. Reduce X step and try again? \t" << flag_catch << "\t" << p.Ltot_tar/CONST::LEM << "\t" << p.Mtot_tar/CONST::MEarth  << std::endl;
-	    }
-	    
-	    //Read in the previous successful run to start from
-	    file_temp2.open(fname_temp, std::ios::in | std::ios::binary);
-	    if (!file_temp2){
-	      // Print an error and exit
-	      if (param.flag_verbosity!=0){
-		std::cerr << "Input file " << fname_temp << " unreadable" << std::endl;
-	      }
-	      std::exit(1);
-	    }
-	    int temp;
-	    file_temp2.read ((char*)&temp, sizeof(int));
-	    param_temp.read_binary(file_temp2, temp);
-	    p.read_binary(file_temp2, temp, param_temp.thermo_var_output);
-	    file_temp2.close();
-
-	    //Just to be sure precompute the various parameters
-	    p.precalc_Plegendre();
-	    for (int count=0; count<p.Nlayer; ++count){
-	      //precompute values
-	      p.layers[count].calc_Mbar(p.Plegendre);
-	      p.layers[count].calc_M();
-	      p.layers[count].precalc_Nbar(p.Plegendre);
-	      p.layers[count].precalc_Kbar(p.Plegendre);
-	
-	      //body constants
-	      p.layers[count].calc_I(p.Plegendre);
-	      p.layers[count].calc_Js(p.Plegendre);
-	    }
-	    p.calc_Mtot();
-	    p.calc_Ltot();
-
-	    //Reduce the AM step and try again
-	    Ndiv_Xstep+=1;
-	    Xstep=Xstep/2.0;
-
-	    //If selected, now use the tolerance desired for the final structure
-	    if ((param.flag_array_toll==1)&(Ndiv_Xstep==1)){
-	      if (param.flag_verbosity!=0){
-		std::cout << "\t \t Changing to final tolerances" << std::endl;
-	      }
-	      param.toll=toll_final;
-	      param.xi_toll=xi_toll_final;
-
-	    }
-	    //Otherwise, go ahead and reduce the AM step and 
-	    else{
-
-	      
-	    
-	      switch(param.flag_run_mode)
-		{
-		case 1:
-		  {
-		    p.Ltot_tar=Xlast_success+Xstep;
-		    break;
-		  }
-		case 2:
-		  {
-		    for(int i=0; i<p.Nmaterial; i++){
-		      p.M_materials[i]=p.M_materials[i]*(Xlast_success)/Xlast_success;
-		    }
-		    p.Mtot_tar=Xlast_success+Xstep;
-		  
-		 
-		    break;
-		  }
-		}
-	    }
-		    
-
+	    recover_failed_array_run(std::to_string(flag_catch));
 	  }
 
 	  //Check the test condition

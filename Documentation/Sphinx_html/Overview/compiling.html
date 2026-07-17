@@ -180,7 +180,7 @@ The corrections were well flagged by the compiler and simple to make.</p>
 </section>
 <section id="regression-tests">
 <h2>Regression tests<a class="headerlink" href="#regression-tests" title="Link to this heading"></a></h2>
-<p>HERCULES includes regression calculations in <code class="file docutils literal notranslate"><span class="pre">Tests</span></code> that check whether a code change alters established results.
+<p>HERCULES includes focused EOS checks and regression calculations in <code class="file docutils literal notranslate"><span class="pre">Tests</span></code> that check whether a code change alters established results.
 Each calculation is run in a temporary directory and its generated files are compared with the accepted files in its <code class="file docutils literal notranslate"><span class="pre">Output_ref</span></code> directory.
 The binary outputs are read using <code class="file docutils literal notranslate"><span class="pre">Python_scripts/HERCULES_structures.py</span></code> and all quantities exposed by those structures are compared, except for the verbosity and output-directory settings.
 Floating-point values use a relative tolerance of <span class="math notranslate nohighlight">\(10^{-8}\)</span> and an absolute tolerance of <span class="math notranslate nohighlight">\(10^{-10}\)</span>; integer and text values must match exactly.</p>
@@ -189,18 +189,27 @@ Floating-point values use a relative tolerance of <span class="math notranslate 
 </pre></div>
 </div>
 <p>This builds the current executable before running the calculations.
+A focused test of EOS interpolation bounds and multiple branches is run before the regression calculations.
 A single test can be run by passing its name to the test runner, for example</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>Tests/run_regression_tests.py<span class="w"> </span>single_structure/simple_rho-p_profile
 </pre></div>
 </div>
 <p>To retain the temporary calculation for inspection after the comparison, add <code class="docutils literal notranslate"><span class="pre">--keep-workdir</span></code>.
 The calculation is then copied to <code class="file docutils literal notranslate"><span class="pre">_last_test_run</span></code> within its test directory.</p>
+<p>Memory errors can be checked with an AddressSanitizer build using</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>test-asan
+</pre></div>
+</div>
+<p>This runs the registered calculations with the instrumented executable but does not compare their numerical values, because compiler instrumentation can change floating-point results.</p>
 <section id="available-tests">
 <h3>Available tests<a class="headerlink" href="#available-tests" title="Link to this heading"></a></h3>
 <p>The following list is generated from the same case definitions used by the test runner:</p>
 <div class="hercules-test-index docutils container">
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/simple_rho-p_profile</span></code></dt><dd><p>A 20-layer, two-material single structure using rho-p profiles for forsterite and iron.</p>
+<p>Input version 2; 2 reference outputs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">single_structure/M-S_thermal_profiles</span></code></dt><dd><p>A test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. </p>
 <p>Input version 2; 2 reference outputs.</p>
 </dd>
 </dl>

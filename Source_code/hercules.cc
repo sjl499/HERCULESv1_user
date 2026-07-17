@@ -80,6 +80,8 @@ $" <! .!!!!!!!!!!, !!!;`$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 int main(int argc, char **argv)
 {
 
+  try {
+
   std::clock_t start;
   start = std::clock();
 
@@ -267,7 +269,7 @@ int main(int argc, char **argv)
 	      p.calc_Mout();
 	      p.calc_Lout();
 	      p.calc_Js();
-	      write_binary_structure(p, param, "final", param.flag_output_format);
+      write_binary_structure(p, param, "final", param.flag_output_format,true);
 
 	      //And record where that is
 	      fname_temp=param.output_dir+param.run_name+"_final";
@@ -405,5 +407,10 @@ int main(int argc, char **argv)
 
 
 
-  return 0;
+    return 0;
+  }
+  catch (const EOS_bounds_error& error){
+    std::cerr << "HERCULES EOS error: " << error.what() << std::endl;
+    return 1;
+  }
 }

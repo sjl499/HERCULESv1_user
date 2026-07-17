@@ -81,7 +81,7 @@ The corrections were well flagged by the compiler and simple to make.
 Regression tests
 -------------------------------
 
-HERCULES includes regression calculations in :file:`Tests` that check whether a code change alters established results.
+HERCULES includes focused EOS checks and regression calculations in :file:`Tests` that check whether a code change alters established results.
 Each calculation is run in a temporary directory and its generated files are compared with the accepted files in its :file:`Output_ref` directory.
 The binary outputs are read using :file:`Python_scripts/HERCULES_structures.py` and all quantities exposed by those structures are compared, except for the verbosity and output-directory settings.
 Floating-point values use a relative tolerance of :math:`10^{-8}` and an absolute tolerance of :math:`10^{-10}`; integer and text values must match exactly.
@@ -93,6 +93,7 @@ With the ``hercules-build`` environment active, run all tests from the top-level
       make test
 
 This builds the current executable before running the calculations.
+A focused test of EOS interpolation bounds and multiple branches is run before the regression calculations.
 A single test can be run by passing its name to the test runner, for example
 
 .. code:: bash
@@ -101,6 +102,14 @@ A single test can be run by passing its name to the test runner, for example
 
 To retain the temporary calculation for inspection after the comparison, add ``--keep-workdir``.
 The calculation is then copied to :file:`_last_test_run` within its test directory.
+
+Memory errors can be checked with an AddressSanitizer build using
+
+.. code:: bash
+
+      make test-asan
+
+This runs the registered calculations with the instrumented executable but does not compare their numerical values, because compiler instrumentation can change floating-point results.
 
 Available tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

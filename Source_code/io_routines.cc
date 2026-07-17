@@ -616,7 +616,8 @@ void read_input(planet& p, parameters& param)
 
 ////////////////////////////////////////////////////////////////////
 /* Function to write the structure to a binary file that can be read in to plotting routines or in as a restart file */
-void write_binary_structure(planet& p, parameters& params, std::string fileID, int flag_file_format)
+void write_binary_structure(planet& p, parameters& params, std::string fileID,
+			    int flag_file_format, bool flag_final_EOS)
 {
   //Define standard file name
   
@@ -635,7 +636,8 @@ void write_binary_structure(planet& p, parameters& params, std::string fileID, i
   params.write_binary(file, params.flag_output_format);
 
   //Write the structure (note some things not printed)
-  p.write_binary(file, params.flag_output_format,params.thermo_var_output);
+  p.write_binary(file, params.flag_output_format,params.thermo_var_output,
+		 flag_final_EOS,params.flag_verbosity);
   
   file.close();
   

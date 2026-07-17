@@ -42,6 +42,8 @@ void read_input(planet& p, parameters& param);
  * v1-compatible format, which does not write a stored format identifier. Use
  * the same non-zero value as ``params.flag_output_format`` for later formats,
  * which write the format identifier at the start of the file.
+ * \param[in] flag_final_EOS If true, require all EOS output calculations to
+ * have unique in-range interpolation brackets.
  *
  * \rst
  * The output file is written to ``params.output_dir`` with the name
@@ -52,7 +54,8 @@ void read_input(planet& p, parameters& param);
  * :ref:`HUG-sec-output`.
  * \endrst
  */
-void write_binary_structure(planet& p, parameters& params, std::string fileID, int flag_file_format);
+void write_binary_structure(planet& p, parameters& params, std::string fileID,
+			    int flag_file_format, bool flag_final_EOS);
 
 /**
  * \brief Function to read a full HERCULES structure from a binary file.

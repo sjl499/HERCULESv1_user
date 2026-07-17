@@ -233,7 +233,7 @@ def format_float_difference(
 
 
 def prepare_workdir(case: RegressionCase, workdir: Path) -> None:
-    skip_names = {"Output", "Output_ref", "hercules"}
+    skip_names = {"Output", "Output_ref", "_last_test_run", "hercules"}
     for item in case.path.iterdir():
         if item.name in skip_names or item.name.endswith("~"):
             continue
@@ -257,6 +257,7 @@ def run_case(
     rtol: float,
     atol: float,
     keep_workdir: bool,
+    run_only: bool,
 ) -> list[str]:
     failures: list[str] = []
 
@@ -281,27 +282,33 @@ def run_case(
             failures.extend(indent_output("stderr", result.stderr))
             return failures
 
-        for reference_path in reference_files(case):
-            actual_path = workdir / "Output" / reference_path.name
-            if not actual_path.exists():
-                failures.append(f"{case.name}: missing output {reference_path.name}")
-                continue
-            try:
-                file_failures = compare_outputs(
-                    actual_path,
-                    reference_path,
-                    rtol=rtol,
-                    atol=atol,
+        if not run_only:
+            for reference_path in reference_files(case):
+                actual_path = workdir / "Output" / reference_path.name
+                if not actual_path.exists():
+                    failures.append(f"{case.name}: missing output {reference_path.name}")
+                    continue
+                try:
+                    file_failures = compare_outputs(
+                        actual_path,
+                        reference_path,
+                        rtol=rtol,
+                        atol=atol,
+                    )
+                except (OSError, ValueError, struct.error) as error:
+                    failures.append(f"{case.name}/{reference_path.name}: could not compare: {error}")
+                    continue
+                failures.extend(
+                    f"{case.name}/{reference_path.name}: {failure}"
+                    for failure in file_failures
                 )
-            except (OSError, ValueError, struct.error) as error:
-                failures.append(f"{case.name}/{reference_path.name}: could not compare: {error}")
-                continue
-            failures.extend(f"{case.name}/{reference_path.name}: {failure}" for failure in file_failures)
 
-        actual_names = {path.name for path in (workdir / "Output").iterdir() if path.is_file()}
-        reference_names = {path.name for path in reference_files(case)}
-        for extra_name in sorted(actual_names - reference_names):
-            failures.append(f"{case.name}: unexpected output {extra_name}")
+            actual_names = {
+                path.name for path in (workdir / "Output").iterdir() if path.is_file()
+            }
+            reference_names = {path.name for path in reference_files(case)}
+            for extra_name in sorted(actual_names - reference_names):
+                failures.append(f"{case.name}: unexpected output {extra_name}")
 
         if keep_workdir:
             kept_path = case.path / "_last_test_run"
@@ -326,6 +333,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--rtol", type=float, default=1e-8)
     parser.add_argument("--atol", type=float, default=1e-10)
     parser.add_argument("--keep-workdir", action="store_true")
+    parser.add_argument(
+        "--run-only",
+        action="store_true",
+        help="Run calculations without numerical comparisons (for instrumented builds)",
+    )
     parser.add_argument("cases", nargs="*", help="Optional case names to run")
     return parser.parse_args()
 
@@ -355,6 +367,7 @@ def main() -> int:
                 rtol=args.rtol,
                 atol=args.atol,
                 keep_workdir=args.keep_workdir,
+                run_only=args.run_only,
             )
         )
 
@@ -364,7 +377,10 @@ def main() -> int:
             print(f"- {failure}")
         return 1
 
-    print("\nAll regression tests passed")
+    if args.run_only:
+        print("\nAll calculations completed successfully")
+    else:
+        print("\nAll regression tests passed")
     return 0
 
 

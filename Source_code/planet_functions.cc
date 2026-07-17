@@ -465,7 +465,9 @@ void planet::calc_Mint_material()
 
 ///////////////////////////////////////////////////////////////
 //Function to write planer to binary
-void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector<std::string> thermo_var_output)
+void planet::write_binary(std::ofstream& file, int flag_file_format,
+			  std::vector<std::string> thermo_var_output,
+			  bool flag_final_EOS, int flag_verbosity)
 {
   if (flag_file_format==1){
     //write out the size constraining parameters
@@ -545,13 +547,15 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       for (int count=0; count<Nlayer-1; ++count){
 	var[0]=0.5*(press[count]+press[count+1]);
 	var[1]=real_rho[count];
-	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
+	ans=materials[flag_material[count]].calc_var(var,var_in,var_out,
+						   !flag_final_EOS,flag_verbosity)[0];
 	file.write ((char*)&ans, sizeof (double));
       }
       //last layer values
       var[0]=0.5*(press[Nlayer-1]+pcore);
       var[1]=real_rho[Nlayer-1];
-      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
+      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out,
+						      !flag_final_EOS,flag_verbosity)[0];
       file.write ((char*)&ans, sizeof (double));
       
     }
@@ -575,13 +579,15 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       for (int count=0; count<Nlayer-1; ++count){
 	var[0]=0.5*(press[count]+press[count+1]);
 	var[1]=real_rho[count];
-	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
+	ans=materials[flag_material[count]].calc_var(var,var_in,var_out,
+						   !flag_final_EOS,flag_verbosity)[0];
 	file.write ((char*)&ans, sizeof (double));
       }
       //and the core values
       var[0]=0.5*(press[Nlayer-1]+pcore);
       var[1]=real_rho[Nlayer-1];
-      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
+      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out,
+						      !flag_final_EOS,flag_verbosity)[0];
       file.write ((char*)&ans, sizeof (double));
     }
 
@@ -606,13 +612,15 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       for (int count=0; count<Nlayer-1; ++count){
 	var[0]=0.5*(press[count]+press[count+1]);
 	var[1]=real_rho[count];
-	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
+	ans=materials[flag_material[count]].calc_var(var,var_in,var_out,
+						   !flag_final_EOS,flag_verbosity)[0];
 	file.write ((char*)&ans, sizeof (double));
       }
       //and the core values
       var[0]=0.5*(press[Nlayer-1]+pcore);
       var[1]=real_rho[Nlayer-1];
-      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
+      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out,
+						      !flag_final_EOS,flag_verbosity)[0];
       file.write ((char*)&ans, sizeof (double));
       
     }

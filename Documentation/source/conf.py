@@ -37,7 +37,8 @@ extensions = [
     'sphinx_rtd_theme',
     'sphinxcontrib.bibtex',
     'breathe',
-    'hercules_code_index'
+    'hercules_code_index',
+    'hercules_test_index',
 ]
 
 

@@ -135,8 +135,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a2b6a10444e1d2087f239df31b13f3e29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to calculate the gravitational moments for the whole body.  <br /></td></tr>
 <tr class="memitem:a5d5ff91e2b15183fab7a11a101e17e46" id="r_a5d5ff91e2b15183fab7a11a101e17e46"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5d5ff91e2b15183fab7a11a101e17e46">calc_Mint_material</a> ()</td></tr>
 <tr class="memdesc:a5d5ff91e2b15183fab7a11a101e17e46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to calculate the integrated mass fraction of the current material.  <br /></td></tr>
-<tr class="memitem:a71ddc8a354f28335c71c9007fd7b32c0" id="r_a71ddc8a354f28335c71c9007fd7b32c0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a71ddc8a354f28335c71c9007fd7b32c0">write_binary</a> (std::ofstream &amp;file, int flag_file_format, std::vector&lt; std::string &gt; thermo_var_output)</td></tr>
-<tr class="memdesc:a71ddc8a354f28335c71c9007fd7b32c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to write the structure to a binary file.  <br /></td></tr>
+<tr class="memitem:ab90eb3d957f3d47c9d2644ee82bd9713" id="r_ab90eb3d957f3d47c9d2644ee82bd9713"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab90eb3d957f3d47c9d2644ee82bd9713">write_binary</a> (std::ofstream &amp;file, int flag_file_format, std::vector&lt; std::string &gt; thermo_var_output, bool flag_final_EOS, int flag_verbosity)</td></tr>
+<tr class="memdesc:ab90eb3d957f3d47c9d2644ee82bd9713"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to write the structure to a binary file.  <br /></td></tr>
 <tr class="memitem:a361a81ff6ddf0491ca887e506f3dc3c0" id="r_a361a81ff6ddf0491ca887e506f3dc3c0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a361a81ff6ddf0491ca887e506f3dc3c0">read_binary</a> (std::ifstream &amp;file, int flag_file_format, std::vector&lt; std::string &gt; thermo_var_output)</td></tr>
 <tr class="memdesc:a361a81ff6ddf0491ca887e506f3dc3c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to read the structure from a binary file.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -510,8 +510,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a71ddc8a354f28335c71c9007fd7b32c0" name="a71ddc8a354f28335c71c9007fd7b32c0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71ddc8a354f28335c71c9007fd7b32c0">&#9670;&#160;</a></span>write_binary()</h2>
+<a id="ab90eb3d957f3d47c9d2644ee82bd9713" name="ab90eb3d957f3d47c9d2644ee82bd9713"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab90eb3d957f3d47c9d2644ee82bd9713">&#9670;&#160;</a></span>write_binary()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -529,7 +529,17 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::vector&lt; std::string &gt;</td>          <td class="paramname"><span class="paramname"><em>thermo_var_output</em></span>&#160;)</td>
+          <td class="paramtype">std::vector&lt; std::string &gt;</td>          <td class="paramname"><span class="paramname"><em>thermo_var_output</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>flag_final_EOS</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>flag_verbosity</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -539,7 +549,9 @@ Public Attributes</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">file</td><td>Open binary output stream positioned at the place where the planet record should be written. </td></tr>
     <tr><td class="paramname">flag_file_format</td><td>File format flag. If 1, use the current binary format, including material-layer counts, thermal profiles, and any requested extra thermodynamic variables. Other values use the legacy binary format. </td></tr>
-    <tr><td class="paramname">thermo_var_output</td><td>Array of strings giving the thermodynamic variables to append when <span class="tt">flag_file_format</span> is 1. Recognised options include temperature, entropy, and internal energy aliases.</td></tr>
+    <tr><td class="paramname">thermo_var_output</td><td>Array of strings giving the thermodynamic variables to append when <span class="tt">flag_file_format</span> is 1. Recognised options include temperature, entropy, and internal energy aliases. </td></tr>
+    <tr><td class="paramname">flag_final_EOS</td><td>If true, require all <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> output calculations to have unique in-range interpolation brackets. </td></tr>
+    <tr><td class="paramname">flag_verbosity</td><td>Output verbosity used for non-final <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> warnings.</td></tr>
   </table>
   </dd>
 </dl>

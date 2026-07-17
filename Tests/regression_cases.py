@@ -1,0 +1,71 @@
+"""Regression-case definitions shared by the test runner and documentation."""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+
+TESTS_ROOT = Path(__file__).resolve().parent
+
+
+@dataclass(frozen=True)
+class RegressionCase:
+    name: str
+    path: Path
+    description: str
+    input_file: str = "HERCULES_input.yml"
+    input_version: str = "2"
+    timeout_seconds: int = 300
+
+
+CASES = (
+    RegressionCase(
+        name="single_structure/simple_rho-p_profile",
+        path=TESTS_ROOT / "single_structure" / "simple_rho-p_profile",
+        description=(
+            "The most basic single-structure run. A 20-layer, two-material single structure using rho-p profiles "
+            "for forsterite and iron."
+        ),
+    ),
+    RegressionCase(
+        name="single_structure/mass_conservation_rho_scaling",
+        path=TESTS_ROOT / "single_structure" / "mass_conservation_rho_scaling",
+        description=(
+            "A 21-layer, two-material single structure that tests mass "
+            "conservation by scaling the density of the spheroids "
+            "(flag_Mconc=1), using rho-p profiles for forsterite and iron."
+        ),
+    ),
+    RegressionCase(
+        name="single_structure/mass_conservation_radius_scaling",
+        path=TESTS_ROOT / "single_structure" / "mass_conservation_radius_scaling",
+        description=(
+            "A 21-layer, two-material single structure that tests mass "
+            "conservation by scaling the radius of the spheroids "
+            "(flag_Mconc=2), using rho-p profiles for forsterite and iron."
+        ),
+    ),
+    RegressionCase(
+        name="single_structure/M-S_thermal_profiles",
+        path=TESTS_ROOT / "single_structure" / "M-S_thermal_profiles",
+        description=(
+            "A test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. "
+            "In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. "
+        ),
+    ),
+    RegressionCase(
+        name="Arrays/AM_arrays",
+        path=TESTS_ROOT / "Arrays" / "AM_arrays",
+        description=(
+            "Test for the automatic generation of arrays of planets "
+            "with different angular momentum."
+        ),
+    ),
+    RegressionCase(
+        name="Arrays/Mass_arrays",
+        path=TESTS_ROOT / "Arrays" / "Mass_arrays",
+        description=(
+            "Test for the automatic generation of arrays of planets "
+            "with different masses."
+        ),
+    ),
+)

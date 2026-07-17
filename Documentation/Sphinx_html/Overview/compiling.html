@@ -17,6 +17,7 @@
       <script src="../_static/documentation_options.js?v=f22a2a9c"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -51,6 +52,11 @@
 <li class="toctree-l2"><a class="reference internal" href="#required-c-libraries">Required C++ libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#gnu-compiler">GNU compiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#intel-compilers">Intel compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#regression-tests">Regression tests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#available-tests">Available tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-a-test">Adding a test</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="running.html">Running the code</a></li>
@@ -128,8 +134,8 @@ The current development machine uses boost 1.90.0_1 installed through Homebrew, 
 The active <code class="file docutils literal notranslate"><span class="pre">Makefile</span></code> now forces this version: it reads <code class="file docutils literal notranslate"><span class="pre">boost/version.hpp</span></code> before compiling and stops the build unless <code class="docutils literal notranslate"><span class="pre">BOOST_VERSION</span></code> is <code class="docutils literal notranslate"><span class="pre">109000</span></code> and <code class="docutils literal notranslate"><span class="pre">BOOST_LIB_VERSION</span></code> is <code class="docutils literal notranslate"><span class="pre">1_90</span></code>.
 For new installations, use boost 1.90. Older boost versions may also work if they provide the required special functions, but they are not accepted by the current default build.
 The <em>boost</em> libraries are used to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.</p>
-<p>A conda environment file for compiling the C++ code is provided at <code class="file docutils literal notranslate"><span class="pre">Source_code/environment.yaml</span></code>.
-It installs a C++ compiler, <code class="code docutils literal notranslate"><span class="pre">make</span></code>, and the boost headers pinned to version 1.90.0.
+<p>A conda environment file for compiling and testing the C++ code is provided at <code class="file docutils literal notranslate"><span class="pre">Source_code/environment.yaml</span></code>.
+It installs a C++ compiler, <code class="code docutils literal notranslate"><span class="pre">make</span></code>, the boost headers pinned to version 1.90.0, Python, and NumPy.
 From the top-level HERCULES directory, the environment can be created using</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>Source_code/environment.yaml
 conda<span class="w"> </span>activate<span class="w"> </span>hercules-build
@@ -171,6 +177,66 @@ Note that a flag to the location of the boost libraries might be required on oth
 </div>
 <p>The build on Odyssey required some minor alterations to the code to run with the new compiler.
 The corrections were well flagged by the compiler and simple to make.</p>
+</section>
+<section id="regression-tests">
+<h2>Regression tests<a class="headerlink" href="#regression-tests" title="Link to this heading"></a></h2>
+<p>HERCULES includes focused EOS checks and regression calculations in <code class="file docutils literal notranslate"><span class="pre">Tests</span></code> that check whether a code change alters established results.
+Each calculation is run in a temporary directory and its generated files are compared with the accepted files in its <code class="file docutils literal notranslate"><span class="pre">Output_ref</span></code> directory.
+The binary outputs are read using <code class="file docutils literal notranslate"><span class="pre">Python_scripts/HERCULES_structures.py</span></code> and all quantities exposed by those structures are compared, except for the verbosity and output-directory settings.
+Floating-point values use a relative tolerance of <span class="math notranslate nohighlight">\(10^{-8}\)</span> and an absolute tolerance of <span class="math notranslate nohighlight">\(10^{-10}\)</span>; integer and text values must match exactly.
+For calculations using density or radius scaling (<code class="docutils literal notranslate"><span class="pre">flag_Mconc=1</span></code> or <code class="docutils literal notranslate"><span class="pre">flag_Mconc=2</span></code>), the mass of each material is also reconstructed from the calculated shell volumes and densities.
+The reconstructed masses in both the reference and generated outputs must match the target material masses read from the input file.</p>
+<p>With the <code class="docutils literal notranslate"><span class="pre">hercules-build</span></code> environment active, run all tests from the top-level HERCULES directory using</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+</div>
+<p>This builds the current executable before running the calculations.
+Focused tests of EOS interpolation bounds, multiple branches, M-S thermal-profile validation, and conditional input requirements are run before the regression calculations.
+Successful regression calculations must not write warnings or other messages to standard error.
+A single test can be run by passing its name to the test runner, for example</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>Tests/run_regression_tests.py<span class="w"> </span>single_structure/simple_rho-p_profile
+</pre></div>
+</div>
+<p>To retain the temporary calculation for inspection after the comparison, add <code class="docutils literal notranslate"><span class="pre">--keep-workdir</span></code>.
+The calculation is then copied to <code class="file docutils literal notranslate"><span class="pre">_last_test_run</span></code> within its test directory.</p>
+<p>Memory errors can be checked with an AddressSanitizer build using</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>test-asan
+</pre></div>
+</div>
+<p>This runs the registered calculations with the instrumented executable but does not compare their numerical values, because compiler instrumentation can change floating-point results.</p>
+<section id="available-tests">
+<h3>Available tests<a class="headerlink" href="#available-tests" title="Link to this heading"></a></h3>
+<p>The following list is generated from the same case definitions used by the test runner:</p>
+<div class="hercules-test-index docutils container">
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">single_structure/simple_rho-p_profile</span></code></dt><dd><p>The most basic single-structure run. A 20-layer, two-material single structure using rho-p profiles for forsterite and iron.</p>
+<p>Input version 2; 2 reference outputs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_rho_scaling</span></code></dt><dd><p>A 21-layer, two-material single structure that tests mass conservation by scaling the density of the spheroids (flag_Mconc=1), using rho-p profiles for forsterite and iron.</p>
+<p>Input version 2; 2 reference outputs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_radius_scaling</span></code></dt><dd><p>A 21-layer, two-material single structure that tests mass conservation by scaling the radius of the spheroids (flag_Mconc=2), using rho-p profiles for forsterite and iron.</p>
+<p>Input version 2; 2 reference outputs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">single_structure/M-S_thermal_profiles</span></code></dt><dd><p>A test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. </p>
+<p>Input version 2; 2 reference outputs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Arrays/AM_arrays</span></code></dt><dd><p>Test for the automatic generation of arrays of planets with different angular momentum.</p>
+<p>Input version 2; 4 reference outputs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Arrays/Mass_arrays</span></code></dt><dd><p>Test for the automatic generation of arrays of planets with different masses.</p>
+<p>Input version 2; 3 reference outputs.</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="adding-a-test">
+<h3>Adding a test<a class="headerlink" href="#adding-a-test" title="Link to this heading"></a></h3>
+<p>Create a directory under <code class="file docutils literal notranslate"><span class="pre">Tests</span></code> containing <code class="file docutils literal notranslate"><span class="pre">HERCULES_input.yml</span></code> and any required EOS or thermal-profile files, and place the reviewed output files in an <code class="file docutils literal notranslate"><span class="pre">Output_ref</span></code> directory.
+Add the calculation and its description to <code class="file docutils literal notranslate"><span class="pre">Tests/regression_cases.py</span></code>.
+The available-test list above is updated automatically when the documentation is rebuilt.
+Run <code class="code docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> before committing a new case, and update reference outputs only when a change in the expected scientific result is intentional.</p>
+</section>
 </section>
 </section>
 

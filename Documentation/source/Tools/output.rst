@@ -44,7 +44,7 @@ The legacy v1-compatible format, format 0, does not store the file-format flag a
 
 Extra thermodynamic variables requested through ``params.thermo_var_output`` are included in later-format files and should be read with matching HERCULES readers.
 
-.. doxygenfunction:: write_binary_structure(planet& p, parameters& params, std::string fileID, int flag_file_format)
+.. doxygenfunction:: write_binary_structure(planet& p, parameters& params, std::string fileID, int flag_file_format, bool flag_final_EOS)
    :project: hercules
 
 .. doxygenfunction:: read_binary_structure(planet& p, parameters& params, std::string file_name, int flag_file_format)

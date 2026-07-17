@@ -172,7 +172,7 @@ class parameters
    * \endrst
    */
   //flags for different parts of the code
-  int flag_start, flag_format_start_file=1;
+  int flag_start=0, flag_format_start_file=1;
 
   /**
    * \var std::string parameters::start_file
@@ -180,7 +180,7 @@ class parameters
    * File to use in some initialization routines. See Section :ref:`HUG-sec-init`.
    * \endrst
    */
-  std::string start_file;
+  std::string start_file="";
 
   /**
    * \var int parameters::flag_Mconc

@@ -19,6 +19,19 @@ Function for the thermo_profile in HERCULES
 //Function to calculate the S at a given mass fraction of the material
 double thermo_profile::calc_S_flag1(double mi)
 {
+  //Check that an M-S profile has been read before using its arrays
+  if ((Npoints<1)||(m.size()!=static_cast<std::size_t>(Npoints))||
+      (S.size()!=static_cast<std::size_t>(Npoints))){
+    std::ostringstream message;
+    message << "Invalid M-S thermal profile";
+    if (!file_name.empty()){
+      message << " in " << file_name;
+    }
+    message << ": Npoints=" << Npoints << ", m values=" << m.size()
+	    << ", S values=" << S.size();
+    throw std::runtime_error(message.str());
+  }
+
   double Si;
   std::vector<double>::iterator pos;
   int ind;
@@ -132,6 +145,7 @@ void thermo_profile::read_ascii()
 
 
 	}
+	break;
     }
  
   pro_file.close();
@@ -157,6 +171,7 @@ void thermo_profile::write_binary(std::ofstream& file, int flag_file_format)
 	file.write ((char*)&size, sizeof(size)); //print the size of the string first for readin
 	file.write ((char*)&file_name[0], size);
 
+	break;
       }
     }
 
@@ -181,6 +196,7 @@ void thermo_profile::read_binary(std::ifstream& file, int flag_file_format)
 	file_name.resize(size);
 	file.read ((char*)&file_name[0], size);
 
+	break;
       }
     }
 

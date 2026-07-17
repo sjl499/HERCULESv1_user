@@ -113,8 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
 Functions</h2></td></tr>
 <tr class="memitem:ab222a176bcea3d7add2402e0390c6234" id="r_ab222a176bcea3d7add2402e0390c6234"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab222a176bcea3d7add2402e0390c6234">read_input</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;param)</td></tr>
 <tr class="memdesc:ab222a176bcea3d7add2402e0390c6234"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to read the HERCULES parameter file and allocate run structures.  <br /></td></tr>
-<tr class="memitem:a8b2bd90443e26a7cfce2e4f74edc229b" id="r_a8b2bd90443e26a7cfce2e4f74edc229b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8b2bd90443e26a7cfce2e4f74edc229b">write_binary_structure</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params, std::string fileID, int flag_file_format)</td></tr>
-<tr class="memdesc:a8b2bd90443e26a7cfce2e4f74edc229b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to write a full HERCULES structure to a binary file.  <br /></td></tr>
+<tr class="memitem:a974813added75253046ac10b60ca6dff" id="r_a974813added75253046ac10b60ca6dff"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a974813added75253046ac10b60ca6dff">write_binary_structure</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params, std::string fileID, int flag_file_format, bool flag_final_EOS)</td></tr>
+<tr class="memdesc:a974813added75253046ac10b60ca6dff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to write a full HERCULES structure to a binary file.  <br /></td></tr>
 <tr class="memitem:ab8f7c751a08aca6c90e71c4af7794241" id="r_ab8f7c751a08aca6c90e71c4af7794241"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab8f7c751a08aca6c90e71c4af7794241">read_binary_structure</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params, std::string file_name, int flag_file_format)</td></tr>
 <tr class="memdesc:ab8f7c751a08aca6c90e71c4af7794241"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to read a full HERCULES structure from a binary file.  <br /></td></tr>
 </table>
@@ -208,8 +208,8 @@ Functions</h2></td></tr>
 * </pre> 
 </div>
 </div>
-<a id="a8b2bd90443e26a7cfce2e4f74edc229b" name="a8b2bd90443e26a7cfce2e4f74edc229b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8b2bd90443e26a7cfce2e4f74edc229b">&#9670;&#160;</a></span>write_binary_structure()</h2>
+<a id="a974813added75253046ac10b60ca6dff" name="a974813added75253046ac10b60ca6dff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a974813added75253046ac10b60ca6dff">&#9670;&#160;</a></span>write_binary_structure()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -232,7 +232,12 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>flag_file_format</em></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>flag_file_format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>flag_final_EOS</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -243,7 +248,8 @@ Functions</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Planet structure to write. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">params</td><td>Parameters for the run and binary output. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">fileID</td><td>String appended to <span class="tt">params.run_name</span> to form the output file name. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">flag_file_format</td><td>Binary file format flag. Use 0 for the legacy v1-compatible format, which does not write a stored format identifier. Use the same non-zero value as <span class="tt">params.flag_output_format</span> for later formats, which write the format identifier at the start of the file.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">flag_file_format</td><td>Binary file format flag. Use 0 for the legacy v1-compatible format, which does not write a stored format identifier. Use the same non-zero value as <span class="tt">params.flag_output_format</span> for later formats, which write the format identifier at the start of the file. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">flag_final_EOS</td><td>If true, require all <a class="el" href="class_e_o_s.html" title="Class to store the information needed for a material EOS in HERCULES.">EOS</a> output calculations to have unique in-range interpolation brackets.</td></tr>
   </table>
   </dd>
 </dl>

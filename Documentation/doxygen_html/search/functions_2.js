@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['main_0',['main',['../hercules_8cc.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;hercules.cc'],['../test___e_o_s__functions_8cc.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main():&#160;test_EOS_functions.cc']]],
-  ['mat2drotate_1',['Mat2DRotate',['../namespace_vec_doub.html#a3193aa088476adfb0310979d1f0b7448',1,'VecDoub']]]
+  ['initialisation_0',['initialisation',['../header_8h.html#a1de7a78e71acb7491df659920df8999a',1,'initialisation(planet &amp;p, parameters &amp;params):&#160;initialisation.cc'],['../initialisation_8cc.html#a613509836d1adbf1f3fbc1ce8a46d1db',1,'initialisation(planet &amp;p, parameters &amp;param):&#160;initialisation.cc']]],
+  ['initialise_5fellipsoids_1',['initialise_ellipsoids',['../classplanet.html#afcead91f5c7623922a7d597f23590276',1,'planet']]],
+  ['integrate_2',['integrate',['../general__functions_8cc.html#a348574ba332d4df5b205585f93692069',1,'integrate(std::vector&lt; double &gt; &amp;integrand, double h, int ind_start, int ind_end):&#160;general_functions.cc'],['../general__functions_8h.html#a348574ba332d4df5b205585f93692069',1,'integrate(std::vector&lt; double &gt; &amp;integrand, double h, int ind_start, int ind_end):&#160;general_functions.cc']]],
+  ['iterate_3',['iterate',['../header_8h.html#a6c92645b23f17f5ac12bf0cb840ee416',1,'iterate(planet &amp;p, parameters &amp;params):&#160;iterate.cc'],['../iterate_8cc.html#a6c92645b23f17f5ac12bf0cb840ee416',1,'iterate(planet &amp;p, parameters &amp;params):&#160;iterate.cc']]]
 ];

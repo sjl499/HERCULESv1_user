@@ -413,4 +413,8 @@ int main(int argc, char **argv)
     std::cerr << "HERCULES EOS error: " << error.what() << std::endl;
     return 1;
   }
+  catch (const std::exception& error){
+    std::cerr << "HERCULES error: " << error.what() << std::endl;
+    return 1;
+  }
 }

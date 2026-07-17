@@ -430,6 +430,7 @@ void concentric_layer::write_binary(std::ofstream& file, int flag_file_format)
 
 	//write the Js
 	file.write (reinterpret_cast<const char*>(&Js[0]), (kmax+1)*sizeof(double));
+	break;
       }
     }
   
@@ -479,6 +480,7 @@ void concentric_layer::read_binary(std::ifstream& file, int flag_file_format)
 	  Nbar_mu[k].resize(Nmu);
 	  Kbar_mu[k].resize(Nmu);
 	}
+	break;
       }
     }
 

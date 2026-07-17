@@ -10,7 +10,7 @@ test: test-unit test-regression
 test-fast: test
 
 test-unit: build
-	$(MAKE) -C Source_code test-eos
+	$(MAKE) -C Source_code test-eos test-thermo-profile
 
 test-regression: build
 	python3 Tests/run_regression_tests.py

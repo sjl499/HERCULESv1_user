@@ -150,6 +150,8 @@ class thermo_profile
    * \param m Integrated mass at which to calculate entropy.
    * \return Entropy interpolated from the stored mass-entropy profile, or the
    * nearest endpoint value if the input lies outside the tabulated range.
+   * \throws std::runtime_error If the mass-entropy profile is empty or its
+   * stored array sizes are inconsistent with ``Npoints``.
    *
    * \rst
    * Used for ``flag_type`` 1, the mass-entropy relation described in

@@ -23,8 +23,8 @@ else
 BOOST_INCLUDE ?= /opt/homebrew/include
 endif
 
-CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I $(BOOST_INCLUDE)
-ASAN_CFLAGS = -O1 -ansi -g -Wall -std=c++14 -I $(BOOST_INCLUDE) -fsanitize=address -fno-omit-frame-pointer
+CFLAGS = -o3 -ansi -g -Wall -Werror=implicit-fallthrough -std=c++14 -I $(BOOST_INCLUDE)
+ASAN_CFLAGS = -O1 -ansi -g -Wall -Werror=implicit-fallthrough -std=c++14 -I $(BOOST_INCLUDE) -fsanitize=address -fno-omit-frame-pointer
 LIBS = -l stdc++ -lm
 ifeq ($(origin CXX),default)
 CXX = g++
@@ -42,6 +42,10 @@ test-eos: EOS_functions.o vector_operators.o | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) ../Tests/test_eos_interpolation.cc EOS_functions.o vector_operators.o -o /tmp/hercules_test_eos
 	/tmp/hercules_test_eos
 
+test-thermo-profile: thermo_profile_functions.o vector_operators.o | check_boost
+	$(CXX) $(CFLAGS) $(LIBS) ../Tests/test_thermo_profile.cc thermo_profile_functions.o vector_operators.o -o /tmp/hercules_test_thermo_profile
+	/tmp/hercules_test_thermo_profile
+
 asan: | check_boost
 	$(CXX) $(ASAN_CFLAGS) $(SOURCES) $(LIBS) -o /tmp/hercules_asan
 
@@ -50,7 +54,7 @@ asan: | check_boost
 %: %.cc Makefile | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) $< -o $@
 
-.PHONY: all asan check_boost clean test-eos
+.PHONY: all asan check_boost clean test-eos test-thermo-profile
 
 check_boost:
 	@test -f "$(BOOST_INCLUDE)/boost/version.hpp" || (echo "Error: boost/version.hpp not found in $(BOOST_INCLUDE). Set BOOST_ROOT or BOOST_INCLUDE to a Boost 1.90 installation." >&2; exit 1)

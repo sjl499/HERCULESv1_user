@@ -93,7 +93,7 @@ With the ``hercules-build`` environment active, run all tests from the top-level
       make test
 
 This builds the current executable before running the calculations.
-A focused test of EOS interpolation bounds and multiple branches is run before the regression calculations.
+Focused tests of EOS interpolation bounds, multiple branches, and M-S thermal-profile validation are run before the regression calculations.
 A single test can be run by passing its name to the test runner, for example
 
 .. code:: bash

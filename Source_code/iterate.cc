@@ -56,7 +56,13 @@ void validate_final_density_EOS(planet& p, const parameters& params)
 	  }
 	  break;
 	}
-      }
+	      default:
+		{
+		  throw std::runtime_error("Unknown thermal profile flag "+
+					   std::to_string(p.thermo_profiles[material].flag_type)+
+					   " for material "+std::to_string(material));
+		}
+	      }
 
     p.materials[material].calc_var(var,var_in,var_out,false,params.flag_verbosity);
   }
@@ -271,6 +277,7 @@ void iterate(planet& p, parameters& params)
 		{
 		  //Pressure is calculated as the average of the two neighbouring zone
 		  var_in_rhocalc[0]="p";
+		  var_in_rhocalc[1]="";
 		  if (kk==(p.Nmaterial-1)){
 		      for (int count=Ntemp; count<Ntemp+p.material_lay[kk]-1; ++count){
 			var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
@@ -293,7 +300,7 @@ void iterate(planet& p, parameters& params)
 		  }
 
 		  Ntemp+=p.material_lay[kk];
-		  
+		  break;
 		}
 	      case 1: //If the profiles are given as M-S relations
 		{
@@ -375,7 +382,13 @@ void iterate(planet& p, parameters& params)
 		  }
 
 		  Ntemp+=p.material_lay[kk];
-
+		  break;
+		}
+	      default:
+		{
+		  throw std::runtime_error("Unknown thermal profile flag "+
+					   std::to_string(p.thermo_profiles[kk].flag_type)+
+					   " for material "+std::to_string(kk));
 		}
 	      }
 	  }

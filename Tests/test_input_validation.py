@@ -22,27 +22,99 @@ BASE_CASE = (
 BASE_INPUT = BASE_CASE / "HERCULES_input.yml"
 
 
-def input_for_restart(start_file: str | None = None) -> str:
-    """Return the basic input with restart initialization selected."""
+def input_with_replacement(original: str, replacement: str) -> str:
+    """Return the basic input with one exact text replacement."""
     input_text = BASE_INPUT.read_text()
-    original = "    flag_start:    0"
-    replacement = "    flag_start:    1"
-    if start_file is not None:
-        replacement += f"\n    start_file:    {start_file}"
     if input_text.count(original) != 1:
         raise ValueError(f"Expected one '{original}' entry in {BASE_INPUT}")
     return input_text.replace(original, replacement, 1)
 
 
-def run_hercules(workdir: Path) -> subprocess.CompletedProcess[str]:
+def input_for_restart(start_file: str | None = None) -> str:
+    """Return the basic input with restart initialization selected."""
+    original = "    flag_start:    0"
+    replacement = "    flag_start:    1"
+    if start_file is not None:
+        replacement += f"\n    start_file:    {start_file}"
+    return input_with_replacement(original, replacement)
+
+
+def run_hercules(
+    workdir: Path, input_file: str = "HERCULES_input.yml"
+) -> subprocess.CompletedProcess[str]:
     """Run HERCULES with the input in the supplied working directory."""
     return subprocess.run(
-        [str(EXECUTABLE), "-if", "HERCULES_input.yml", "-iv", "2"],
+        [str(EXECUTABLE), "-if", input_file, "-iv", "2"],
         cwd=workdir,
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=False,
+    )
+
+
+def require_clean_failure(
+    result: subprocess.CompletedProcess[str], expected_error: str, label: str
+) -> None:
+    """Check that an invalid input failed with the expected message."""
+    if result.returncode != 1:
+        raise AssertionError(
+            f"{label} returned {result.returncode}, expected 1\n"
+            f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+        )
+    if expected_error not in result.stderr:
+        raise AssertionError(
+            f"{label} did not report the expected error\n"
+            f"expected:\n{expected_error}\nstderr:\n{result.stderr}"
+        )
+    if "Segmentation fault" in result.stderr:
+        raise AssertionError(
+            f"{label} crashed instead of failing cleanly\nstderr:\n{result.stderr}"
+        )
+
+
+def check_missing_input_file(workdir: Path) -> None:
+    """Check that a missing input file fails before file parsing."""
+    missing_input = "missing_input.yml"
+    result = run_hercules(workdir, missing_input)
+    require_clean_failure(
+        result,
+        f"Error opening parameter file '{missing_input}'.",
+        "Missing input file",
+    )
+
+
+def check_malformed_scalar(workdir: Path) -> None:
+    """Check that an invalid scalar value is a fatal parser error."""
+    input_path = workdir / "HERCULES_input.yml"
+    input_path.write_text(
+        input_with_replacement(
+            "    flag_run_mode:    0",
+            "    flag_run_mode:    not_an_int",
+        )
+    )
+    result = run_hercules(workdir)
+    require_clean_failure(
+        result,
+        "Tried parsing int 'Main:flag_run_mode' but found 'not_an_int'",
+        "Malformed scalar",
+    )
+
+
+def check_too_short_array(workdir: Path) -> None:
+    """Check that arrays with too few entries are fatal parser errors."""
+    input_path = workdir / "HERCULES_input.yml"
+    input_path.write_text(
+        input_with_replacement(
+            "    material_lay:    [10,10]",
+            "    material_lay:    [10]",
+        )
+    )
+    result = run_hercules(workdir)
+    require_clean_failure(
+        result,
+        "Array 'Planet:material_lay' with value '[10]' has too few values, expected 2",
+        "Too-short array",
     )
 
 
@@ -56,16 +128,7 @@ def check_missing_start_file(workdir: Path) -> None:
         "HERCULES error: Initialization:start_file must be specified when "
         "Initialization:flag_start=1"
     )
-    if result.returncode != 1:
-        raise AssertionError(
-            f"Missing start file returned {result.returncode}, expected 1\n"
-            f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
-        )
-    if expected_error not in result.stderr:
-        raise AssertionError(
-            f"Missing start file did not report the expected error\n"
-            f"stderr:\n{result.stderr}"
-        )
+    require_clean_failure(result, expected_error, "Missing start file")
     if "Initialization:start_file:" in result.stderr:
         raise AssertionError(
             "The empty parser-default warning was still emitted\n"
@@ -110,10 +173,19 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="hercules-input-validation-") as temp_name:
         temp_root = Path(temp_name)
+        missing_input_workdir = temp_root / "missing-input"
+        malformed_scalar_workdir = temp_root / "malformed-scalar"
+        too_short_array_workdir = temp_root / "too-short-array"
         missing_workdir = temp_root / "missing"
         valid_workdir = temp_root / "valid"
+        missing_input_workdir.mkdir()
+        malformed_scalar_workdir.mkdir()
+        too_short_array_workdir.mkdir()
         missing_workdir.mkdir()
         valid_workdir.mkdir()
+        check_missing_input_file(missing_input_workdir)
+        check_malformed_scalar(malformed_scalar_workdir)
+        check_too_short_array(too_short_array_workdir)
         check_missing_start_file(missing_workdir)
         check_supplied_start_file(valid_workdir)
 

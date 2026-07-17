@@ -198,6 +198,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:afcc6caac8065090473e60408acc79518"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve optional string array parameter from structure.  <br /></td></tr>
 <tr class="memitem:a047c002c0f0197974285afdfca567403" id="r_a047c002c0f0197974285afdfca567403"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a047c002c0f0197974285afdfca567403">parser_free_param_string_array</a> (int nval, char **values)</td></tr>
 <tr class="memdesc:a047c002c0f0197974285afdfca567403"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free string array allocated by parser_get_param_string_array.  <br /></td></tr>
+<tr class="memitem:a9505d8518a01de96ef4b32b7dc70a036" id="r_a9505d8518a01de96ef4b32b7dc70a036"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9505d8518a01de96ef4b32b7dc70a036">parser_error</a> (const char *file, const char *function, int line, const char *format,...)</td></tr>
+<tr class="memdesc:a9505d8518a01de96ef4b32b7dc70a036"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throw a parser error with the source location included.  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="ac547cf1b0f15e27ca2c2ade69bc9cbfa" name="ac547cf1b0f15e27ca2c2ade69bc9cbfa"></a>
@@ -218,12 +220,9 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">({                                                                       \</div>
-<div class="line">  fflush(stdout);                                                        \</div>
-<div class="line">  fprintf(stderr, <span class="stringliteral">&quot;%s %s:%s():%i: &quot;</span> s <span class="stringliteral">&quot;\n&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, \</div>
-<div class="line">          __FILE__, __FUNCTION__, __LINE__, ##__VA_ARGS__);              \</div>
-<div class="line">})</div>
-</div><!-- fragment --><p>Print a parser error with file, function, and line information. </p>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="parser_8cc.html#a9505d8518a01de96ef4b32b7dc70a036">parser_error</a>(__FILE__, __FUNCTION__, __LINE__, s, ##__VA_ARGS__)</div>
+<div class="ttc" id="aparser_8cc_html_a9505d8518a01de96ef4b32b7dc70a036"><div class="ttname"><a href="parser_8cc.html#a9505d8518a01de96ef4b32b7dc70a036">parser_error</a></div><div class="ttdeci">void parser_error(const char *file, const char *function, int line, const char *format,...)</div><div class="ttdoc">Throw a parser error with the source location included.</div><div class="ttdef"><b>Definition</b> parser.cc:53</div></div>
+</div><!-- fragment --><p>Throw a parser error using the current source location. </p>
 
 </div>
 </div>
@@ -327,6 +326,54 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether or not the parameter exists as a boolean. </dd></dl>
+
+</div>
+</div>
+<a id="a9505d8518a01de96ef4b32b7dc70a036" name="a9505d8518a01de96ef4b32b7dc70a036"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9505d8518a01de96ef4b32b7dc70a036">&#9670;&#160;</a></span>parser_error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void parser_error </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>file</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>function</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>line</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>...</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Throw a parser error with the source location included. </p>
+<p>Throw a parser error with file, function, and line information.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file</td><td>source file where the parser error was raised. </td></tr>
+    <tr><td class="paramname">function</td><td>function where the parser error was raised. </td></tr>
+    <tr><td class="paramname">line</td><td>source line where the parser error was raised. </td></tr>
+    <tr><td class="paramname">format</td><td>printf-style error message. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

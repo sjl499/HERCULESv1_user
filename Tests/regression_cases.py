@@ -22,8 +22,26 @@ CASES = (
         name="single_structure/simple_rho-p_profile",
         path=TESTS_ROOT / "single_structure" / "simple_rho-p_profile",
         description=(
-            "A 20-layer, two-material single structure using rho-p profiles "
+            "The most basic single-structure run. A 20-layer, two-material single structure using rho-p profiles "
             "for forsterite and iron."
+        ),
+    ),
+    RegressionCase(
+        name="single_structure/mass_conservation_rho_scaling",
+        path=TESTS_ROOT / "single_structure" / "mass_conservation_rho_scaling",
+        description=(
+            "A 21-layer, two-material single structure that tests mass "
+            "conservation by scaling the density of the spheroids "
+            "(flag_Mconc=1), using rho-p profiles for forsterite and iron."
+        ),
+    ),
+    RegressionCase(
+        name="single_structure/mass_conservation_radius_scaling",
+        path=TESTS_ROOT / "single_structure" / "mass_conservation_radius_scaling",
+        description=(
+            "A 21-layer, two-material single structure that tests mass "
+            "conservation by scaling the radius of the spheroids "
+            "(flag_Mconc=2), using rho-p profiles for forsterite and iron."
         ),
     ),
     RegressionCase(

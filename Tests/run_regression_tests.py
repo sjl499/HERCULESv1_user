@@ -78,6 +78,79 @@ def compare_outputs(
     return failures
 
 
+def validate_material_masses(
+    output: HerculesOutput,
+    *,
+    rtol: float,
+    atol: float,
+) -> list[str]:
+    """Check conserved material masses independently from the stored total mass."""
+    if output.params.flag_Mconc not in (1, 2):
+        return []
+
+    planet = output.planet
+    failures: list[str] = []
+    if len(planet.layers) != planet.Nlayer:
+        return [
+            f"planet.layers: length differs, got {len(planet.layers)}, "
+            f"expected {planet.Nlayer}"
+        ]
+    if planet.real_rho.size != planet.Nlayer:
+        return [
+            f"planet.real_rho: length differs, got {planet.real_rho.size}, "
+            f"expected {planet.Nlayer}"
+        ]
+    if planet.flag_material.size != planet.Nlayer:
+        return [
+            f"planet.flag_material: length differs, got {planet.flag_material.size}, "
+            f"expected {planet.Nlayer}"
+        ]
+    if planet.M_materials.size != planet.Nmaterial:
+        return [
+            f"planet.M_materials: length differs, got {planet.M_materials.size}, "
+            f"expected {planet.Nmaterial}"
+        ]
+
+    calculated_masses = np.zeros(planet.Nmaterial)
+    for layer_index in range(planet.Nlayer):
+        material_index = int(planet.flag_material[layer_index])
+        if material_index < 0 or material_index >= planet.Nmaterial:
+            failures.append(
+                f"planet.flag_material[{layer_index}]: got {material_index}, "
+                f"expected a value from 0 to {planet.Nmaterial - 1}"
+            )
+            continue
+
+        outer_volume = planet.layers[layer_index].Vol
+        inner_volume = (
+            planet.layers[layer_index + 1].Vol
+            if layer_index + 1 < planet.Nlayer
+            else 0.0
+        )
+        calculated_masses[material_index] += (
+            outer_volume - inner_volume
+        ) * planet.real_rho[layer_index]
+
+    if failures:
+        return failures
+
+    for material_index, (calculated, target) in enumerate(
+        zip(calculated_masses, planet.M_materials)
+    ):
+        if not floats_close(float(calculated), float(target), rtol=rtol, atol=atol):
+            failures.append(
+                format_float_difference(
+                    f"planet.calculated_material_mass[{material_index}]",
+                    float(calculated),
+                    float(target),
+                    rtol,
+                    atol,
+                )
+            )
+
+    return failures
+
+
 def compare_structure(
     actual: Any,
     reference: Any,
@@ -289,6 +362,18 @@ def run_case(
                     failures.append(f"{case.name}: missing output {reference_path.name}")
                     continue
                 try:
+                    actual_output = read_hercules_output(actual_path)
+                    reference_output = read_hercules_output(reference_path)
+                    actual_mass_failures = validate_material_masses(
+                        actual_output,
+                        rtol=rtol,
+                        atol=atol,
+                    )
+                    reference_mass_failures = validate_material_masses(
+                        reference_output,
+                        rtol=rtol,
+                        atol=atol,
+                    )
                     file_failures = compare_outputs(
                         actual_path,
                         reference_path,
@@ -298,6 +383,14 @@ def run_case(
                 except (OSError, ValueError, struct.error) as error:
                     failures.append(f"{case.name}/{reference_path.name}: could not compare: {error}")
                     continue
+                failures.extend(
+                    f"{case.name}/{reference_path.name}: generated output mass check: {failure}"
+                    for failure in actual_mass_failures
+                )
+                failures.extend(
+                    f"{case.name}/{reference_path.name}: reference output mass check: {failure}"
+                    for failure in reference_mass_failures
+                )
                 failures.extend(
                     f"{case.name}/{reference_path.name}: {failure}"
                     for failure in file_failures

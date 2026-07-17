@@ -85,6 +85,8 @@ HERCULES includes focused EOS checks and regression calculations in :file:`Tests
 Each calculation is run in a temporary directory and its generated files are compared with the accepted files in its :file:`Output_ref` directory.
 The binary outputs are read using :file:`Python_scripts/HERCULES_structures.py` and all quantities exposed by those structures are compared, except for the verbosity and output-directory settings.
 Floating-point values use a relative tolerance of :math:`10^{-8}` and an absolute tolerance of :math:`10^{-10}`; integer and text values must match exactly.
+For calculations using density or radius scaling (``flag_Mconc=1`` or ``flag_Mconc=2``), the mass of each material is also reconstructed from the calculated shell volumes and densities.
+The reconstructed masses in both the reference and generated outputs must match the target material masses read from the input file.
 
 With the ``hercules-build`` environment active, run all tests from the top-level HERCULES directory using
 

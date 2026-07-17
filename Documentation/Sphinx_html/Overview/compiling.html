@@ -183,7 +183,9 @@ The corrections were well flagged by the compiler and simple to make.</p>
 <p>HERCULES includes focused EOS checks and regression calculations in <code class="file docutils literal notranslate"><span class="pre">Tests</span></code> that check whether a code change alters established results.
 Each calculation is run in a temporary directory and its generated files are compared with the accepted files in its <code class="file docutils literal notranslate"><span class="pre">Output_ref</span></code> directory.
 The binary outputs are read using <code class="file docutils literal notranslate"><span class="pre">Python_scripts/HERCULES_structures.py</span></code> and all quantities exposed by those structures are compared, except for the verbosity and output-directory settings.
-Floating-point values use a relative tolerance of <span class="math notranslate nohighlight">\(10^{-8}\)</span> and an absolute tolerance of <span class="math notranslate nohighlight">\(10^{-10}\)</span>; integer and text values must match exactly.</p>
+Floating-point values use a relative tolerance of <span class="math notranslate nohighlight">\(10^{-8}\)</span> and an absolute tolerance of <span class="math notranslate nohighlight">\(10^{-10}\)</span>; integer and text values must match exactly.
+For calculations using density or radius scaling (<code class="docutils literal notranslate"><span class="pre">flag_Mconc=1</span></code> or <code class="docutils literal notranslate"><span class="pre">flag_Mconc=2</span></code>), the mass of each material is also reconstructed from the calculated shell volumes and densities.
+The reconstructed masses in both the reference and generated outputs must match the target material masses read from the input file.</p>
 <p>With the <code class="docutils literal notranslate"><span class="pre">hercules-build</span></code> environment active, run all tests from the top-level HERCULES directory using</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span><span class="nb">test</span>
 </pre></div>
@@ -206,7 +208,13 @@ The calculation is then copied to <code class="file docutils literal notranslate
 <p>The following list is generated from the same case definitions used by the test runner:</p>
 <div class="hercules-test-index docutils container">
 <dl>
-<dt><code class="docutils literal notranslate"><span class="pre">single_structure/simple_rho-p_profile</span></code></dt><dd><p>A 20-layer, two-material single structure using rho-p profiles for forsterite and iron.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">single_structure/simple_rho-p_profile</span></code></dt><dd><p>The most basic single-structure run. A 20-layer, two-material single structure using rho-p profiles for forsterite and iron.</p>
+<p>Input version 2; 2 reference outputs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_rho_scaling</span></code></dt><dd><p>A 21-layer, two-material single structure that tests mass conservation by scaling the density of the spheroids (flag_Mconc=1), using rho-p profiles for forsterite and iron.</p>
+<p>Input version 2; 2 reference outputs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_radius_scaling</span></code></dt><dd><p>A 21-layer, two-material single structure that tests mass conservation by scaling the radius of the spheroids (flag_Mconc=2), using rho-p profiles for forsterite and iron.</p>
 <p>Input version 2; 2 reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/M-S_thermal_profiles</span></code></dt><dd><p>A test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. </p>

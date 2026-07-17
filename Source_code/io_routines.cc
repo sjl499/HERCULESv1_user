@@ -296,8 +296,19 @@ void read_input(planet& p, parameters& param)
 
 	//Initialization options
 	param.flag_start=parser_get_opt_param_int(iparams, "Initialization:flag_start",0);
-	parser_get_opt_param_string(iparams, "Initialization:start_file",temp_char,"");
-	param.start_file=std::string(temp_char);
+	//Read the start file if it is present without creating an empty parser default
+	temp_flag_found=parser_does_param_exist(iparams, "Initialization:start_file");
+	if (temp_flag_found==1){
+	  parser_get_param_string(iparams, "Initialization:start_file",temp_char);
+	  param.start_file=std::string(temp_char);
+	}
+	else {
+	  param.start_file.clear();
+	}
+	//A start file must be given when initialization from a previous structure is selected
+	if ((param.flag_start==1)&&(param.start_file.empty())){
+	  throw std::domain_error("Initialization:start_file must be specified when Initialization:flag_start=1");
+	}
 	param.flag_format_start_file=parser_get_opt_param_int(iparams, "Initialization:flag_format_start_file",1);
 	p.aspect=parser_get_opt_param_double(iparams, "Initialization:aspect_init",1.0);
 

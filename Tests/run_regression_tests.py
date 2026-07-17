@@ -355,6 +355,10 @@ def run_case(
             failures.extend(indent_output("stderr", result.stderr))
             return failures
 
+        if result.stderr.strip() and not run_only:
+            failures.append(f"{case.name}: HERCULES wrote unexpected stderr output")
+            failures.extend(indent_output("stderr", result.stderr))
+
         if not run_only:
             for reference_path in reference_files(case):
                 actual_path = workdir / "Output" / reference_path.name

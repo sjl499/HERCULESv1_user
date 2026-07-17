@@ -191,7 +191,8 @@ The reconstructed masses in both the reference and generated outputs must match 
 </pre></div>
 </div>
 <p>This builds the current executable before running the calculations.
-Focused tests of EOS interpolation bounds, multiple branches, and M-S thermal-profile validation are run before the regression calculations.
+Focused tests of EOS interpolation bounds, multiple branches, M-S thermal-profile validation, and conditional input requirements are run before the regression calculations.
+Successful regression calculations must not write warnings or other messages to standard error.
 A single test can be run by passing its name to the test runner, for example</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>Tests/run_regression_tests.py<span class="w"> </span>single_structure/simple_rho-p_profile
 </pre></div>

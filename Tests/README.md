@@ -6,9 +6,10 @@ Run the complete regression suite from the repository root:
 make test
 ```
 
-This builds the current HERCULES executable, runs each calculation in a temporary
-directory, and compares its output with the files in the case's `Output_ref`
-directory. Output files are read with `Python_scripts/HERCULES_structures.py`.
+This builds the current HERCULES executable, checks input validation, runs each
+calculation in a temporary directory, and compares its output with the files in
+the case's `Output_ref` directory. Successful calculations must not write to
+standard error. Output files are read with `Python_scripts/HERCULES_structures.py`.
 Floating-point values are compared with a relative tolerance of `1e-8` and an
 absolute tolerance of `1e-10`.
 

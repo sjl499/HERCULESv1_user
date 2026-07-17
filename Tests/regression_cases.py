@@ -48,7 +48,24 @@ CASES = (
         name="single_structure/M-S_thermal_profiles",
         path=TESTS_ROOT / "single_structure" / "M-S_thermal_profiles",
         description=(
-            "A test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. "
+            "A test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. "
+            "In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. "
+        ),
+    ),
+    RegressionCase(
+        name="Arrays/AM_arrays",
+        path=TESTS_ROOT / "Arrays" / "AM_arrays",
+        description=(
+            "Test for the automatic generation of arrays of planets "
+            "with different angular momentum."
+        ),
+    ),
+    RegressionCase(
+        name="Arrays/Mass_arrays",
+        path=TESTS_ROOT / "Arrays" / "Mass_arrays",
+        description=(
+            "Test for the automatic generation of arrays of planets "
+            "with different masses."
         ),
     ),
 )

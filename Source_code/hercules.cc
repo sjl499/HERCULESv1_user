@@ -383,12 +383,12 @@ int main(int argc, char **argv)
 	    {
 	    case 1:
 	      {
-		test=((((signbit(Xstep)==0)&&(((p.Ltot-param.Xfinal)/(1+param.Xfinal))<-1E-13))||((signbit(Xstep)==1)&&(((param.Xfinal-p.Ltot)/(1+param.Xfinal))<-1E-13)))&&(Ndiv_Xstep<=param.Ndiv_Xstep));
+		test=((((std::signbit(Xstep)==0)&&(((p.Ltot-param.Xfinal)/(1+param.Xfinal))<-1E-13))||((std::signbit(Xstep)==1)&&(((param.Xfinal-p.Ltot)/(1+param.Xfinal))<-1E-13)))&&(Ndiv_Xstep<=param.Ndiv_Xstep));
 		  break;
 	      }
 	    case 2:
 	      {
-		test=((((signbit(Xstep)==0)&&(((p.Mtot-param.Xfinal)/(param.Xfinal))<-1E-13))||((signbit(Xstep)==1)&&(((param.Xfinal-p.Mtot)/(param.Xfinal))<-1E-13)))&&(Ndiv_Xstep<=param.Ndiv_Xstep));
+		test=((((std::signbit(Xstep)==0)&&(((p.Mtot-param.Xfinal)/(param.Xfinal))<-1E-13))||((std::signbit(Xstep)==1)&&(((param.Xfinal-p.Mtot)/(param.Xfinal))<-1E-13)))&&(Ndiv_Xstep<=param.Ndiv_Xstep));
 		  break;
 	      }
 	    }

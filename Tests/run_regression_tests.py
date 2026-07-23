@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import re
 import shutil
 import struct
 import subprocess
@@ -350,12 +351,16 @@ def tolerance_for_path(
     field_tolerances: tuple[FieldTolerance, ...],
 ) -> tuple[float, float]:
     """Return the most specific configured tolerance that applies to ``path``."""
+    normalized_path = re.sub(r"\[\d+\]", "[]", path)
     matches = [
         tolerance
         for tolerance in field_tolerances
-        if path == tolerance.path
-        or path.startswith(f"{tolerance.path}.")
-        or path.startswith(f"{tolerance.path}[")
+        if any(
+            candidate == tolerance.path
+            or candidate.startswith(f"{tolerance.path}.")
+            or candidate.startswith(f"{tolerance.path}[")
+            for candidate in (path, normalized_path)
+        )
     ]
     if not matches:
         return default_rtol, default_atol

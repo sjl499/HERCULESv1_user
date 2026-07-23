@@ -27,8 +27,16 @@ def compare_layers(actual_rho: float, reference_rho: float) -> list[str]:
 
 
 def compare_field_tolerance() -> list[str]:
-    actual = SimpleNamespace(Js=np.asarray([1.1]), Mout=np.asarray([1.1]))
-    reference = SimpleNamespace(Js=np.asarray([1.0]), Mout=np.asarray([1.0]))
+    actual = SimpleNamespace(
+        Js=np.asarray([1.1]),
+        Mout=np.asarray([1.1]),
+        layers=[SimpleNamespace(Js=np.asarray([1.1]), M=1.1)],
+    )
+    reference = SimpleNamespace(
+        Js=np.asarray([1.0]),
+        Mout=np.asarray([1.0]),
+        layers=[SimpleNamespace(Js=np.asarray([1.0]), M=1.0)],
+    )
     failures: list[str] = []
     compare_structure(
         actual,
@@ -37,7 +45,11 @@ def compare_field_tolerance() -> list[str]:
         failures,
         rtol=1e-8,
         atol=1e-10,
-        field_tolerances=(FieldTolerance("planet.Js", rtol=0.2, atol=1e-10),),
+        field_tolerances=(
+            FieldTolerance("planet.Js", rtol=0.2, atol=1e-10),
+            FieldTolerance("planet.layers", rtol=1e-8, atol=1e-10),
+            FieldTolerance("planet.layers[].Js", rtol=0.2, atol=1e-10),
+        ),
         negligible_incremental_density=None,
     )
     return failures
@@ -58,8 +70,14 @@ def main() -> int:
     if any("planet.Js" in failure for failure in failures):
         print("Did not apply the configured field tolerance")
         return 1
+    if any("planet.layers[0].Js" in failure for failure in failures):
+        print("Did not apply the configured indexed field tolerance")
+        return 1
     if not any("planet.Mout" in failure for failure in failures):
         print("Incorrectly relaxed an output field without a configured tolerance")
+        return 1
+    if not any("planet.layers[0].M" in failure for failure in failures):
+        print("Incorrectly relaxed an indexed output field without a configured tolerance")
         return 1
 
     print("All regression comparison tests passed")

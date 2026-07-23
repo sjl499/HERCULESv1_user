@@ -37,12 +37,20 @@ ROTATING_SINGLE_STRUCTURE_TOLERANCES = (
     FieldTolerance("planet.Js", rtol=5e-3, atol=5e-7),
     FieldTolerance("planet.Mout", rtol=5e-7, atol=1e-10),
     FieldTolerance("planet.Lout", rtol=2e-6, atol=1e-10),
+    FieldTolerance("planet.Ulayers", rtol=5e-8, atol=1e-10),
+    FieldTolerance("planet.amax", rtol=5e-8, atol=1e-10),
+    FieldTolerance("planet.aspect", rtol=1e-7, atol=1e-10),
+    # Spheroid properties are derived from the final iterative structure.
+    FieldTolerance("planet.layers", rtol=1e-7, atol=1e-10),
+    FieldTolerance("planet.layers[].Js", rtol=5e-3, atol=5e-7),
 )
 
 
 THERMAL_PROFILE_TOLERANCES = ROTATING_SINGLE_STRUCTURE_TOLERANCES + (
     FieldTolerance("planet.E", rtol=5e-8, atol=1e-10),
     FieldTolerance("planet.Mint_materials", rtol=2e-7, atol=1e-10),
+    FieldTolerance("planet.S", rtol=5e-8, atol=1e-10),
+    FieldTolerance("planet.T", rtol=5e-8, atol=1e-10),
 )
 
 
@@ -56,9 +64,9 @@ CASES = (
         ),
         field_tolerances=ROTATING_SINGLE_STRUCTURE_TOLERANCES,
         comparison_note=(
-            "The integrated gravitational moments, mass distribution, and AM "
-            "distribution have field-specific tolerances for compiler-platform "
-            "variation. All other output fields use the standard tolerance."
+            "Integrated and spheroid-structure quantities have field-specific "
+            "tolerances for compiler-platform variation. All other output fields "
+            "use the standard tolerance."
         ),
     ),
     RegressionCase(
@@ -71,9 +79,9 @@ CASES = (
         ),
         field_tolerances=ROTATING_SINGLE_STRUCTURE_TOLERANCES,
         comparison_note=(
-            "The integrated gravitational moments, mass distribution, and AM "
-            "distribution have field-specific tolerances for compiler-platform "
-            "variation. All other output fields use the standard tolerance."
+            "Integrated and spheroid-structure quantities have field-specific "
+            "tolerances for compiler-platform variation. All other output fields "
+            "use the standard tolerance."
         ),
     ),
     RegressionCase(
@@ -86,9 +94,9 @@ CASES = (
         ),
         field_tolerances=ROTATING_SINGLE_STRUCTURE_TOLERANCES,
         comparison_note=(
-            "The integrated gravitational moments, mass distribution, and AM "
-            "distribution have field-specific tolerances for compiler-platform "
-            "variation. All other output fields use the standard tolerance."
+            "Integrated and spheroid-structure quantities have field-specific "
+            "tolerances for compiler-platform variation. All other output fields "
+            "use the standard tolerance."
         ),
     ),
     RegressionCase(
@@ -100,9 +108,9 @@ CASES = (
         ),
         field_tolerances=THERMAL_PROFILE_TOLERANCES,
         comparison_note=(
-            "Integrated gravitational, mass, AM, energy, and material-mass "
-            "profile values have field-specific tolerances for compiler-platform "
-            "variation. All other output fields use the standard tolerance."
+            "Integrated, thermal-profile, and spheroid-structure quantities have "
+            "field-specific tolerances for compiler-platform variation. All other "
+            "output fields use the standard tolerance."
         ),
     ),
     RegressionCase(

@@ -53,6 +53,13 @@ CASES = (
         ),
     ),
     RegressionCase(
+        name="single_structure/initialization_from_structure",
+        path=TESTS_ROOT / "single_structure" / "initialization_from_structure",
+        description=(
+            "Testing the initialization of a body from a previous HERCULES file. Uses standard output from mass_conservation_radius_scaling test but setting different AM"
+        ),
+    ),
+    RegressionCase(
         name="Arrays/AM_arrays",
         path=TESTS_ROOT / "Arrays" / "AM_arrays",
         description=(
@@ -66,6 +73,13 @@ CASES = (
         description=(
             "Test for the automatic generation of arrays of planets "
             "with different masses."
+        ),
+    ),
+    RegressionCase(
+        name="Arrays/AM_array_CoRoL_find",
+        path=TESTS_ROOT / "Arrays" / "AM_array_CoRoL_find",
+        description=(
+            "Test automatic step reduction in AM arrays to find CoRoL"
         ),
     ),
 )

@@ -24,7 +24,7 @@ PYTHON_SCRIPTS = REPO_ROOT / "Python_scripts"
 sys.path.insert(0, str(PYTHON_SCRIPTS))
 
 from HERCULES_structures import HERCULES_parameters, HERCULES_planet  # noqa: E402
-from regression_cases import CASES, RegressionCase  # noqa: E402
+from regression_cases import CASES, FieldTolerance, RegressionCase  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -72,6 +72,7 @@ def compare_outputs(
     *,
     rtol: float,
     atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
     negligible_incremental_density: float | None,
 ) -> list[str]:
     actual = read_hercules_output(actual_path)
@@ -84,6 +85,7 @@ def compare_outputs(
         failures,
         rtol=rtol,
         atol=atol,
+        field_tolerances=field_tolerances,
         negligible_incremental_density=negligible_incremental_density,
     )
     return failures
@@ -170,13 +172,22 @@ def compare_structure(
     *,
     rtol: float,
     atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
     negligible_incremental_density: float | None,
 ) -> None:
     if path in IGNORED_FIELDS or len(failures) >= MAX_REPORTED_DIFFERENCES:
         return
 
     if isinstance(reference, np.ndarray):
-        compare_array(actual, reference, path, failures, rtol=rtol, atol=atol)
+        compare_array(
+            actual,
+            reference,
+            path,
+            failures,
+            rtol=rtol,
+            atol=atol,
+            field_tolerances=field_tolerances,
+        )
         return
 
     if hasattr(reference, "__dict__"):
@@ -205,6 +216,7 @@ def compare_structure(
             failures,
             rtol=rtol,
             atol=atol,
+            field_tolerances=field_tolerances,
             negligible_incremental_density=negligible_incremental_density,
             ignored_names=ignored_names,
         )
@@ -227,11 +239,13 @@ def compare_structure(
                 failures,
                 rtol=rtol,
                 atol=atol,
+                field_tolerances=field_tolerances,
                 negligible_incremental_density=negligible_incremental_density,
             )
         return
 
     if isinstance(reference, Real) and not isinstance(reference, Integral):
+        rtol, atol = tolerance_for_path(path, rtol, atol, field_tolerances)
         if not isinstance(actual, Real) or not floats_close(
             float(actual), float(reference), rtol=rtol, atol=atol
         ):
@@ -254,6 +268,7 @@ def compare_fields(
     *,
     rtol: float,
     atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
     negligible_incremental_density: float | None,
     ignored_names: set[str],
 ) -> None:
@@ -275,6 +290,7 @@ def compare_fields(
                 failures,
                 rtol=rtol,
                 atol=atol,
+                field_tolerances=field_tolerances,
                 negligible_incremental_density=negligible_incremental_density,
             )
         if len(failures) >= MAX_REPORTED_DIFFERENCES:
@@ -289,6 +305,7 @@ def compare_array(
     *,
     rtol: float,
     atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
 ) -> None:
     if not isinstance(actual, np.ndarray):
         failures.append(f"{path}: got {type(actual).__name__}, expected numpy.ndarray")
@@ -297,6 +314,7 @@ def compare_array(
         failures.append(f"{path}: shape differs, got {actual.shape}, expected {reference.shape}")
         return
 
+    rtol, atol = tolerance_for_path(path, rtol, atol, field_tolerances)
     if np.issubdtype(reference.dtype, np.floating):
         equal = np.isclose(actual, reference, rtol=rtol, atol=atol, equal_nan=True)
     else:
@@ -323,6 +341,26 @@ def compare_array(
             )
         if len(failures) >= MAX_REPORTED_DIFFERENCES:
             return
+
+
+def tolerance_for_path(
+    path: str,
+    default_rtol: float,
+    default_atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
+) -> tuple[float, float]:
+    """Return the most specific configured tolerance that applies to ``path``."""
+    matches = [
+        tolerance
+        for tolerance in field_tolerances
+        if path == tolerance.path
+        or path.startswith(f"{tolerance.path}.")
+        or path.startswith(f"{tolerance.path}[")
+    ]
+    if not matches:
+        return default_rtol, default_atol
+    tolerance = max(matches, key=lambda candidate: len(candidate.path))
+    return tolerance.rtol, tolerance.atol
 
 
 def floats_close(actual: float, reference: float, *, rtol: float, atol: float) -> bool:
@@ -371,6 +409,7 @@ def run_case(
     mass_atol: float,
     output_rtol: float,
     output_atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
     keep_workdir: bool,
     run_only: bool,
     update_references: bool,
@@ -396,13 +435,11 @@ def run_case(
             failures.append(f"{case.name}: HERCULES exited with status {result.returncode}")
             failures.extend(indent_output("stdout", result.stdout))
             failures.extend(indent_output("stderr", result.stderr))
-            return failures
-
-        if result.stderr.strip() and not run_only:
+        elif result.stderr.strip() and not run_only:
             failures.append(f"{case.name}: HERCULES wrote unexpected stderr output")
             failures.extend(indent_output("stderr", result.stderr))
 
-        if not run_only:
+        if result.returncode == 0 and not run_only:
             reference_paths = list(reference_files(case))
             actual_names = {
                 path.name for path in (workdir / "Output").iterdir() if path.is_file()
@@ -449,6 +486,7 @@ def run_case(
                             reference_path,
                             rtol=output_rtol,
                             atol=output_atol,
+                            field_tolerances=field_tolerances,
                             negligible_incremental_density=case.negligible_incremental_density,
                         )
                     except (OSError, ValueError, struct.error) as error:
@@ -540,7 +578,7 @@ def main() -> int:
     mass_atol = args.atol if args.atol is not None else DEFAULT_ATOL
     for case in selected_cases:
         print(f"  {case.name}")
-        # Command-line tolerances deliberately override a case-specific exception.
+        # Command-line tolerances deliberately override all case-specific exceptions.
         output_rtol = (
             args.rtol
             if args.rtol is not None
@@ -551,6 +589,9 @@ def main() -> int:
             if args.atol is not None
             else case.output_atol if case.output_atol is not None else DEFAULT_ATOL
         )
+        field_tolerances = (
+            () if args.rtol is not None or args.atol is not None else case.field_tolerances
+        )
         failures.extend(
             run_case(
                 case,
@@ -559,6 +600,7 @@ def main() -> int:
                 mass_atol=mass_atol,
                 output_rtol=output_rtol,
                 output_atol=output_atol,
+                field_tolerances=field_tolerances,
                 keep_workdir=args.keep_workdir,
                 run_only=args.run_only,
                 update_references=args.update_references,

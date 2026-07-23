@@ -3,6 +3,9 @@
 
 from types import SimpleNamespace
 
+import numpy as np
+
+from regression_cases import FieldTolerance
 from run_regression_tests import compare_structure
 
 
@@ -17,7 +20,25 @@ def compare_layers(actual_rho: float, reference_rho: float) -> list[str]:
         failures,
         rtol=1e-8,
         atol=1e-10,
+        field_tolerances=(),
         negligible_incremental_density=1e-12,
+    )
+    return failures
+
+
+def compare_field_tolerance() -> list[str]:
+    actual = SimpleNamespace(Js=np.asarray([1.1]), Mout=np.asarray([1.1]))
+    reference = SimpleNamespace(Js=np.asarray([1.0]), Mout=np.asarray([1.0]))
+    failures: list[str] = []
+    compare_structure(
+        actual,
+        reference,
+        "planet",
+        failures,
+        rtol=1e-8,
+        atol=1e-10,
+        field_tolerances=(FieldTolerance("planet.Js", rtol=0.2, atol=1e-10),),
+        negligible_incremental_density=None,
     )
     return failures
 
@@ -31,6 +52,14 @@ def main() -> int:
     failures = compare_layers(0.0, 1e-6)
     if not any(".M:" in failure for failure in failures):
         print("Incorrectly ignored the mass of a non-negligible density increment")
+        return 1
+
+    failures = compare_field_tolerance()
+    if any("planet.Js" in failure for failure in failures):
+        print("Did not apply the configured field tolerance")
+        return 1
+    if not any("planet.Mout" in failure for failure in failures):
+        print("Incorrectly relaxed an output field without a configured tolerance")
         return 1
 
     print("All regression comparison tests passed")

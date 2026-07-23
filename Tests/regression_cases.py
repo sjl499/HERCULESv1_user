@@ -8,6 +8,15 @@ TESTS_ROOT = Path(__file__).resolve().parent
 
 
 @dataclass(frozen=True)
+class FieldTolerance:
+    """Comparison tolerance for one output field and its nested values."""
+
+    path: str
+    rtol: float
+    atol: float
+
+
+@dataclass(frozen=True)
 class RegressionCase:
     name: str
     path: Path
@@ -18,8 +27,23 @@ class RegressionCase:
     # These affect detailed output comparisons only; material-mass validation stays strict.
     output_rtol: float | None = None
     output_atol: float | None = None
+    field_tolerances: tuple[FieldTolerance, ...] = ()
     negligible_incremental_density: float | None = None
     comparison_note: str | None = None
+
+
+ROTATING_SINGLE_STRUCTURE_TOLERANCES = (
+    # Iterative compiler differences are largest for integrated output fields.
+    FieldTolerance("planet.Js", rtol=5e-3, atol=5e-7),
+    FieldTolerance("planet.Mout", rtol=5e-7, atol=1e-10),
+    FieldTolerance("planet.Lout", rtol=2e-6, atol=1e-10),
+)
+
+
+THERMAL_PROFILE_TOLERANCES = ROTATING_SINGLE_STRUCTURE_TOLERANCES + (
+    FieldTolerance("planet.E", rtol=5e-8, atol=1e-10),
+    FieldTolerance("planet.Mint_materials", rtol=2e-7, atol=1e-10),
+)
 
 
 CASES = (
@@ -30,6 +54,12 @@ CASES = (
             "The most basic single-structure run. A 20-layer, two-material single structure using rho-p profiles "
             "for forsterite and iron."
         ),
+        field_tolerances=ROTATING_SINGLE_STRUCTURE_TOLERANCES,
+        comparison_note=(
+            "The integrated gravitational moments, mass distribution, and AM "
+            "distribution have field-specific tolerances for compiler-platform "
+            "variation. All other output fields use the standard tolerance."
+        ),
     ),
     RegressionCase(
         name="single_structure/mass_conservation_rho_scaling",
@@ -38,6 +68,12 @@ CASES = (
             "A 21-layer, two-material single structure that tests mass "
             "conservation by scaling the density of the spheroids "
             "(flag_Mconc=1), using rho-p profiles for forsterite and iron."
+        ),
+        field_tolerances=ROTATING_SINGLE_STRUCTURE_TOLERANCES,
+        comparison_note=(
+            "The integrated gravitational moments, mass distribution, and AM "
+            "distribution have field-specific tolerances for compiler-platform "
+            "variation. All other output fields use the standard tolerance."
         ),
     ),
     RegressionCase(
@@ -48,6 +84,12 @@ CASES = (
             "conservation by scaling the radius of the spheroids "
             "(flag_Mconc=2), using rho-p profiles for forsterite and iron."
         ),
+        field_tolerances=ROTATING_SINGLE_STRUCTURE_TOLERANCES,
+        comparison_note=(
+            "The integrated gravitational moments, mass distribution, and AM "
+            "distribution have field-specific tolerances for compiler-platform "
+            "variation. All other output fields use the standard tolerance."
+        ),
     ),
     RegressionCase(
         name="single_structure/M-S_thermal_profiles",
@@ -55,6 +97,12 @@ CASES = (
         description=(
             "A test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. "
             "In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. "
+        ),
+        field_tolerances=THERMAL_PROFILE_TOLERANCES,
+        comparison_note=(
+            "Integrated gravitational, mass, AM, energy, and material-mass "
+            "profile values have field-specific tolerances for compiler-platform "
+            "variation. All other output fields use the standard tolerance."
         ),
     ),
     RegressionCase(

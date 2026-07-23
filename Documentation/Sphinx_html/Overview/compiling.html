@@ -200,7 +200,8 @@ A single test can be run by passing its name to the test runner, for example</p>
 </pre></div>
 </div>
 <p>To retain the temporary calculation for inspection after the comparison, add <code class="docutils literal notranslate"><span class="pre">--keep-workdir</span></code>.
-The calculation is then copied to <code class="file docutils literal notranslate"><span class="pre">_last_test_run</span></code> within its test directory.</p>
+The calculation is then copied to <code class="file docutils literal notranslate"><span class="pre">_last_test_run</span></code> within its test directory.
+When the GitHub Actions regression step fails, these generated outputs are uploaded as the <code class="docutils literal notranslate"><span class="pre">failed-regression-outputs</span></code> artifact and retained for 14 days.</p>
 <p>After a reviewed change that intentionally alters the accepted numerical result, regenerate the existing reference outputs using</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>Tests/run_regression_tests.py<span class="w"> </span>--update-references
 </pre></div>
@@ -217,15 +218,23 @@ The calculation is then copied to <code class="file docutils literal notranslate
 <div class="hercules-test-index docutils container">
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/simple_rho-p_profile</span></code></dt><dd><p>The most basic single-structure run. A 20-layer, two-material single structure using rho-p profiles for forsterite and iron.</p>
+<p>Field-specific output comparison tolerances: planet.Js: relative 0.005; absolute 5e-07; planet.Mout: relative 5e-07; absolute 1e-10; planet.Lout: relative 2e-06; absolute 1e-10.</p>
+<p>The integrated gravitational moments, mass distribution, and AM distribution have field-specific tolerances for compiler-platform variation. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_rho_scaling</span></code></dt><dd><p>A 21-layer, two-material single structure that tests mass conservation by scaling the density of the spheroids (flag_Mconc=1), using rho-p profiles for forsterite and iron.</p>
+<p>Field-specific output comparison tolerances: planet.Js: relative 0.005; absolute 5e-07; planet.Mout: relative 5e-07; absolute 1e-10; planet.Lout: relative 2e-06; absolute 1e-10.</p>
+<p>The integrated gravitational moments, mass distribution, and AM distribution have field-specific tolerances for compiler-platform variation. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_radius_scaling</span></code></dt><dd><p>A 21-layer, two-material single structure that tests mass conservation by scaling the radius of the spheroids (flag_Mconc=2), using rho-p profiles for forsterite and iron.</p>
+<p>Field-specific output comparison tolerances: planet.Js: relative 0.005; absolute 5e-07; planet.Mout: relative 5e-07; absolute 1e-10; planet.Lout: relative 2e-06; absolute 1e-10.</p>
+<p>The integrated gravitational moments, mass distribution, and AM distribution have field-specific tolerances for compiler-platform variation. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/M-S_thermal_profiles</span></code></dt><dd><p>A test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. </p>
+<p>Field-specific output comparison tolerances: planet.Js: relative 0.005; absolute 5e-07; planet.Mout: relative 5e-07; absolute 1e-10; planet.Lout: relative 2e-06; absolute 1e-10; planet.E: relative 5e-08; absolute 1e-10; planet.Mint_materials: relative 2e-07; absolute 1e-10.</p>
+<p>Integrated gravitational, mass, AM, energy, and material-mass profile values have field-specific tolerances for compiler-platform variation. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/initialization_from_structure</span></code></dt><dd><p>Testing the initialization of a body from a previous HERCULES file. Uses standard output from mass_conservation_radius_scaling test but setting different AM</p>

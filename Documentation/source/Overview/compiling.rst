@@ -107,6 +107,7 @@ A single test can be run by passing its name to the test runner, for example
 
 To retain the temporary calculation for inspection after the comparison, add ``--keep-workdir``.
 The calculation is then copied to :file:`_last_test_run` within its test directory.
+When the GitHub Actions regression step fails, these generated outputs are uploaded as the ``failed-regression-outputs`` artifact and retained for 14 days.
 
 After a reviewed change that intentionally alters the accepted numerical result, regenerate the existing reference outputs using
 

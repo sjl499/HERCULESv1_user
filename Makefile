@@ -1,4 +1,4 @@
-.PHONY: all build test test-fast test-unit test-input-validation test-regression test-asan
+.PHONY: all build test test-fast test-unit test-input-validation test-regression test-regression-keep test-asan
 
 all: build
 
@@ -18,6 +18,9 @@ test-input-validation: build
 
 test-regression: build
 	python3 Tests/run_regression_tests.py
+
+test-regression-keep: build
+	python3 Tests/run_regression_tests.py --keep-workdir
 
 test-asan:
 	$(MAKE) -C Source_code asan

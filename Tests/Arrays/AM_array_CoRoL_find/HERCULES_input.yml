@@ -46,11 +46,11 @@ Planet:
     kmax:        12           #Maximum degree to consider
     Nmu:        100           #Number of angular points to calculate
     omega_rot:    0.0E-4           #Rotation rate (for flag_Lconc=0)
-    Ltot:        9.275E34           #Total angular momentum of body (for flag_Lconc=1)
+    Ltot:        9.625E34           #Total angular momentum of body (for flag_Lconc=1)
     pmin:        1E6           #Outer layer pressure
 
 Planet_array_calc: #Parameters for either varying AM or mass array (relevant variable is labelled X)
-    Xfinal:    11.E34    #Final AM/Mass
+    Xfinal:    12.E34    #Final AM/Mass
     Xstep:    1.75E33    #Step in AM/Mass
     Ndiv_Xstep:    3     #Number of times to decrease the step if a run fails or CoRoL found
     flag_array_toll:    0     #Whether to use a reduced tolerance until step division begins

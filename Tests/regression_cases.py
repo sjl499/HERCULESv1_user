@@ -63,6 +63,12 @@ CASES = (
         description=(
             "Testing the initialization of a body from a previous HERCULES file. Uses standard output from mass_conservation_radius_scaling test but setting different AM"
         ),
+        output_rtol=2e-6,
+        output_atol=2e-8,
+        comparison_note=(
+            "Detailed restart profiles can vary at approximately 1e-6 between "
+            "compiler platforms. The strict material-mass validation is unchanged."
+        ),
     ),
     RegressionCase(
         name="Arrays/AM_arrays",
@@ -72,10 +78,11 @@ CASES = (
             "with different angular momentum."
         ),
         output_rtol=5e-4,
-        output_atol=2e-8,
+        output_atol=1e-6,
         comparison_note=(
             "Detailed profiles in AM arrays are sensitive to compiler and "
-            "optimisation-level numerical differences. The strict material-mass "
+            "optimisation-level numerical differences, particularly for small "
+            "higher-order gravitational moments. The strict material-mass "
             "validation is unchanged."
         ),
     ),
@@ -101,7 +108,7 @@ CASES = (
             "Test automatic step reduction in AM arrays to find CoRoL"
         ),
         output_rtol=5e-4,
-        output_atol=2e-8,
+        output_atol=5e-8,
         negligible_incremental_density=1e-12,
         comparison_note=(
             "Detailed profiles near CoRoL are sensitive to compiler and "

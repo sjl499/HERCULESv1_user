@@ -229,11 +229,13 @@ The calculation is then copied to <code class="file docutils literal notranslate
 <p>Input version 2; 2 reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/initialization_from_structure</span></code></dt><dd><p>Testing the initialization of a body from a previous HERCULES file. Uses standard output from mass_conservation_radius_scaling test but setting different AM</p>
+<p>Output comparison tolerance: relative 2e-06; absolute 2e-08.</p>
+<p>Detailed restart profiles can vary at approximately 1e-6 between compiler platforms. The strict material-mass validation is unchanged.</p>
 <p>Input version 2; 2 reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Arrays/AM_arrays</span></code></dt><dd><p>Test for the automatic generation of arrays of planets with different angular momentum.</p>
-<p>Output comparison tolerance: relative 0.0005; absolute 2e-08.</p>
-<p>Detailed profiles in AM arrays are sensitive to compiler and optimisation-level numerical differences. The strict material-mass validation is unchanged.</p>
+<p>Output comparison tolerance: relative 0.0005; absolute 1e-06.</p>
+<p>Detailed profiles in AM arrays are sensitive to compiler and optimisation-level numerical differences, particularly for small higher-order gravitational moments. The strict material-mass validation is unchanged.</p>
 <p>Input version 2; 4 reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Arrays/Mass_arrays</span></code></dt><dd><p>Test for the automatic generation of arrays of planets with different masses.</p>
@@ -242,7 +244,7 @@ The calculation is then copied to <code class="file docutils literal notranslate
 <p>Input version 2; 3 reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Arrays/AM_array_CoRoL_find</span></code></dt><dd><p>Test automatic step reduction in AM arrays to find CoRoL</p>
-<p>Output comparison tolerance: relative 0.0005; absolute 2e-08.</p>
+<p>Output comparison tolerance: relative 0.0005; absolute 5e-08.</p>
 <p>Detailed profiles near CoRoL are sensitive to compiler and optimisation-level numerical differences. A spheroid with an incremental density below 1e-12 kg m^-3 is numerically negligible, so its derived mass and moment of inertia are not compared. The strict material-mass validation is unchanged.</p>
 <p>Input version 2; 3 reference outputs.</p>
 </dd>

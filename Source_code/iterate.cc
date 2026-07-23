@@ -205,6 +205,14 @@ void iterate(planet& p, parameters& params)
       p.layers[count].calc_Js(p.Plegendre);
     }
 
+    //For a fixed rotation rate, update the AM for the new shape
+    if ((params.flag_Mconc==0)&&(params.flag_Lconc==0)){
+      for (int count=0; count<p.Nlayer; ++count){
+	p.layers[count].calc_I(p.Plegendre);
+      }
+      p.calc_Ltot();
+    }
+
     //calculate the new equatorial gravity
     for (int count=0; count<p.Nlayer; ++count){
       p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
@@ -580,6 +588,11 @@ void iterate(planet& p, parameters& params)
 	    //body constants
 	    p.layers[count].calc_I(p.Plegendre);    
 	    p.layers[count].calc_Js(p.Plegendre);
+	  }
+
+	  //For a fixed rotation rate, calculate the AM of the updated structure
+	  if (params.flag_Lconc==0){
+	    p.calc_Ltot();
 	  }
 
 	  //calculate the new equatorial gravity

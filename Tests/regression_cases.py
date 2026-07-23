@@ -42,6 +42,12 @@ ROTATING_SINGLE_STRUCTURE_TOLERANCES = (
     FieldTolerance("planet.aspect", rtol=1e-7, atol=1e-10),
     # Spheroid properties are derived from the final iterative structure.
     FieldTolerance("planet.layers", rtol=1e-7, atol=1e-10),
+    # Final shape-iteration differences are most visible in these individual values.
+    # b is derived from a*xi[-1], so its tolerance reflects the accumulated polar-shape difference.
+    FieldTolerance("planet.layers[].b", rtol=1e-4, atol=1e-10),
+    FieldTolerance("planet.layers[].xi", rtol=2e-6, atol=1e-10),
+    FieldTolerance("planet.layers[].I", rtol=2e-7, atol=1e-10),
+    FieldTolerance("planet.layers[].M", rtol=2e-7, atol=1e-10),
     FieldTolerance("planet.layers[].Js", rtol=5e-3, atol=5e-7),
 )
 

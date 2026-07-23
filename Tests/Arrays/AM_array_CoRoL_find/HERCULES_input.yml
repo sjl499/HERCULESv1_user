@@ -9,7 +9,7 @@ Main:
 
 Initialization:
     flag_start:    1    #Start flag (0=spheroids, 1=restart file)
-    start_file:     AM_array_test_L1.9_final    #Name of start file (flag_start=1)
+    start_file:     AM_array_test_L2.7_final   #Name of start file (flag_start=1)
     flag_format_start_file:    1    #What output format is the start file in (read automattically for 1 onwards)
     aspect_init:    0.95    #Initial aspect ratio (for flag_start=0)
     material_amax_init:    [8E6,4E6]    #Initial max equatorial radius for layers (outside in) (for flag_start=0)
@@ -24,7 +24,7 @@ Output:
 
 Iteration:
     nint_max:    200    #Maximum number of iterations for mass/AM iteration
-    toll:        1E-5    #1E-8 Tolerance for stopping of the iteration
+    toll:        5E-7    #1E-8 Tolerance for stopping of the iteration
     xi_nint_max:    200    #Maximum number of iterations for xi
     xi_toll:    1E-10    #1E-10 Tolerance for xi iteration
     dxi:        1E-2    #Change in xi for calculating dQdxi
@@ -33,9 +33,9 @@ Iteration:
     omega_param:    [0.92,0.1,2.0]         #Flag for setting non-uniform rotation. DEPRECATED V1.1
 
 Planet:
-    Nlayers:    21    #Number of layers in model
+    Nlayers:    11    #Number of layers in model
     Nmaterial:    2    #Number of materials in model
-    material_lay:    [11,10]    #Number of layers for each material (outside in).
+    material_lay:    [6,5]    #Number of layers for each material (outside in).
     material_flag_EOS:    [2,2]    #Form of EOS used for each layers (outside in). 0=rho-p profile; 1: tabulated EOS SESAME rho-T; 2: tabulated EOS GADGET rho-S, 3: Tabulated EOS in the style of Senft & Stewart 2008 water table [SESAME with p, E, S and c as variables]
     EOS_files_std:    [aneos-forsterite-2019/NEW-GADGET-STD-NOTENSION_downsamp.TXT, aneos-iron-2020/NEW-GADGET-STD-NOTENSION_downsamp.TXT]
     EOS_files_ext: [aneos-forsterite-2019/NEW-GADGET-EXT-NOTENSION_downsamp.TXT, aneos-iron-2020/NEW-GADGET-EXT-NOTENSION_downsamp.TXT]
@@ -46,13 +46,13 @@ Planet:
     kmax:        12           #Maximum degree to consider
     Nmu:        100           #Number of angular points to calculate
     omega_rot:    0.0E-4           #Rotation rate (for flag_Lconc=0)
-    Ltot:        6.65E34           #Total angular momentum of body (for flag_Lconc=1)
+    Ltot:        9.275E34           #Total angular momentum of body (for flag_Lconc=1)
     pmin:        1E6           #Outer layer pressure
 
 Planet_array_calc: #Parameters for either varying AM or mass array (relevant variable is labelled X)
-    Xfinal:    10.E34    #Final AM/Mass
+    Xfinal:    11.E34    #Final AM/Mass
     Xstep:    1.75E33    #Step in AM/Mass
-    Ndiv_Xstep:    2     #Number of times to decrease the step if a run fails or CoRoL found
+    Ndiv_Xstep:    3     #Number of times to decrease the step if a run fails or CoRoL found
     flag_array_toll:    0     #Whether to use a reduced tolerance until step division begins
     toll_array:    1E-4    #Tolerance to use until step division begins
     xi_toll_array:    1E-6    #Xi tolerance to use until step division begins

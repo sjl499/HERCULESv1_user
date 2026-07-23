@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import tempfile
@@ -20,6 +21,13 @@ BASE_CASE = (
     / "simple_rho-p_profile"
 )
 BASE_INPUT = BASE_CASE / "HERCULES_input.yml"
+MATERIAL_LAY_PATTERN = re.compile(
+    r"(?m)^(?P<indent>[ \t]*)material_lay:[ \t]*\[(?P<values>[^\]]+)\]"
+    r"(?P<comment>[ \t]*(?:#.*)?)$"
+)
+NMATERIAL_PATTERN = re.compile(
+    r"(?m)^[ \t]*Nmaterial:[ \t]*(?P<count>\d+)[ \t]*(?:#.*)?$"
+)
 
 
 def input_with_replacement(original: str, replacement: str) -> str:
@@ -28,6 +36,32 @@ def input_with_replacement(original: str, replacement: str) -> str:
     if input_text.count(original) != 1:
         raise ValueError(f"Expected one '{original}' entry in {BASE_INPUT}")
     return input_text.replace(original, replacement, 1)
+
+
+def input_with_too_short_material_lay() -> tuple[str, str, int]:
+    """Return an input with a one-entry material_lay array."""
+    input_text = BASE_INPUT.read_text()
+    material_lay_match = MATERIAL_LAY_PATTERN.search(input_text)
+    nmaterial_match = NMATERIAL_PATTERN.search(input_text)
+    if material_lay_match is None or nmaterial_match is None:
+        raise ValueError(f"Could not read material_lay and Nmaterial from {BASE_INPUT}")
+
+    values = [value.strip() for value in material_lay_match.group("values").split(",")]
+    if len(values) < 2:
+        raise ValueError(f"Expected material_lay in {BASE_INPUT} to have at least two entries")
+
+    too_short_value = f"[{values[0]}]"
+    replacement = (
+        f"{material_lay_match.group('indent')}material_lay:    {too_short_value}"
+        f"{material_lay_match.group('comment')}"
+    )
+    return (
+        input_text[: material_lay_match.start()]
+        + replacement
+        + input_text[material_lay_match.end() :],
+        too_short_value,
+        int(nmaterial_match.group("count")),
+    )
 
 
 def input_for_restart(start_file: str | None = None) -> str:
@@ -104,16 +138,15 @@ def check_malformed_scalar(workdir: Path) -> None:
 def check_too_short_array(workdir: Path) -> None:
     """Check that arrays with too few entries are fatal parser errors."""
     input_path = workdir / "HERCULES_input.yml"
-    input_path.write_text(
-        input_with_replacement(
-            "    material_lay:    [10,10]",
-            "    material_lay:    [10]",
-        )
-    )
+    input_text, too_short_value, nmaterial = input_with_too_short_material_lay()
+    input_path.write_text(input_text)
     result = run_hercules(workdir)
     require_clean_failure(
         result,
-        "Array 'Planet:material_lay' with value '[10]' has too few values, expected 2",
+        (
+            "Array 'Planet:material_lay' with value "
+            f"'{too_short_value}' has too few values, expected {nmaterial}"
+        ),
         "Too-short array",
     )
 

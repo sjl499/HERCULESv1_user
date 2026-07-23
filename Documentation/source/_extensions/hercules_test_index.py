@@ -66,6 +66,17 @@ class HerculesTestIndexDirective(SphinxDirective):
 
             definition = nodes.definition()
             definition += nodes.paragraph(text=case.description)
+            tolerance_parts = []
+            if case.output_rtol is not None:
+                tolerance_parts.append(f"relative {case.output_rtol:g}")
+            if case.output_atol is not None:
+                tolerance_parts.append(f"absolute {case.output_atol:g}")
+            if tolerance_parts:
+                definition += nodes.paragraph(
+                    text="Output comparison tolerance: " + "; ".join(tolerance_parts) + "."
+                )
+            if case.comparison_note:
+                definition += nodes.paragraph(text=case.comparison_note)
             reference_label = "reference output" if len(reference_files) == 1 else "reference outputs"
             definition += nodes.paragraph(
                 text=f"Input version {case.input_version}; {len(reference_files)} {reference_label}."

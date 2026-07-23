@@ -124,6 +124,8 @@ We are keen to make the code and this manual as understandable and usable as pos
 </dd>
 <dt>Failure after first few iterations</dt><dd><p>This failure is often associated with properties of the planets being returned as <code class="docutils literal notranslate"><span class="pre">NAN</span></code> or <code class="docutils literal notranslate"><span class="pre">INF</span></code>. This error is usually solved by using a different starting structure, closer to the equilibrium structure. The actual cause of this error is not yet known.</p>
 </dd>
+<dt>Optimisation-sensitive iteration near CoRoL</dt><dd><p>Detailed profiles close to CoRoL can vary with compiler and optimisation-level numerical differences, even when the same AM array, mass conservation, and AM conservation are recovered. The <code class="docutils literal notranslate"><span class="pre">Arrays/AM_array_CoRoL_find</span></code> regression calculation therefore has a documented output-comparison exception. This should be addressed in a future release by making the iteration less sensitive near CoRoL.</p>
+</dd>
 <dt>Drift in polar points</dt><dd><p>In some cases it has been observed that the surface point that defines the pole can drift away from the rotation axis by about 100 m for Earth-mass bodies. Cause unknown. Error introduced unknown.</p>
 </dd>
 </dl>

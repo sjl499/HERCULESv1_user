@@ -10,8 +10,11 @@ This builds the current HERCULES executable, checks input validation, runs each
 calculation in a temporary directory, and compares its output with the files in
 the case's `Output_ref` directory. Successful calculations must not write to
 standard error. Output files are read with `Python_scripts/HERCULES_structures.py`.
-Floating-point values are compared with a relative tolerance of `1e-8` and an
-absolute tolerance of `1e-10`.
+Floating-point values normally use a relative tolerance of `1e-8` and an
+absolute tolerance of `1e-10`. A case may define a documented exception for
+detailed output comparisons when an iterative calculation is known to be
+compiler-sensitive. Material-mass validation always uses the default tolerances
+unless they are explicitly overridden on the command line.
 
 ## Add a calculation
 
@@ -19,7 +22,8 @@ absolute tolerance of `1e-10`.
    thermal-profile data needed by the calculation.
 2. Put the accepted output files in an `Output_ref` directory inside the case.
 3. Add a `RegressionCase` entry to `CASES` in `regression_cases.py`, including a
-   short description of the calculation.
+   short description of the calculation. Use `output_rtol`, `output_atol`, and
+   `comparison_note` only for a documented case-specific output exception.
 4. Run `make test` before committing the case.
 
 The Sphinx documentation reads the same case definitions, so its list of
@@ -36,4 +40,5 @@ python3 Tests/run_regression_tests.py --keep-workdir
 ```
 
 The calculation is copied to `_last_test_run` inside its case directory. The
-comparison tolerances can be changed with `--rtol` and `--atol`.
+`--rtol` and `--atol` options override both the default and case-specific
+comparison tolerances, and also override the material-mass tolerances.

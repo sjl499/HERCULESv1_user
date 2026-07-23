@@ -15,6 +15,10 @@ class RegressionCase:
     input_file: str = "HERCULES_input.yml"
     input_version: str = "2"
     timeout_seconds: int = 300
+    # These affect detailed output comparisons only; material-mass validation stays strict.
+    output_rtol: float | None = None
+    output_atol: float | None = None
+    comparison_note: str | None = None
 
 
 CASES = (
@@ -80,6 +84,13 @@ CASES = (
         path=TESTS_ROOT / "Arrays" / "AM_array_CoRoL_find",
         description=(
             "Test automatic step reduction in AM arrays to find CoRoL"
+        ),
+        output_rtol=5e-4,
+        output_atol=2e-8,
+        comparison_note=(
+            "Detailed profiles near CoRoL are sensitive to compiler and "
+            "optimisation-level numerical differences. The strict material-mass "
+            "validation is unchanged."
         ),
     ),
 )

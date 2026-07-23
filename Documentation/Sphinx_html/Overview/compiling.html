@@ -183,7 +183,9 @@ The corrections were well flagged by the compiler and simple to make.</p>
 <p>HERCULES includes focused EOS checks and regression calculations in <code class="file docutils literal notranslate"><span class="pre">Tests</span></code> that check whether a code change alters established results.
 Each calculation is run in a temporary directory and its generated files are compared with the accepted files in its <code class="file docutils literal notranslate"><span class="pre">Output_ref</span></code> directory.
 The binary outputs are read using <code class="file docutils literal notranslate"><span class="pre">Python_scripts/HERCULES_structures.py</span></code> and all quantities exposed by those structures are compared, except for the verbosity and output-directory settings.
-Floating-point values use a relative tolerance of <span class="math notranslate nohighlight">\(10^{-8}\)</span> and an absolute tolerance of <span class="math notranslate nohighlight">\(10^{-10}\)</span>; integer and text values must match exactly.
+Floating-point values normally use a relative tolerance of <span class="math notranslate nohighlight">\(10^{-8}\)</span> and an absolute tolerance of <span class="math notranslate nohighlight">\(10^{-10}\)</span>; integer and text values must match exactly.
+Some cases have a documented output-comparison exception where an iterative calculation is known to be sensitive to compiler-level numerical differences.
+These exceptions do not relax the material-mass validation.
 For calculations using density or radius scaling (<code class="docutils literal notranslate"><span class="pre">flag_Mconc=1</span></code> or <code class="docutils literal notranslate"><span class="pre">flag_Mconc=2</span></code>), the mass of each material is also reconstructed from the calculated shell volumes and densities.
 The reconstructed masses in both the reference and generated outputs must match the target material masses read from the input file.</p>
 <p>With the <code class="docutils literal notranslate"><span class="pre">hercules-build</span></code> environment active, run all tests from the top-level HERCULES directory using</p>
@@ -231,6 +233,8 @@ The calculation is then copied to <code class="file docutils literal notranslate
 <p>Input version 2; 3 reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Arrays/AM_array_CoRoL_find</span></code></dt><dd><p>Test automatic step reduction in AM arrays to find CoRoL</p>
+<p>Output comparison tolerance: relative 0.0005; absolute 2e-08.</p>
+<p>Detailed profiles near CoRoL are sensitive to compiler and optimisation-level numerical differences. The strict material-mass validation is unchanged.</p>
 <p>Input version 2; 3 reference outputs.</p>
 </dd>
 </dl>

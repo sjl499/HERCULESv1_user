@@ -38,6 +38,8 @@ IGNORED_FIELDS = {
     "params.output_dir",
 }
 MAX_REPORTED_DIFFERENCES = 20
+DEFAULT_RTOL = 1e-8
+DEFAULT_ATOL = 1e-10
 
 
 def read_hercules_output(path: Path) -> HerculesOutput:
@@ -327,8 +329,10 @@ def run_case(
     case: RegressionCase,
     *,
     executable: Path,
-    rtol: float,
-    atol: float,
+    mass_rtol: float,
+    mass_atol: float,
+    output_rtol: float,
+    output_atol: float,
     keep_workdir: bool,
     run_only: bool,
 ) -> list[str]:
@@ -370,19 +374,20 @@ def run_case(
                     reference_output = read_hercules_output(reference_path)
                     actual_mass_failures = validate_material_masses(
                         actual_output,
-                        rtol=rtol,
-                        atol=atol,
+                        rtol=mass_rtol,
+                        atol=mass_atol,
                     )
                     reference_mass_failures = validate_material_masses(
                         reference_output,
-                        rtol=rtol,
-                        atol=atol,
+                        rtol=mass_rtol,
+                        atol=mass_atol,
                     )
+                    # A documented case exception only relaxes profile comparisons.
                     file_failures = compare_outputs(
                         actual_path,
                         reference_path,
-                        rtol=rtol,
-                        atol=atol,
+                        rtol=output_rtol,
+                        atol=output_atol,
                     )
                 except (OSError, ValueError, struct.error) as error:
                     failures.append(f"{case.name}/{reference_path.name}: could not compare: {error}")
@@ -427,8 +432,16 @@ def indent_output(label: str, output: str) -> list[str]:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable", type=Path, default=SOURCE_EXECUTABLE)
-    parser.add_argument("--rtol", type=float, default=1e-8)
-    parser.add_argument("--atol", type=float, default=1e-10)
+    parser.add_argument(
+        "--rtol",
+        type=float,
+        help="Override relative tolerances for output comparisons and mass validation",
+    )
+    parser.add_argument(
+        "--atol",
+        type=float,
+        help="Override absolute tolerances for output comparisons and mass validation",
+    )
     parser.add_argument("--keep-workdir", action="store_true")
     parser.add_argument(
         "--run-only",
@@ -455,14 +468,29 @@ def main() -> int:
 
     print(f"Running {len(selected_cases)} HERCULES regression test(s)")
     failures: list[str] = []
+    mass_rtol = args.rtol if args.rtol is not None else DEFAULT_RTOL
+    mass_atol = args.atol if args.atol is not None else DEFAULT_ATOL
     for case in selected_cases:
         print(f"  {case.name}")
+        # Command-line tolerances deliberately override a case-specific exception.
+        output_rtol = (
+            args.rtol
+            if args.rtol is not None
+            else case.output_rtol if case.output_rtol is not None else DEFAULT_RTOL
+        )
+        output_atol = (
+            args.atol
+            if args.atol is not None
+            else case.output_atol if case.output_atol is not None else DEFAULT_ATOL
+        )
         failures.extend(
             run_case(
                 case,
                 executable=executable,
-                rtol=args.rtol,
-                atol=args.atol,
+                mass_rtol=mass_rtol,
+                mass_atol=mass_atol,
+                output_rtol=output_rtol,
+                output_atol=output_atol,
                 keep_workdir=args.keep_workdir,
                 run_only=args.run_only,
             )

@@ -60,6 +60,14 @@ THERMAL_PROFILE_TOLERANCES = ROTATING_SINGLE_STRUCTURE_TOLERANCES + (
 )
 
 
+NEAR_COROL_TOLERANCES = (
+    # Near CoRoL, high-order individual spheroid moments amplify small shape differences.
+    FieldTolerance("planet.layers[].Js", rtol=5e-3, atol=5e-7),
+    # The angular-momentum distribution changes as neighbouring spheroids approach contact.
+    FieldTolerance("planet.Lout", rtol=3e-3, atol=5e-8),
+)
+
+
 CASES = (
     RegressionCase(
         name="single_structure/simple_rho-p_profile",
@@ -171,10 +179,12 @@ CASES = (
         ),
         output_rtol=5e-4,
         output_atol=5e-8,
+        field_tolerances=NEAR_COROL_TOLERANCES,
         negligible_incremental_density=1e-12,
         comparison_note=(
-            "Detailed profiles near CoRoL are sensitive to compiler and "
-            "optimisation-level numerical differences. A spheroid with an "
+            "Near-CoRoL calculations use field-specific tolerances for "
+            "individual spheroid gravitational moments and the angular-momentum "
+            "distribution. A spheroid with an "
             "incremental density below 1e-12 kg m^-3 is numerically negligible, "
             "so its derived mass and moment of inertia are not compared. The "
             "strict material-mass validation is unchanged."

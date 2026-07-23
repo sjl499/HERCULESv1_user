@@ -78,6 +78,13 @@ CASES = (
             "Test for the automatic generation of arrays of planets "
             "with different masses."
         ),
+        output_rtol=5e-4,
+        output_atol=5e-7,
+        comparison_note=(
+            "Detailed profiles in mass arrays are sensitive to compiler and "
+            "optimisation-level numerical differences. The strict material-mass "
+            "validation is unchanged."
+        ),
     ),
     RegressionCase(
         name="Arrays/AM_array_CoRoL_find",

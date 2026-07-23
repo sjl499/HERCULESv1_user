@@ -21,7 +21,7 @@ Failure after first few iterations
    This failure is often associated with properties of the planets being returned as ``NAN`` or ``INF``. This error is usually solved by using a different starting structure, closer to the equilibrium structure. The actual cause of this error is not yet known.
 
 Optimisation-sensitive planet-array iteration
-   Detailed profiles in AM and mass arrays can vary with compiler and optimisation-level numerical differences, even when the same array sequence, mass conservation, and AM conservation are recovered. This is most apparent near CoRoL, but also occurs in the ``Arrays/Mass_arrays`` regression calculation. These cases therefore have documented output-comparison exceptions. This should be addressed in a future release by making planet-array iteration less sensitive to numerical differences.
+   Detailed profiles in AM and mass arrays can vary with compiler and optimisation-level numerical differences, even when the same array sequence, mass conservation, and AM conservation are recovered. This is most apparent near CoRoL, but also occurs in the ``Arrays/AM_arrays`` and ``Arrays/Mass_arrays`` regression calculations. These cases therefore have documented output-comparison exceptions. This should be addressed in a future release by making planet-array iteration less sensitive to numerical differences.
    
 Drift in polar points
    In some cases it has been observed that the surface point that defines the pole can drift away from the rotation axis by about 100 m for Earth-mass bodies. Cause unknown. Error introduced unknown.

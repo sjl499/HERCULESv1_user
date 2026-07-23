@@ -1,7 +1,7 @@
 #SJL: 10/15
 #The make file for the HERCULES code using gnu compilers
 
-#CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I /Applications/C_libraries/boost_1_59_0
+#CFLAGS = -O3 -ansi -g -Wall -std=c++14 -I /Applications/C_libraries/boost_1_59_0
 BOOST_VERSION_REQUIRED = 109000
 BOOST_LIB_VERSION_REQUIRED = 1_90
 BOOST_ROOT ?=
@@ -23,7 +23,7 @@ else
 BOOST_INCLUDE ?= /opt/homebrew/include
 endif
 
-CFLAGS = -o3 -ansi -g -Wall -Werror=implicit-fallthrough -std=c++14 -I $(BOOST_INCLUDE)
+CFLAGS = -O3 -ansi -g -Wall -Werror=implicit-fallthrough -std=c++14 -I $(BOOST_INCLUDE)
 ASAN_CFLAGS = -O1 -ansi -g -Wall -Werror=implicit-fallthrough -std=c++14 -I $(BOOST_INCLUDE) -fsanitize=address -fno-omit-frame-pointer
 LIBS = -l stdc++ -lm
 ifeq ($(origin CXX),default)

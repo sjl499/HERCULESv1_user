@@ -70,6 +70,13 @@ CASES = (
             "Test for the automatic generation of arrays of planets "
             "with different angular momentum."
         ),
+        output_rtol=5e-4,
+        output_atol=2e-8,
+        comparison_note=(
+            "Detailed profiles in AM arrays are sensitive to compiler and "
+            "optimisation-level numerical differences. The strict material-mass "
+            "validation is unchanged."
+        ),
     ),
     RegressionCase(
         name="Arrays/Mass_arrays",
@@ -79,7 +86,7 @@ CASES = (
             "with different masses."
         ),
         output_rtol=5e-4,
-        output_atol=5e-7,
+        output_atol=1e-6,
         comparison_note=(
             "Detailed profiles in mass arrays are sensitive to compiler and "
             "optimisation-level numerical differences. The strict material-mass "

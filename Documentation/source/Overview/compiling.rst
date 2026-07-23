@@ -108,6 +108,14 @@ A single test can be run by passing its name to the test runner, for example
 To retain the temporary calculation for inspection after the comparison, add ``--keep-workdir``.
 The calculation is then copied to :file:`_last_test_run` within its test directory.
 
+After a reviewed change that intentionally alters the accepted numerical result, regenerate the existing reference outputs using
+
+.. code:: bash
+
+      python3 Tests/run_regression_tests.py --update-references
+
+This only replaces files when the generated output names exactly match the existing reference set and the generated material masses pass the strict check.
+
 Memory errors can be checked with an AddressSanitizer build using
 
 .. code:: bash

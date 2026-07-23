@@ -30,8 +30,17 @@ The Sphinx documentation reads the same case definitions, so its list of
 available tests is updated when the documentation is rebuilt.
 
 Do not commit a copied `hercules` executable, a generated `Output` directory, or
-editor backup files. Update `Output_ref` only when a change in the scientific
-result is intentional and has been reviewed.
+ editor backup files. Update `Output_ref` only when an accepted numerical or
+ scientific result intentionally changes and has been reviewed.
+
+To regenerate the existing reference outputs after such a reviewed change, run:
+
+```console
+python3 Tests/run_regression_tests.py --update-references
+```
+
+This only replaces files when the generated output names exactly match the
+existing reference set and the generated material masses pass the strict check.
 
 To preserve the temporary calculation for debugging, run:
 

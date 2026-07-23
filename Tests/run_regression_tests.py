@@ -335,6 +335,7 @@ def run_case(
     output_atol: float,
     keep_workdir: bool,
     run_only: bool,
+    update_references: bool,
 ) -> list[str]:
     failures: list[str] = []
 
@@ -364,53 +365,71 @@ def run_case(
             failures.extend(indent_output("stderr", result.stderr))
 
         if not run_only:
-            for reference_path in reference_files(case):
-                actual_path = workdir / "Output" / reference_path.name
-                if not actual_path.exists():
-                    failures.append(f"{case.name}: missing output {reference_path.name}")
-                    continue
-                try:
-                    actual_output = read_hercules_output(actual_path)
-                    reference_output = read_hercules_output(reference_path)
-                    actual_mass_failures = validate_material_masses(
-                        actual_output,
-                        rtol=mass_rtol,
-                        atol=mass_atol,
-                    )
-                    reference_mass_failures = validate_material_masses(
-                        reference_output,
-                        rtol=mass_rtol,
-                        atol=mass_atol,
-                    )
-                    # A documented case exception only relaxes profile comparisons.
-                    file_failures = compare_outputs(
-                        actual_path,
-                        reference_path,
-                        rtol=output_rtol,
-                        atol=output_atol,
-                    )
-                except (OSError, ValueError, struct.error) as error:
-                    failures.append(f"{case.name}/{reference_path.name}: could not compare: {error}")
-                    continue
-                failures.extend(
-                    f"{case.name}/{reference_path.name}: generated output mass check: {failure}"
-                    for failure in actual_mass_failures
-                )
-                failures.extend(
-                    f"{case.name}/{reference_path.name}: reference output mass check: {failure}"
-                    for failure in reference_mass_failures
-                )
-                failures.extend(
-                    f"{case.name}/{reference_path.name}: {failure}"
-                    for failure in file_failures
-                )
-
+            reference_paths = list(reference_files(case))
             actual_names = {
                 path.name for path in (workdir / "Output").iterdir() if path.is_file()
             }
-            reference_names = {path.name for path in reference_files(case)}
+            reference_names = {path.name for path in reference_paths}
+            for missing_name in sorted(reference_names - actual_names):
+                failures.append(f"{case.name}: missing output {missing_name}")
             for extra_name in sorted(actual_names - reference_names):
                 failures.append(f"{case.name}: unexpected output {extra_name}")
+
+            if not failures:
+                for reference_path in reference_paths:
+                    actual_path = workdir / "Output" / reference_path.name
+                    try:
+                        actual_output = read_hercules_output(actual_path)
+                        actual_mass_failures = validate_material_masses(
+                            actual_output,
+                            rtol=mass_rtol,
+                            atol=mass_atol,
+                        )
+                    except (OSError, ValueError, struct.error) as error:
+                        failures.append(
+                            f"{case.name}/{reference_path.name}: could not read generated output: {error}"
+                        )
+                        continue
+                    failures.extend(
+                        f"{case.name}/{reference_path.name}: generated output mass check: {failure}"
+                        for failure in actual_mass_failures
+                    )
+
+                    if update_references:
+                        continue
+
+                    try:
+                        reference_output = read_hercules_output(reference_path)
+                        reference_mass_failures = validate_material_masses(
+                            reference_output,
+                            rtol=mass_rtol,
+                            atol=mass_atol,
+                        )
+                        # A documented case exception only relaxes profile comparisons.
+                        file_failures = compare_outputs(
+                            actual_path,
+                            reference_path,
+                            rtol=output_rtol,
+                            atol=output_atol,
+                        )
+                    except (OSError, ValueError, struct.error) as error:
+                        failures.append(
+                            f"{case.name}/{reference_path.name}: could not compare: {error}"
+                        )
+                        continue
+                    failures.extend(
+                        f"{case.name}/{reference_path.name}: reference output mass check: {failure}"
+                        for failure in reference_mass_failures
+                    )
+                    failures.extend(
+                        f"{case.name}/{reference_path.name}: {failure}"
+                        for failure in file_failures
+                    )
+
+            if update_references and not failures:
+                for reference_path in reference_paths:
+                    shutil.copy2(workdir / "Output" / reference_path.name, reference_path)
+                print(f"Updated reference outputs for {case.name}")
 
         if keep_workdir:
             kept_path = case.path / "_last_test_run"
@@ -448,12 +467,22 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Run calculations without numerical comparisons (for instrumented builds)",
     )
+    parser.add_argument(
+        "--update-references",
+        action="store_true",
+        help=(
+            "Replace Output_ref files after verifying output names and generated material masses"
+        ),
+    )
     parser.add_argument("cases", nargs="*", help="Optional case names to run")
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+    if args.run_only and args.update_references:
+        print("--run-only cannot be used with --update-references", file=sys.stderr)
+        return 2
     executable = args.executable.resolve()
     if not executable.exists():
         print(f"HERCULES executable not found: {executable}", file=sys.stderr)
@@ -493,6 +522,7 @@ def main() -> int:
                 output_atol=output_atol,
                 keep_workdir=args.keep_workdir,
                 run_only=args.run_only,
+                update_references=args.update_references,
             )
         )
 
@@ -504,6 +534,8 @@ def main() -> int:
 
     if args.run_only:
         print("\nAll calculations completed successfully")
+    elif args.update_references:
+        print("\nAll reference outputs updated successfully")
     else:
         print("\nAll regression tests passed")
     return 0

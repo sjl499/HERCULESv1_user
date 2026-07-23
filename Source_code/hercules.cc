@@ -296,6 +296,30 @@ int main(int argc, char **argv)
 	    //Iterate to find the equilibrium structure
 	    iterate(p,param);
 
+	    //Check that the calculated structure does not contain non-finite values
+	    bool finite_structure=std::isfinite(p.Mtot)&&std::isfinite(p.Ltot)&&
+	      std::isfinite(p.omega_rot)&&std::isfinite(p.amax)&&std::isfinite(p.aspect)&&
+	      (p.real_rho.size()==static_cast<size_t>(p.Nlayer))&&
+	      (p.press.size()==static_cast<size_t>(p.Nlayer))&&
+	      (p.dpdr.size()==static_cast<size_t>(p.Nlayer))&&
+	      (p.Ulayers.size()==static_cast<size_t>(p.Nlayer))&&
+	      (p.layers.size()==static_cast<size_t>(p.Nlayer));
+	    for (int count=0; (count<p.Nlayer)&&finite_structure; ++count){
+	      finite_structure=std::isfinite(p.real_rho[count])&&std::isfinite(p.press[count])&&
+		std::isfinite(p.dpdr[count])&&std::isfinite(p.Ulayers[count])&&
+		std::isfinite(p.layers[count].a)&&std::isfinite(p.layers[count].b)&&
+		std::isfinite(p.layers[count].rho)&&std::isfinite(p.layers[count].M)&&
+		std::isfinite(p.layers[count].Vol)&&std::isfinite(p.layers[count].I)&&
+		std::isfinite(p.layers[count].Ibar)&&std::isfinite(p.layers[count].omega)&&
+		(p.layers[count].xi.size()==static_cast<size_t>(p.Nmu));
+	      for (int ind_mu=0; (ind_mu<p.Nmu)&&finite_structure; ++ind_mu){
+		finite_structure=std::isfinite(p.layers[count].xi[ind_mu]);
+	      }
+	    }
+	    if (!finite_structure){
+	      throw(5); //Non-finite structure
+	    }
+
 	    //Check for common issues
 	    if (((std::abs((p.Mtot-p.Mtot_tar)/p.Mtot_tar))>1E-13)
 		||((std::abs(p.Ltot-p.Ltot_tar)/(p.Ltot_tar+1))>1E-13)) {

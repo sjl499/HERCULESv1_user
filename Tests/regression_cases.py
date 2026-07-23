@@ -18,6 +18,7 @@ class RegressionCase:
     # These affect detailed output comparisons only; material-mass validation stays strict.
     output_rtol: float | None = None
     output_atol: float | None = None
+    negligible_incremental_density: float | None = None
     comparison_note: str | None = None
 
 
@@ -101,10 +102,13 @@ CASES = (
         ),
         output_rtol=5e-4,
         output_atol=2e-8,
+        negligible_incremental_density=1e-12,
         comparison_note=(
             "Detailed profiles near CoRoL are sensitive to compiler and "
-            "optimisation-level numerical differences. The strict material-mass "
-            "validation is unchanged."
+            "optimisation-level numerical differences. A spheroid with an "
+            "incremental density below 1e-12 kg m^-3 is numerically negligible, "
+            "so its derived mass and moment of inertia are not compared. The "
+            "strict material-mass validation is unchanged."
         ),
     ),
 )

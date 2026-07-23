@@ -30,6 +30,7 @@ ifeq ($(origin CXX),default)
 CXX = g++
 endif
 OBJECTS= hercules.o initialisation.o EOS_functions.o thermo_profile_functions.o vector_operators.o planet_functions.o concentric_layer_functions.o general_functions.o iterate.o parameters_functions.o io_routines.o parser.o
+TEST_OBJECTS= $(filter-out hercules.o,$(OBJECTS))
 SOURCES= $(OBJECTS:.o=.cc)
 
 # These lines define what each file depends on, and how to make it
@@ -46,6 +47,10 @@ test-thermo-profile: thermo_profile_functions.o vector_operators.o | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) ../Tests/test_thermo_profile.cc thermo_profile_functions.o vector_operators.o -o /tmp/hercules_test_thermo_profile
 	/tmp/hercules_test_thermo_profile
 
+test-angular-momentum: $(TEST_OBJECTS) | check_boost
+	$(CXX) $(CFLAGS) $(LIBS) ../Tests/test_planet_angular_momentum.cc $(TEST_OBJECTS) -o /tmp/hercules_test_angular_momentum
+	/tmp/hercules_test_angular_momentum
+
 asan: | check_boost
 	$(CXX) $(ASAN_CFLAGS) $(SOURCES) $(LIBS) -o /tmp/hercules_asan
 
@@ -54,7 +59,7 @@ asan: | check_boost
 %: %.cc Makefile | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) $< -o $@
 
-.PHONY: all asan check_boost clean test-eos test-thermo-profile
+.PHONY: all asan check_boost clean test-eos test-thermo-profile test-angular-momentum
 
 check_boost:
 	@test -f "$(BOOST_INCLUDE)/boost/version.hpp" || (echo "Error: boost/version.hpp not found in $(BOOST_INCLUDE). Set BOOST_ROOT or BOOST_INCLUDE to a Boost 1.90 installation." >&2; exit 1)

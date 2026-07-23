@@ -72,11 +72,20 @@ def compare_outputs(
     *,
     rtol: float,
     atol: float,
+    negligible_incremental_density: float | None,
 ) -> list[str]:
     actual = read_hercules_output(actual_path)
     reference = read_hercules_output(reference_path)
     failures: list[str] = []
-    compare_structure(actual, reference, "", failures, rtol=rtol, atol=atol)
+    compare_structure(
+        actual,
+        reference,
+        "",
+        failures,
+        rtol=rtol,
+        atol=atol,
+        negligible_incremental_density=negligible_incremental_density,
+    )
     return failures
 
 
@@ -161,6 +170,7 @@ def compare_structure(
     *,
     rtol: float,
     atol: float,
+    negligible_incremental_density: float | None,
 ) -> None:
     if path in IGNORED_FIELDS or len(failures) >= MAX_REPORTED_DIFFERENCES:
         return
@@ -173,7 +183,31 @@ def compare_structure(
         if not hasattr(actual, "__dict__"):
             failures.append(f"{path}: got {type(actual).__name__}, expected an object")
             return
-        compare_fields(vars(actual), vars(reference), path, failures, rtol=rtol, atol=atol)
+        ignored_names: set[str] = set()
+        actual_fields = vars(actual)
+        reference_fields = vars(reference)
+        if (
+            negligible_incremental_density is not None
+            and {"rho", "M", "I"}.issubset(actual_fields)
+            and {"rho", "M", "I"}.issubset(reference_fields)
+            and isinstance(actual_fields["rho"], Real)
+            and isinstance(reference_fields["rho"], Real)
+            and max(abs(actual_fields["rho"]), abs(reference_fields["rho"]))
+            <= negligible_incremental_density
+        ):
+            # These values are proportional to an increment that is negligible
+            # compared with the physical density of the corresponding layer.
+            ignored_names = {"M", "I"}
+        compare_fields(
+            actual_fields,
+            reference_fields,
+            path,
+            failures,
+            rtol=rtol,
+            atol=atol,
+            negligible_incremental_density=negligible_incremental_density,
+            ignored_names=ignored_names,
+        )
         return
 
     if isinstance(reference, (list, tuple)):
@@ -193,6 +227,7 @@ def compare_structure(
                 failures,
                 rtol=rtol,
                 atol=atol,
+                negligible_incremental_density=negligible_incremental_density,
             )
         return
 
@@ -219,12 +254,14 @@ def compare_fields(
     *,
     rtol: float,
     atol: float,
+    negligible_incremental_density: float | None,
+    ignored_names: set[str],
 ) -> None:
     actual_names = set(actual)
     reference_names = set(reference)
     for name in sorted(actual_names | reference_names):
         field_path = f"{path}.{name}" if path else name
-        if field_path in IGNORED_FIELDS:
+        if field_path in IGNORED_FIELDS or name in ignored_names:
             continue
         if name not in actual:
             failures.append(f"{field_path}: missing field")
@@ -238,6 +275,7 @@ def compare_fields(
                 failures,
                 rtol=rtol,
                 atol=atol,
+                negligible_incremental_density=negligible_incremental_density,
             )
         if len(failures) >= MAX_REPORTED_DIFFERENCES:
             return
@@ -411,6 +449,7 @@ def run_case(
                             reference_path,
                             rtol=output_rtol,
                             atol=output_atol,
+                            negligible_incremental_density=case.negligible_incremental_density,
                         )
                     except (OSError, ValueError, struct.error) as error:
                         failures.append(

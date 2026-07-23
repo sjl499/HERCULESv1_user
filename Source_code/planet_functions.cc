@@ -280,17 +280,19 @@ void planet::calc_Ltot()
 {
   double temp_Ltot=0.0;
 
-  //Loop over all the layers only considering the moment inertia of mass with that layer
+  //No angular momentum for a planet with no layers
+  if (Nlayer==0){
+    Ltot=0.0;
+    return;
+  }
+
+  //Loop over all layers other than the innermost layer
   for (int count=0; count<Nlayer-1; ++count){
-    for (int j=0; j<count+1; ++j){
-      temp_Ltot+=((layers[j].rho/layers[count].rho)*layers[count].I-
-		  (layers[j].rho/layers[count+1].rho)*layers[count+1].I)*layers[count].omega;
-    }
+    //Use density-independent moments of inertia to avoid division by small density increments
+    temp_Ltot+=real_rho[count]*(layers[count].Ibar-layers[count+1].Ibar)*layers[count].omega;
   }
-  //Need to deal with inner layer separately
-  for (int j=0; j<Nlayer; ++j){
-    temp_Ltot+=(layers[j].rho/layers[Nlayer-1].rho)*layers[Nlayer-1].I*layers[Nlayer-1].omega;
-  }
+  //Add the angular momentum of the innermost layer
+  temp_Ltot+=real_rho[Nlayer-1]*layers[Nlayer-1].Ibar*layers[Nlayer-1].omega;
   
   Ltot=temp_Ltot;
 }

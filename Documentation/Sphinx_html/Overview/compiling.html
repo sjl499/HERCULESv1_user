@@ -427,8 +427,17 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-08</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-odd"><td><p>planet.layers[].Js</p></td>
+<td><p>1e-08</p></td>
+<td><p>2e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.layers[].xi</p></td>
+<td><p>1e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
 </tbody>
 </table>
+<p>Small high-order spheroid gravitational moments use an absolute tolerance and the final outer-surface shape has a field-specific relative tolerance. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 3 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Arrays/AM_array_CoRoL_find</span></code></dt><dd><p>A 14-layer test of automatic AM-step reduction near CoRoL, initialized from a saved L=0.5 L_EM structure.</p>

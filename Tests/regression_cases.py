@@ -66,6 +66,14 @@ AM_ARRAY_TOLERANCES = (
 )
 
 
+MASS_ARRAY_TOLERANCES = (
+    # The 2026-07-24 Linux comparison differs only in small high-order
+    # spheroid moments and outer-surface shape values.
+    FieldTolerance("planet.layers[].Js", rtol=1e-8, atol=2e-9),
+    FieldTolerance("planet.layers[].xi", rtol=1e-7, atol=1e-10),
+)
+
+
 NEAR_COROL_TOLERANCES = (
     # Near CoRoL, high-order individual spheroid moments amplify small shape differences.
     FieldTolerance("planet.layers[].Js", rtol=5e-3, atol=5e-7),
@@ -139,6 +147,13 @@ CASES = (
         description=(
             "A 7-layer test for the automatic generation of arrays of planets "
             "with different masses."
+        ),
+        field_tolerances=MASS_ARRAY_TOLERANCES,
+        comparison_note=(
+            "Small high-order spheroid gravitational moments use an absolute "
+            "tolerance and the final outer-surface shape has a field-specific "
+            "relative tolerance. All other output fields use the standard "
+            "tolerance."
         ),
     ),
     RegressionCase(

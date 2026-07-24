@@ -62,6 +62,16 @@ The header file for the HERCULES code
 #include <ctime>
 #include <typeinfo>
 
+/**
+ * \brief Exception raised when an equilibrium iteration reaches its limit without converging.
+ */
+class iteration_convergence_error : public std::runtime_error
+{
+public:
+  explicit iteration_convergence_error(const std::string& description)
+    : std::runtime_error(description) {}
+};
+
 //functions defined in other files
 /**
  * \brief Initialize the HERCULES structure before iteration.
@@ -87,8 +97,10 @@ void initialisation(planet& p, parameters& params);
  *
  * \rst
  * This routine performs the main shape iteration and the nested mass/AM control
- * iteration until the convergence criterion or iteration limit is reached. See
- * Section :ref:`HUG-sec-program-flow`.
+ * iteration until their convergence criteria are met. It throws
+ * ``iteration_convergence_error`` when the main or mass/AM iteration reaches
+ * its limit first, or when a shape iteration becomes non-finite. See Section
+ * :ref:`HUG-sec-program-flow`.
  * \endrst
  */
 void iterate(planet& p, parameters& params);

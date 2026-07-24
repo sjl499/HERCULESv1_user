@@ -51,3 +51,27 @@ python3 Tests/run_regression_tests.py --keep-workdir
 The calculation is copied to `_last_test_run` inside its case directory. The
 `--rtol` and `--atol` options override both the default and case-specific
 comparison tolerances, and also override the material-mass tolerances.
+
+## Calibrating compiler variation
+
+The normal regression tolerances are hard limits: a test never changes them at
+run time. To measure the variation required by a particular compiler platform,
+run:
+
+```console
+make test-regression-calibration
+```
+
+This preserves each calculation in `_last_test_run` and writes
+`ci-tolerance-report.json` plus a Markdown summary. The report gives the
+largest absolute and relative difference for each case-specific output field,
+and the relative tolerance required after retaining the configured absolute
+tolerance. It includes the output and value that produced each maximum. It
+does not relax a failing test. Use the report to set documented,
+field-specific tolerances with a reviewed safety margin after comparing the
+supported compiler platforms.
+
+The GitHub workflow uses a pinned Linux GCC toolchain and uploads the report
+and generated outputs for every run. Finite values, output structure, material
+masses, target mass/AM conservation, and internal shape relationships remain
+strict checks rather than tolerance-calibration candidates.

@@ -12,5 +12,6 @@ var searchData=
   ['io_5froutines_2eh_9',['io_routines.h',['../io__routines_8h.html',1,'']]],
   ['is_5fdefault_10',['is_default',['../structparameter.html#a05ce03cf83ea40e7bca197766179900a',1,'parameter']]],
   ['iterate_11',['iterate',['../header_8h.html#a6c92645b23f17f5ac12bf0cb840ee416',1,'iterate(planet &amp;p, parameters &amp;params):&#160;iterate.cc'],['../iterate_8cc.html#a6c92645b23f17f5ac12bf0cb840ee416',1,'iterate(planet &amp;p, parameters &amp;params):&#160;iterate.cc']]],
-  ['iterate_2ecc_12',['iterate.cc',['../iterate_8cc.html',1,'']]]
+  ['iterate_2ecc_12',['iterate.cc',['../iterate_8cc.html',1,'']]],
+  ['iteration_5fconvergence_5ferror_13',['iteration_convergence_error',['../classiteration__convergence__error.html',1,'iteration_convergence_error'],['../classiteration__convergence__error.html#abee680a8954de09142bd9903f29c4c81',1,'iteration_convergence_error::iteration_convergence_error()']]]
 ];

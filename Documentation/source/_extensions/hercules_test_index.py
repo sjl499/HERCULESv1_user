@@ -28,6 +28,43 @@ def _load_manifest(path: Path) -> ModuleType:
     return module
 
 
+def _tolerance_table(case: object, default_rtol: float, default_atol: float) -> nodes.table:
+    """Build an effective output-tolerance table for one regression case."""
+    table = nodes.table(classes=["hercules-test-tolerance-table"])
+    group = nodes.tgroup(cols=3)
+    table += group
+    group += nodes.colspec(colwidth=52)
+    group += nodes.colspec(colwidth=24)
+    group += nodes.colspec(colwidth=24)
+
+    header = nodes.thead()
+    header_row = nodes.row()
+    for heading in ("Output field or scope", "Relative tolerance", "Absolute tolerance"):
+        entry = nodes.entry()
+        entry += nodes.paragraph(text=heading)
+        header_row += entry
+    header += header_row
+    group += header
+
+    body = nodes.tbody()
+    tolerances = (
+        ("All other floating-point fields", default_rtol, default_atol),
+        *(
+            (tolerance.path, tolerance.rtol, tolerance.atol)
+            for tolerance in case.field_tolerances
+        ),
+    )
+    for path, rtol, atol in tolerances:
+        row = nodes.row()
+        for value in (path, f"{rtol:g}", f"{atol:g}"):
+            entry = nodes.entry()
+            entry += nodes.paragraph(text=value)
+            row += entry
+        body += row
+    group += body
+    return table
+
+
 class HerculesTestIndexDirective(SphinxDirective):
     """Render the cases used by the HERCULES regression-test runner."""
 
@@ -45,6 +82,8 @@ class HerculesTestIndexDirective(SphinxDirective):
         cases = getattr(module, "CASES", None)
         if not cases:
             raise SphinxError(f"No regression cases were defined in {manifest_path}")
+        default_rtol = getattr(module, "DEFAULT_OUTPUT_RTOL", 1e-8)
+        default_atol = getattr(module, "DEFAULT_OUTPUT_ATOL", 1e-10)
 
         container = nodes.container(classes=["hercules-test-index"])
         case_list = nodes.definition_list()
@@ -66,25 +105,12 @@ class HerculesTestIndexDirective(SphinxDirective):
 
             definition = nodes.definition()
             definition += nodes.paragraph(text=case.description)
-            tolerance_parts = []
-            if case.output_rtol is not None:
-                tolerance_parts.append(f"relative {case.output_rtol:g}")
-            if case.output_atol is not None:
-                tolerance_parts.append(f"absolute {case.output_atol:g}")
-            if tolerance_parts:
-                definition += nodes.paragraph(
-                    text="Output comparison tolerance: " + "; ".join(tolerance_parts) + "."
-                )
-            if case.field_tolerances:
-                field_tolerance_parts = [
-                    f"{tolerance.path}: relative {tolerance.rtol:g}; absolute {tolerance.atol:g}"
-                    for tolerance in case.field_tolerances
-                ]
-                definition += nodes.paragraph(
-                    text="Field-specific output comparison tolerances: "
-                    + "; ".join(field_tolerance_parts)
-                    + "."
-                )
+            definition += nodes.paragraph(text="Output-comparison tolerances:")
+            definition += _tolerance_table(
+                case,
+                case.output_rtol if case.output_rtol is not None else default_rtol,
+                case.output_atol if case.output_atol is not None else default_atol,
+            )
             if case.comparison_note:
                 definition += nodes.paragraph(text=case.comparison_note)
             reference_label = "reference output" if len(reference_files) == 1 else "reference outputs"

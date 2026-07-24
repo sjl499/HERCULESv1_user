@@ -107,7 +107,7 @@ A single test can be run by passing its name to the test runner, for example
 
 To retain the temporary calculation for inspection after the comparison, add ``--keep-workdir``.
 The calculation is then copied to :file:`_last_test_run` within its test directory.
-When the GitHub Actions regression step fails, these generated outputs are uploaded as the ``failed-regression-outputs`` artifact and retained for 14 days.
+The GitHub Actions workflow runs the regression suite with a pinned Linux GCC toolchain and uploads a ``regression-calibration`` artifact for every run. It includes the generated outputs and ``ci-tolerance-report.json`` with a Markdown summary, retained for 14 days. The report records the largest absolute and relative numerical variation for each case-specific output field, and the relative tolerance required after retaining the configured absolute tolerance. It does not relax the test at run time. Use it to set reviewed, documented field-specific tolerances across the supported compiler platforms. Finite values, output structure, material masses, target mass/AM conservation, and internal shape relationships are strict checks.
 
 After a reviewed change that intentionally alters the accepted numerical result, regenerate the existing reference outputs using
 
@@ -129,6 +129,8 @@ Available tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The following list is generated from the same case definitions used by the test runner:
+For each test, the table lists the effective tolerance for all other floating-point fields followed by every more-specific override.
+Material masses and structural consistency checks remain strict and are not included in these comparison-tolerance tables.
 
 .. hercules-test-index::
 

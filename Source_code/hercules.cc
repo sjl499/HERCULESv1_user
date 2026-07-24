@@ -398,6 +398,9 @@ int main(int argc, char **argv)
 	  catch (const EOS_bounds_error& error){
 	    recover_failed_array_run(error.what());
 	  }
+	  catch (const iteration_convergence_error& error){
+	    recover_failed_array_run(error.what());
+	  }
 	  catch (const std::domain_error& error){
 	    //Treat an invalid numerical trial structure as a failed array step
 	    recover_failed_array_run(error.what());

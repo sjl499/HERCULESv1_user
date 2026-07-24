@@ -249,8 +249,10 @@ See Section <a class="reference internal" href="#hug-sec-program-flow"><span cla
 <span id="_CPPv37iterateR6planetR10parameters"></span><span id="_CPPv27iterateR6planetR10parameters"></span><span id="iterate__planetR.parametersR"></span><span class="target" id="header_8h_1a6c92645b23f17f5ac12bf0cb840ee416"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">iterate</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="Structures/planet.html#_CPPv46planet" title="planet"><span class="n"><span class="pre">planet</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p</span></span>, <a class="reference internal" href="Structures/params.html#_CPPv410parameters" title="parameters"><span class="n"><span class="pre">parameters</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv47iterateR6planetR10parameters" title="Link to this definition"></a><br /></dt>
 <dd><p>Iterate the HERCULES structure toward equilibrium. </p>
 <p><p>This routine performs the main shape iteration and the nested mass/AM control
-iteration until the convergence criterion or iteration limit is reached. See
-Section <a class="reference internal" href="#hug-sec-program-flow"><span class="std std-ref">Top-level program flow</span></a>.</p>
+iteration until their convergence criteria are met. It throws
+<code class="docutils literal notranslate"><span class="pre">iteration_convergence_error</span></code> when the main or mass/AM iteration reaches
+its limit first, or when a shape iteration becomes non-finite. See Section
+<a class="reference internal" href="#hug-sec-program-flow"><span class="std std-ref">Top-level program flow</span></a>.</p>
  </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

@@ -5,6 +5,8 @@ from pathlib import Path
 
 
 TESTS_ROOT = Path(__file__).resolve().parent
+DEFAULT_OUTPUT_RTOL = 1e-8
+DEFAULT_OUTPUT_ATOL = 1e-10
 
 
 @dataclass(frozen=True)
@@ -32,6 +34,18 @@ class RegressionCase:
     comparison_note: str | None = None
 
 
+def _replace_tolerances(
+    tolerances: tuple[FieldTolerance, ...],
+    replacements: tuple[FieldTolerance, ...],
+) -> tuple[FieldTolerance, ...]:
+    """Replace selected paths while preserving the table order in the manifest."""
+    replacement_by_path = {tolerance.path: tolerance for tolerance in replacements}
+    updated = tuple(
+        replacement_by_path.pop(tolerance.path, tolerance) for tolerance in tolerances
+    )
+    return updated + tuple(replacement_by_path.values())
+
+
 ROTATING_SINGLE_STRUCTURE_TOLERANCES = (
     # Iterative compiler differences are largest for integrated output fields.
     FieldTolerance("planet.Js", rtol=5e-3, atol=5e-7),
@@ -52,11 +66,41 @@ ROTATING_SINGLE_STRUCTURE_TOLERANCES = (
 )
 
 
-THERMAL_PROFILE_TOLERANCES = ROTATING_SINGLE_STRUCTURE_TOLERANCES + (
-    FieldTolerance("planet.E", rtol=5e-8, atol=1e-10),
-    FieldTolerance("planet.Mint_materials", rtol=2e-7, atol=1e-10),
-    FieldTolerance("planet.S", rtol=5e-8, atol=1e-10),
-    FieldTolerance("planet.T", rtol=5e-8, atol=1e-10),
+MASS_RHO_SCALING_TOLERANCES = _replace_tolerances(
+    ROTATING_SINGLE_STRUCTURE_TOLERANCES,
+    (
+        # Cross-platform aspect differences are isolated to density scaling.
+        FieldTolerance("planet.aspect", rtol=2e-4, atol=1e-10),
+    ),
+)
+
+
+MASS_RADIUS_SCALING_TOLERANCES = _replace_tolerances(
+    ROTATING_SINGLE_STRUCTURE_TOLERANCES,
+    (
+        # Radius scaling amplifies the final shape and derived layer differences.
+        FieldTolerance("planet.Mout", rtol=1e-6, atol=1e-10),
+        FieldTolerance("planet.Ulayers", rtol=1e-7, atol=1e-10),
+        FieldTolerance("planet.aspect", rtol=1e-6, atol=1e-10),
+        FieldTolerance("planet.layers[].xi", rtol=3e-5, atol=1e-10),
+        FieldTolerance("planet.layers[].I", rtol=1e-6, atol=1e-10),
+        FieldTolerance("planet.layers[].M", rtol=1e-6, atol=1e-10),
+        FieldTolerance("planet.Ltot", rtol=5e-8, atol=1e-10),
+        FieldTolerance("planet.layers[].Vol", rtol=1e-6, atol=1e-10),
+    ),
+)
+
+
+THERMAL_PROFILE_TOLERANCES = _replace_tolerances(
+    ROTATING_SINGLE_STRUCTURE_TOLERANCES,
+    (
+        # The M-S inversion has additional cross-platform thermodynamic variation.
+        FieldTolerance("planet.Mout", rtol=2e-6, atol=1e-10),
+        FieldTolerance("planet.E", rtol=5e-7, atol=1e-10),
+        FieldTolerance("planet.Mint_materials", rtol=3e-6, atol=1e-10),
+        FieldTolerance("planet.S", rtol=1e-6, atol=1e-10),
+        FieldTolerance("planet.T", rtol=2e-6, atol=1e-10),
+    ),
 )
 
 
@@ -91,11 +135,12 @@ CASES = (
             "conservation by scaling the density of the spheroids "
             "(flag_Mconc=1), using rho-p profiles for forsterite and iron."
         ),
-        field_tolerances=ROTATING_SINGLE_STRUCTURE_TOLERANCES,
+        field_tolerances=MASS_RHO_SCALING_TOLERANCES,
         comparison_note=(
-            "Integrated and spheroid-structure quantities have field-specific "
-            "tolerances for compiler-platform variation. All other output fields "
-            "use the standard tolerance."
+            "The aspect-ratio tolerance is relaxed only for density scaling, "
+            "where cross-platform iteration changes the nearly spherical outer "
+            "surface. All other output fields use the standard or listed "
+            "field-specific tolerance."
         ),
     ),
     RegressionCase(
@@ -106,11 +151,11 @@ CASES = (
             "conservation by scaling the radius of the spheroids "
             "(flag_Mconc=2), using rho-p profiles for forsterite and iron."
         ),
-        field_tolerances=ROTATING_SINGLE_STRUCTURE_TOLERANCES,
+        field_tolerances=MASS_RADIUS_SCALING_TOLERANCES,
         comparison_note=(
-            "Integrated and spheroid-structure quantities have field-specific "
-            "tolerances for compiler-platform variation. All other output fields "
-            "use the standard tolerance."
+            "The additional field-specific tolerances are limited to radius "
+            "scaling, which is more sensitive to final shape differences. All "
+            "other output fields use the standard or listed tolerance."
         ),
     ),
     RegressionCase(

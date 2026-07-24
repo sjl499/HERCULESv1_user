@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
 """Focused tests for regression comparison exceptions."""
 
+import json
+import tempfile
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
 
-from regression_cases import FieldTolerance
-from run_regression_tests import compare_structure
+from regression_cases import CASES, FieldTolerance
+from run_regression_tests import (
+    HerculesOutput,
+    ToleranceReport,
+    compare_structure,
+    tolerance_for_path,
+    validate_structure_invariants,
+)
 
 
 def compare_layers(actual_rho: float, reference_rho: float) -> list[str]:
@@ -67,6 +76,79 @@ def compare_field_tolerance() -> list[str]:
     return failures
 
 
+def check_tolerance_report() -> list[str]:
+    report = ToleranceReport()
+    report.record(
+        "example_case",
+        "example_final",
+        "planet.layers[0].xi[99]",
+        1.0002,
+        1.0,
+        1e-4,
+        1e-10,
+    )
+    with tempfile.TemporaryDirectory() as temp_name:
+        report_path = Path(temp_name) / "tolerance-report.json"
+        report.write(report_path)
+        contents = json.loads(report_path.read_text())
+        markdown_path = report_path.with_suffix(".md")
+        if not markdown_path.exists():
+            return ["Did not write the Markdown tolerance summary"]
+    fields = contents["cases"][0]["fields"]
+    if fields[0]["field"] != "planet.layers[].xi[]":
+        return ["Did not normalize indexed field names in the tolerance report"]
+    if fields[0]["exceeds_configured_count"] != 1:
+        return ["Did not record a tolerance-report exceedance"]
+    return []
+
+
+def check_structure_invariants() -> list[str]:
+    layer = SimpleNamespace(a=2.0, b=1.8, xi=np.asarray([1.0, 0.9]))
+    output = HerculesOutput(
+        params=SimpleNamespace(flag_Mconc=0, flag_Lconc=0),
+        planet=SimpleNamespace(Nlayer=1, Nmu=2, aspect=0.9, layers=[layer]),
+    )
+    failures = validate_structure_invariants(
+        output,
+        final_output=True,
+        rtol=1e-8,
+        atol=1e-10,
+    )
+    if failures:
+        return ["Rejected a structurally consistent output"]
+
+    output.planet.aspect = 0.8
+    failures = validate_structure_invariants(
+        output,
+        final_output=True,
+        rtol=1e-8,
+        atol=1e-10,
+    )
+    if not any("planet.aspect_from_outer_xi" in failure for failure in failures):
+        return ["Did not detect an inconsistent planetary aspect"]
+    return []
+
+
+def check_case_specific_tolerances() -> list[str]:
+    cases = {case.name: case for case in CASES}
+    expected = (
+        ("single_structure/simple_rho-p_profile", "planet.aspect", 1e-7),
+        ("single_structure/mass_conservation_rho_scaling", "planet.aspect", 2e-4),
+        (
+            "single_structure/mass_conservation_radius_scaling",
+            "planet.layers[0].xi[99]",
+            3e-5,
+        ),
+        ("single_structure/M-S_thermal_profiles", "planet.T[0]", 2e-6),
+    )
+    for case_name, path, expected_rtol in expected:
+        case = cases[case_name]
+        rtol, _ = tolerance_for_path(path, 1e-8, 1e-10, case.field_tolerances)
+        if rtol != expected_rtol:
+            return [f"Incorrect tolerance for {case_name}/{path}: got {rtol}"]
+    return []
+
+
 def main() -> int:
     failures = compare_layers(0.0, 1e-18)
     if failures:
@@ -99,6 +181,21 @@ def main() -> int:
         return 1
     if not any("planet.layers[0].rho" in failure for failure in failures):
         print("Incorrectly relaxed an indexed output field without a configured tolerance")
+        return 1
+
+    failures = check_tolerance_report()
+    if failures:
+        print(failures[0])
+        return 1
+
+    failures = check_structure_invariants()
+    if failures:
+        print(failures[0])
+        return 1
+
+    failures = check_case_specific_tolerances()
+    if failures:
+        print(failures[0])
         return 1
 
     print("All regression comparison tests passed")

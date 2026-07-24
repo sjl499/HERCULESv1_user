@@ -14,6 +14,8 @@ jobs:
     name: Standard test suite
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      CXX: x86_64-conda-linux-gnu-c++
 
     steps:
       - name: Check out repository
@@ -24,17 +26,20 @@ jobs:
         with:
           activate-environment: hercules-build
           auto-activate: true
-          environment-file: Source_code/environment.yaml
+          environment-file: .github/ci-environment.yaml
 
       - name: Run standard tests
         shell: bash -el {0}
-        run: make test-unit test-input-validation test-regression-keep
+        run: make test-unit test-input-validation test-regression-calibration
 
-      - name: Upload failed regression outputs
-        if: failure()
+      - name: Upload regression calibration
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: failed-regression-outputs
-          path: Tests/**/_last_test_run/Output
+          name: regression-calibration
+          path: |
+            Tests/**/_last_test_run/Output
+            ci-tolerance-report.json
+            ci-tolerance-report.md
           if-no-files-found: warn
           retention-days: 14

@@ -1,0 +1,9 @@
+name: hercules-build
+channels:
+  - conda-forge
+dependencies:
+  - gxx_linux-64=14.3.0
+  - make
+  - libboost-headers=1.90.0
+  - python>=3.10
+  - numpy

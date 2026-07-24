@@ -21,6 +21,13 @@ BASE_CASE = (
     / "simple_rho-p_profile"
 )
 BASE_INPUT = BASE_CASE / "HERCULES_input.yml"
+MASS_CONSERVATION_CASE = (
+    REPO_ROOT
+    / "Tests"
+    / "single_structure"
+    / "mass_conservation_rho_scaling"
+)
+MASS_CONSERVATION_INPUT = MASS_CONSERVATION_CASE / "HERCULES_input.yml"
 MATERIAL_LAY_PATTERN = re.compile(
     r"(?m)^(?P<indent>[ \t]*)material_lay:[ \t]*\[(?P<values>[^\]]+)\]"
     r"(?P<comment>[ \t]*(?:#.*)?)$"
@@ -200,6 +207,45 @@ def check_supplied_start_file(workdir: Path) -> None:
         )
 
 
+def check_main_iteration_limit(workdir: Path) -> None:
+    """Check that an exhausted main iteration limit is a fatal error."""
+    for eos_file in BASE_CASE.glob("HERCULES_EOS_*.txt"):
+        shutil.copy2(eos_file, workdir / eos_file.name)
+    (workdir / "Output").mkdir()
+    (workdir / "HERCULES_input.yml").write_text(
+        input_with_replacement(
+            "    nint_max:    200",
+            "    nint_max:    0",
+        )
+    )
+    result = run_hercules(workdir)
+    require_clean_failure(
+        result,
+        "HERCULES error: Main structure iteration did not converge",
+        "Main iteration limit",
+    )
+
+
+def check_mass_iteration_limit(workdir: Path) -> None:
+    """Check that an exhausted mass/AM iteration limit is a fatal error."""
+    for eos_file in MASS_CONSERVATION_CASE.glob("HERCULES_EOS_*.txt"):
+        shutil.copy2(eos_file, workdir / eos_file.name)
+    (workdir / "Output").mkdir()
+    input_text = MASS_CONSERVATION_INPUT.read_text()
+    original = "    xi_nint_max:    200"
+    if input_text.count(original) != 1:
+        raise ValueError(f"Expected one '{original}' entry in {MASS_CONSERVATION_INPUT}")
+    (workdir / "HERCULES_input.yml").write_text(
+        input_text.replace(original, "    xi_nint_max:    0", 1)
+    )
+    result = run_hercules(workdir)
+    require_clean_failure(
+        result,
+        "HERCULES error: Mass/AM iteration did not converge",
+        "Mass/AM iteration limit",
+    )
+
+
 def main() -> int:
     if not EXECUTABLE.exists():
         raise FileNotFoundError(f"HERCULES executable not found: {EXECUTABLE}")
@@ -211,16 +257,22 @@ def main() -> int:
         too_short_array_workdir = temp_root / "too-short-array"
         missing_workdir = temp_root / "missing"
         valid_workdir = temp_root / "valid"
+        iteration_limit_workdir = temp_root / "iteration-limit"
+        mass_iteration_limit_workdir = temp_root / "mass-iteration-limit"
         missing_input_workdir.mkdir()
         malformed_scalar_workdir.mkdir()
         too_short_array_workdir.mkdir()
         missing_workdir.mkdir()
         valid_workdir.mkdir()
+        iteration_limit_workdir.mkdir()
+        mass_iteration_limit_workdir.mkdir()
         check_missing_input_file(missing_input_workdir)
         check_malformed_scalar(malformed_scalar_workdir)
         check_too_short_array(too_short_array_workdir)
         check_missing_start_file(missing_workdir)
         check_supplied_start_file(valid_workdir)
+        check_main_iteration_limit(iteration_limit_workdir)
+        check_mass_iteration_limit(mass_iteration_limit_workdir)
 
     print("All input validation tests passed")
     return 0

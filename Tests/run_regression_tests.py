@@ -46,6 +46,7 @@ IGNORED_FIELDS = {
     "params.output_dir",
 }
 MAX_REPORTED_DIFFERENCES = 20
+MAX_TESTED_GRAVITATIONAL_MOMENT_ORDER = 4
 DEFAULT_RTOL = DEFAULT_OUTPUT_RTOL
 DEFAULT_ATOL = DEFAULT_OUTPUT_ATOL
 INVARIANT_RTOL = 1e-12
@@ -140,6 +141,59 @@ class ToleranceReport:
             entry["required_rtol_at_configured_atol"] = required_rtol
             entry["worst_required_rtol"] = sample
 
+    def case_difference_summary(self, case_name: str) -> list[str]:
+        """Format the largest recorded numerical differences for one case."""
+        fields = self.fields.get(case_name, {})
+        worst_absolute = max(
+            (
+                values["worst_absolute"]
+                for values in fields.values()
+                if values["worst_absolute"] is not None
+            ),
+            key=lambda sample: sample["absolute_difference"],
+            default=None,
+        )
+        worst_relative = max(
+            (
+                values["worst_relative"]
+                for values in fields.values()
+                if values["worst_relative"] is not None
+            ),
+            key=lambda sample: sample["relative_difference"],
+            default=None,
+        )
+
+        if worst_absolute is not None and worst_relative is not None:
+            return [
+                self.format_difference("absolute", worst_absolute),
+                self.format_difference("relative", worst_relative),
+            ]
+        if fields:
+            return [
+                "  \t largest absolute difference: 0 (all compared numerical values match)",
+                "  \t largest relative difference: 0 (all compared numerical values match)",
+            ]
+
+        issues = [issue for issue in self.issues if issue["case"] == case_name]
+        if issues:
+            issue = issues[0]
+            return [
+                "  \t largest numerical differences: unavailable "
+                f"({issue['path']}: {issue['message']})"
+            ]
+        return ["  \t largest numerical differences: no numerical outputs were compared"]
+
+    @staticmethod
+    def format_difference(kind: str, sample: dict[str, Any]) -> str:
+        """Format one largest-difference sample for the console summary."""
+        difference_key = f"{kind}_difference"
+        difference = sample[difference_key]
+        return (
+            f"  \t largest {kind} difference: {difference:.6g} at "
+            f"{sample['output']}:{sample['path']} "
+            f"(actual {sample['actual']:.6g}, reference {sample['reference']:.6g})"
+        )
+
     def write(self, json_path: Path) -> None:
         """Write machine-readable and human-readable calibration summaries."""
         json_path.parent.mkdir(parents=True, exist_ok=True)
@@ -200,6 +254,15 @@ class ToleranceReport:
         markdown_path.write_text("\n".join(lines) + "\n")
 
 
+def ignore_gravitational_moment_index(path: str, index: tuple[int, ...]) -> bool:
+    """Ignore numerical comparisons for gravitational moments above J[4]."""
+    return (
+        path.endswith(".Js")
+        and len(index) == 1
+        and index[0] > MAX_TESTED_GRAVITATIONAL_MOMENT_ORDER
+    )
+
+
 def collect_tolerance_measurements(
     actual: Any,
     reference: Any,
@@ -224,6 +287,8 @@ def collect_tolerance_measurements(
         rtol, atol = tolerance_for_path(path, rtol, atol, field_tolerances)
         if np.issubdtype(reference.dtype, np.floating):
             for index in np.ndindex(reference.shape):
+                if ignore_gravitational_moment_index(path, index):
+                    continue
                 index_label = "".join(f"[{value}]" for value in index)
                 report.record(
                     case_name,
@@ -701,6 +766,8 @@ def compare_array(
 
     for index_array in np.argwhere(~equal):
         index = tuple(int(value) for value in index_array)
+        if ignore_gravitational_moment_index(path, index):
+            continue
         index_label = "".join(f"[{value}]" for value in index)
         actual_value = actual[index]
         reference_value = reference[index]
@@ -858,14 +925,21 @@ def run_case(
                 path.name for path in (workdir / "Output").iterdir() if path.is_file()
             }
             reference_names = {path.name for path in reference_paths}
-            failures.extend(
-                output_name_failures(
-                    case,
-                    reference_names,
-                    actual_names,
-                    update_references=update_references,
-                )
+            name_failures = output_name_failures(
+                case,
+                reference_names,
+                actual_names,
+                update_references=update_references,
             )
+            failures.extend(name_failures)
+            if tolerance_report is not None:
+                for failure in name_failures:
+                    tolerance_report.add_issue(
+                        case.name,
+                        "Output",
+                        "output structure",
+                        failure.removeprefix(f"{case.name}: "),
+                    )
 
             if not failures:
                 for reference_path in reference_paths:
@@ -883,6 +957,13 @@ def run_case(
                         failures.append(
                             f"{case.name}/{reference_path.name}: could not read generated output: {error}"
                         )
+                        if tolerance_report is not None:
+                            tolerance_report.add_issue(
+                                case.name,
+                                reference_path.name,
+                                "generated output",
+                                f"could not read generated output: {error}",
+                            )
                         continue
                     actual_invariant_failures = validate_structure_invariants(
                         actual_output,
@@ -978,6 +1059,12 @@ def run_case(
             shutil.copytree(workdir, kept_path)
             print(f"Kept {case.name} work directory at {kept_path}")
 
+    if run_only:
+        print("  \t largest numerical differences: not compared (--run-only)")
+    elif tolerance_report is not None:
+        for line in tolerance_report.case_difference_summary(case.name):
+            print(line)
+
     return failures
 
 
@@ -1045,7 +1132,7 @@ def main() -> int:
 
     print(f"Running {len(selected_cases)} HERCULES regression test(s)")
     failures: list[str] = []
-    tolerance_report = ToleranceReport() if args.tolerance_report is not None else None
+    tolerance_report = ToleranceReport()
     mass_rtol = args.rtol if args.rtol is not None else DEFAULT_RTOL
     mass_atol = args.atol if args.atol is not None else DEFAULT_ATOL
     for case in selected_cases:
@@ -1080,7 +1167,7 @@ def main() -> int:
             )
         )
 
-    if tolerance_report is not None:
+    if args.tolerance_report is not None:
         tolerance_report_path = args.tolerance_report.resolve()
         tolerance_report.write(tolerance_report_path)
         print(f"Wrote tolerance calibration report to {tolerance_report_path}")

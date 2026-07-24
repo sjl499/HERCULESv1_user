@@ -12,6 +12,7 @@ from regression_cases import CASES, FieldTolerance
 from run_regression_tests import (
     HerculesOutput,
     ToleranceReport,
+    collect_tolerance_measurements,
     compare_structure,
     output_name_failures,
     tolerance_for_path,
@@ -77,6 +78,64 @@ def compare_field_tolerance() -> list[str]:
     return failures
 
 
+def check_high_order_gravitational_moments() -> list[str]:
+    reference = SimpleNamespace(
+        Js=np.ones(6),
+        layers=[SimpleNamespace(Js=np.ones(6))],
+    )
+    actual = SimpleNamespace(
+        Js=np.asarray([1.0, 1.0, 1.0, 1.0, 1.0, 2.0]),
+        layers=[SimpleNamespace(Js=np.asarray([1.0, 1.0, 1.0, 1.0, 1.0, 3.0]))],
+    )
+    failures: list[str] = []
+    compare_structure(
+        actual,
+        reference,
+        "planet",
+        failures,
+        rtol=1e-8,
+        atol=1e-10,
+        field_tolerances=(),
+        negligible_incremental_density=None,
+    )
+    if failures:
+        return ["Did not ignore gravitational moments above J[4]"]
+
+    report = ToleranceReport()
+    collect_tolerance_measurements(
+        actual,
+        reference,
+        "planet",
+        report,
+        case_name="example_case",
+        output_name="example_final",
+        rtol=1e-8,
+        atol=1e-10,
+        field_tolerances=(),
+        negligible_incremental_density=None,
+    )
+    if any(
+        values["different_count"] != 0
+        for values in report.fields["example_case"].values()
+    ):
+        return ["Reported a gravitational moment above J[4]"]
+
+    actual.Js[4] = 2.0
+    compare_structure(
+        actual,
+        reference,
+        "planet",
+        failures,
+        rtol=1e-8,
+        atol=1e-10,
+        field_tolerances=(),
+        negligible_incremental_density=None,
+    )
+    if not any("planet.Js[4]" in failure for failure in failures):
+        return ["Incorrectly ignored J[4]"]
+    return []
+
+
 def check_tolerance_report() -> list[str]:
     report = ToleranceReport()
     report.record(
@@ -100,6 +159,58 @@ def check_tolerance_report() -> list[str]:
         return ["Did not normalize indexed field names in the tolerance report"]
     if fields[0]["exceeds_configured_count"] != 1:
         return ["Did not record a tolerance-report exceedance"]
+    return []
+
+
+def check_case_difference_summary() -> list[str]:
+    report = ToleranceReport()
+    report.record(
+        "example_case",
+        "example_final",
+        "planet.Mtot",
+        102.0,
+        100.0,
+        1e-8,
+        1e-10,
+    )
+    report.record(
+        "example_case",
+        "example_final",
+        "planet.aspect",
+        0.95,
+        0.9,
+        1e-8,
+        1e-10,
+    )
+    summary = report.case_difference_summary("example_case")
+    if not any("2 at example_final:planet.Mtot" in line for line in summary):
+        return ["Did not report the largest absolute difference for a case"]
+    if not any("0.0526316 at example_final:planet.aspect" in line for line in summary):
+        return ["Did not report the largest relative difference for a case"]
+
+    exact_report = ToleranceReport()
+    exact_report.record(
+        "exact_case",
+        "example_final",
+        "planet.aspect",
+        0.9,
+        0.9,
+        1e-8,
+        1e-10,
+    )
+    if not all("0 (all compared" in line for line in exact_report.case_difference_summary("exact_case")):
+        return ["Did not identify exactly matching numerical output"]
+
+    unavailable_report = ToleranceReport()
+    unavailable_report.add_issue(
+        "failed_case",
+        "HERCULES_input.yml",
+        "calculation",
+        "HERCULES exited with status 1",
+    )
+    unavailable = unavailable_report.case_difference_summary("failed_case")
+    if len(unavailable) != 1 or "unavailable" not in unavailable[0]:
+        return ["Did not identify a case with no comparable output"]
     return []
 
 
@@ -131,26 +242,34 @@ def check_structure_invariants() -> list[str]:
 
 
 def check_case_specific_tolerances() -> list[str]:
-    cases = {case.name: case for case in CASES}
-    expected = (
-        ("single_structure/simple_rho-p_profile", "planet.aspect", 2e-4),
-        ("single_structure/simple_rho-p_profile", "planet.layers[0].Js[1]", 5e-3),
-        ("single_structure/mass_conservation_rho_scaling", "planet.Ulayers[9]", 1e-6),
-        ("single_structure/mass_conservation_rho_scaling", "planet.aspect", 2e-4),
-        (
-            "single_structure/mass_conservation_radius_scaling",
-            "planet.layers[0].xi[99]",
-            3e-5,
-        ),
-        ("single_structure/mass_conservation_radius_scaling", "planet.press[1]", 3e-7),
-        ("single_structure/M-S_thermal_profiles", "planet.T[0]", 2e-6),
-        ("single_structure/M-S_thermal_profiles", "planet.layers[3].xi[97]", 1e-4),
-    )
-    for case_name, path, expected_rtol in expected:
-        case = cases[case_name]
-        rtol, _ = tolerance_for_path(path, 1e-8, 1e-10, case.field_tolerances)
-        if rtol != expected_rtol:
-            return [f"Incorrect tolerance for {case_name}/{path}: got {rtol}"]
+    validation_tags: set[str] = set()
+    for case in CASES:
+        if (case.output_rtol is None) != (case.output_atol is None):
+            return [f"{case.name} specifies only one global output tolerance"]
+        for tag in case.validation_tags:
+            if tag in validation_tags:
+                return [f"Input-validation tag {tag!r} is used by more than one case"]
+            validation_tags.add(tag)
+
+        tolerance_paths: set[str] = set()
+        for tolerance in case.field_tolerances:
+            if tolerance.path in tolerance_paths:
+                return [f"{case.name} defines {tolerance.path} more than once"]
+            tolerance_paths.add(tolerance.path)
+            if tolerance.rtol <= 0.0 or tolerance.atol <= 0.0:
+                return [f"{case.name}/{tolerance.path} has a non-positive tolerance"]
+
+            indexed_path = tolerance.path.replace("[]", "[0]")
+            rtol, atol = tolerance_for_path(
+                indexed_path,
+                1e-8,
+                1e-10,
+                case.field_tolerances,
+            )
+            if (rtol, atol) != (tolerance.rtol, tolerance.atol):
+                return [
+                    f"Did not apply {case.name}/{tolerance.path} to indexed output fields"
+                ]
     return []
 
 
@@ -224,7 +343,17 @@ def main() -> int:
         print("Incorrectly relaxed an indexed output field without a configured tolerance")
         return 1
 
+    failures = check_high_order_gravitational_moments()
+    if failures:
+        print(failures[0])
+        return 1
+
     failures = check_tolerance_report()
+    if failures:
+        print(failures[0])
+        return 1
+
+    failures = check_case_difference_summary()
     if failures:
         print(failures[0])
         return 1

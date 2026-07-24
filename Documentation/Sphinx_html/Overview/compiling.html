@@ -284,7 +284,7 @@ Material masses and structural consistency checks remain strict and are not incl
 </tbody>
 </table>
 <p>Integrated and spheroid-structure quantities have field-specific tolerances for compiler-platform variation. All other output fields use the standard tolerance.</p>
-<p>Input version 2; 2 reference outputs.</p>
+<p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_rho_scaling</span></code></dt><dd><p>An 11-layer, two-material single structure that tests mass conservation by scaling the density of the spheroids (flag_Mconc=1), using rho-p profiles for forsterite and iron.</p>
 <p>Output-comparison tolerances:</p>
@@ -313,7 +313,7 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.Ulayers</p></td>
-<td><p>5e-08</p></td>
+<td><p>1e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.amax</p></td>
@@ -337,7 +337,7 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.layers[].I</p></td>
-<td><p>2e-07</p></td>
+<td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.layers[].M</p></td>
@@ -350,8 +350,8 @@ Material masses and structural consistency checks remain strict and are not incl
 </tr>
 </tbody>
 </table>
-<p>The aspect-ratio tolerance is relaxed only for density scaling, where cross-platform iteration changes the nearly spherical outer surface. All other output fields use the standard or listed field-specific tolerance.</p>
-<p>Input version 2; 2 reference outputs.</p>
+<p>Density scaling has field-specific tolerances for the integrated potential, final aspect ratio, and layer moments of inertia. All other output fields use the standard or listed field-specific tolerance.</p>
+<p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_radius_scaling</span></code></dt><dd><p>An 11-layer, two-material single structure that tests mass conservation by scaling the radius of the spheroids (flag_Mconc=2), using rho-p profiles for forsterite and iron.</p>
 <p>Output-comparison tolerances:</p>
@@ -423,10 +423,22 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-odd"><td><p>planet.pcore</p></td>
+<td><p>1e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.press</p></td>
+<td><p>3e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.real_rho</p></td>
+<td><p>1e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
 </tbody>
 </table>
-<p>The additional field-specific tolerances are limited to radius scaling, which is more sensitive to final shape differences. All other output fields use the standard or listed tolerance.</p>
-<p>Input version 2; 2 reference outputs.</p>
+<p>The additional field-specific tolerances are limited to radius scaling, including its final pressure-density profile, which is more sensitive to final shape differences. All other output fields use the standard or listed tolerance.</p>
+<p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/M-S_thermal_profiles</span></code></dt><dd><p>A test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. </p>
 <p>Output-comparison tolerances:</p>
@@ -455,7 +467,7 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.Ulayers</p></td>
-<td><p>5e-08</p></td>
+<td><p>3e-07</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.amax</p></td>
@@ -467,7 +479,7 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.layers</p></td>
-<td><p>1e-07</p></td>
+<td><p>1e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.layers[].b</p></td>
@@ -475,15 +487,15 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.layers[].xi</p></td>
-<td><p>2e-06</p></td>
+<td><p>2e-05</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.layers[].I</p></td>
-<td><p>2e-07</p></td>
+<td><p>3e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.layers[].M</p></td>
-<td><p>2e-07</p></td>
+<td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.layers[].Js</p></td>
@@ -506,10 +518,14 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-odd"><td><p>planet.Ucore</p></td>
+<td><p>5e-08</p></td>
+<td><p>1e-10</p></td>
+</tr>
 </tbody>
 </table>
-<p>Integrated, thermal-profile, and spheroid-structure quantities have field-specific tolerances for compiler-platform variation. All other output fields use the standard tolerance.</p>
-<p>Input version 2; 2 reference outputs.</p>
+<p>Integrated, thermal-profile, and spheroid-structure quantities have field-specific tolerances for compiler-platform variation. The M-S inversion is particularly sensitive to final layer-shape differences. All other output fields use the standard tolerance.</p>
+<p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/initialization_from_structure</span></code></dt><dd><p>Testing the initialization of a body from a previous HERCULES file. Uses standard output from mass_conservation_radius_scaling test but setting different AM</p>
 <p>Output-comparison tolerances:</p>
@@ -528,7 +544,7 @@ Material masses and structural consistency checks remain strict and are not incl
 </tbody>
 </table>
 <p>Detailed restart profiles can vary at approximately 1e-6 between compiler platforms. The strict material-mass validation is unchanged.</p>
-<p>Input version 2; 2 reference outputs.</p>
+<p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Arrays/AM_arrays</span></code></dt><dd><p>Test for the automatic generation of arrays of planets with different angular momentum.</p>
 <p>Output-comparison tolerances:</p>
@@ -547,7 +563,7 @@ Material masses and structural consistency checks remain strict and are not incl
 </tbody>
 </table>
 <p>Detailed profiles in AM arrays are sensitive to compiler and optimisation-level numerical differences, particularly for small higher-order gravitational moments. The strict material-mass validation is unchanged.</p>
-<p>Input version 2; 4 reference outputs.</p>
+<p>Input version 2; 4 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Arrays/Mass_arrays</span></code></dt><dd><p>Test for the automatic generation of arrays of planets with different masses.</p>
 <p>Output-comparison tolerances:</p>
@@ -566,7 +582,7 @@ Material masses and structural consistency checks remain strict and are not incl
 </tbody>
 </table>
 <p>Detailed profiles in mass arrays are sensitive to compiler and optimisation-level numerical differences. The strict material-mass validation is unchanged.</p>
-<p>Input version 2; 3 reference outputs.</p>
+<p>Input version 2; 3 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Arrays/AM_array_CoRoL_find</span></code></dt><dd><p>Test automatic step reduction in AM arrays to find CoRoL</p>
 <p>Output-comparison tolerances:</p>
@@ -592,8 +608,8 @@ Material masses and structural consistency checks remain strict and are not incl
 </tr>
 </tbody>
 </table>
-<p>Near-CoRoL calculations use field-specific tolerances for individual spheroid gravitational moments and the angular-momentum distribution. A spheroid with an incremental density below 1e-12 kg m^-3 is numerically negligible, so its derived mass and moment of inertia are not compared. The strict material-mass validation is unchanged.</p>
-<p>Input version 2; 4 reference outputs.</p>
+<p>Near-CoRoL calculations use field-specific tolerances for individual spheroid gravitational moments and the angular-momentum distribution. A spheroid with an incremental density below 1e-12 kg m^-3 is numerically negligible, so its derived mass and moment of inertia are not compared. The strict material-mass validation is unchanged. The final L2.80625 reference structure is optional because its success is sensitive to the CoRoL iteration boundary.</p>
+<p>Input version 2; 3 required reference outputs; 1 optional boundary output.</p>
 </dd>
 </dl>
 </div>

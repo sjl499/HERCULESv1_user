@@ -113,9 +113,18 @@ class HerculesTestIndexDirective(SphinxDirective):
             )
             if case.comparison_note:
                 definition += nodes.paragraph(text=case.comparison_note)
-            reference_label = "reference output" if len(reference_files) == 1 else "reference outputs"
+            optional_reference_outputs = set(
+                getattr(case, "optional_reference_outputs", ())
+            )
+            optional_count = len(optional_reference_outputs)
+            required_count = len(reference_files) - optional_count
+            reference_label = "reference output" if required_count == 1 else "reference outputs"
+            reference_text = f"{required_count} required {reference_label}"
+            if optional_count:
+                optional_label = "boundary output" if optional_count == 1 else "boundary outputs"
+                reference_text += f"; {optional_count} optional {optional_label}"
             definition += nodes.paragraph(
-                text=f"Input version {case.input_version}; {len(reference_files)} {reference_label}."
+                text=f"Input version {case.input_version}; {reference_text}."
             )
             item += definition
             case_list += item

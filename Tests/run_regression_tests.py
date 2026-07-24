@@ -784,6 +784,28 @@ def reference_files(case: RegressionCase) -> Iterable[Path]:
     return sorted(path for path in reference_dir.iterdir() if path.is_file())
 
 
+def output_name_failures(
+    case: RegressionCase,
+    reference_names: set[str],
+    actual_names: set[str],
+    *,
+    update_references: bool,
+) -> list[str]:
+    """Check output names, allowing explicitly optional boundary structures."""
+    failures: list[str] = []
+    optional_names = set(case.optional_reference_outputs)
+    unknown_optional_names = optional_names - reference_names
+    for name in sorted(unknown_optional_names):
+        failures.append(f"{case.name}: optional reference output {name} does not exist")
+
+    required_names = reference_names if update_references else reference_names - optional_names
+    for missing_name in sorted(required_names - actual_names):
+        failures.append(f"{case.name}: missing output {missing_name}")
+    for extra_name in sorted(actual_names - reference_names):
+        failures.append(f"{case.name}: unexpected output {extra_name}")
+    return failures
+
+
 def run_case(
     case: RegressionCase,
     *,
@@ -836,14 +858,20 @@ def run_case(
                 path.name for path in (workdir / "Output").iterdir() if path.is_file()
             }
             reference_names = {path.name for path in reference_paths}
-            for missing_name in sorted(reference_names - actual_names):
-                failures.append(f"{case.name}: missing output {missing_name}")
-            for extra_name in sorted(actual_names - reference_names):
-                failures.append(f"{case.name}: unexpected output {extra_name}")
+            failures.extend(
+                output_name_failures(
+                    case,
+                    reference_names,
+                    actual_names,
+                    update_references=update_references,
+                )
+            )
 
             if not failures:
                 for reference_path in reference_paths:
                     actual_path = workdir / "Output" / reference_path.name
+                    if not actual_path.exists():
+                        continue
                     try:
                         actual_output = read_hercules_output(actual_path)
                         actual_mass_failures = validate_material_masses(

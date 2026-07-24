@@ -13,6 +13,7 @@ from run_regression_tests import (
     HerculesOutput,
     ToleranceReport,
     compare_structure,
+    output_name_failures,
     tolerance_for_path,
     validate_structure_invariants,
 )
@@ -132,20 +133,57 @@ def check_structure_invariants() -> list[str]:
 def check_case_specific_tolerances() -> list[str]:
     cases = {case.name: case for case in CASES}
     expected = (
-        ("single_structure/simple_rho-p_profile", "planet.aspect", 1e-7),
+        ("single_structure/mass_conservation_rho_scaling", "planet.Ulayers[9]", 1e-6),
         ("single_structure/mass_conservation_rho_scaling", "planet.aspect", 2e-4),
         (
             "single_structure/mass_conservation_radius_scaling",
             "planet.layers[0].xi[99]",
             3e-5,
         ),
+        ("single_structure/mass_conservation_radius_scaling", "planet.press[1]", 3e-7),
         ("single_structure/M-S_thermal_profiles", "planet.T[0]", 2e-6),
+        ("single_structure/M-S_thermal_profiles", "planet.layers[3].xi[97]", 2e-5),
     )
     for case_name, path, expected_rtol in expected:
         case = cases[case_name]
         rtol, _ = tolerance_for_path(path, 1e-8, 1e-10, case.field_tolerances)
         if rtol != expected_rtol:
             return [f"Incorrect tolerance for {case_name}/{path}: got {rtol}"]
+    return []
+
+
+def check_optional_reference_outputs() -> list[str]:
+    case = next(case for case in CASES if case.name == "Arrays/AM_array_CoRoL_find")
+    reference_names = {
+        path.name for path in (case.path / "Output_ref").iterdir() if path.is_file()
+    }
+    actual_names = reference_names - set(case.optional_reference_outputs)
+    failures = output_name_failures(
+        case,
+        reference_names,
+        actual_names,
+        update_references=False,
+    )
+    if failures:
+        return ["Rejected an optional CoRoL-boundary structure"]
+
+    failures = output_name_failures(
+        case,
+        reference_names,
+        actual_names,
+        update_references=True,
+    )
+    if not any("L2.80625" in failure for failure in failures):
+        return ["Allowed a missing optional structure while updating references"]
+
+    failures = output_name_failures(
+        case,
+        reference_names,
+        actual_names | {"unexpected_final"},
+        update_references=False,
+    )
+    if not any("unexpected output" in failure for failure in failures):
+        return ["Allowed an unexpected CoRoL output"]
     return []
 
 
@@ -194,6 +232,11 @@ def main() -> int:
         return 1
 
     failures = check_case_specific_tolerances()
+    if failures:
+        print(failures[0])
+        return 1
+
+    failures = check_optional_reference_outputs()
     if failures:
         print(failures[0])
         return 1

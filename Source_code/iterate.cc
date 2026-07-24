@@ -171,6 +171,18 @@ void iterate(planet& p, parameters& params)
 	    ++xi_counter;
 
 	  }
+	if (!std::isfinite(xi_converge)){
+	  std::ostringstream error;
+	  error << "Shape iteration became non-finite for layer " << l
+		<< " and mu index " << i << " after " << xi_counter
+		<< " steps";
+	  throw iteration_convergence_error(error.str());
+	}
+	if ((xi_converge>params.xi_toll)&&(params.flag_verbosity>1)){
+	  std::cout << "Shape iteration reached xi_nint_max for layer " << l
+		    << " and mu index " << i << ": residual " << xi_converge
+		    << " exceeds xi_toll " << params.xi_toll << std::endl;
+	}
       }
     } //out of xi while loop
 
@@ -203,6 +215,14 @@ void iterate(planet& p, parameters& params)
       
       //body constants 
       p.layers[count].calc_Js(p.Plegendre);
+    }
+
+    //For a fixed rotation rate, update the AM for the new shape
+    if ((params.flag_Mconc==0)&&(params.flag_Lconc==0)){
+      for (int count=0; count<p.Nlayer; ++count){
+	p.layers[count].calc_I(p.Plegendre);
+      }
+      p.calc_Ltot();
     }
 
     //calculate the new equatorial gravity
@@ -582,6 +602,11 @@ void iterate(planet& p, parameters& params)
 	    p.layers[count].calc_Js(p.Plegendre);
 	  }
 
+	  //For a fixed rotation rate, calculate the AM of the updated structure
+	  if (params.flag_Lconc==0){
+	    p.calc_Ltot();
+	  }
+
 	  //calculate the new equatorial gravity
 	  for (int count=0; count<p.Nlayer; ++count){
 	    p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
@@ -646,6 +671,9 @@ void iterate(planet& p, parameters& params)
 	    std::cout << "\t \t \t" << counter_M << "\t" << converge_M << "\t" << pcore_old << "\t" << p.amax << "\t" << omega_rot_old << "\t" << ind_orb << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl;
 	  }
 	}
+	if ((!std::isfinite(converge_M))||(converge_M>params.toll)){
+	  throw iteration_convergence_error("Mass/AM iteration did not converge");
+	}
 
     }
     else {
@@ -679,8 +707,12 @@ void iterate(planet& p, parameters& params)
 			     params.flag_output_format,flag_final_EOS);
     }
     
-    }
+	    }
   
+	if ((!std::isfinite(converge))||(converge>params.toll)){
+	  throw iteration_convergence_error("Main structure iteration did not converge");
+	}
+
   //Require a unique in-range density calculation for the final structure
   validate_final_density_EOS(p,params);
 

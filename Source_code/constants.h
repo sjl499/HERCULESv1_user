@@ -43,6 +43,15 @@ namespace CONST{
    * \endrst
    */
   const double MEarth=5.9722E24;
+  /**
+   * \var const double CONST::MMoon
+   * \rst
+   * Lunar mass.
+   *
+   * Units: :math:`\mathrm{kg}`
+   * \endrst
+   */
+  const double MMoon=7.34767309245735E22;
 
 };
 

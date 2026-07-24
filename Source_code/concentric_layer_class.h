@@ -101,6 +101,17 @@ class concentric_layer
    */
   double I;
   /**
+   * \var double concentric_layer::Ibar
+   * \rst
+   * Density-independent moment-of-inertia integral of the spheroid. This is
+   * used when calculating the angular momentum to avoid dividing by a small
+   * density increment.
+   *
+   * Symbol in theory: :math:`\bar{I}_i`
+   * \endrst
+   */
+  double Ibar;
+  /**
    * \var std::vector<double> concentric_layer::mu
    * \rst
    * :math:`\mu` for each of the points on the surface of the spheroid.

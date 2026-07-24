@@ -8,6 +8,8 @@ Source_code/*.o
 Source_code/Output/*
 Tests/**/Output/
 Tests/**/_last_test_run/
+ci-tolerance-report.json
+ci-tolerance-report.md
 #and the executable
 Source_code/hercules
 Tests/**/hercules

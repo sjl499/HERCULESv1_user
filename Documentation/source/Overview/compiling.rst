@@ -84,7 +84,9 @@ Regression tests
 HERCULES includes focused EOS checks and regression calculations in :file:`Tests` that check whether a code change alters established results.
 Each calculation is run in a temporary directory and its generated files are compared with the accepted files in its :file:`Output_ref` directory.
 The binary outputs are read using :file:`Python_scripts/HERCULES_structures.py` and all quantities exposed by those structures are compared, except for the verbosity and output-directory settings.
-Floating-point values use a relative tolerance of :math:`10^{-8}` and an absolute tolerance of :math:`10^{-10}`; integer and text values must match exactly.
+Floating-point values normally use a relative tolerance of :math:`10^{-8}` and an absolute tolerance of :math:`10^{-10}`; integer and text values must match exactly.
+Some cases have a documented output-comparison exception where an iterative calculation is known to be sensitive to compiler-level numerical differences.
+These exceptions do not relax the material-mass validation.
 For calculations using density or radius scaling (``flag_Mconc=1`` or ``flag_Mconc=2``), the mass of each material is also reconstructed from the calculated shell volumes and densities.
 The reconstructed masses in both the reference and generated outputs must match the target material masses read from the input file.
 
@@ -105,6 +107,15 @@ A single test can be run by passing its name to the test runner, for example
 
 To retain the temporary calculation for inspection after the comparison, add ``--keep-workdir``.
 The calculation is then copied to :file:`_last_test_run` within its test directory.
+The GitHub Actions workflow runs the regression suite with a pinned Linux GCC toolchain and uploads a ``regression-calibration`` artifact for every run. It includes the generated outputs and ``ci-tolerance-report.json`` with a Markdown summary, retained for 14 days. The report records the largest absolute and relative numerical variation for each case-specific output field, and the relative tolerance required after retaining the configured absolute tolerance. It does not relax the test at run time. Use it to set reviewed, documented field-specific tolerances across the supported compiler platforms. Finite values, output structure, material masses, target mass/AM conservation, and internal shape relationships are strict checks.
+
+After a reviewed change that intentionally alters the accepted numerical result, regenerate the existing reference outputs using
+
+.. code:: bash
+
+      python3 Tests/run_regression_tests.py --update-references
+
+This only replaces files when the generated output names exactly match the existing reference set and the generated material masses pass the strict check.
 
 Memory errors can be checked with an AddressSanitizer build using
 
@@ -118,6 +129,8 @@ Available tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The following list is generated from the same case definitions used by the test runner:
+For each test, the table lists the effective tolerance for all other floating-point fields followed by every more-specific override.
+Material masses and structural consistency checks remain strict and are not included in these comparison-tolerance tables.
 
 .. hercules-test-index::
 

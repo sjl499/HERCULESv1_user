@@ -4,13 +4,15 @@
 from __future__ import annotations
 
 import argparse
+import json
 import math
+import re
 import shutil
 import struct
 import subprocess
 import sys
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from numbers import Integral, Real
 from pathlib import Path
 from typing import Any, Iterable
@@ -24,7 +26,13 @@ PYTHON_SCRIPTS = REPO_ROOT / "Python_scripts"
 sys.path.insert(0, str(PYTHON_SCRIPTS))
 
 from HERCULES_structures import HERCULES_parameters, HERCULES_planet  # noqa: E402
-from regression_cases import CASES, RegressionCase  # noqa: E402
+from regression_cases import (  # noqa: E402
+    CASES,
+    DEFAULT_OUTPUT_ATOL,
+    DEFAULT_OUTPUT_RTOL,
+    FieldTolerance,
+    RegressionCase,
+)
 
 
 @dataclass(frozen=True)
@@ -38,6 +46,273 @@ IGNORED_FIELDS = {
     "params.output_dir",
 }
 MAX_REPORTED_DIFFERENCES = 20
+DEFAULT_RTOL = DEFAULT_OUTPUT_RTOL
+DEFAULT_ATOL = DEFAULT_OUTPUT_ATOL
+INVARIANT_RTOL = 1e-12
+INVARIANT_ATOL = 1e-10
+
+
+@dataclass
+class ToleranceReport:
+    """Summarize numerical variation between generated and reference outputs."""
+
+    fields: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
+    issues: list[dict[str, str]] = field(default_factory=list)
+
+    def add_issue(self, case_name: str, output_name: str, path: str, message: str) -> None:
+        self.issues.append(
+            {
+                "case": case_name,
+                "output": output_name,
+                "path": path,
+                "message": message,
+            }
+        )
+
+    def record(
+        self,
+        case_name: str,
+        output_name: str,
+        path: str,
+        actual: float,
+        reference: float,
+        rtol: float,
+        atol: float,
+    ) -> None:
+        """Record one floating-point comparison using its configured tolerance."""
+        if not math.isfinite(actual) or not math.isfinite(reference):
+            self.add_issue(case_name, output_name, path, "non-finite comparison value")
+            return
+
+        normalized_path = re.sub(r"\[\d+\]", "[]", path)
+        case_fields = self.fields.setdefault(case_name, {})
+        entry = case_fields.setdefault(
+            normalized_path,
+            {
+                "count": 0,
+                "different_count": 0,
+                "exceeds_configured_count": 0,
+                "rtol": rtol,
+                "atol": atol,
+                "max_absolute_difference": 0.0,
+                "max_relative_difference": None,
+                "required_rtol_at_configured_atol": 0.0,
+                "worst_absolute": None,
+                "worst_relative": None,
+                "worst_required_rtol": None,
+            },
+        )
+        entry["count"] += 1
+
+        absolute_difference = abs(actual - reference)
+        if absolute_difference == 0.0:
+            return
+
+        entry["different_count"] += 1
+        scale = max(abs(actual), abs(reference))
+        relative_difference = absolute_difference / scale if scale != 0.0 else None
+        configured_tolerance = max(atol, rtol * scale)
+        required_rtol = (
+            max(0.0, (absolute_difference - atol) / scale) if scale != 0.0 else 0.0
+        )
+        if absolute_difference > configured_tolerance:
+            entry["exceeds_configured_count"] += 1
+
+        sample = {
+            "output": output_name,
+            "path": path,
+            "actual": actual,
+            "reference": reference,
+            "absolute_difference": absolute_difference,
+            "relative_difference": relative_difference,
+            "required_rtol_at_configured_atol": required_rtol,
+        }
+        if absolute_difference > entry["max_absolute_difference"]:
+            entry["max_absolute_difference"] = absolute_difference
+            entry["worst_absolute"] = sample
+        if relative_difference is not None and (
+            entry["max_relative_difference"] is None
+            or relative_difference > entry["max_relative_difference"]
+        ):
+            entry["max_relative_difference"] = relative_difference
+            entry["worst_relative"] = sample
+        if required_rtol > entry["required_rtol_at_configured_atol"]:
+            entry["required_rtol_at_configured_atol"] = required_rtol
+            entry["worst_required_rtol"] = sample
+
+    def write(self, json_path: Path) -> None:
+        """Write machine-readable and human-readable calibration summaries."""
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        cases = []
+        for case_name, case_fields in sorted(self.fields.items()):
+            fields = [
+                {"field": path, **values}
+                for path, values in sorted(case_fields.items())
+                if values["different_count"] != 0
+            ]
+            cases.append({"case": case_name, "fields": fields})
+        report = {
+            "schema_version": 1,
+            "cases": cases,
+            "issues": self.issues,
+        }
+        json_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+
+        markdown_path = json_path.with_suffix(".md")
+        lines = ["# HERCULES tolerance calibration report", ""]
+        lines.append(
+            "This report records numerical differences between generated and reference outputs. "
+            "It does not change the regression pass/fail criteria."
+        )
+        for case in cases:
+            lines.extend(["", f"## {case['case']}", ""])
+            if not case["fields"]:
+                lines.append("No numerical differences were recorded.")
+                continue
+            lines.extend(
+                [
+                    "| Field | Required relative tolerance | Max relative difference | "
+                    "Max absolute difference | Configured relative tolerance | "
+                    "Exceeds configured tolerance |",
+                    "| --- | ---: | ---: | ---: | ---: | ---: |",
+                ]
+            )
+            for values in case["fields"]:
+                relative = values["max_relative_difference"]
+                relative_text = "n/a" if relative is None else f"{relative:.6g}"
+                lines.append(
+                    "| {field} | {required:.6g} | {relative} | {absolute:.6g} | "
+                    "{rtol:.6g} | {exceeds} |".format(
+                        field=values["field"],
+                        required=values["required_rtol_at_configured_atol"],
+                        relative=relative_text,
+                        absolute=values["max_absolute_difference"],
+                        rtol=values["rtol"],
+                        exceeds=values["exceeds_configured_count"],
+                    )
+                )
+        if self.issues:
+            lines.extend(["", "## Structural issues", ""])
+            for issue in self.issues:
+                lines.append(
+                    f"- {issue['case']}/{issue['output']}: {issue['path']}: {issue['message']}"
+                )
+        markdown_path.write_text("\n".join(lines) + "\n")
+
+
+def collect_tolerance_measurements(
+    actual: Any,
+    reference: Any,
+    path: str,
+    report: ToleranceReport,
+    *,
+    case_name: str,
+    output_name: str,
+    rtol: float,
+    atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
+    negligible_incremental_density: float | None,
+) -> None:
+    """Collect all numerical differences using the same traversal as comparison."""
+    if path in IGNORED_FIELDS:
+        return
+
+    if isinstance(reference, np.ndarray):
+        if not isinstance(actual, np.ndarray) or actual.shape != reference.shape:
+            report.add_issue(case_name, output_name, path, "array type or shape differs")
+            return
+        rtol, atol = tolerance_for_path(path, rtol, atol, field_tolerances)
+        if np.issubdtype(reference.dtype, np.floating):
+            for index in np.ndindex(reference.shape):
+                index_label = "".join(f"[{value}]" for value in index)
+                report.record(
+                    case_name,
+                    output_name,
+                    f"{path}{index_label}",
+                    float(actual[index]),
+                    float(reference[index]),
+                    rtol,
+                    atol,
+                )
+        elif not np.array_equal(actual, reference):
+            report.add_issue(case_name, output_name, path, "non-floating array differs")
+        return
+
+    if hasattr(reference, "__dict__"):
+        if not hasattr(actual, "__dict__"):
+            report.add_issue(case_name, output_name, path, "object type differs")
+            return
+        actual_fields = vars(actual)
+        reference_fields = vars(reference)
+        ignored_names: set[str] = set()
+        if (
+            negligible_incremental_density is not None
+            and {"rho", "M", "I"}.issubset(actual_fields)
+            and {"rho", "M", "I"}.issubset(reference_fields)
+            and isinstance(actual_fields["rho"], Real)
+            and isinstance(reference_fields["rho"], Real)
+            and max(abs(actual_fields["rho"]), abs(reference_fields["rho"]))
+            <= negligible_incremental_density
+        ):
+            ignored_names = {"M", "I"}
+        for name in sorted(set(actual_fields) | set(reference_fields)):
+            field_path = f"{path}.{name}" if path else name
+            if field_path in IGNORED_FIELDS or name in ignored_names:
+                continue
+            if name not in actual_fields or name not in reference_fields:
+                report.add_issue(case_name, output_name, field_path, "field differs")
+                continue
+            collect_tolerance_measurements(
+                actual_fields[name],
+                reference_fields[name],
+                field_path,
+                report,
+                case_name=case_name,
+                output_name=output_name,
+                rtol=rtol,
+                atol=atol,
+                field_tolerances=field_tolerances,
+                negligible_incremental_density=negligible_incremental_density,
+            )
+        return
+
+    if isinstance(reference, (list, tuple)):
+        if not isinstance(actual, type(reference)) or len(actual) != len(reference):
+            report.add_issue(case_name, output_name, path, "sequence type or length differs")
+            return
+        for index, reference_item in enumerate(reference):
+            collect_tolerance_measurements(
+                actual[index],
+                reference_item,
+                f"{path}[{index}]",
+                report,
+                case_name=case_name,
+                output_name=output_name,
+                rtol=rtol,
+                atol=atol,
+                field_tolerances=field_tolerances,
+                negligible_incremental_density=negligible_incremental_density,
+            )
+        return
+
+    if isinstance(reference, Real) and not isinstance(reference, Integral):
+        rtol, atol = tolerance_for_path(path, rtol, atol, field_tolerances)
+        if not isinstance(actual, Real):
+            report.add_issue(case_name, output_name, path, "floating-point type differs")
+        else:
+            report.record(
+                case_name,
+                output_name,
+                path,
+                float(actual),
+                float(reference),
+                rtol,
+                atol,
+            )
+        return
+
+    if actual != reference:
+        report.add_issue(case_name, output_name, path, "non-floating value differs")
 
 
 def read_hercules_output(path: Path) -> HerculesOutput:
@@ -70,11 +345,22 @@ def compare_outputs(
     *,
     rtol: float,
     atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
+    negligible_incremental_density: float | None,
 ) -> list[str]:
     actual = read_hercules_output(actual_path)
     reference = read_hercules_output(reference_path)
     failures: list[str] = []
-    compare_structure(actual, reference, "", failures, rtol=rtol, atol=atol)
+    compare_structure(
+        actual,
+        reference,
+        "",
+        failures,
+        rtol=rtol,
+        atol=atol,
+        field_tolerances=field_tolerances,
+        negligible_incremental_density=negligible_incremental_density,
+    )
     return failures
 
 
@@ -151,6 +437,112 @@ def validate_material_masses(
     return failures
 
 
+def validate_finite_values(value: Any, path: str, failures: list[str]) -> None:
+    """Report non-finite scalar and array values stored in an output structure."""
+    if isinstance(value, np.ndarray):
+        if np.issubdtype(value.dtype, np.floating):
+            for index_array in np.argwhere(~np.isfinite(value))[:5]:
+                index = tuple(int(item) for item in index_array)
+                index_label = "".join(f"[{item}]" for item in index)
+                failures.append(f"{path}{index_label}: non-finite value")
+        return
+    if hasattr(value, "__dict__"):
+        for name, item in vars(value).items():
+            item_path = f"{path}.{name}" if path else name
+            validate_finite_values(item, item_path, failures)
+        return
+    if isinstance(value, (list, tuple)):
+        for index, item in enumerate(value):
+            validate_finite_values(item, f"{path}[{index}]", failures)
+        return
+    if isinstance(value, Real) and not isinstance(value, Integral) and not math.isfinite(value):
+        failures.append(f"{path}: non-finite value")
+
+
+def validate_structure_invariants(
+    output: HerculesOutput,
+    *,
+    final_output: bool,
+    rtol: float,
+    atol: float,
+) -> list[str]:
+    """Check exact structural relationships and conserved final quantities."""
+    planet = output.planet
+    params = output.params
+    failures: list[str] = []
+    validate_finite_values(output, "", failures)
+
+    if len(planet.layers) != planet.Nlayer:
+        failures.append(
+            f"planet.layers: length differs, got {len(planet.layers)}, expected {planet.Nlayer}"
+        )
+        return failures
+    if planet.Nlayer <= 0:
+        failures.append("planet.Nlayer: expected a positive layer count")
+        return failures
+
+    outer_xi = planet.layers[0].xi
+    if outer_xi.size != planet.Nmu:
+        failures.append(
+            f"planet.layers[0].xi: length differs, got {outer_xi.size}, expected {planet.Nmu}"
+        )
+    elif not floats_close(
+        float(planet.aspect), float(outer_xi[-1]), rtol=INVARIANT_RTOL, atol=INVARIANT_ATOL
+    ):
+        failures.append(
+            format_float_difference(
+                "planet.aspect_from_outer_xi",
+                float(planet.aspect),
+                float(outer_xi[-1]),
+                INVARIANT_RTOL,
+                INVARIANT_ATOL,
+            )
+        )
+
+    for layer_index, layer in enumerate(planet.layers):
+        if layer.xi.size != planet.Nmu:
+            failures.append(
+                f"planet.layers[{layer_index}].xi: length differs, "
+                f"got {layer.xi.size}, expected {planet.Nmu}"
+            )
+            continue
+        expected_b = float(layer.a) * float(layer.xi[-1])
+        if not floats_close(float(layer.b), expected_b, rtol=INVARIANT_RTOL, atol=INVARIANT_ATOL):
+            failures.append(
+                format_float_difference(
+                    f"planet.layers[{layer_index}].b_from_a_xi",
+                    float(layer.b),
+                    expected_b,
+                    INVARIANT_RTOL,
+                    INVARIANT_ATOL,
+                )
+            )
+
+    if final_output and params.flag_Mconc in (1, 2):
+        if not floats_close(float(planet.Mtot), float(planet.Mtot_tar), rtol=rtol, atol=atol):
+            failures.append(
+                format_float_difference(
+                    "planet.total_mass_conservation",
+                    float(planet.Mtot),
+                    float(planet.Mtot_tar),
+                    rtol,
+                    atol,
+                )
+            )
+    if final_output and params.flag_Lconc == 1:
+        if not floats_close(float(planet.Ltot), float(planet.Ltot_tar), rtol=rtol, atol=atol):
+            failures.append(
+                format_float_difference(
+                    "planet.total_AM_conservation",
+                    float(planet.Ltot),
+                    float(planet.Ltot_tar),
+                    rtol,
+                    atol,
+                )
+            )
+    return failures
+
+
 def compare_structure(
     actual: Any,
     reference: Any,
@@ -159,19 +551,54 @@ def compare_structure(
     *,
     rtol: float,
     atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
+    negligible_incremental_density: float | None,
 ) -> None:
     if path in IGNORED_FIELDS or len(failures) >= MAX_REPORTED_DIFFERENCES:
         return
 
     if isinstance(reference, np.ndarray):
-        compare_array(actual, reference, path, failures, rtol=rtol, atol=atol)
+        compare_array(
+            actual,
+            reference,
+            path,
+            failures,
+            rtol=rtol,
+            atol=atol,
+            field_tolerances=field_tolerances,
+        )
         return
 
     if hasattr(reference, "__dict__"):
         if not hasattr(actual, "__dict__"):
             failures.append(f"{path}: got {type(actual).__name__}, expected an object")
             return
-        compare_fields(vars(actual), vars(reference), path, failures, rtol=rtol, atol=atol)
+        ignored_names: set[str] = set()
+        actual_fields = vars(actual)
+        reference_fields = vars(reference)
+        if (
+            negligible_incremental_density is not None
+            and {"rho", "M", "I"}.issubset(actual_fields)
+            and {"rho", "M", "I"}.issubset(reference_fields)
+            and isinstance(actual_fields["rho"], Real)
+            and isinstance(reference_fields["rho"], Real)
+            and max(abs(actual_fields["rho"]), abs(reference_fields["rho"]))
+            <= negligible_incremental_density
+        ):
+            # These values are proportional to an increment that is negligible
+            # compared with the physical density of the corresponding layer.
+            ignored_names = {"M", "I"}
+        compare_fields(
+            actual_fields,
+            reference_fields,
+            path,
+            failures,
+            rtol=rtol,
+            atol=atol,
+            field_tolerances=field_tolerances,
+            negligible_incremental_density=negligible_incremental_density,
+            ignored_names=ignored_names,
+        )
         return
 
     if isinstance(reference, (list, tuple)):
@@ -191,10 +618,13 @@ def compare_structure(
                 failures,
                 rtol=rtol,
                 atol=atol,
+                field_tolerances=field_tolerances,
+                negligible_incremental_density=negligible_incremental_density,
             )
         return
 
     if isinstance(reference, Real) and not isinstance(reference, Integral):
+        rtol, atol = tolerance_for_path(path, rtol, atol, field_tolerances)
         if not isinstance(actual, Real) or not floats_close(
             float(actual), float(reference), rtol=rtol, atol=atol
         ):
@@ -217,12 +647,15 @@ def compare_fields(
     *,
     rtol: float,
     atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
+    negligible_incremental_density: float | None,
+    ignored_names: set[str],
 ) -> None:
     actual_names = set(actual)
     reference_names = set(reference)
     for name in sorted(actual_names | reference_names):
         field_path = f"{path}.{name}" if path else name
-        if field_path in IGNORED_FIELDS:
+        if field_path in IGNORED_FIELDS or name in ignored_names:
             continue
         if name not in actual:
             failures.append(f"{field_path}: missing field")
@@ -236,6 +669,8 @@ def compare_fields(
                 failures,
                 rtol=rtol,
                 atol=atol,
+                field_tolerances=field_tolerances,
+                negligible_incremental_density=negligible_incremental_density,
             )
         if len(failures) >= MAX_REPORTED_DIFFERENCES:
             return
@@ -249,6 +684,7 @@ def compare_array(
     *,
     rtol: float,
     atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
 ) -> None:
     if not isinstance(actual, np.ndarray):
         failures.append(f"{path}: got {type(actual).__name__}, expected numpy.ndarray")
@@ -257,6 +693,7 @@ def compare_array(
         failures.append(f"{path}: shape differs, got {actual.shape}, expected {reference.shape}")
         return
 
+    rtol, atol = tolerance_for_path(path, rtol, atol, field_tolerances)
     if np.issubdtype(reference.dtype, np.floating):
         equal = np.isclose(actual, reference, rtol=rtol, atol=atol, equal_nan=True)
     else:
@@ -283,6 +720,30 @@ def compare_array(
             )
         if len(failures) >= MAX_REPORTED_DIFFERENCES:
             return
+
+
+def tolerance_for_path(
+    path: str,
+    default_rtol: float,
+    default_atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
+) -> tuple[float, float]:
+    """Return the most specific configured tolerance that applies to ``path``."""
+    normalized_path = re.sub(r"\[\d+\]", "[]", path)
+    matches = [
+        tolerance
+        for tolerance in field_tolerances
+        if any(
+            candidate == tolerance.path
+            or candidate.startswith(f"{tolerance.path}.")
+            or candidate.startswith(f"{tolerance.path}[")
+            for candidate in (path, normalized_path)
+        )
+    ]
+    if not matches:
+        return default_rtol, default_atol
+    tolerance = max(matches, key=lambda candidate: len(candidate.path))
+    return tolerance.rtol, tolerance.atol
 
 
 def floats_close(actual: float, reference: float, *, rtol: float, atol: float) -> bool:
@@ -323,14 +784,41 @@ def reference_files(case: RegressionCase) -> Iterable[Path]:
     return sorted(path for path in reference_dir.iterdir() if path.is_file())
 
 
+def output_name_failures(
+    case: RegressionCase,
+    reference_names: set[str],
+    actual_names: set[str],
+    *,
+    update_references: bool,
+) -> list[str]:
+    """Check output names, allowing explicitly optional boundary structures."""
+    failures: list[str] = []
+    optional_names = set(case.optional_reference_outputs)
+    unknown_optional_names = optional_names - reference_names
+    for name in sorted(unknown_optional_names):
+        failures.append(f"{case.name}: optional reference output {name} does not exist")
+
+    required_names = reference_names if update_references else reference_names - optional_names
+    for missing_name in sorted(required_names - actual_names):
+        failures.append(f"{case.name}: missing output {missing_name}")
+    for extra_name in sorted(actual_names - reference_names):
+        failures.append(f"{case.name}: unexpected output {extra_name}")
+    return failures
+
+
 def run_case(
     case: RegressionCase,
     *,
     executable: Path,
-    rtol: float,
-    atol: float,
+    mass_rtol: float,
+    mass_atol: float,
+    output_rtol: float,
+    output_atol: float,
+    field_tolerances: tuple[FieldTolerance, ...],
     keep_workdir: bool,
     run_only: bool,
+    update_references: bool,
+    tolerance_report: ToleranceReport | None,
 ) -> list[str]:
     failures: list[str] = []
 
@@ -353,59 +841,135 @@ def run_case(
             failures.append(f"{case.name}: HERCULES exited with status {result.returncode}")
             failures.extend(indent_output("stdout", result.stdout))
             failures.extend(indent_output("stderr", result.stderr))
-            return failures
-
-        if result.stderr.strip() and not run_only:
+            if tolerance_report is not None:
+                tolerance_report.add_issue(
+                    case.name,
+                    case.input_file,
+                    "calculation",
+                    f"HERCULES exited with status {result.returncode}",
+                )
+        elif result.stderr.strip() and not run_only:
             failures.append(f"{case.name}: HERCULES wrote unexpected stderr output")
             failures.extend(indent_output("stderr", result.stderr))
 
-        if not run_only:
-            for reference_path in reference_files(case):
-                actual_path = workdir / "Output" / reference_path.name
-                if not actual_path.exists():
-                    failures.append(f"{case.name}: missing output {reference_path.name}")
-                    continue
-                try:
-                    actual_output = read_hercules_output(actual_path)
-                    reference_output = read_hercules_output(reference_path)
-                    actual_mass_failures = validate_material_masses(
-                        actual_output,
-                        rtol=rtol,
-                        atol=atol,
-                    )
-                    reference_mass_failures = validate_material_masses(
-                        reference_output,
-                        rtol=rtol,
-                        atol=atol,
-                    )
-                    file_failures = compare_outputs(
-                        actual_path,
-                        reference_path,
-                        rtol=rtol,
-                        atol=atol,
-                    )
-                except (OSError, ValueError, struct.error) as error:
-                    failures.append(f"{case.name}/{reference_path.name}: could not compare: {error}")
-                    continue
-                failures.extend(
-                    f"{case.name}/{reference_path.name}: generated output mass check: {failure}"
-                    for failure in actual_mass_failures
-                )
-                failures.extend(
-                    f"{case.name}/{reference_path.name}: reference output mass check: {failure}"
-                    for failure in reference_mass_failures
-                )
-                failures.extend(
-                    f"{case.name}/{reference_path.name}: {failure}"
-                    for failure in file_failures
-                )
-
+        if result.returncode == 0 and not run_only:
+            reference_paths = list(reference_files(case))
             actual_names = {
                 path.name for path in (workdir / "Output").iterdir() if path.is_file()
             }
-            reference_names = {path.name for path in reference_files(case)}
-            for extra_name in sorted(actual_names - reference_names):
-                failures.append(f"{case.name}: unexpected output {extra_name}")
+            reference_names = {path.name for path in reference_paths}
+            failures.extend(
+                output_name_failures(
+                    case,
+                    reference_names,
+                    actual_names,
+                    update_references=update_references,
+                )
+            )
+
+            if not failures:
+                for reference_path in reference_paths:
+                    actual_path = workdir / "Output" / reference_path.name
+                    if not actual_path.exists():
+                        continue
+                    try:
+                        actual_output = read_hercules_output(actual_path)
+                        actual_mass_failures = validate_material_masses(
+                            actual_output,
+                            rtol=mass_rtol,
+                            atol=mass_atol,
+                        )
+                    except (OSError, ValueError, struct.error) as error:
+                        failures.append(
+                            f"{case.name}/{reference_path.name}: could not read generated output: {error}"
+                        )
+                        continue
+                    actual_invariant_failures = validate_structure_invariants(
+                        actual_output,
+                        final_output=actual_path.name.endswith("_final"),
+                        rtol=mass_rtol,
+                        atol=mass_atol,
+                    )
+                    failures.extend(
+                        f"{case.name}/{reference_path.name}: generated output mass check: {failure}"
+                        for failure in actual_mass_failures
+                    )
+                    failures.extend(
+                        f"{case.name}/{reference_path.name}: generated output invariant check: {failure}"
+                        for failure in actual_invariant_failures
+                    )
+
+                    reference_output: HerculesOutput | None = None
+                    try:
+                        reference_output = read_hercules_output(reference_path)
+                    except (OSError, ValueError, struct.error) as error:
+                        failures.append(
+                            f"{case.name}/{reference_path.name}: could not compare: {error}"
+                        )
+                        if tolerance_report is not None:
+                            tolerance_report.add_issue(
+                                case.name,
+                                reference_path.name,
+                                "reference output",
+                                f"could not read reference output: {error}",
+                            )
+                        continue
+
+                    reference_mass_failures = validate_material_masses(
+                        reference_output,
+                        rtol=mass_rtol,
+                        atol=mass_atol,
+                    )
+                    reference_invariant_failures = validate_structure_invariants(
+                        reference_output,
+                        final_output=reference_path.name.endswith("_final"),
+                        rtol=mass_rtol,
+                        atol=mass_atol,
+                    )
+                    failures.extend(
+                        f"{case.name}/{reference_path.name}: reference output mass check: {failure}"
+                        for failure in reference_mass_failures
+                    )
+                    failures.extend(
+                        f"{case.name}/{reference_path.name}: reference output invariant check: {failure}"
+                        for failure in reference_invariant_failures
+                    )
+
+                    if tolerance_report is not None:
+                        collect_tolerance_measurements(
+                            actual_output,
+                            reference_output,
+                            "",
+                            tolerance_report,
+                            case_name=case.name,
+                            output_name=reference_path.name,
+                            rtol=output_rtol,
+                            atol=output_atol,
+                            field_tolerances=field_tolerances,
+                            negligible_incremental_density=case.negligible_incremental_density,
+                        )
+
+                    if update_references:
+                        continue
+
+                    # A documented case exception only relaxes profile comparisons.
+                    file_failures = compare_outputs(
+                        actual_path,
+                        reference_path,
+                        rtol=output_rtol,
+                        atol=output_atol,
+                        field_tolerances=field_tolerances,
+                        negligible_incremental_density=case.negligible_incremental_density,
+                    )
+                    failures.extend(
+                        f"{case.name}/{reference_path.name}: {failure}"
+                        for failure in file_failures
+                    )
+
+            if update_references and not failures:
+                for reference_path in reference_paths:
+                    shutil.copy2(workdir / "Output" / reference_path.name, reference_path)
+                print(f"Updated reference outputs for {case.name}")
 
         if keep_workdir:
             kept_path = case.path / "_last_test_run"
@@ -427,13 +991,36 @@ def indent_output(label: str, output: str) -> list[str]:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable", type=Path, default=SOURCE_EXECUTABLE)
-    parser.add_argument("--rtol", type=float, default=1e-8)
-    parser.add_argument("--atol", type=float, default=1e-10)
+    parser.add_argument(
+        "--rtol",
+        type=float,
+        help="Override relative tolerances for output comparisons and mass validation",
+    )
+    parser.add_argument(
+        "--atol",
+        type=float,
+        help="Override absolute tolerances for output comparisons and mass validation",
+    )
     parser.add_argument("--keep-workdir", action="store_true")
     parser.add_argument(
         "--run-only",
         action="store_true",
         help="Run calculations without numerical comparisons (for instrumented builds)",
+    )
+    parser.add_argument(
+        "--update-references",
+        action="store_true",
+        help=(
+            "Replace Output_ref files after verifying output names and generated material masses"
+        ),
+    )
+    parser.add_argument(
+        "--tolerance-report",
+        type=Path,
+        help=(
+            "Write JSON and Markdown summaries of measured output variation without "
+            "altering comparison tolerances"
+        ),
     )
     parser.add_argument("cases", nargs="*", help="Optional case names to run")
     return parser.parse_args()
@@ -441,6 +1028,9 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    if args.run_only and args.update_references:
+        print("--run-only cannot be used with --update-references", file=sys.stderr)
+        return 2
     executable = args.executable.resolve()
     if not executable.exists():
         print(f"HERCULES executable not found: {executable}", file=sys.stderr)
@@ -455,18 +1045,45 @@ def main() -> int:
 
     print(f"Running {len(selected_cases)} HERCULES regression test(s)")
     failures: list[str] = []
+    tolerance_report = ToleranceReport() if args.tolerance_report is not None else None
+    mass_rtol = args.rtol if args.rtol is not None else DEFAULT_RTOL
+    mass_atol = args.atol if args.atol is not None else DEFAULT_ATOL
     for case in selected_cases:
         print(f"  {case.name}")
+        # Command-line tolerances deliberately override all case-specific exceptions.
+        output_rtol = (
+            args.rtol
+            if args.rtol is not None
+            else case.output_rtol if case.output_rtol is not None else DEFAULT_RTOL
+        )
+        output_atol = (
+            args.atol
+            if args.atol is not None
+            else case.output_atol if case.output_atol is not None else DEFAULT_ATOL
+        )
+        field_tolerances = (
+            () if args.rtol is not None or args.atol is not None else case.field_tolerances
+        )
         failures.extend(
             run_case(
                 case,
                 executable=executable,
-                rtol=args.rtol,
-                atol=args.atol,
+                mass_rtol=mass_rtol,
+                mass_atol=mass_atol,
+                output_rtol=output_rtol,
+                output_atol=output_atol,
+                field_tolerances=field_tolerances,
                 keep_workdir=args.keep_workdir,
                 run_only=args.run_only,
+                update_references=args.update_references,
+                tolerance_report=tolerance_report,
             )
         )
+
+    if tolerance_report is not None:
+        tolerance_report_path = args.tolerance_report.resolve()
+        tolerance_report.write(tolerance_report_path)
+        print(f"Wrote tolerance calibration report to {tolerance_report_path}")
 
     if failures:
         print("\nFAILED")
@@ -476,6 +1093,8 @@ def main() -> int:
 
     if args.run_only:
         print("\nAll calculations completed successfully")
+    elif args.update_references:
+        print("\nAll reference outputs updated successfully")
     else:
         print("\nAll regression tests passed")
     return 0

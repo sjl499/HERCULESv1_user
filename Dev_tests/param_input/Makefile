@@ -1,8 +1,8 @@
 #SJL: 9/22
 #The make file for testing new parameter file read functions
 
-#CFLAGS = -o3 -ansi -g -Wall -std=c++11 -I /Applications/C_libraries/boost_1_59_0
-CFLAGS = -o3 -ansi -g -Wall -std=c++11 #-I /usr/local/opt/boost/include 
+#CFLAGS = -O3 -ansi -g -Wall -std=c++11 -I /Applications/C_libraries/boost_1_59_0
+CFLAGS = -O3 -ansi -g -Wall -std=c++11 #-I /usr/local/opt/boost/include
 LIBS = -l stdc++ -lm 
 CXX = g++
 OBJECTS= test_parser.o parser.o

@@ -3,7 +3,7 @@
 #made 11/12/15 using intel/15.0.0-fasrc01
 
 
-CFLAGS = -O3 -std=c++11 #-o3 -ansi -g -Wall
+CFLAGS = -O3 -std=c++11 #-O3 -ansi -g -Wall
 LIBS = -l stdc++ -lm
 #CXX = g++
 CXX=icc

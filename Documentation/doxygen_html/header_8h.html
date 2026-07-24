@@ -103,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">header.h File Reference</div></div>
 </div><!--header-->
@@ -136,6 +137,11 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 <p><a href="header_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:iteration_5Fconvergence_5Ferror" id="r_iteration_5Fconvergence_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classiteration__convergence__error.html">iteration_convergence_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exception raised when an equilibrium iteration reaches its limit without converging.  <a href="classiteration__convergence__error.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a1de7a78e71acb7491df659920df8999a" id="r_a1de7a78e71acb7491df659920df8999a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1de7a78e71acb7491df659920df8999a">initialisation</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params)</td></tr>
@@ -208,8 +214,10 @@ Functions</h2></td></tr>
 </dl>
 <pre class="fragment">embed:rst:leading-asterisk 
 * This routine performs the main shape iteration and the nested mass/AM control
-* iteration until the convergence criterion or iteration limit is reached. See
-* Section :ref:`HUG-sec-program-flow`.
+* iteration until their convergence criteria are met. It throws
+* ``iteration_convergence_error`` when the main or mass/AM iteration reaches
+* its limit first, or when a shape iteration becomes non-finite. See Section
+* :ref:`HUG-sec-program-flow`.
 * </pre> 
 </div>
 </div>

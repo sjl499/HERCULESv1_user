@@ -14,13 +14,22 @@ Functions for the class structure for a layer for the HERCULES code
 //Function to calculate the moment of inertia of a layer
 void concentric_layer::calc_I(std::vector< std::vector<double> >& Plegendre)
 {
-std::vector<double> integrand;
+std::vector<double> integrand, integrand_bar;
 integrand.resize(Nmu);
+integrand_bar.resize(Nmu);
 for (int i=0; i<Nmu-1; ++i){
-  integrand[i]=(8.0*M_PI/15.0)*rho*pow((xi[i]*a),5.0)*(1-Plegendre[1][i]);
+  //Calculate the density-independent moment of inertia integrand
+  integrand_bar[i]=(8.0*M_PI/15.0)*pow((xi[i]*a),5.0)*(1-Plegendre[1][i]);
+  //Calculate the density-scaled moment of inertia integrand
+  integrand[i]=rho*integrand_bar[i];
   }
-integrand[Nmu-1]=0.0; //in case of rounding error do last term separately
+//In case of rounding error do the last term separately
+integrand_bar[Nmu-1]=0.0;
+integrand[Nmu-1]=0.0;
 
+ //Calculate the density-independent moment of inertia integral
+ Ibar=integrate(integrand_bar, 1.0/(Nmu-1), 0, Nmu-1);
+ //Calculate the moment of inertia of the layer
  I=integrate(integrand, 1.0/(Nmu-1), 0, Nmu-1);
 
 }

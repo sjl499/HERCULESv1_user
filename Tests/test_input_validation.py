@@ -232,7 +232,7 @@ def check_mass_iteration_limit(workdir: Path) -> None:
         shutil.copy2(eos_file, workdir / eos_file.name)
     (workdir / "Output").mkdir()
     input_text = MASS_CONSERVATION_INPUT.read_text()
-    original = "    xi_nint_max:    200"
+    original = "    xi_nint_max:    500"
     if input_text.count(original) != 1:
         raise ValueError(f"Expected one '{original}' entry in {MASS_CONSERVATION_INPUT}")
     (workdir / "HERCULES_input.yml").write_text(

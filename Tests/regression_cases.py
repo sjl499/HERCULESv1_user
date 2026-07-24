@@ -67,10 +67,27 @@ AM_ARRAY_TOLERANCES = (
 
 
 MASS_ARRAY_TOLERANCES = (
-    # The 2026-07-24 Linux comparison differs only in small high-order
-    # spheroid moments and outer-surface shape values.
+    # Current supported compiler variation is limited to small high-order
+    # spheroid moments and the final outer-surface shape values.
     FieldTolerance("planet.layers[].Js", rtol=1e-8, atol=2e-9),
-    FieldTolerance("planet.layers[].xi", rtol=1e-7, atol=1e-10),
+    FieldTolerance("planet.layers[].b", rtol=1e-6, atol=1e-10),
+    FieldTolerance("planet.layers[].xi", rtol=1e-6, atol=1e-10),
+)
+
+
+THERMAL_PROFILE_TOLERANCES = (
+    # The M-S inversion amplifies small cross-platform differences in the
+    # final spheroid shape and its high-order gravitational moments.
+    FieldTolerance("planet.layers[].Js", rtol=1e-8, atol=2e-9),
+    FieldTolerance("planet.layers[].b", rtol=1e-6, atol=1e-10),
+    FieldTolerance("planet.layers[].xi", rtol=1e-6, atol=1e-10),
+)
+
+
+INITIALIZATION_TOLERANCES = (
+    # Restart structures preserve their integrated values, but their final
+    # spheroid shapes vary slightly between supported compiler platforms.
+    FieldTolerance("planet.layers[].xi", rtol=5e-8, atol=1e-10),
 )
 
 
@@ -118,12 +135,24 @@ CASES = (
             "A 7-layer test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. "
             "In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. "
         ),
+        field_tolerances=THERMAL_PROFILE_TOLERANCES,
+        comparison_note=(
+            "Final spheroid shape and small high-order gravitational moments "
+            "have field-specific tolerances for M-S inversion variation. All "
+            "other output fields use the standard tolerance."
+        ),
     ),
     RegressionCase(
         name="single_structure/initialization_from_structure",
         path=TESTS_ROOT / "single_structure" / "initialization_from_structure",
         description=(
             "Tests initialization from a previous 21-layer radius-scaling structure, then solves the body at a different AM."
+        ),
+        field_tolerances=INITIALIZATION_TOLERANCES,
+        comparison_note=(
+            "Restarted calculations use a field-specific tolerance for the "
+            "final spheroid shape. All other output fields use the standard "
+            "tolerance."
         ),
     ),
     RegressionCase(

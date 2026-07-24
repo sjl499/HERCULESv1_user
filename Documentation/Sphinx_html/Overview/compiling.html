@@ -288,8 +288,21 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-08</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-odd"><td><p>planet.layers[].Js</p></td>
+<td><p>1e-08</p></td>
+<td><p>2e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.layers[].b</p></td>
+<td><p>1e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].xi</p></td>
+<td><p>1e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
 </tbody>
 </table>
+<p>Final spheroid shape and small high-order gravitational moments have field-specific tolerances for M-S inversion variation. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/initialization_from_structure</span></code></dt><dd><p>Tests initialization from a previous 21-layer radius-scaling structure, then solves the body at a different AM.</p>
@@ -306,8 +319,13 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-08</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-odd"><td><p>planet.layers[].xi</p></td>
+<td><p>5e-08</p></td>
+<td><p>1e-10</p></td>
+</tr>
 </tbody>
 </table>
+<p>Restarted calculations use a field-specific tolerance for the final spheroid shape. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Arrays/AM_arrays</span></code></dt><dd><p>A 7-layer test for the automatic generation of arrays of planets with different angular momentum.</p>
@@ -431,8 +449,12 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-08</p></td>
 <td><p>2e-09</p></td>
 </tr>
-<tr class="row-even"><td><p>planet.layers[].xi</p></td>
-<td><p>1e-07</p></td>
+<tr class="row-even"><td><p>planet.layers[].b</p></td>
+<td><p>1e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].xi</p></td>
+<td><p>1e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 </tbody>

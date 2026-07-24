@@ -154,7 +154,7 @@ CASES = (
         name="single_structure/mass_conservation_rho_scaling",
         path=TESTS_ROOT / "single_structure" / "mass_conservation_rho_scaling",
         description=(
-            "An 11-layer, two-material single structure that tests mass "
+            "A 7-layer, two-material single structure that tests mass "
             "conservation by scaling the density of the spheroids "
             "(flag_Mconc=1), using rho-p profiles for forsterite and iron."
         ),
@@ -169,7 +169,7 @@ CASES = (
         name="single_structure/mass_conservation_radius_scaling",
         path=TESTS_ROOT / "single_structure" / "mass_conservation_radius_scaling",
         description=(
-            "An 11-layer, two-material single structure that tests mass "
+            "A 7-layer, two-material single structure that tests mass "
             "conservation by scaling the radius of the spheroids "
             "(flag_Mconc=2), using rho-p profiles for forsterite and iron."
         ),
@@ -185,7 +185,7 @@ CASES = (
         name="single_structure/M-S_thermal_profiles",
         path=TESTS_ROOT / "single_structure" / "M-S_thermal_profiles",
         description=(
-            "A test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. "
+            "A 7-layer test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. "
             "In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. "
         ),
         field_tolerances=THERMAL_PROFILE_TOLERANCES,
@@ -201,7 +201,7 @@ CASES = (
         name="single_structure/initialization_from_structure",
         path=TESTS_ROOT / "single_structure" / "initialization_from_structure",
         description=(
-            "Testing the initialization of a body from a previous HERCULES file. Uses standard output from mass_conservation_radius_scaling test but setting different AM"
+            "Tests initialization from a previous 21-layer radius-scaling structure, then solves the body at a different AM."
         ),
         output_rtol=2e-6,
         output_atol=2e-8,
@@ -214,7 +214,7 @@ CASES = (
         name="Arrays/AM_arrays",
         path=TESTS_ROOT / "Arrays" / "AM_arrays",
         description=(
-            "Test for the automatic generation of arrays of planets "
+            "A 7-layer test for the automatic generation of arrays of planets "
             "with different angular momentum."
         ),
         output_rtol=5e-4,
@@ -230,7 +230,7 @@ CASES = (
         name="Arrays/Mass_arrays",
         path=TESTS_ROOT / "Arrays" / "Mass_arrays",
         description=(
-            "Test for the automatic generation of arrays of planets "
+            "A 7-layer test for the automatic generation of arrays of planets "
             "with different masses."
         ),
         output_rtol=5e-4,
@@ -245,22 +245,19 @@ CASES = (
         name="Arrays/AM_array_CoRoL_find",
         path=TESTS_ROOT / "Arrays" / "AM_array_CoRoL_find",
         description=(
-            "Test automatic step reduction in AM arrays to find CoRoL"
+            "A 14-layer test of automatic AM-step reduction near CoRoL, initialized from a saved L=0.5 L_EM structure."
         ),
         output_rtol=5e-4,
         output_atol=5e-8,
         field_tolerances=NEAR_COROL_TOLERANCES,
         negligible_incremental_density=1e-12,
-        optional_reference_outputs=("AM_CoRoL_test_L2.80625_final",),
         comparison_note=(
             "Near-CoRoL calculations use field-specific tolerances for "
             "individual spheroid gravitational moments and the angular-momentum "
             "distribution. A spheroid with an "
             "incremental density below 1e-12 kg m^-3 is numerically negligible, "
             "so its derived mass and moment of inertia are not compared. The "
-            "strict material-mass validation is unchanged. The final "
-            "L2.80625 reference structure is optional because its success is "
-            "sensitive to the CoRoL iteration boundary."
+            "strict material-mass validation is unchanged."
         ),
     ),
 )

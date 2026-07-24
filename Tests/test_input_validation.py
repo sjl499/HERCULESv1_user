@@ -214,7 +214,7 @@ def check_main_iteration_limit(workdir: Path) -> None:
     (workdir / "Output").mkdir()
     (workdir / "HERCULES_input.yml").write_text(
         input_with_replacement(
-            "    nint_max:    200",
+            "    nint_max:    500",
             "    nint_max:    0",
         )
     )

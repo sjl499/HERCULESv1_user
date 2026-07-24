@@ -12,6 +12,7 @@ from regression_cases import CASES, FieldTolerance
 from run_regression_tests import (
     HerculesOutput,
     ToleranceReport,
+    collect_tolerance_measurements,
     compare_structure,
     output_name_failures,
     tolerance_for_path,
@@ -75,6 +76,64 @@ def compare_field_tolerance() -> list[str]:
         negligible_incremental_density=None,
     )
     return failures
+
+
+def check_high_order_gravitational_moments() -> list[str]:
+    reference = SimpleNamespace(
+        Js=np.ones(6),
+        layers=[SimpleNamespace(Js=np.ones(6))],
+    )
+    actual = SimpleNamespace(
+        Js=np.asarray([1.0, 1.0, 1.0, 1.0, 1.0, 2.0]),
+        layers=[SimpleNamespace(Js=np.asarray([1.0, 1.0, 1.0, 1.0, 1.0, 3.0]))],
+    )
+    failures: list[str] = []
+    compare_structure(
+        actual,
+        reference,
+        "planet",
+        failures,
+        rtol=1e-8,
+        atol=1e-10,
+        field_tolerances=(),
+        negligible_incremental_density=None,
+    )
+    if failures:
+        return ["Did not ignore gravitational moments above J[4]"]
+
+    report = ToleranceReport()
+    collect_tolerance_measurements(
+        actual,
+        reference,
+        "planet",
+        report,
+        case_name="example_case",
+        output_name="example_final",
+        rtol=1e-8,
+        atol=1e-10,
+        field_tolerances=(),
+        negligible_incremental_density=None,
+    )
+    if any(
+        values["different_count"] != 0
+        for values in report.fields["example_case"].values()
+    ):
+        return ["Reported a gravitational moment above J[4]"]
+
+    actual.Js[4] = 2.0
+    compare_structure(
+        actual,
+        reference,
+        "planet",
+        failures,
+        rtol=1e-8,
+        atol=1e-10,
+        field_tolerances=(),
+        negligible_incremental_density=None,
+    )
+    if not any("planet.Js[4]" in failure for failure in failures):
+        return ["Incorrectly ignored J[4]"]
+    return []
 
 
 def check_tolerance_report() -> list[str]:
@@ -282,6 +341,11 @@ def main() -> int:
         return 1
     if not any("planet.layers[0].rho" in failure for failure in failures):
         print("Incorrectly relaxed an indexed output field without a configured tolerance")
+        return 1
+
+    failures = check_high_order_gravitational_moments()
+    if failures:
+        print(failures[0])
         return 1
 
     failures = check_tolerance_report()

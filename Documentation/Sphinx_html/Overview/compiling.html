@@ -186,6 +186,7 @@ The binary outputs are read using <code class="file docutils literal notranslate
 Floating-point values normally use a relative tolerance of <span class="math notranslate nohighlight">\(10^{-8}\)</span> and an absolute tolerance of <span class="math notranslate nohighlight">\(10^{-10}\)</span>; integer and text values must match exactly.
 Some cases have a documented output-comparison exception where an iterative calculation is known to be sensitive to compiler-level numerical differences.
 These exceptions do not relax the material-mass validation.
+Only gravitational moments from <code class="docutils literal notranslate"><span class="pre">J[0]</span></code> through <code class="docutils literal notranslate"><span class="pre">J[4]</span></code> are compared for the planet and individual spheroids. Higher-order moments are excluded because their small values are sensitive to compiler-level numerical variation.
 For calculations using density or radius scaling (<code class="docutils literal notranslate"><span class="pre">flag_Mconc=1</span></code> or <code class="docutils literal notranslate"><span class="pre">flag_Mconc=2</span></code>), the mass of each material is also reconstructed from the calculated shell volumes and densities.
 The reconstructed masses in both the reference and generated outputs must match the target material masses read from the input file.</p>
 <p>With the <code class="docutils literal notranslate"><span class="pre">hercules-build</span></code> environment active, run all tests from the top-level HERCULES directory using</p>
@@ -252,8 +253,29 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-08</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-odd"><td><p>planet.Js</p></td>
+<td><p>1e-08</p></td>
+<td><p>1e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.aspect</p></td>
+<td><p>5e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].Js</p></td>
+<td><p>1e-08</p></td>
+<td><p>2e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.layers[].b</p></td>
+<td><p>5e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].xi</p></td>
+<td><p>5e-08</p></td>
+<td><p>1e-10</p></td>
+</tr>
 </tbody>
 </table>
+<p>Low-order gravitational moments and the final spheroid shape use field-specific tolerances for density-scaling variation. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_radius_scaling</span></code></dt><dd><p>A 7-layer, two-material single structure that tests mass conservation by scaling the radius of the spheroids (flag_Mconc=2), using rho-p profiles for forsterite and iron.</p>
@@ -270,8 +292,29 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-08</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-odd"><td><p>planet.Js</p></td>
+<td><p>1e-08</p></td>
+<td><p>1e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.aspect</p></td>
+<td><p>2e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].Js</p></td>
+<td><p>1e-08</p></td>
+<td><p>1e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.layers[].b</p></td>
+<td><p>2e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].xi</p></td>
+<td><p>1e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
 </tbody>
 </table>
+<p>Low-order gravitational moments and the final spheroid shape use field-specific tolerances for radius-scaling variation. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/M-S_thermal_profiles</span></code></dt><dd><p>A 7-layer test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. </p>

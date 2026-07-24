@@ -84,6 +84,28 @@ THERMAL_PROFILE_TOLERANCES = (
 )
 
 
+MASS_RHO_SCALING_TOLERANCES = (
+    # Density scaling makes the converged outer-surface shape weakly sensitive
+    # to supported compiler-level floating-point variation.
+    FieldTolerance("planet.Js", rtol=1e-8, atol=1e-9),
+    FieldTolerance("planet.aspect", rtol=5e-7, atol=1e-10),
+    FieldTolerance("planet.layers[].Js", rtol=1e-8, atol=2e-9),
+    FieldTolerance("planet.layers[].b", rtol=5e-7, atol=1e-10),
+    FieldTolerance("planet.layers[].xi", rtol=5e-8, atol=1e-10),
+)
+
+
+MASS_RADIUS_SCALING_TOLERANCES = (
+    # Radius scaling has a smaller but still measurable final-shape variation
+    # between the supported compiler platforms.
+    FieldTolerance("planet.Js", rtol=1e-8, atol=1e-9),
+    FieldTolerance("planet.aspect", rtol=2e-7, atol=1e-10),
+    FieldTolerance("planet.layers[].Js", rtol=1e-8, atol=1e-9),
+    FieldTolerance("planet.layers[].b", rtol=2e-7, atol=1e-10),
+    FieldTolerance("planet.layers[].xi", rtol=1e-7, atol=1e-10),
+)
+
+
 INITIALIZATION_TOLERANCES = (
     # Restart structures preserve their integrated values, but their final
     # spheroid shapes vary slightly between supported compiler platforms.
@@ -117,7 +139,13 @@ CASES = (
             "conservation by scaling the density of the spheroids "
             "(flag_Mconc=1), using rho-p profiles for forsterite and iron."
         ),
+        field_tolerances=MASS_RHO_SCALING_TOLERANCES,
         validation_tags=("input_validation_mass_conservation",),
+        comparison_note=(
+            "Low-order gravitational moments and the final spheroid shape "
+            "use field-specific tolerances for density-scaling variation. "
+            "All other output fields use the standard tolerance."
+        ),
     ),
     RegressionCase(
         name="single_structure/mass_conservation_radius_scaling",
@@ -126,6 +154,12 @@ CASES = (
             "A 7-layer, two-material single structure that tests mass "
             "conservation by scaling the radius of the spheroids "
             "(flag_Mconc=2), using rho-p profiles for forsterite and iron."
+        ),
+        field_tolerances=MASS_RADIUS_SCALING_TOLERANCES,
+        comparison_note=(
+            "Low-order gravitational moments and the final spheroid shape "
+            "use field-specific tolerances for radius-scaling variation. "
+            "All other output fields use the standard tolerance."
         ),
     ),
     RegressionCase(

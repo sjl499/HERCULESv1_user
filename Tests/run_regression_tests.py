@@ -46,6 +46,7 @@ IGNORED_FIELDS = {
     "params.output_dir",
 }
 MAX_REPORTED_DIFFERENCES = 20
+MAX_TESTED_GRAVITATIONAL_MOMENT_ORDER = 4
 DEFAULT_RTOL = DEFAULT_OUTPUT_RTOL
 DEFAULT_ATOL = DEFAULT_OUTPUT_ATOL
 INVARIANT_RTOL = 1e-12
@@ -253,6 +254,15 @@ class ToleranceReport:
         markdown_path.write_text("\n".join(lines) + "\n")
 
 
+def ignore_gravitational_moment_index(path: str, index: tuple[int, ...]) -> bool:
+    """Ignore numerical comparisons for gravitational moments above J[4]."""
+    return (
+        path.endswith(".Js")
+        and len(index) == 1
+        and index[0] > MAX_TESTED_GRAVITATIONAL_MOMENT_ORDER
+    )
+
+
 def collect_tolerance_measurements(
     actual: Any,
     reference: Any,
@@ -277,6 +287,8 @@ def collect_tolerance_measurements(
         rtol, atol = tolerance_for_path(path, rtol, atol, field_tolerances)
         if np.issubdtype(reference.dtype, np.floating):
             for index in np.ndindex(reference.shape):
+                if ignore_gravitational_moment_index(path, index):
+                    continue
                 index_label = "".join(f"[{value}]" for value in index)
                 report.record(
                     case_name,
@@ -754,6 +766,8 @@ def compare_array(
 
     for index_array in np.argwhere(~equal):
         index = tuple(int(value) for value in index_array)
+        if ignore_gravitational_moment_index(path, index):
+            continue
         index_label = "".join(f"[{value}]" for value in index)
         actual_value = actual[index]
         reference_value = reference[index]

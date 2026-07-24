@@ -87,6 +87,7 @@ The binary outputs are read using :file:`Python_scripts/HERCULES_structures.py` 
 Floating-point values normally use a relative tolerance of :math:`10^{-8}` and an absolute tolerance of :math:`10^{-10}`; integer and text values must match exactly.
 Some cases have a documented output-comparison exception where an iterative calculation is known to be sensitive to compiler-level numerical differences.
 These exceptions do not relax the material-mass validation.
+Only gravitational moments from ``J[0]`` through ``J[4]`` are compared for the planet and individual spheroids. Higher-order moments are excluded because their small values are sensitive to compiler-level numerical variation.
 For calculations using density or radius scaling (``flag_Mconc=1`` or ``flag_Mconc=2``), the mass of each material is also reconstructed from the calculated shell volumes and densities.
 The reconstructed masses in both the reference and generated outputs must match the target material masses read from the input file.
 

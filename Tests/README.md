@@ -20,6 +20,9 @@ absolute tolerance of `1e-10`. A case may define a documented exception for
 detailed output comparisons when an iterative calculation is known to be
 compiler-sensitive. Material-mass validation always uses the default tolerances
 unless they are explicitly overridden on the command line.
+Only gravitational moments from `J[0]` through `J[4]` are compared for the
+planet and individual spheroids. Higher-order moments are excluded because
+their small values are sensitive to compiler-level numerical variation.
 For a documented platform-sensitive iteration boundary, a reference output may
 be marked optional: the stable reference outputs remain required, and an
 optional output is compared whenever it is produced. Optional outputs are not

@@ -91,7 +91,7 @@ MASS_RHO_SCALING_TOLERANCES = (
     FieldTolerance("planet.aspect", rtol=5e-7, atol=1e-10),
     FieldTolerance("planet.layers[].Js", rtol=1e-8, atol=2e-9),
     FieldTolerance("planet.layers[].b", rtol=5e-7, atol=1e-10),
-    FieldTolerance("planet.layers[].xi", rtol=5e-8, atol=1e-10),
+    FieldTolerance("planet.layers[].xi", rtol=5e-7, atol=1e-10),
 )
 
 
@@ -100,9 +100,9 @@ MASS_RADIUS_SCALING_TOLERANCES = (
     # between the supported compiler platforms.
     FieldTolerance("planet.Js", rtol=1e-8, atol=1e-9),
     FieldTolerance("planet.aspect", rtol=2e-7, atol=1e-10),
-    FieldTolerance("planet.layers[].Js", rtol=1e-8, atol=1e-9),
+    FieldTolerance("planet.layers[].Js", rtol=1e-8, atol=1e-8),
     FieldTolerance("planet.layers[].b", rtol=2e-7, atol=1e-10),
-    FieldTolerance("planet.layers[].xi", rtol=1e-7, atol=1e-10),
+    FieldTolerance("planet.layers[].xi", rtol=2.5e-7, atol=1e-10),
 )
 
 

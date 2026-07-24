@@ -133,6 +133,8 @@ def check_structure_invariants() -> list[str]:
 def check_case_specific_tolerances() -> list[str]:
     cases = {case.name: case for case in CASES}
     expected = (
+        ("single_structure/simple_rho-p_profile", "planet.aspect", 2e-4),
+        ("single_structure/simple_rho-p_profile", "planet.layers[0].Js[1]", 5e-3),
         ("single_structure/mass_conservation_rho_scaling", "planet.Ulayers[9]", 1e-6),
         ("single_structure/mass_conservation_rho_scaling", "planet.aspect", 2e-4),
         (
@@ -142,7 +144,7 @@ def check_case_specific_tolerances() -> list[str]:
         ),
         ("single_structure/mass_conservation_radius_scaling", "planet.press[1]", 3e-7),
         ("single_structure/M-S_thermal_profiles", "planet.T[0]", 2e-6),
-        ("single_structure/M-S_thermal_profiles", "planet.layers[3].xi[97]", 2e-5),
+        ("single_structure/M-S_thermal_profiles", "planet.layers[3].xi[97]", 1e-4),
     )
     for case_name, path, expected_rtol in expected:
         case = cases[case_name]

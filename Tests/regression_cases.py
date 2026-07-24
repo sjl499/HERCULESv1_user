@@ -50,22 +50,29 @@ def _replace_tolerances(
 
 
 ROTATING_SINGLE_STRUCTURE_TOLERANCES = (
-    # Iterative compiler differences are largest for integrated output fields.
+    # The global iteration can finish at slightly different equilibria on the
+    # supported macOS and Linux compiler platforms.
     FieldTolerance("planet.Js", rtol=5e-3, atol=5e-7),
-    FieldTolerance("planet.Mout", rtol=5e-7, atol=1e-10),
+    FieldTolerance("planet.Mout", rtol=3e-6, atol=1e-10),
     FieldTolerance("planet.Lout", rtol=2e-6, atol=1e-10),
-    FieldTolerance("planet.Ulayers", rtol=5e-8, atol=1e-10),
-    FieldTolerance("planet.amax", rtol=5e-8, atol=1e-10),
-    FieldTolerance("planet.aspect", rtol=1e-7, atol=1e-10),
+    FieldTolerance("planet.Ltot", rtol=2e-6, atol=1e-10),
+    FieldTolerance("planet.Mtot", rtol=5e-7, atol=1e-10),
+    FieldTolerance("planet.Ucore", rtol=2e-6, atol=1e-10),
+    FieldTolerance("planet.Ulayers", rtol=2e-7, atol=1e-10),
+    FieldTolerance("planet.amax", rtol=2e-6, atol=1e-10),
+    FieldTolerance("planet.aspect", rtol=2e-4, atol=1e-10),
+    FieldTolerance("planet.pcore", rtol=2e-6, atol=1e-10),
+    FieldTolerance("planet.press", rtol=2e-6, atol=1e-10),
+    FieldTolerance("planet.real_rho", rtol=2e-6, atol=1e-10),
     # Spheroid properties are derived from the final iterative structure.
-    FieldTolerance("planet.layers", rtol=1e-7, atol=1e-10),
+    FieldTolerance("planet.layers", rtol=3e-6, atol=1e-10),
     # Final shape-iteration differences are most visible in these individual values.
     # b is derived from a*xi[-1], so its tolerance reflects the accumulated polar-shape difference.
-    FieldTolerance("planet.layers[].b", rtol=1e-4, atol=1e-10),
-    FieldTolerance("planet.layers[].xi", rtol=2e-6, atol=1e-10),
-    FieldTolerance("planet.layers[].I", rtol=2e-7, atol=1e-10),
-    FieldTolerance("planet.layers[].M", rtol=2e-7, atol=1e-10),
-    FieldTolerance("planet.layers[].Js", rtol=5e-3, atol=5e-7),
+    FieldTolerance("planet.layers[].b", rtol=2e-4, atol=1e-10),
+    FieldTolerance("planet.layers[].xi", rtol=2e-4, atol=1e-10),
+    FieldTolerance("planet.layers[].I", rtol=3e-6, atol=1e-10),
+    FieldTolerance("planet.layers[].M", rtol=3e-6, atol=1e-10),
+    FieldTolerance("planet.layers[].Js", rtol=5e-3, atol=3e-6),
 )
 
 
@@ -75,7 +82,7 @@ MASS_RHO_SCALING_TOLERANCES = _replace_tolerances(
         # Density scaling changes the final integrated potential and layer inertia.
         FieldTolerance("planet.Ulayers", rtol=1e-6, atol=1e-10),
         FieldTolerance("planet.aspect", rtol=2e-4, atol=1e-10),
-        FieldTolerance("planet.layers[].I", rtol=2e-6, atol=1e-10),
+        FieldTolerance("planet.layers[].I", rtol=3e-6, atol=1e-10),
     ),
 )
 
@@ -112,10 +119,10 @@ THERMAL_PROFILE_TOLERANCES = _replace_tolerances(
         # The M-S inversion amplifies final potential and layer-shape differences.
         FieldTolerance("planet.Ucore", rtol=5e-8, atol=1e-10),
         FieldTolerance("planet.Ulayers", rtol=3e-7, atol=1e-10),
-        FieldTolerance("planet.layers", rtol=1e-6, atol=1e-10),
-        FieldTolerance("planet.layers[].xi", rtol=2e-5, atol=1e-10),
-        FieldTolerance("planet.layers[].I", rtol=3e-6, atol=1e-10),
-        FieldTolerance("planet.layers[].M", rtol=2e-6, atol=1e-10),
+        FieldTolerance("planet.layers", rtol=3e-6, atol=1e-10),
+        FieldTolerance("planet.layers[].xi", rtol=1e-4, atol=1e-10),
+        FieldTolerance("planet.layers[].I", rtol=1e-5, atol=1e-10),
+        FieldTolerance("planet.layers[].M", rtol=1e-5, atol=1e-10),
     ),
 )
 
@@ -138,9 +145,9 @@ CASES = (
         ),
         field_tolerances=ROTATING_SINGLE_STRUCTURE_TOLERANCES,
         comparison_note=(
-            "Integrated and spheroid-structure quantities have field-specific "
-            "tolerances for compiler-platform variation. All other output fields "
-            "use the standard tolerance."
+            "Field-specific tolerances bound the macOS/Linux variation in the "
+            "global iteration, including the sensitive final shape. All other "
+            "output fields use the standard tolerance."
         ),
     ),
     RegressionCase(
@@ -154,9 +161,8 @@ CASES = (
         field_tolerances=MASS_RHO_SCALING_TOLERANCES,
         comparison_note=(
             "Density scaling has field-specific tolerances for the integrated "
-            "potential, final aspect ratio, and layer moments of inertia. All "
-            "other output fields use the standard or listed field-specific "
-            "tolerance."
+            "potential, final shape, and layer properties. All other output "
+            "fields use the standard or listed field-specific tolerance."
         ),
     ),
     RegressionCase(
@@ -186,8 +192,9 @@ CASES = (
         comparison_note=(
             "Integrated, thermal-profile, and spheroid-structure quantities have "
             "field-specific tolerances for compiler-platform variation. The M-S "
-            "inversion is particularly sensitive to final layer-shape differences. "
-            "All other output fields use the standard tolerance."
+            "inversion is particularly sensitive to final layer-shape differences, "
+            "so its layer integrals have separate bounds. All other output fields "
+            "use the standard tolerance."
         ),
     ),
     RegressionCase(

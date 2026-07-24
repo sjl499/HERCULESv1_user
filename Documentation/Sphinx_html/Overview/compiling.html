@@ -238,52 +238,76 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>5e-07</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.Mout</p></td>
-<td><p>5e-07</p></td>
+<td><p>3e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.Lout</p></td>
 <td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-even"><td><p>planet.Ulayers</p></td>
-<td><p>5e-08</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-odd"><td><p>planet.amax</p></td>
-<td><p>5e-08</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-even"><td><p>planet.aspect</p></td>
-<td><p>1e-07</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-odd"><td><p>planet.layers</p></td>
-<td><p>1e-07</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-even"><td><p>planet.layers[].b</p></td>
-<td><p>0.0001</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-odd"><td><p>planet.layers[].xi</p></td>
+<tr class="row-even"><td><p>planet.Ltot</p></td>
 <td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-even"><td><p>planet.layers[].I</p></td>
+<tr class="row-odd"><td><p>planet.Mtot</p></td>
+<td><p>5e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.Ucore</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.Ulayers</p></td>
 <td><p>2e-07</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-even"><td><p>planet.amax</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.aspect</p></td>
+<td><p>0.0002</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.pcore</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.press</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.real_rho</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers</p></td>
+<td><p>3e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.layers[].b</p></td>
+<td><p>0.0002</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].xi</p></td>
+<td><p>0.0002</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.layers[].I</p></td>
+<td><p>3e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
 <tr class="row-odd"><td><p>planet.layers[].M</p></td>
-<td><p>2e-07</p></td>
+<td><p>3e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.layers[].Js</p></td>
 <td><p>0.005</p></td>
-<td><p>5e-07</p></td>
+<td><p>3e-06</p></td>
 </tr>
 </tbody>
 </table>
-<p>Integrated and spheroid-structure quantities have field-specific tolerances for compiler-platform variation. All other output fields use the standard tolerance.</p>
+<p>Field-specific tolerances bound the macOS/Linux variation in the global iteration, including the sensitive final shape. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_rho_scaling</span></code></dt><dd><p>An 11-layer, two-material single structure that tests mass conservation by scaling the density of the spheroids (flag_Mconc=1), using rho-p profiles for forsterite and iron.</p>
@@ -305,52 +329,76 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>5e-07</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.Mout</p></td>
-<td><p>5e-07</p></td>
+<td><p>3e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.Lout</p></td>
 <td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-even"><td><p>planet.Ulayers</p></td>
+<tr class="row-even"><td><p>planet.Ltot</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.Mtot</p></td>
+<td><p>5e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.Ucore</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.Ulayers</p></td>
 <td><p>1e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-odd"><td><p>planet.amax</p></td>
-<td><p>5e-08</p></td>
+<tr class="row-even"><td><p>planet.amax</p></td>
+<td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-even"><td><p>planet.aspect</p></td>
+<tr class="row-odd"><td><p>planet.aspect</p></td>
 <td><p>0.0002</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-even"><td><p>planet.pcore</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.press</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.real_rho</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
 <tr class="row-odd"><td><p>planet.layers</p></td>
-<td><p>1e-07</p></td>
+<td><p>3e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.layers[].b</p></td>
-<td><p>0.0001</p></td>
+<td><p>0.0002</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.layers[].xi</p></td>
-<td><p>2e-06</p></td>
+<td><p>0.0002</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.layers[].I</p></td>
-<td><p>2e-06</p></td>
+<td><p>3e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.layers[].M</p></td>
-<td><p>2e-07</p></td>
+<td><p>3e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.layers[].Js</p></td>
 <td><p>0.005</p></td>
-<td><p>5e-07</p></td>
+<td><p>3e-06</p></td>
 </tr>
 </tbody>
 </table>
-<p>Density scaling has field-specific tolerances for the integrated potential, final aspect ratio, and layer moments of inertia. All other output fields use the standard or listed field-specific tolerance.</p>
+<p>Density scaling has field-specific tolerances for the integrated potential, final shape, and layer properties. All other output fields use the standard or listed field-specific tolerance.</p>
 <p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_radius_scaling</span></code></dt><dd><p>An 11-layer, two-material single structure that tests mass conservation by scaling the radius of the spheroids (flag_Mconc=2), using rho-p profiles for forsterite and iron.</p>
@@ -379,24 +427,48 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-even"><td><p>planet.Ulayers</p></td>
-<td><p>1e-07</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-odd"><td><p>planet.amax</p></td>
+<tr class="row-even"><td><p>planet.Ltot</p></td>
 <td><p>5e-08</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-even"><td><p>planet.aspect</p></td>
-<td><p>1e-06</p></td>
+<tr class="row-odd"><td><p>planet.Mtot</p></td>
+<td><p>5e-07</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-odd"><td><p>planet.layers</p></td>
+<tr class="row-even"><td><p>planet.Ucore</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.Ulayers</p></td>
 <td><p>1e-07</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-even"><td><p>planet.amax</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.aspect</p></td>
+<td><p>1e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.pcore</p></td>
+<td><p>1e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.press</p></td>
+<td><p>3e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.real_rho</p></td>
+<td><p>1e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers</p></td>
+<td><p>3e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
 <tr class="row-even"><td><p>planet.layers[].b</p></td>
-<td><p>0.0001</p></td>
+<td><p>0.0002</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.layers[].xi</p></td>
@@ -413,26 +485,10 @@ Material masses and structural consistency checks remain strict and are not incl
 </tr>
 <tr class="row-even"><td><p>planet.layers[].Js</p></td>
 <td><p>0.005</p></td>
-<td><p>5e-07</p></td>
+<td><p>3e-06</p></td>
 </tr>
-<tr class="row-odd"><td><p>planet.Ltot</p></td>
-<td><p>5e-08</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-even"><td><p>planet.layers[].Vol</p></td>
+<tr class="row-odd"><td><p>planet.layers[].Vol</p></td>
 <td><p>1e-06</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-odd"><td><p>planet.pcore</p></td>
-<td><p>1e-07</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-even"><td><p>planet.press</p></td>
-<td><p>3e-07</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-odd"><td><p>planet.real_rho</p></td>
-<td><p>1e-07</p></td>
 <td><p>1e-10</p></td>
 </tr>
 </tbody>
@@ -466,41 +522,65 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-even"><td><p>planet.Ulayers</p></td>
-<td><p>3e-07</p></td>
+<tr class="row-even"><td><p>planet.Ltot</p></td>
+<td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-odd"><td><p>planet.amax</p></td>
+<tr class="row-odd"><td><p>planet.Mtot</p></td>
+<td><p>5e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.Ucore</p></td>
 <td><p>5e-08</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-even"><td><p>planet.aspect</p></td>
-<td><p>1e-07</p></td>
+<tr class="row-odd"><td><p>planet.Ulayers</p></td>
+<td><p>3e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.amax</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.aspect</p></td>
+<td><p>0.0002</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.pcore</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.press</p></td>
+<td><p>2e-06</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.real_rho</p></td>
+<td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.layers</p></td>
-<td><p>1e-06</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-even"><td><p>planet.layers[].b</p></td>
-<td><p>0.0001</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-odd"><td><p>planet.layers[].xi</p></td>
-<td><p>2e-05</p></td>
-<td><p>1e-10</p></td>
-</tr>
-<tr class="row-even"><td><p>planet.layers[].I</p></td>
 <td><p>3e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-even"><td><p>planet.layers[].b</p></td>
+<td><p>0.0002</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].xi</p></td>
+<td><p>0.0001</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.layers[].I</p></td>
+<td><p>1e-05</p></td>
+<td><p>1e-10</p></td>
+</tr>
 <tr class="row-odd"><td><p>planet.layers[].M</p></td>
-<td><p>2e-06</p></td>
+<td><p>1e-05</p></td>
 <td><p>1e-10</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.layers[].Js</p></td>
 <td><p>0.005</p></td>
-<td><p>5e-07</p></td>
+<td><p>3e-06</p></td>
 </tr>
 <tr class="row-odd"><td><p>planet.E</p></td>
 <td><p>5e-07</p></td>
@@ -518,13 +598,9 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>2e-06</p></td>
 <td><p>1e-10</p></td>
 </tr>
-<tr class="row-odd"><td><p>planet.Ucore</p></td>
-<td><p>5e-08</p></td>
-<td><p>1e-10</p></td>
-</tr>
 </tbody>
 </table>
-<p>Integrated, thermal-profile, and spheroid-structure quantities have field-specific tolerances for compiler-platform variation. The M-S inversion is particularly sensitive to final layer-shape differences. All other output fields use the standard tolerance.</p>
+<p>Integrated, thermal-profile, and spheroid-structure quantities have field-specific tolerances for compiler-platform variation. The M-S inversion is particularly sensitive to final layer-shape differences, so its layer integrals have separate bounds. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/initialization_from_structure</span></code></dt><dd><p>Testing the initialization of a body from a previous HERCULES file. Uses standard output from mass_conservation_radius_scaling test but setting different AM</p>

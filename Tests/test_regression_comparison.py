@@ -155,10 +155,11 @@ def check_case_specific_tolerances() -> list[str]:
 
 
 def check_optional_reference_outputs() -> list[str]:
-    case = next(case for case in CASES if case.name == "Arrays/AM_array_CoRoL_find")
-    reference_names = {
-        path.name for path in (case.path / "Output_ref").iterdir() if path.is_file()
-    }
+    case = SimpleNamespace(
+        name="optional-output example",
+        optional_reference_outputs=("optional_final",),
+    )
+    reference_names = {"required_final", "optional_final"}
     actual_names = reference_names - set(case.optional_reference_outputs)
     failures = output_name_failures(
         case,
@@ -175,7 +176,7 @@ def check_optional_reference_outputs() -> list[str]:
         actual_names,
         update_references=True,
     )
-    if not any("L2.80625" in failure for failure in failures):
+    if not any("optional_final" in failure for failure in failures):
         return ["Allowed a missing optional structure while updating references"]
 
     failures = output_name_failures(

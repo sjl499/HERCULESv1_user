@@ -9,25 +9,26 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from run_regression_tests import read_hercules_output
+from regression_cases import CASES, RegressionCase
+from run_regression_tests import read_hercules_output, reference_files
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EXECUTABLE = REPO_ROOT / "Source_code" / "hercules"
-BASE_CASE = (
-    REPO_ROOT
-    / "Tests"
-    / "single_structure"
-    / "simple_rho-p_profile"
+def validation_case(tag: str) -> RegressionCase:
+    """Return the one regression case registered for an input-validation role."""
+    matches = [case for case in CASES if tag in case.validation_tags]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one regression case tagged {tag!r}, found {len(matches)}")
+    return matches[0]
+
+
+BASE_CASE = validation_case("input_validation_baseline")
+BASE_INPUT = BASE_CASE.path / BASE_CASE.input_file
+MASS_CONSERVATION_CASE = validation_case("input_validation_mass_conservation")
+MASS_CONSERVATION_INPUT = (
+    MASS_CONSERVATION_CASE.path / MASS_CONSERVATION_CASE.input_file
 )
-BASE_INPUT = BASE_CASE / "HERCULES_input.yml"
-MASS_CONSERVATION_CASE = (
-    REPO_ROOT
-    / "Tests"
-    / "single_structure"
-    / "mass_conservation_rho_scaling"
-)
-MASS_CONSERVATION_INPUT = MASS_CONSERVATION_CASE / "HERCULES_input.yml"
 MATERIAL_LAY_PATTERN = re.compile(
     r"(?m)^(?P<indent>[ \t]*)material_lay:[ \t]*\[(?P<values>[^\]]+)\]"
     r"(?P<comment>[ \t]*(?:#.*)?)$"
@@ -35,14 +36,34 @@ MATERIAL_LAY_PATTERN = re.compile(
 NMATERIAL_PATTERN = re.compile(
     r"(?m)^[ \t]*Nmaterial:[ \t]*(?P<count>\d+)[ \t]*(?:#.*)?$"
 )
+SCALAR_PATTERN = re.compile(
+    r"(?m)^(?P<indent>[ \t]*)(?P<key>[A-Za-z_][A-Za-z0-9_]*):[ \t]*"
+    r"(?P<value>[^#\r\n]*?)(?P<comment>[ \t]*(?:#.*)?)$"
+)
 
 
-def input_with_replacement(original: str, replacement: str) -> str:
-    """Return the basic input with one exact text replacement."""
-    input_text = BASE_INPUT.read_text()
-    if input_text.count(original) != 1:
-        raise ValueError(f"Expected one '{original}' entry in {BASE_INPUT}")
-    return input_text.replace(original, replacement, 1)
+def scalar_match(input_text: str, key: str, source: Path) -> re.Match[str]:
+    """Return the uniquely defined scalar entry for ``key`` in an input file."""
+    matches = [match for match in SCALAR_PATTERN.finditer(input_text) if match["key"] == key]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one {key!r} entry in {source}, found {len(matches)}")
+    return matches[0]
+
+
+def replace_input_scalar(input_text: str, key: str, value: str, source: Path) -> str:
+    """Replace a scalar input value without depending on its previous value."""
+    match = scalar_match(input_text, key, source)
+    replacement = f"{match['indent']}{key}:    {value}{match['comment']}"
+    return input_text[: match.start()] + replacement + input_text[match.end() :]
+
+
+def insert_input_scalar_after(
+    input_text: str, anchor_key: str, key: str, value: str, source: Path
+) -> str:
+    """Insert an optional scalar using the indentation of a neighbouring entry."""
+    match = scalar_match(input_text, anchor_key, source)
+    addition = f"\n{match['indent']}{key}:    {value}"
+    return input_text[: match.end()] + addition + input_text[match.end() :]
 
 
 def input_with_too_short_material_lay() -> tuple[str, str, int]:
@@ -73,25 +94,43 @@ def input_with_too_short_material_lay() -> tuple[str, str, int]:
 
 def input_for_restart(start_file: str | None = None) -> str:
     """Return the basic input with restart initialization selected."""
-    original = "    flag_start:    0"
-    replacement = "    flag_start:    1"
+    input_text = replace_input_scalar(BASE_INPUT.read_text(), "flag_start", "1", BASE_INPUT)
     if start_file is not None:
-        replacement += f"\n    start_file:    {start_file}"
-    return input_with_replacement(original, replacement)
+        input_text = insert_input_scalar_after(
+            input_text,
+            "flag_start",
+            "start_file",
+            start_file,
+            BASE_INPUT,
+        )
+    return input_text
 
 
 def run_hercules(
-    workdir: Path, input_file: str = "HERCULES_input.yml"
+    workdir: Path, case: RegressionCase, input_file: str | None = None
 ) -> subprocess.CompletedProcess[str]:
     """Run HERCULES with the input in the supplied working directory."""
     return subprocess.run(
-        [str(EXECUTABLE), "-if", input_file, "-iv", "2"],
+        [str(EXECUTABLE), "-if", input_file or case.input_file, "-iv", case.input_version],
         cwd=workdir,
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=False,
     )
+
+
+def copy_case_support_files(case: RegressionCase, workdir: Path) -> None:
+    """Copy the files a validation fixture needs apart from its input and outputs."""
+    excluded_names = {case.input_file, "Output", "Output_ref", "_last_test_run", "hercules"}
+    for item in case.path.iterdir():
+        if item.name in excluded_names or item.name.endswith("~"):
+            continue
+        target = workdir / item.name
+        if item.is_dir():
+            shutil.copytree(item, target)
+        elif item.is_file():
+            shutil.copy2(item, target)
 
 
 def require_clean_failure(
@@ -117,7 +156,7 @@ def require_clean_failure(
 def check_missing_input_file(workdir: Path) -> None:
     """Check that a missing input file fails before file parsing."""
     missing_input = "missing_input.yml"
-    result = run_hercules(workdir, missing_input)
+    result = run_hercules(workdir, BASE_CASE, missing_input)
     require_clean_failure(
         result,
         f"Error opening parameter file '{missing_input}'.",
@@ -127,14 +166,13 @@ def check_missing_input_file(workdir: Path) -> None:
 
 def check_malformed_scalar(workdir: Path) -> None:
     """Check that an invalid scalar value is a fatal parser error."""
-    input_path = workdir / "HERCULES_input.yml"
+    input_path = workdir / BASE_CASE.input_file
     input_path.write_text(
-        input_with_replacement(
-            "    flag_run_mode:    0",
-            "    flag_run_mode:    not_an_int",
+        replace_input_scalar(
+            BASE_INPUT.read_text(), "flag_run_mode", "not_an_int", BASE_INPUT
         )
     )
-    result = run_hercules(workdir)
+    result = run_hercules(workdir, BASE_CASE)
     require_clean_failure(
         result,
         "Tried parsing int 'Main:flag_run_mode' but found 'not_an_int'",
@@ -144,10 +182,10 @@ def check_malformed_scalar(workdir: Path) -> None:
 
 def check_too_short_array(workdir: Path) -> None:
     """Check that arrays with too few entries are fatal parser errors."""
-    input_path = workdir / "HERCULES_input.yml"
+    input_path = workdir / BASE_CASE.input_file
     input_text, too_short_value, nmaterial = input_with_too_short_material_lay()
     input_path.write_text(input_text)
-    result = run_hercules(workdir)
+    result = run_hercules(workdir, BASE_CASE)
     require_clean_failure(
         result,
         (
@@ -160,9 +198,9 @@ def check_too_short_array(workdir: Path) -> None:
 
 def check_missing_start_file(workdir: Path) -> None:
     """Check that restart initialization requires a start file."""
-    input_path = workdir / "HERCULES_input.yml"
+    input_path = workdir / BASE_CASE.input_file
     input_path.write_text(input_for_restart())
-    result = run_hercules(workdir)
+    result = run_hercules(workdir, BASE_CASE)
 
     expected_error = (
         "HERCULES error: Initialization:start_file must be specified when "
@@ -179,17 +217,16 @@ def check_missing_start_file(workdir: Path) -> None:
 def check_supplied_start_file(workdir: Path) -> None:
     """Check that a supplied start file is retained and used."""
     restart_name = "restart_structure"
-    reference_files = list((BASE_CASE / "Output_ref").glob("*_final"))
-    if len(reference_files) != 1:
-        raise ValueError(f"Expected one final reference output in {BASE_CASE / 'Output_ref'}")
+    final_references = [path for path in reference_files(BASE_CASE) if path.name.endswith("_final")]
+    if len(final_references) != 1:
+        raise ValueError(f"Expected one final reference output in {BASE_CASE.path / 'Output_ref'}")
 
-    shutil.copy2(reference_files[0], workdir / restart_name)
-    for eos_file in BASE_CASE.glob("HERCULES_EOS_*.txt"):
-        shutil.copy2(eos_file, workdir / eos_file.name)
+    shutil.copy2(final_references[0], workdir / restart_name)
+    copy_case_support_files(BASE_CASE, workdir)
     (workdir / "Output").mkdir()
-    (workdir / "HERCULES_input.yml").write_text(input_for_restart(restart_name))
+    (workdir / BASE_CASE.input_file).write_text(input_for_restart(restart_name))
 
-    result = run_hercules(workdir)
+    result = run_hercules(workdir, BASE_CASE)
     if result.returncode != 0 or result.stderr.strip():
         raise AssertionError(
             f"Valid start file returned {result.returncode}, expected a quiet success\n"
@@ -209,16 +246,12 @@ def check_supplied_start_file(workdir: Path) -> None:
 
 def check_main_iteration_limit(workdir: Path) -> None:
     """Check that an exhausted main iteration limit is a fatal error."""
-    for eos_file in BASE_CASE.glob("HERCULES_EOS_*.txt"):
-        shutil.copy2(eos_file, workdir / eos_file.name)
+    copy_case_support_files(BASE_CASE, workdir)
     (workdir / "Output").mkdir()
-    (workdir / "HERCULES_input.yml").write_text(
-        input_with_replacement(
-            "    nint_max:    500",
-            "    nint_max:    0",
-        )
+    (workdir / BASE_CASE.input_file).write_text(
+        replace_input_scalar(BASE_INPUT.read_text(), "nint_max", "0", BASE_INPUT)
     )
-    result = run_hercules(workdir)
+    result = run_hercules(workdir, BASE_CASE)
     require_clean_failure(
         result,
         "HERCULES error: Main structure iteration did not converge",
@@ -228,17 +261,17 @@ def check_main_iteration_limit(workdir: Path) -> None:
 
 def check_mass_iteration_limit(workdir: Path) -> None:
     """Check that an exhausted mass/AM iteration limit is a fatal error."""
-    for eos_file in MASS_CONSERVATION_CASE.glob("HERCULES_EOS_*.txt"):
-        shutil.copy2(eos_file, workdir / eos_file.name)
+    copy_case_support_files(MASS_CONSERVATION_CASE, workdir)
     (workdir / "Output").mkdir()
-    input_text = MASS_CONSERVATION_INPUT.read_text()
-    original = "    xi_nint_max:    500"
-    if input_text.count(original) != 1:
-        raise ValueError(f"Expected one '{original}' entry in {MASS_CONSERVATION_INPUT}")
-    (workdir / "HERCULES_input.yml").write_text(
-        input_text.replace(original, "    xi_nint_max:    0", 1)
+    (workdir / MASS_CONSERVATION_CASE.input_file).write_text(
+        replace_input_scalar(
+            MASS_CONSERVATION_INPUT.read_text(),
+            "xi_nint_max",
+            "0",
+            MASS_CONSERVATION_INPUT,
+        )
     )
-    result = run_hercules(workdir)
+    result = run_hercules(workdir, MASS_CONSERVATION_CASE)
     require_clean_failure(
         result,
         "HERCULES error: Mass/AM iteration did not converge",

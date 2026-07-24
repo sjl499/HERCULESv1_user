@@ -10,6 +10,11 @@ This builds the current HERCULES executable, checks input validation, runs each
 calculation in a temporary directory, and compares its output with the files in
 the case's `Output_ref` directory. Successful calculations must not write to
 standard error. Output files are read with `Python_scripts/HERCULES_structures.py`.
+After each regression calculation, the runner reports the largest absolute and
+relative numerical differences found between the generated and reference
+outputs. These diagnostics are printed whether the comparison passes or fails;
+if no numerical output can be compared, the runner reports the reason instead.
+They do not change the configured pass/fail tolerances.
 Floating-point values normally use a relative tolerance of `1e-8` and an
 absolute tolerance of `1e-10`. A case may define a documented exception for
 detailed output comparisons when an iterative calculation is known to be

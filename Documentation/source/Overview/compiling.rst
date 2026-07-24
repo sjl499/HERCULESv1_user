@@ -99,6 +99,7 @@ With the ``hercules-build`` environment active, run all tests from the top-level
 This builds the current executable before running the calculations.
 Focused tests of EOS interpolation bounds, multiple branches, M-S thermal-profile validation, and conditional input requirements are run before the regression calculations.
 Successful regression calculations must not write warnings or other messages to standard error.
+After every regression calculation, the runner prints the largest absolute and relative numerical differences between the generated and reference outputs. This is reported for both passing and failing comparisons; when no numerical output can be compared, the runner reports the reason instead. These diagnostics do not change the configured pass/fail tolerances.
 A single test can be run by passing its name to the test runner, for example
 
 .. code:: bash

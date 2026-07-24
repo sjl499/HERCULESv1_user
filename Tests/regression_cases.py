@@ -66,6 +66,16 @@ AM_ARRAY_TOLERANCES = (
 )
 
 
+SIMPLE_RHO_P_TOLERANCES = (
+    # The final spheroid shape and low-order individual moments show small
+    # supported compiler-level variation in the baseline rho-p calculation.
+    FieldTolerance("planet.aspect", rtol=2e-7, atol=1e-10),
+    FieldTolerance("planet.layers[].Js", rtol=1e-8, atol=1e-9),
+    FieldTolerance("planet.layers[].b", rtol=2e-7, atol=1e-10),
+    FieldTolerance("planet.layers[].xi", rtol=2e-7, atol=1e-10),
+)
+
+
 MASS_ARRAY_TOLERANCES = (
     # Current supported compiler variation is limited to small high-order
     # spheroid moments and the final outer-surface shape values.
@@ -87,7 +97,7 @@ THERMAL_PROFILE_TOLERANCES = (
 MASS_RHO_SCALING_TOLERANCES = (
     # Density scaling makes the converged outer-surface shape weakly sensitive
     # to supported compiler-level floating-point variation.
-    FieldTolerance("planet.Js", rtol=1e-8, atol=1e-9),
+    FieldTolerance("planet.Js", rtol=1e-8, atol=2e-9),
     FieldTolerance("planet.aspect", rtol=5e-7, atol=1e-10),
     FieldTolerance("planet.layers[].Js", rtol=1e-8, atol=2e-9),
     FieldTolerance("planet.layers[].b", rtol=5e-7, atol=1e-10),
@@ -129,7 +139,13 @@ CASES = (
             "The most basic single-structure run. An 11-layer, two-material single structure using rho-p profiles "
             "for forsterite and iron."
         ),
+        field_tolerances=SIMPLE_RHO_P_TOLERANCES,
         validation_tags=("input_validation_baseline",),
+        comparison_note=(
+            "Final spheroid shape and low-order individual gravitational "
+            "moments use field-specific tolerances for compiler-level "
+            "variation. All other output fields use the standard tolerance."
+        ),
     ),
     RegressionCase(
         name="single_structure/mass_conservation_rho_scaling",

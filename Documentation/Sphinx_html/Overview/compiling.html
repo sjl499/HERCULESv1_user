@@ -235,8 +235,25 @@ Material masses and structural consistency checks remain strict and are not incl
 <td><p>1e-08</p></td>
 <td><p>1e-10</p></td>
 </tr>
+<tr class="row-odd"><td><p>planet.aspect</p></td>
+<td><p>2e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.layers[].Js</p></td>
+<td><p>1e-08</p></td>
+<td><p>1e-09</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].b</p></td>
+<td><p>2e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.layers[].xi</p></td>
+<td><p>2e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
 </tbody>
 </table>
+<p>Final spheroid shape and low-order individual gravitational moments use field-specific tolerances for compiler-level variation. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 required reference outputs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/mass_conservation_rho_scaling</span></code></dt><dd><p>A 7-layer, two-material single structure that tests mass conservation by scaling the density of the spheroids (flag_Mconc=1), using rho-p profiles for forsterite and iron.</p>
@@ -255,7 +272,7 @@ Material masses and structural consistency checks remain strict and are not incl
 </tr>
 <tr class="row-odd"><td><p>planet.Js</p></td>
 <td><p>1e-08</p></td>
-<td><p>1e-09</p></td>
+<td><p>2e-09</p></td>
 </tr>
 <tr class="row-even"><td><p>planet.aspect</p></td>
 <td><p>5e-07</p></td>

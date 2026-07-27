@@ -238,7 +238,7 @@ double planet::calc_Q(double calc_r, int ind_mu, int ind_layer)
   //Initialise the potential
   double Q=0.0;
 
-  Q=(pow(layers[ind_layer].xi[ind_mu]*layers[ind_layer].a,2.0)*pow(layers[ind_layer].omega,2)*(1.0-Plegendre[1][ind_mu]))/3.0;
+  Q=(pow(calc_r,2.0)*pow(layers[ind_layer].omega,2)*(1.0-Plegendre[1][ind_mu]))/3.0;
 
   return Q;
   

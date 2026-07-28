@@ -9,7 +9,7 @@ This page describes the code-level flow through the HERCULES executable.
 It complements the :ref:`numerical algorithm <SecNumAlgo>` page, which describes the physical and numerical method used to find the equilibrium structure.
 
 The top-level routines are deliberately simple roots for the larger workflows.
-The ``main`` function handles command-line options and run-mode selection, ``initialisation`` prepares the starting structure, and ``itterate`` advances the structure toward equilibrium.
+The ``main`` function handles command-line options and run-mode selection, ``initialisation`` prepares the starting structure, and ``iterate`` advances the structure toward equilibrium.
 
 .. _HUG-fig-program-flow:
 
@@ -59,7 +59,7 @@ The ``Main:flag_run_mode`` option controls how many structures are calculated.
 
 ``Main:flag_run_mode = 0``
    Find a single equilibrium structure.
-   The executable calls ``itterate`` once and writes the final binary output.
+   The executable calls ``iterate`` once and writes the final binary output.
 
 ``Main:flag_run_mode = 1``
    Calculate an array of structures with different target AM.
@@ -78,7 +78,7 @@ If ``Iteration:flag_array_toll`` is selected, HERCULES can use looser tolerances
 Main iteration
 ---------------------------------------------------------------------------------------------------------
 
-The ``itterate`` function contains the main equilibrium iteration.
+The ``iterate`` function contains the main equilibrium iteration.
 For a single-structure run, it first writes the initial structure to a binary output file.
 It then repeats the following sequence until the convergence criterion is met or the iteration limit is reached:
 
@@ -103,5 +103,5 @@ API reference
 .. doxygenfunction:: initialisation(planet& p, parameters& params)
    :project: hercules
 
-.. doxygenfunction:: itterate(planet& p, parameters& params)
+.. doxygenfunction:: iterate(planet& p, parameters& params)
    :project: hercules

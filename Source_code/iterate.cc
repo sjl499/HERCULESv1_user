@@ -1,18 +1,86 @@
 //SJL: 11/15
 /*
-Function that itterates to find the equilibrium structure in the HERCULES code
+Function that iterates to find the equilibrium structure in the HERCULES code
 */
 
 #include "header.h"
 
+namespace {
 
-void itterate(planet& p, parameters& params) 
+//Check that the final pressure and thermal profile give one valid density per layer
+void validate_final_density_EOS(planet& p, const parameters& params)
 {
-  if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))) {
-    std::cout << "Itterating" << std::endl;
+  std::vector<double> var=std::vector<double>(2,0.0);
+  std::vector<std::string> var_in=std::vector<std::string>(2,"");
+  std::vector<std::string> var_out=std::vector<std::string>(1,"rho");
+  std::vector<double> Mint_material_save=p.Mint_material;
+
+  //Calculate the material mass coordinates needed by M-S thermal profiles
+  bool flag_mass_profile=false;
+  for (int count=0; count<p.Nmaterial; ++count){
+    if (p.thermo_profiles[count].flag_type==1){
+      flag_mass_profile=true;
+      break;
+    }
+  }
+  if (flag_mass_profile){
+    p.calc_Mint_material();
   }
 
-  //print the pre-itteration structure
+  //Repeat each final density request in strict EOS mode without changing the structure
+  for (int count=0; count<p.Nlayer; ++count){
+    int material=p.flag_material[count];
+    var[0]=0.5*(p.press[count]+
+		((count==(p.Nlayer-1)) ? p.pcore : p.press[count+1]));
+
+    switch(p.thermo_profiles[material].flag_type)
+      {
+      case 0:
+	{
+	  var_in[0]="p";
+	  var_in[1]="";
+	  break;
+	}
+      case 1:
+	{
+	  var_in[0]="p";
+	  var_in[1]="S";
+	  if ((count==(p.Nlayer-1))||
+	      (p.flag_material[count]!=p.flag_material[count+1])){
+	    var[1]=p.thermo_profiles[material].calc_S_flag1(
+	      0.5*(p.Mint_material[count]+1.0));
+	  }
+	  else {
+	    var[1]=p.thermo_profiles[material].calc_S_flag1(
+	      0.5*(p.Mint_material[count]+p.Mint_material[count+1]));
+	  }
+	  break;
+	}
+	      default:
+		{
+		  throw std::runtime_error("Unknown thermal profile flag "+
+					   std::to_string(p.thermo_profiles[material].flag_type)+
+					   " for material "+std::to_string(material));
+		}
+	      }
+
+    p.materials[material].calc_var(var,var_in,var_out,false,params.flag_verbosity);
+  }
+
+  //Restore cached output values so validation does not alter the final structure
+  p.Mint_material=Mint_material_save;
+}
+
+}
+
+
+void iterate(planet& p, parameters& params)
+{
+  if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))) {
+    std::cout << "Iterating" << std::endl;
+  }
+
+  //print the pre-iteration structure
   //EDIT FOR ODYSSEY
   if (params.flag_run_mode==0){
     std::ostringstream temp_ostring;
@@ -29,12 +97,12 @@ void itterate(planet& p, parameters& params)
     p.pcore=p.press[p.Nlayer-1]+p.real_rho[p.Nlayer-1]*(p.Ucore-p.Ulayers[p.Nlayer-1]);
 
     //write the structure
-    write_binary_structure(p, params, temp_ostring.str(), params.flag_output_format);
+    write_binary_structure(p, params, temp_ostring.str(), params.flag_output_format,false);
   }
 
-  //set up the column headings for main itteration
+  //set up the column headings for main iteration
   if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))){
-    std::cout << "\t Main Itteration # \t convergence \t a \t aspect \t ellipticity \t l \t omega_rot \t Mass error \t AM error " << std::endl;
+    std::cout << "\t Main Iteration # \t convergence \t a \t aspect \t ellipticity \t l \t omega_rot \t Mass error \t AM error " << std::endl;
   }
   
   //set up the counters and convergence test
@@ -51,10 +119,10 @@ void itterate(planet& p, parameters& params)
   
   ////////////////////////////////////////////////////////////////////////////////////////
   ////////////////////////////////////////////////////////////////////////////////////////
-  //Itteration to find the final stucture
+  //Iteration to find the final stucture
   ////////////////////////////////////////////////////////////////////////////////////////
   ////////////////////////////////////////////////////////////////////////////////////////
-  //itterate until reach max itterations or convergence
+  //iterate until reach max iterations or convergence
   double X, X_temp, dXdxi;
   double xi_step;
   double xi_old;
@@ -103,6 +171,18 @@ void itterate(planet& p, parameters& params)
 	    ++xi_counter;
 
 	  }
+	if (!std::isfinite(xi_converge)){
+	  std::ostringstream error;
+	  error << "Shape iteration became non-finite for layer " << l
+		<< " and mu index " << i << " after " << xi_counter
+		<< " steps";
+	  throw iteration_convergence_error(error.str());
+	}
+	if ((xi_converge>params.xi_toll)&&(params.flag_verbosity>1)){
+	  std::cout << "Shape iteration reached xi_nint_max for layer " << l
+		    << " and mu index " << i << ": residual " << xi_converge
+		    << " exceeds xi_toll " << params.xi_toll << std::endl;
+	}
       }
     } //out of xi while loop
 
@@ -137,7 +217,15 @@ void itterate(planet& p, parameters& params)
       p.layers[count].calc_Js(p.Plegendre);
     }
 
-    //calculate the new equitorial gravity
+    //For a fixed rotation rate, update the AM for the new shape
+    if ((params.flag_Mconc==0)&&(params.flag_Lconc==0)){
+      for (int count=0; count<p.Nlayer; ++count){
+	p.layers[count].calc_I(p.Plegendre);
+      }
+      p.calc_Ltot();
+    }
+
+    //calculate the new equatorial gravity
     for (int count=0; count<p.Nlayer; ++count){
       p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
       p.Ulayers[count]+=p.calc_Q(p.layers[count].a, 0, count);
@@ -145,7 +233,7 @@ void itterate(planet& p, parameters& params)
 
 
     ////////////////////////////////////////////////////////////////////////////////////
-    //3) Second major section to itterate to conserve mass and AM
+    //3) Second major section to iterate to conserve mass and AM
     ///////////////////////////////////////////////////////////////////////////////////
 
     ////////////////////////////////////////////////
@@ -169,12 +257,12 @@ void itterate(planet& p, parameters& params)
       //4) Loop until the pressure and rotation profile converges
       ///////////////////////////////////////////////////////////////////////////////////
 
-       //set up the column headings for mass itteration
+       //set up the column headings for mass iteration
       if (((params.flag_run_mode==0)&&(params.flag_verbosity!=0))||((params.flag_run_mode!=0)&&(params.flag_verbosity>1))){
-	std::cout << "\t\t Mass/AM Itteration # \t convergence \t p_core \t a \t omega_rot \t edge corot \t AM error " << std::endl;
+	std::cout << "\t\t Mass/AM Iteration # \t convergence \t p_core \t a \t omega_rot \t edge corot \t AM error " << std::endl;
       }
 
-      //Need to itterate until the change in central pressure is small
+      //Need to iterate until the change in central pressure is small
       int counter_M=0;
       double converge_M=1E99;
       double pcore_old=0.0, omega_rot_old=0.0;
@@ -200,7 +288,7 @@ void itterate(planet& p, parameters& params)
 	  p.pcore=p.press[p.Nlayer-1]+p.real_rho[p.Nlayer-1]*(p.Ucore-p.Ulayers[p.Nlayer-1]);
 
 	  //Now use the pressure and thermal profile to recalculate the density
-	  //Do seperately for each layer to allow layers to have different thermal profiles
+	  //Do separately for each layer to allow layers to have different thermal profiles
 	  int Ntemp=0;
 	  for (int kk=0; kk<p.Nmaterial; ++kk){
 	    switch(p.thermo_profiles[kk].flag_type)
@@ -209,23 +297,30 @@ void itterate(planet& p, parameters& params)
 		{
 		  //Pressure is calculated as the average of the two neighbouring zone
 		  var_in_rhocalc[0]="p";
+		  var_in_rhocalc[1]="";
 		  if (kk==(p.Nmaterial-1)){
 		      for (int count=Ntemp; count<Ntemp+p.material_lay[kk]-1; ++count){
 			var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
-			p.real_rho[count]=p.materials[p.flag_material[count]].calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+			p.real_rho[count]=p.materials[p.flag_material[count]].calc_var(
+			  var_rhocalc,var_in_rhocalc,var_out_rhocalc,
+			  true,params.flag_verbosity)[0];
 		      }
 		      var_rhocalc[0]=0.5*(p.press[p.Nlayer-1]+p.pcore);
-		      p.real_rho[p.Nlayer-1]=p.materials[p.flag_material[p.Nlayer-1]].calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		      p.real_rho[p.Nlayer-1]=p.materials[p.flag_material[p.Nlayer-1]].calc_var(
+			var_rhocalc,var_in_rhocalc,var_out_rhocalc,
+			true,params.flag_verbosity)[0];
 		    }
 		  else {
 		    for (int count=Ntemp; count<Ntemp+p.material_lay[kk]; ++count){
 		      var_rhocalc[0]=0.5*(p.press[count]+p.press[count+1]);
-		      p.real_rho[count]=p.materials[p.flag_material[count]].calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		      p.real_rho[count]=p.materials[p.flag_material[count]].calc_var(
+			var_rhocalc,var_in_rhocalc,var_out_rhocalc,
+			true,params.flag_verbosity)[0];
 		    }
 		  }
 
 		  Ntemp+=p.material_lay[kk];
-		  
+		  break;
 		}
 	      case 1: //If the profiles are given as M-S relations
 		{
@@ -277,12 +372,16 @@ void itterate(planet& p, parameters& params)
 		      else {
 			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+1.0));
 		      }
-		      p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		      p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(
+			var_rhocalc,var_in_rhocalc,var_out_rhocalc,
+			true,params.flag_verbosity)[0];
 		    }
 
 		    var_rhocalc[0]=0.5*(p.press[p.Nlayer-1]+p.pcore);
 		    var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[p.Nlayer-1]).calc_S_flag1(0.5*(p.Mint_material[p.Nlayer-1]+1.0));
-		    p.real_rho[p.Nlayer-1]=p.materials.at(p.flag_material[p.Nlayer-1]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		    p.real_rho[p.Nlayer-1]=p.materials.at(p.flag_material[p.Nlayer-1]).calc_var(
+		      var_rhocalc,var_in_rhocalc,var_out_rhocalc,
+		      true,params.flag_verbosity)[0];
 		
 		  }
 		  else {
@@ -294,14 +393,22 @@ void itterate(planet& p, parameters& params)
 		      else {
 			var_rhocalc[1]=p.thermo_profiles.at(p.flag_material[count]).calc_S_flag1(0.5*(p.Mint_material[count]+1.0));
 		      }
-		      p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(var_rhocalc,var_in_rhocalc,var_out_rhocalc)[0];
+		      p.real_rho[count]=p.materials.at(p.flag_material[count]).calc_var(
+			var_rhocalc,var_in_rhocalc,var_out_rhocalc,
+			true,params.flag_verbosity)[0];
 		    }
 		
 		    
 		  }
 
 		  Ntemp+=p.material_lay[kk];
-
+		  break;
+		}
+	      default:
+		{
+		  throw std::runtime_error("Unknown thermal profile flag "+
+					   std::to_string(p.thermo_profiles[kk].flag_type)+
+					   " for material "+std::to_string(kk));
 		}
 	      }
 	  }
@@ -319,7 +426,7 @@ void itterate(planet& p, parameters& params)
 	  //Now these conservation options split
 	  if (params.flag_Mconc==1){
 	    //In this case we now scale the densities to give the total mass
-	    //There is a seperate scaling factor for each material layer
+	    //There is a separate scaling factor for each material layer
 	    std::vector<double> rho_scale;
 	    std::vector<int>::iterator pos;
 	    double temp_denominator, temp_numerator;
@@ -385,7 +492,7 @@ void itterate(planet& p, parameters& params)
 	  
 	  else {
 	    //In this case we change the radii to conserve mass
-	    //There is a seperate scaling factor for each material layer
+	    //There is a separate scaling factor for each material layer
 	    std::vector<double> a_scale;
 	    std::vector<int>::iterator pos;
 	    double temp_denominator, temp_numerator;
@@ -495,7 +602,12 @@ void itterate(planet& p, parameters& params)
 	    p.layers[count].calc_Js(p.Plegendre);
 	  }
 
-	  //calculate the new equitorial gravity
+	  //For a fixed rotation rate, calculate the AM of the updated structure
+	  if (params.flag_Lconc==0){
+	    p.calc_Ltot();
+	  }
+
+	  //calculate the new equatorial gravity
 	  for (int count=0; count<p.Nlayer; ++count){
 	    p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
 	    p.Ulayers[count]+=p.calc_Q(p.layers[count].a, 0, count);
@@ -517,7 +629,7 @@ void itterate(planet& p, parameters& params)
 	  //////////////////////////////
 	  //else find the omega_rot that conserves AM
 	  else if (params.flag_Lconc==1){
-	    //We need to itterate to conserve AM
+	    //We need to iterate to conserve AM
 	 
 	    //Sum the contributions to the moment of inertia
 	    double temp_I1=0.0;
@@ -534,7 +646,7 @@ void itterate(planet& p, parameters& params)
 	    //calculate the new AM of the planet
 	    p.calc_Ltot();
 	    
-	    //Finally then update the equitorial potentials
+	    //Finally then update the equatorial potentials
 	    for (int count=0; count<p.Nlayer; ++count){
 	      p.Ulayers[count]=p.calc_V(p.layers[count].a, 0);
 	      p.Ulayers[count]+=p.calc_Q(p.layers[count].a, 0, count);
@@ -559,6 +671,9 @@ void itterate(planet& p, parameters& params)
 	    std::cout << "\t \t \t" << counter_M << "\t" << converge_M << "\t" << pcore_old << "\t" << p.amax << "\t" << omega_rot_old << "\t" << ind_orb << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl;
 	  }
 	}
+	if ((!std::isfinite(converge_M))||(converge_M>params.toll)){
+	  throw iteration_convergence_error("Mass/AM iteration did not converge");
+	}
 
     }
     else {
@@ -577,7 +692,7 @@ void itterate(planet& p, parameters& params)
       std::cout << "\t "<< counter <<"\t" << converge << "\t" << p.amax << "\t" << p.aspect << "\t" << sqrt(1.0-pow(p.aspect,2.0)) << "\t" << sqrt(pow(p.aspect, -2.0)-1) << "\t" << p.omega_rot << "\t" << (p.Mtot-p.Mtot_tar)/p.Mtot_tar << "\t" << (p.Ltot-p.Ltot_tar)/p.Ltot_tar << std::endl;
     }
 
-    //If wanted print the structure after each itteration
+    //If wanted print the structure after each iteration
     if (params.flag_iter_print==1){
       //calculate the mass and AM distribution
       p.calc_Mout();
@@ -587,18 +702,27 @@ void itterate(planet& p, parameters& params)
       //Print out file
       std::ostringstream temp_ostring;
       temp_ostring<<counter; 
-      write_binary_structure(p, params, temp_ostring.str(), params.flag_output_format); 
+      bool flag_final_EOS=!((converge>params.toll)&&(counter<params.nint_max));
+      write_binary_structure(p, params, temp_ostring.str(),
+			     params.flag_output_format,flag_final_EOS);
     }
     
-    }
+	    }
   
-  //If not selected to print each itteration print the final structure
+	if ((!std::isfinite(converge))||(converge>params.toll)){
+	  throw iteration_convergence_error("Main structure iteration did not converge");
+	}
+
+  //Require a unique in-range density calculation for the final structure
+  validate_final_density_EOS(p,params);
+
+  //If not selected to print each iteration print the final structure
   if ((params.flag_iter_print!=1)&(params.flag_run_mode==0)){
     p.calc_Mout();
     p.calc_Lout();
     p.calc_Js();
     std::string temp_name="final";
-    write_binary_structure(p, params, temp_name, params.flag_output_format);
+    write_binary_structure(p, params, temp_name, params.flag_output_format,true);
   }
 
 

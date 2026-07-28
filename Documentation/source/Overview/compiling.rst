@@ -21,8 +21,8 @@ The active :file:`Makefile` now forces this version: it reads :file:`boost/versi
 For new installations, use boost 1.90. Older boost versions may also work if they provide the required special functions, but they are not accepted by the current default build.
 The *boost* libraries are used to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.
 
-A conda environment file for compiling the C++ code is provided at :file:`Source_code/environment.yaml`.
-It installs a C++ compiler, :code:`make`, and the boost headers pinned to version 1.90.0.
+A conda environment file for compiling and testing the C++ code is provided at :file:`Source_code/environment.yaml`.
+It installs a C++ compiler, :code:`make`, the boost headers pinned to version 1.90.0, Python, and NumPy.
 From the top-level HERCULES directory, the environment can be created using
 
 .. code:: bash
@@ -76,3 +76,70 @@ Note that a flag to the location of the boost libraries might be required on oth
 
 The build on Odyssey required some minor alterations to the code to run with the new compiler. 
 The corrections were well flagged by the compiler and simple to make.
+
+
+Regression tests
+-------------------------------
+
+HERCULES includes focused EOS checks and regression calculations in :file:`Tests` that check whether a code change alters established results.
+Each calculation is run in a temporary directory and its generated files are compared with the accepted files in its :file:`Output_ref` directory.
+The binary outputs are read using :file:`Python_scripts/HERCULES_structures.py` and all quantities exposed by those structures are compared, except for the verbosity and output-directory settings.
+Floating-point values normally use a relative tolerance of :math:`10^{-8}` and an absolute tolerance of :math:`10^{-10}`; integer and text values must match exactly.
+Some cases have a documented output-comparison exception where an iterative calculation is known to be sensitive to compiler-level numerical differences.
+These exceptions do not relax the material-mass validation.
+Only gravitational moments from ``J[0]`` through ``J[4]`` are compared for the planet and individual spheroids. Higher-order moments are excluded because their small values are sensitive to compiler-level numerical variation.
+For calculations using density or radius scaling (``flag_Mconc=1`` or ``flag_Mconc=2``), the mass of each material is also reconstructed from the calculated shell volumes and densities.
+The reconstructed masses in both the reference and generated outputs must match the target material masses read from the input file.
+
+With the ``hercules-build`` environment active, run all tests from the top-level HERCULES directory using
+
+.. code:: bash
+
+      make test
+
+This builds the current executable before running the calculations.
+Focused tests of EOS interpolation bounds, multiple branches, M-S thermal-profile validation, and conditional input requirements are run before the regression calculations.
+Successful regression calculations must not write warnings or other messages to standard error.
+After every regression calculation, the runner prints the largest absolute and relative numerical differences between the generated and reference outputs. This is reported for both passing and failing comparisons; when no numerical output can be compared, the runner reports the reason instead. These diagnostics do not change the configured pass/fail tolerances.
+A single test can be run by passing its name to the test runner, for example
+
+.. code:: bash
+
+      python3 Tests/run_regression_tests.py single_structure/simple_rho-p_profile
+
+To retain the temporary calculation for inspection after the comparison, add ``--keep-workdir``.
+The calculation is then copied to :file:`_last_test_run` within its test directory.
+The GitHub Actions workflow runs the regression suite with a pinned Linux GCC toolchain and uploads a ``regression-calibration`` artifact for every run. It includes the generated outputs and ``ci-tolerance-report.json`` with a Markdown summary, retained for 14 days. The report records the largest absolute and relative numerical variation for each case-specific output field, and the relative tolerance required after retaining the configured absolute tolerance. It does not relax the test at run time. Use it to set reviewed, documented field-specific tolerances across the supported compiler platforms. Finite values, output structure, material masses, target mass/AM conservation, and internal shape relationships are strict checks.
+
+After a reviewed change that intentionally alters the accepted numerical result, regenerate the existing reference outputs using
+
+.. code:: bash
+
+      python3 Tests/run_regression_tests.py --update-references
+
+This only replaces files when the generated output names exactly match the existing reference set and the generated material masses pass the strict check.
+
+Memory errors can be checked with an AddressSanitizer build using
+
+.. code:: bash
+
+      make test-asan
+
+This runs the registered calculations with the instrumented executable but does not compare their numerical values, because compiler instrumentation can change floating-point results.
+
+Available tests
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following list is generated from the same case definitions used by the test runner:
+For each test, the table lists the effective tolerance for all other floating-point fields followed by every more-specific override.
+Material masses and structural consistency checks remain strict and are not included in these comparison-tolerance tables.
+
+.. hercules-test-index::
+
+Adding a test
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Create a directory under :file:`Tests` containing :file:`HERCULES_input.yml` and any required EOS or thermal-profile files, and place the reviewed output files in an :file:`Output_ref` directory.
+Add the calculation and its description to :file:`Tests/regression_cases.py`.
+The available-test list above is updated automatically when the documentation is rebuilt.
+Run :code:`make test` before committing a new case, and update reference outputs only when a change in the expected scientific result is intentional.

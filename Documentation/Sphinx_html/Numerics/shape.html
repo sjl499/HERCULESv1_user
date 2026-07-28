@@ -116,7 +116,7 @@
   <section id="iteration-to-find-the-shape">
 <span id="hug-sec-shape"></span><h1>Iteration to find the shape<a class="headerlink" href="#iteration-to-find-the-shape" title="Link to this heading"></a></h1>
 <p>The shape iteration takes each <span class="math notranslate nohighlight">\(\mu_j\)</span> point on a surface in turn and, using a Newton-Raphson method, solves <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(95)</a> to find the location of the equipotential surface corresponding to the potential at the surface of that spheroid at the equator.
-This routine is in the function <code class="docutils literal notranslate"><span class="pre">itterate</span></code>.
+This routine is in the function <code class="docutils literal notranslate"><span class="pre">iterate</span></code>.
 The equation this routine is solving is <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(95)</a> for a specific <span class="math notranslate nohighlight">\(\mu_j\)</span>:</p>
 <div class="math notranslate nohighlight" id="equation-tempr587sfdl93">
 <span class="eqno">(6)<a class="headerlink" href="#equation-tempr587sfdl93" title="Link to this equation"></a></span>\[        \begin{align}
@@ -140,11 +140,11 @@ In other words the iteration continues until</p>
 <p class="admonition-title">Note</p>
 <p>While the equipotential surfaces are found, the structure used to calculate the gravitational and rotational potential is not changed.</p>
 </div>
-<p>The parameters that control the shape itteration</p>
+<p>The parameters that control the shape iteration</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">Iteration:xi_nint_max</span></code></dt><dd><p>Maximum number of itterations used in determining the radius of each shape point.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Iteration:xi_nint_max</span></code></dt><dd><p>Maximum number of iterations used in determining the radius of each shape point.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">Iteration:xi_toll</span></code></dt><dd><p>Float. Conergence tollerance that needs to be reached to terminate the shape itteration (<span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span>, Equation <a class="reference internal" href="#equation-eqn-shape-conv">(8)</a>).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Iteration:xi_toll</span></code></dt><dd><p>Float. Convergence tolerance that needs to be reached to terminate the shape iteration (<span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span>, Equation <a class="reference internal" href="#equation-eqn-shape-conv">(8)</a>).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Iteration:dxi</span></code></dt><dd><p>The step used to calculate the gradient of the potential, <span class="math notranslate nohighlight">\(\mathrm{d}U/\mathrm{d}\xi\)</span>, used in the Newton-Raphson method.</p>
 </dd>

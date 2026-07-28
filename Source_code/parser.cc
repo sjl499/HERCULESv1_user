@@ -16,10 +16,13 @@
 /* Some standard headers. */
 /* Needs to be included so that strtok returns char * instead of a int *. */
 #include <ctype.h>
+#include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdexcept>
 #include <iostream>
 #include <fstream>
+#include <string>
 
 
 /* This object's header. */
@@ -38,6 +41,27 @@
 
 /** Alias of long long needed and used only for the preprocessor definitions. */
 typedef long long longlong;
+
+/**
+ * @brief Throw a parser error with the source location included.
+ *
+ * @param file source file where the parser error was raised.
+ * @param function function where the parser error was raised.
+ * @param line source line where the parser error was raised.
+ * @param format printf-style error message.
+ */
+[[noreturn]] void parser_error(const char *file, const char *function, int line,
+                               const char *format, ...) {
+  char message[PARSER_MAX_LINE_SIZE * 4];
+
+  va_list args;
+  va_start(args, format);
+  vsnprintf(message, sizeof(message), format, args);
+  va_end(args);
+
+  throw std::runtime_error(std::string(file) + ":" + function + "():" +
+                           std::to_string(line) + ": " + message);
+}
 
 /* Private functions. */
 static int is_empty(const char *str);
@@ -215,7 +239,7 @@ void parser_read_file(const char *file_name, struct input_params *params) {
 
   /* Check if parameter file exits. */
   if (file == NULL) {
-    //std::error("Error opening parameter file: %s", file_name);
+    error("Error opening parameter file '%s'.", file_name);
   }
 
   /* Read until the end of the file is reached.*/
@@ -611,7 +635,7 @@ int parser_does_param_exist(struct input_params *params, const char *name) {
 #define PARSER_GET_VALUE(TYPE, FMT, DESC)				\
   static int get_param_##TYPE(struct input_params *params, const char *name,   \
                               TYPE *def, TYPE *result) {                       \
-    char str[PARSER_MAX_LINE_SIZE];                                            \
+    char str[PARSER_MAX_LINE_SIZE] = "";                                       \
     for (int i = 0; i < params->paramCount; i++) {                             \
       if (strcmp(name, params->data[i].name) == 0) {                           \
         /* Check that exactly one number is parsed, capture junk. */           \
@@ -897,7 +921,7 @@ void parser_get_opt_param_string(struct input_params *params, const char *name,
   static int get_param_##TYPE##_array(struct input_params *params,    \
                                       const char *name, int required, \
                                       int nval, TYPE *values) {       \
-    char str[PARSER_MAX_LINE_SIZE];                                   \
+    char str[PARSER_MAX_LINE_SIZE] = "";                              \
     char cpy[PARSER_MAX_LINE_SIZE];                                   \
                                                                       \
     for (int i = 0; i < params->paramCount; i++) {                    \

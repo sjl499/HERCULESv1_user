@@ -348,7 +348,7 @@ Name & Symbol & Description \\ \hline \hline
 \texttt{run\_name} & & Name of the code run (up to 80 characters) \\
 \texttt{nint\_max} & $n_{\rm int}$ & Maximum number of iterations for main iteration and mass-AM iteration \\
 \texttt{toll} & $\chi_{\rm toll}$ & Desired fractional change in iteration convergence criteria desired for main iteration and mass-AM iteration \\
-\texttt{xi\_int\_max} & $n_{\rm int}^{\xi}$ & Maximum number of itterations for shape iteration \\
+\texttt{xi\_int\_max} & $n_{\rm int}^{\xi}$ & Maximum number of iterations for shape iteration \\
 \texttt{xi\_toll} & $\chi_{\rm toll}^{\xi}$ & Desired fractional change in iteration convergence criteria desired for shape iteration \\
 \texttt{dxi} & $\delta \xi$ & $\xi$ step used to calculate the $dU/d\xi$ used in shape iteration \\
 \texttt{flag\_start} & $\mathcal{F}_{\rm start}$ & Flag for how to initiate the structure in the code. We will look at this in Section \ref{sec:init} \\
@@ -602,7 +602,7 @@ HERCULES has a number of options that affect the precision of the structure calc
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Iteration tolerances}
 
-There are two iteration tolerances that can be changed in the input file. {\it toll} controls the main and conservation itterations and {\it xi\_toll} controls the shape iteration. Generally I recommend keeping {\it xi\_toll} smaller than {\it toll} to guarantee convergence. Take one of the example input files and try changing the iteration tolerances. If you require too much precision the code might not converge to that precision with the number of itterations allowed. To increase the number of itterations for the main and conservation loops change {\it nint\_max} in the input file. You shouldn't need to change the number of shape itterations {\it xi\_nint\_max}. What is the effect on computation time? What happens if you set the tolerances too low? 
+There are two iteration tolerances that can be changed in the input file. {\it toll} controls the main and conservation iterations and {\it xi\_toll} controls the shape iteration. Generally I recommend keeping {\it xi\_toll} smaller than {\it toll} to guarantee convergence. Take one of the example input files and try changing the iteration tolerances. If you require too much precision the code might not converge to that precision with the number of iterations allowed. To increase the number of iterations for the main and conservation loops change {\it nint\_max} in the input file. You shouldn't need to change the number of shape iterations {\it xi\_nint\_max}. What is the effect on computation time? What happens if you set the tolerances too low?
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -644,4 +644,4 @@ You should now have a basic grasp of how to use HERCULES. There are more options
 
 
 
-\end{document}  
+\end{document}

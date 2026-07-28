@@ -7,6 +7,7 @@ Function for the class structure for an EOS for the HERCULES code
 
 //include read/write files
 #include <fstream>
+#include <iomanip>
 
 // //Constructor and destructor
 // EOS::EOS(){
@@ -718,19 +719,169 @@ void EOS::read_binary(std::ifstream& file, int flag_file_format)
   
 }
 
+namespace {
+
+/**
+ * \brief Indices and fraction used to interpolate between two EOS grid points.
+ */
+struct EOS_interpolation_bracket
+{
+  std::size_t first;
+  std::size_t second;
+  double fraction;
+};
+
+/**
+ * \brief Find the tabulated points surrounding an EOS interpolation request.
+ *
+ * \param grid Fixed grid to search in its supplied order.
+ * \param value Requested value on the grid.
+ * \param variable_name Name of the requested thermodynamic variable.
+ * \param EOS_file_name Name of the EOS file containing the grid.
+ * \param flag_clamp_out_of_range Whether to clamp an out-of-range request.
+ * \param flag_allow_multiple Whether to use the first of multiple matches.
+ * \param flag_verbosity Output verbosity used for intermediate warnings.
+ * \return Adjacent grid indices in the supplied order and the interpolation fraction.
+ * \throws EOS_bounds_error If the request is invalid or has multiple brackets.
+ */
+inline EOS_interpolation_bracket find_EOS_interpolation_bracket(
+  const std::vector<double>& grid, double value,
+  const std::string& variable_name, const std::string& EOS_file_name,
+  bool flag_clamp_out_of_range, bool flag_allow_multiple, int flag_verbosity)
+{
+  //Check that the grid contains enough values for interpolation
+  if (grid.size()<2){
+    throw EOS_bounds_error("EOS interpolation grid for "+variable_name+
+			   " contains fewer than two values in "+EOS_file_name);
+  }
+
+  //Check that the requested value is finite
+  if (!std::isfinite(value)){
+    throw EOS_bounds_error("EOS interpolation request for "+variable_name+
+			   " is not finite in "+EOS_file_name);
+  }
+
+  //Check that the fixed grid is finite and find its numerical bounds
+  double grid_min=grid[0];
+  double grid_max=grid[0];
+  std::size_t grid_min_index=0;
+  std::size_t grid_max_index=0;
+  for (std::size_t count=0; count<grid.size(); ++count){
+    if (!std::isfinite(grid[count])){
+      throw EOS_bounds_error("EOS interpolation grid for "+variable_name+
+			     " contains a non-finite value in "+EOS_file_name);
+    }
+    if (grid[count]<grid_min){
+      grid_min=grid[count];
+      grid_min_index=count;
+    }
+    if (grid[count]>grid_max){
+      grid_max=grid[count];
+      grid_max_index=count;
+    }
+  }
+
+  //Check that the requested value lies within the numerical grid bounds
+  if ((value<grid_min)||(value>grid_max)){
+    std::ostringstream message;
+    message << std::setprecision(17)
+	    << "EOS interpolation request for " << variable_name << "=" << value
+	    << " is outside [" << grid_min << ", " << grid_max
+	    << "] in " << EOS_file_name;
+
+    //Clamp intermediate calculations to the first limiting value in EOS order
+    if (flag_clamp_out_of_range){
+      std::size_t clamp_index=(value<grid_min) ? grid_min_index : grid_max_index;
+      if (flag_verbosity==3){
+	std::cerr << "Warning: " << message.str() << ". Clamping to "
+		  << variable_name << "=" << std::setprecision(17)
+		  << grid[clamp_index] << " at EOS index " << clamp_index
+		  << " for this intermediate calculation." << std::endl;
+      }
+      EOS_interpolation_bracket bracket={clamp_index,clamp_index,0.0};
+      return bracket;
+    }
+
+    throw EOS_bounds_error(message.str());
+  }
+
+  //Find all exact values and adjacent brackets in the supplied EOS order
+  std::vector<EOS_interpolation_bracket> brackets;
+  for (std::size_t count=0; count<grid.size(); ++count){
+    if (grid[count]==value){
+      EOS_interpolation_bracket bracket={count,count,0.0};
+      brackets.push_back(bracket);
+    }
+    else if ((count>0)&&
+	     (((grid[count-1]<value)&&(value<grid[count]))||
+	      ((grid[count-1]>value)&&(value>grid[count])))){
+      EOS_interpolation_bracket bracket={count-1,count,0.0};
+      bracket.fraction=(value-grid[bracket.first])/
+	(grid[bracket.second]-grid[bracket.first]);
+      brackets.push_back(bracket);
+    }
+  }
+
+  //Report every possible branch without changing their EOS order
+  if (brackets.size()>1){
+    std::ostringstream message;
+    message << std::setprecision(17)
+	    << "EOS interpolation request for " << variable_name << "=" << value
+	    << " has " << brackets.size() << " matches in the fixed grid from "
+	    << EOS_file_name << ". Matches in EOS order:";
+    for (std::size_t count=0; count<brackets.size(); ++count){
+      message << " [" << brackets[count].first;
+      if (brackets[count].second!=brackets[count].first){
+	message << "-" << brackets[count].second;
+      }
+      message << ": " << grid[brackets[count].first];
+      if (brackets[count].second!=brackets[count].first){
+	message << " to " << grid[brackets[count].second];
+      }
+      message << "]";
+    }
+
+    //Use the first branch only for permitted intermediate EOS calculations
+    if (flag_allow_multiple){
+      if (flag_verbosity==3){
+	std::cerr << "Warning: " << message.str()
+		  << ". Using the first match for this intermediate calculation."
+		  << std::endl;
+      }
+      return brackets[0];
+    }
+
+    throw EOS_bounds_error(message.str());
+  }
+
+  //Return a unique match in the original grid
+  if (brackets.size()==1){
+    return brackets[0];
+  }
+
+  throw EOS_bounds_error("EOS interpolation request for "+variable_name+
+			 " has no adjacent bracket in the fixed grid from "+EOS_file_name);
+}
+
+}
+
 ///////////////////////////////////////////////////////////////
 /*Function to calculate requested thermodynamic parameters from the EoS
  */
-std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::string> var_in, std::vector<std::string> var_out)
+std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::string> var_in,
+				 std::vector<std::string> var_out,
+				 bool flag_intermediate, int flag_verbosity)
 {
 
   double rhoi, pi, Ti, Si, ci, cvi, Fi, Ei;
   double frac1, frac2, temp1, temp2;
   std::vector<double> output=std::vector<double>(var_out.size(),std::nan("1"));
-  std::vector<double>::iterator pos;
   std::vector<std::string>::iterator pos_str;
-  int flag_var, ind, ind1, ind2, ind_out;
+  int flag_var, ind_out;
   std::vector<double> temp_arr, temp_var_arr;
+  EOS_interpolation_bracket bracket1, bracket2;
+  bool flag_clamp_out_of_range=flag_intermediate;
+  bool flag_allow_multiple=flag_intermediate&&((flag_EOS==1)||(flag_EOS==2));
 
   switch (flag_EOS)
     {
@@ -747,32 +898,43 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	}
 				
   
-	//Search the pressure vector to find the nearest pressure
-	pos=std::lower_bound (p.begin(), p.end(), pi);
-	pos=pos-1;
-	ind=std::distance(p.begin(), pos);
+		//Find the pressure points surrounding the requested pressure
+		bracket1=find_EOS_interpolation_bracket(p,pi,"p",std_fname,
+						  flag_clamp_out_of_range,
+						  flag_allow_multiple,flag_verbosity);
 
-	//if EOS_type is log then do a mixed log/linear interpolation
-	if (EOS_type==1){
-	  //if low density do a log log interpolation
-	  if (rho[ind]<3.0E3) {
-	    rhoi=pow(10.0, (log10(rho[ind])+(log10(pi)-log10(p[ind]))*(log10(rho[ind+1])-log10(rho[ind]))/(log10(p[ind+1]) - log10(p[ind]))));
-	    output[0]=rhoi;
-	    return output;
-	  }
-	  //else do linear interpolation
-	  else {
-	    rhoi=rho[ind]+(pi-p[ind])*(rho[ind+1]-rho[ind])/(p[ind+1] - p[ind]);
-	    output[0]=rhoi;
-	    return output;
-	  }
+		//if EOS_type is log then do a mixed log/linear interpolation
+		if (EOS_type==1){
+		  //if low density do a log log interpolation
+		  if (rho[bracket1.first]<3.0E3) {
+		    //Use the tabulated density directly when pressure is on the grid
+		    if (bracket1.first==bracket1.second){
+		      rhoi=rho[bracket1.first];
+		    }
+		    else {
+		      rhoi=pow(10.0, (log10(rho[bracket1.first])+
+				 (log10(pi)-log10(p[bracket1.first]))*
+				 (log10(rho[bracket1.second])-log10(rho[bracket1.first]))/
+				 (log10(p[bracket1.second])-log10(p[bracket1.first]))));
+		    }
+		    output[0]=rhoi;
+		    return output;
+		  }
+		  //else do linear interpolation
+		  else {
+		    rhoi=rho[bracket1.first]*(1.0-bracket1.fraction)+
+		      rho[bracket1.second]*bracket1.fraction;
+		    output[0]=rhoi;
+		    return output;
+		  }
 	}
 
-	else {
-	  //linearly interpolate to find the density
-	  rhoi=rho[ind]+(pi-p[ind])*(rho[ind+1]-rho[ind])/(p[ind+1] - p[ind]);
-	  output[0]=rhoi;
-	  return output;
+		else {
+		  //linearly interpolate to find the density
+		  rhoi=rho[bracket1.first]*(1.0-bracket1.fraction)+
+		    rho[bracket1.second]*bracket1.fraction;
+		  output[0]=rhoi;
+		  return output;
 	}
 	
 
@@ -802,22 +964,17 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	
 	switch(flag_var)
 	  {
-	  case 0: // rho-T
-	    {
-	      //find the indices for both rho and T
-	      pos=std::lower_bound (rho.begin(), rho.end(), rhoi);
-	      ind1=std::distance(rho.begin(), pos);
-
-	      //std::cout << rho[ind1] << " " << rho[ind1-1] << " " << rhoi << std::endl; 
-
-	      pos=std::lower_bound (T.begin(), T.end(), Ti);
-	      ind2=std::distance(T.begin(), pos);
-
-	      //std::cout << T[ind2] << " " << T[ind2-1] << " " << Ti << std::endl; 
-
-	      //#now linearly interpolate
-	      frac1=(rhoi-rho[ind1-1])/(rho[ind1]-rho[ind1-1]);
-	      frac2=(Ti-T[ind2-1])/(T[ind2]-T[ind2-1]);
+		  case 0: // rho-T
+		    {
+		      //Find the grid points surrounding rho and T
+		      bracket1=find_EOS_interpolation_bracket(rho,rhoi,"rho",std_fname,
+							flag_clamp_out_of_range,
+							flag_allow_multiple,flag_verbosity);
+		      bracket2=find_EOS_interpolation_bracket(T,Ti,"T",std_fname,
+							flag_clamp_out_of_range,
+							flag_allow_multiple,flag_verbosity);
+		      frac1=bracket1.fraction;
+		      frac2=bracket2.fraction;
 
 	      //pressure
 	      pos_str=find(var_out.begin(), var_out.end(), "p");
@@ -825,8 +982,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		ind_out=pos_str - var_out.begin();
 		//std::cout << var_out[ind_out]<< std::endl;
 		//for p
-		temp1=parr[ind1-1][ind2-1]*(1-frac2)+parr[ind1-1][ind2]*frac2;
-		temp2=parr[ind1][ind2-1]*(1-frac2)+parr[ind1][ind2]*frac2;
+			temp1=parr[bracket1.first][bracket2.first]*(1-frac2)+parr[bracket1.first][bracket2.second]*frac2;
+			temp2=parr[bracket1.second][bracket2.first]*(1-frac2)+parr[bracket1.second][bracket2.second]*frac2;
 		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 	      }
 
@@ -837,8 +994,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		ind_out=pos_str - var_out.begin();
 		//std::cout << var_out[ind_out]<< std::endl;
 		//for E
-		temp1=Earr[ind1-1][ind2-1]*(1-frac2)+Earr[ind1-1][ind2]*frac2;
-		temp2=Earr[ind1][ind2-1]*(1-frac2)+Earr[ind1][ind2]*frac2;
+			temp1=Earr[bracket1.first][bracket2.first]*(1-frac2)+Earr[bracket1.first][bracket2.second]*frac2;
+			temp2=Earr[bracket1.second][bracket2.first]*(1-frac2)+Earr[bracket1.second][bracket2.second]*frac2;
 		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 	      }
 
@@ -848,8 +1005,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		ind_out=pos_str - var_out.begin();
 		//std::cout << var_out[ind_out]<< std::endl;
 		//for F
-		temp1=Farr[ind1-1][ind2-1]*(1-frac2)+Farr[ind1-1][ind2]*frac2;
-		temp2=Farr[ind1][ind2-1]*(1-frac2)+Farr[ind1][ind2]*frac2;
+			temp1=Farr[bracket1.first][bracket2.first]*(1-frac2)+Farr[bracket1.first][bracket2.second]*frac2;
+			temp2=Farr[bracket1.second][bracket2.first]*(1-frac2)+Farr[bracket1.second][bracket2.second]*frac2;
 		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 	      }
 
@@ -861,8 +1018,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		    ind_out=pos_str - var_out.begin();
 		    //std::cout << var_out[ind_out]<< std::endl;
 		    //for S
-		    temp1=Sarr[ind1-1][ind2-1]*(1-frac2)+Sarr[ind1-1][ind2]*frac2;
-		    temp2=Sarr[ind1][ind2-1]*(1-frac2)+Sarr[ind1][ind2]*frac2;
+			    temp1=Sarr[bracket1.first][bracket2.first]*(1-frac2)+Sarr[bracket1.first][bracket2.second]*frac2;
+			    temp2=Sarr[bracket1.second][bracket2.first]*(1-frac2)+Sarr[bracket1.second][bracket2.second]*frac2;
 		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 		  }
 
@@ -872,8 +1029,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		    ind_out=pos_str - var_out.begin();
 		    //std::cout << var_out[ind_out]<< std::endl;
 		    //for c
-		    temp1=carr[ind1-1][ind2-1]*(1-frac2)+carr[ind1-1][ind2]*frac2;
-		    temp2=carr[ind1][ind2-1]*(1-frac2)+carr[ind1][ind2]*frac2;
+			    temp1=carr[bracket1.first][bracket2.first]*(1-frac2)+carr[bracket1.first][bracket2.second]*frac2;
+			    temp2=carr[bracket1.second][bracket2.first]*(1-frac2)+carr[bracket1.second][bracket2.second]*frac2;
 		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 		  }
 	      
@@ -883,8 +1040,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		    ind_out=pos_str - var_out.begin();
 		    //std::cout << var_out[ind_out]<< std::endl;
 		    //for cv
-		    temp1=cvarr[ind1-1][ind2-1]*(1-frac2)+cvarr[ind1-1][ind2]*frac2;
-		    temp2=cvarr[ind1][ind2-1]*(1-frac2)+cvarr[ind1][ind2]*frac2;
+			    temp1=cvarr[bracket1.first][bracket2.first]*(1-frac2)+cvarr[bracket1.first][bracket2.second]*frac2;
+			    temp2=cvarr[bracket1.second][bracket2.first]*(1-frac2)+cvarr[bracket1.second][bracket2.second]*frac2;
 		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 		  }
 	      
@@ -894,8 +1051,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		    ind_out=pos_str - var_out.begin();
 		    //std::cout << var_out[ind_out]<< std::endl;
 		    //for KPAflag
-		    temp1=KPAflag_arr[ind1-1][ind2-1]*(1-frac2)+KPAflag_arr[ind1-1][ind2]*frac2;
-		    temp2=KPAflag_arr[ind1][ind2-1]*(1-frac2)+KPAflag_arr[ind1][ind2]*frac2;
+			    temp1=KPAflag_arr[bracket1.first][bracket2.first]*(1-frac2)+KPAflag_arr[bracket1.first][bracket2.second]*frac2;
+			    temp2=KPAflag_arr[bracket1.second][bracket2.first]*(1-frac2)+KPAflag_arr[bracket1.second][bracket2.second]*frac2;
 		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 		  }
 		}
@@ -971,102 +1128,86 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	//for cases 1 and 2 rho-S, X-S and rho-X find the fractions and do the awkward variables
 	switch(flag_var) 
 	  {
-	  case 0: //rho-S 
-	    {
-	      
-	      //find the indices for both rho and S
-	      pos=std::lower_bound (rho.begin(), rho.end(), rhoi);
-	      ind1=std::distance(rho.begin(), pos);
-	      //std::cout << rho[ind1-1] << "\t" << rho[ind1] << "\t" << rho[ind1+1]  << "\t" << rhoi << std::endl;
+		  case 0: //rho-S
+		    {
 
-	      pos=std::lower_bound (S.begin(), S.end(), Si);
-	      ind2=std::distance(S.begin(), pos);
-	      //std::cout << S[ind2-1] << "\t" << S[ind2] << "\t" << S[ind2+1]  << "\t" << Si << std::endl;
-       
-	
-	      //#now linearly interpolate
-	      frac1=(rhoi-rho[ind1-1])/(rho[ind1]-rho[ind1-1]);
-	      frac2=(Si-S[ind2-1])/(S[ind2]-S[ind2-1]);
+		      //Find the grid points surrounding rho and S
+		      bracket1=find_EOS_interpolation_bracket(rho,rhoi,"rho",std_fname,
+							flag_clamp_out_of_range,
+							flag_allow_multiple,flag_verbosity);
+		      bracket2=find_EOS_interpolation_bracket(S,Si,"S",std_fname,
+							flag_clamp_out_of_range,
+							flag_allow_multiple,flag_verbosity);
+		      frac1=bracket1.fraction;
+		      frac2=bracket2.fraction;
 
 	      break;
 
 	    }
 	    
 	   ///////////////
-	  case 1: //p-S
-	    {
-	      
-	      //find the indices for S
-	      pos=std::lower_bound (S.begin(), S.end(), Si);
-	      ind2=std::distance(S.begin(), pos);
-	      //std::cout << Ndata << "\t" << Ndata2 << "\t" << S[ind2-1] << "\t" << S[ind2] << "\t" << S[ind2+1]  << "\t" << Si << std::endl;
+		  case 1: //p-S
+		    {
 
-	      //now define the array of presure linearly interpolated between the s points
-	      frac2=(Si-S[ind2-1])/(S[ind2]-S[ind2-1]);
-	      temp_var_arr.resize(Ndata);
-	      temp_arr.resize(Ndata);
-	      temp_var_arr=VecDoub::ScalMultiply((1.0-frac2),parrT[ind2-1]);
-	      temp_arr=VecDoub::ScalMultiply(frac2, parrT[ind2]);
-	      temp_var_arr=VecDoub::VecAdd(temp_var_arr, temp_arr);
+		      //Find the grid points surrounding S
+		      bracket2=find_EOS_interpolation_bracket(S,Si,"S",std_fname,
+							flag_clamp_out_of_range,
+							flag_allow_multiple,flag_verbosity);
+		      frac2=bracket2.fraction;
 
-	      
-	      //find the density points that correspond to this pressure
-	      //note we DO NOT pick up degenerate values
-	      pos=std::lower_bound(temp_var_arr.begin(), temp_var_arr.end(), pi);
-	      ind1=std::distance(temp_var_arr.begin(), pos);
-	      //std::cout << ind1 << "\t" << temp_var_arr[ind1-1] << "\t" << temp_var_arr[ind1] << "\t" << temp_var_arr[ind1+1]  << "\t" << pi << std::endl;
+		      //now define the array of pressure linearly interpolated between the S points
+		      temp_var_arr.resize(Ndata);
+		      temp_arr.resize(Ndata);
+		      temp_var_arr=VecDoub::ScalMultiply((1.0-frac2),parrT[bracket2.first]);
+		      temp_arr=VecDoub::ScalMultiply(frac2, parrT[bracket2.second]);
+		      temp_var_arr=VecDoub::VecAdd(temp_var_arr, temp_arr);
 
-	      //std::cout << parr[ind1-1][ind2] << "\t" << parr[ind1][ind2] << "\t" << parr[ind1+1][ind2]  << "\t" << pi << std::endl;
-	      //std::cout << parr[ind1-1][ind2-1] << "\t" << parr[ind1][ind2-1] << "\t" << parr[ind1+1][ind2-1]  << "\t" << pi << std::endl;
 
-	      //Now find the corresponding variables
-	      frac1=(pi-temp_var_arr[ind1-1])/(temp_var_arr[ind1]-temp_var_arr[ind1-1]);
+		      //Find the pressure points surrounding the requested pressure
+		      bracket1=find_EOS_interpolation_bracket(temp_var_arr,pi,"p",std_fname,
+							flag_clamp_out_of_range,
+							flag_allow_multiple,flag_verbosity);
+		      frac1=bracket1.fraction;
 
 	      //density
 	      pos_str=find(var_out.begin(), var_out.end(), "rho");
 	      if (pos_str!=var_out.end()){
 		ind_out=pos_str - var_out.begin();
-		output[ind_out]=rho[ind1-1]*(1-frac1)+rho[ind1]*frac1;
+			output[ind_out]=rho[bracket1.first]*(1-frac1)+rho[bracket1.second]*frac1;
 	      }
 	      break;
 
 	    }
 	     
 	   ///////////////
-	  case 3: //p-rho
-	    {
-	      
-	      //find the indices for rho
-	      pos=std::lower_bound (rho.begin(), rho.end(), rhoi);
-	      ind1=std::distance(rho.begin(), pos);
-	      //std::cout << Ndata << "\t" << Ndata2 << "\t" << rho[ind1-1] << "\t" << rho[ind1] << "\t" << rho[ind1+1]  << "\t" << rhoi << std::endl;
+		  case 3: //p-rho
+		    {
 
-	      //now define the array of presure linearly interpolated between the rho points
-	      frac1=(rhoi-rho[ind1-1])/(rho[ind1]-rho[ind1-1]);
-	      temp_var_arr.resize(Ndata2);
-	      temp_arr.resize(Ndata2);
-	      temp_var_arr=VecDoub::ScalMultiply((1.0-frac1),parr[ind1-1]);
-	      temp_arr=VecDoub::ScalMultiply(frac1, parr[ind1]);
-	      temp_var_arr=VecDoub::VecAdd(temp_var_arr, temp_arr);
+		      //Find the grid points surrounding rho
+		      bracket1=find_EOS_interpolation_bracket(rho,rhoi,"rho",std_fname,
+							flag_clamp_out_of_range,
+							flag_allow_multiple,flag_verbosity);
+		      frac1=bracket1.fraction;
 
-	      
-	      //find the entropy points that correspond to this pressure
-	      //note we DO NOT pick up degenerate values
-	      pos=std::lower_bound(temp_var_arr.begin(), temp_var_arr.end(), pi);
-	      ind2=std::distance(temp_var_arr.begin(), pos);
-	      // std::cout << ind2 << "\t" << temp_var_arr[ind2-1] << "\t" << temp_var_arr[ind2] << "\t" << temp_var_arr[ind2+1]  << "\t" << pi << std::endl;
+		      //now define the array of pressure linearly interpolated between the rho points
+		      temp_var_arr.resize(Ndata2);
+		      temp_arr.resize(Ndata2);
+		      temp_var_arr=VecDoub::ScalMultiply((1.0-frac1),parr[bracket1.first]);
+		      temp_arr=VecDoub::ScalMultiply(frac1, parr[bracket1.second]);
+		      temp_var_arr=VecDoub::VecAdd(temp_var_arr, temp_arr);
 
-	      // std::cout << parr[ind2-1][ind1] << "\t" << parr[ind2][ind1] << "\t" << parr[ind2+1][ind1]  << "\t" << pi << std::endl;
-	      // std::cout << parr[ind2-1][ind1-1] << "\t" << parr[ind2][ind1-1] << "\t" << parr[ind2+1][ind1-1]  << "\t" << pi << std::endl;
 
-	      //Now find the corresponding variables
-	      frac2=(pi-temp_var_arr[ind2-1])/(temp_var_arr[ind2]-temp_var_arr[ind2-1]);
+		      //Find the pressure points surrounding the requested pressure
+		      bracket2=find_EOS_interpolation_bracket(temp_var_arr,pi,"p",std_fname,
+							flag_clamp_out_of_range,
+							flag_allow_multiple,flag_verbosity);
+		      frac2=bracket2.fraction;
 
 	      //entropy
 	      pos_str=find(var_out.begin(), var_out.end(), "S");
 	      if (pos_str!=var_out.end()){
 		ind_out=pos_str - var_out.begin();
-		output[ind_out]=S[ind2-1]*(1-frac2)+S[ind2]*frac2;
+			output[ind_out]=S[bracket2.first]*(1-frac2)+S[bracket2.second]*frac2;
 	      }
 	      break;
 
@@ -1085,8 +1226,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		ind_out=pos_str - var_out.begin();
 		//std::cout << var_out[ind_out]<< std::endl;
 		//for p
-		temp1=parr[ind1-1][ind2-1]*(1-frac2)+parr[ind1-1][ind2]*frac2;
-		temp2=parr[ind1][ind2-1]*(1-frac2)+parr[ind1][ind2]*frac2;
+			temp1=parr[bracket1.first][bracket2.first]*(1-frac2)+parr[bracket1.first][bracket2.second]*frac2;
+			temp2=parr[bracket1.second][bracket2.first]*(1-frac2)+parr[bracket1.second][bracket2.second]*frac2;
 		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 	      }
 
@@ -1097,8 +1238,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		ind_out=pos_str - var_out.begin();
 		//std::cout << var_out[ind_out]<< std::endl;
 		//for T
-		temp1=Tarr[ind1-1][ind2-1]*(1-frac2)+Tarr[ind1-1][ind2]*frac2;
-		temp2=Tarr[ind1][ind2-1]*(1-frac2)+Tarr[ind1][ind2]*frac2;
+			temp1=Tarr[bracket1.first][bracket2.first]*(1-frac2)+Tarr[bracket1.first][bracket2.second]*frac2;
+			temp2=Tarr[bracket1.second][bracket2.first]*(1-frac2)+Tarr[bracket1.second][bracket2.second]*frac2;
 		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 	      }
 
@@ -1108,8 +1249,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		ind_out=pos_str - var_out.begin();
 		//std::cout << var_out[ind_out]<< std::endl;
 		//for E
-		temp1=Earr[ind1-1][ind2-1]*(1-frac2)+Earr[ind1-1][ind2]*frac2;
-		temp2=Earr[ind1][ind2-1]*(1-frac2)+Earr[ind1][ind2]*frac2;
+			temp1=Earr[bracket1.first][bracket2.first]*(1-frac2)+Earr[bracket1.first][bracket2.second]*frac2;
+			temp2=Earr[bracket1.second][bracket2.first]*(1-frac2)+Earr[bracket1.second][bracket2.second]*frac2;
 		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 	      }
 
@@ -1119,8 +1260,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		ind_out=pos_str - var_out.begin();
 		//std::cout << var_out[ind_out]<< std::endl;
 		//for c
-		temp1=carr[ind1-1][ind2-1]*(1-frac2)+carr[ind1-1][ind2]*frac2;
-		temp2=carr[ind1][ind2-1]*(1-frac2)+carr[ind1][ind2]*frac2;
+			temp1=carr[bracket1.first][bracket2.first]*(1-frac2)+carr[bracket1.first][bracket2.second]*frac2;
+			temp2=carr[bracket1.second][bracket2.first]*(1-frac2)+carr[bracket1.second][bracket2.second]*frac2;
 		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 	      }
 
@@ -1133,8 +1274,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		    ind_out=pos_str - var_out.begin();
 		    //std::cout << var_out[ind_out]<< std::endl;
 		    //for F
-		    temp1=Farr[ind1-1][ind2-1]*(1-frac2)+Farr[ind1-1][ind2]*frac2;
-		    temp2=Farr[ind1][ind2-1]*(1-frac2)+Farr[ind1][ind2]*frac2;
+			    temp1=Farr[bracket1.first][bracket2.first]*(1-frac2)+Farr[bracket1.first][bracket2.second]*frac2;
+			    temp2=Farr[bracket1.second][bracket2.first]*(1-frac2)+Farr[bracket1.second][bracket2.second]*frac2;
 		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 		  }
 	      
@@ -1144,8 +1285,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		    ind_out=pos_str - var_out.begin();
 		    //std::cout << var_out[ind_out]<< std::endl;
 		    //for KPAflag
-		    temp1=KPAflag_arr[ind1-1][ind2-1]*(1-frac2)+KPAflag_arr[ind1-1][ind2]*frac2;
-		    temp2=KPAflag_arr[ind1][ind2-1]*(1-frac2)+KPAflag_arr[ind1][ind2]*frac2;
+			    temp1=KPAflag_arr[bracket1.first][bracket2.first]*(1-frac2)+KPAflag_arr[bracket1.first][bracket2.second]*frac2;
+			    temp2=KPAflag_arr[bracket1.second][bracket2.first]*(1-frac2)+KPAflag_arr[bracket1.second][bracket2.second]*frac2;
 		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 		  }
 
@@ -1155,8 +1296,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		    ind_out=pos_str - var_out.begin();
 		    //std::cout << var_out[ind_out]<< std::endl;
 		    //for MDQflag
-		    temp1=MDQflag_arr[ind1-1][ind2-1]*(1-frac2)+MDQflag_arr[ind1-1][ind2]*frac2;
-		    temp2=MDQflag_arr[ind1][ind2-1]*(1-frac2)+MDQflag_arr[ind1][ind2]*frac2;
+			    temp1=MDQflag_arr[bracket1.first][bracket2.first]*(1-frac2)+MDQflag_arr[bracket1.first][bracket2.second]*frac2;
+			    temp2=MDQflag_arr[bracket1.second][bracket2.first]*(1-frac2)+MDQflag_arr[bracket1.second][bracket2.second]*frac2;
 		    output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 		  }
 		}
@@ -1203,22 +1344,17 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 	
 	switch(flag_var)
 	  {
-	  case 0:
-	    {
-	      //find the indices for both rho and T
-	      pos=std::lower_bound (rho.begin(), rho.end(), rhoi);
-	      ind1=std::distance(rho.begin(), pos);
-
-	      //std::cout << rho[ind1] << " " << rho[ind1-1] << " " << rhoi << std::endl; 
-
-	      pos=std::lower_bound (T.begin(), T.end(), Ti);
-	      ind2=std::distance(T.begin(), pos);
-
-	      //std::cout << T[ind2] << " " << T[ind2-1] << " " << Ti << std::endl; 
-
-	      //#now linearly interpolate
-	      frac1=(rhoi-rho[ind1-1])/(rho[ind1]-rho[ind1-1]);
-	      frac2=(Ti-T[ind2-1])/(T[ind2]-T[ind2-1]);
+		  case 0:
+		    {
+		      //Find the grid points surrounding rho and T
+		      bracket1=find_EOS_interpolation_bracket(rho,rhoi,"rho",std_fname,
+							flag_clamp_out_of_range,
+							flag_allow_multiple,flag_verbosity);
+		      bracket2=find_EOS_interpolation_bracket(T,Ti,"T",std_fname,
+							flag_clamp_out_of_range,
+							flag_allow_multiple,flag_verbosity);
+		      frac1=bracket1.fraction;
+		      frac2=bracket2.fraction;
 
 	      //pressure
 	      pos_str=find(var_out.begin(), var_out.end(), "p");
@@ -1226,8 +1362,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		ind_out=pos_str - var_out.begin();
 		//std::cout << var_out[ind_out]<< std::endl;
 		//for p
-		temp1=parr[ind1-1][ind2-1]*(1-frac2)+parr[ind1-1][ind2]*frac2;
-		temp2=parr[ind1][ind2-1]*(1-frac2)+parr[ind1][ind2]*frac2;
+			temp1=parr[bracket1.first][bracket2.first]*(1-frac2)+parr[bracket1.first][bracket2.second]*frac2;
+			temp2=parr[bracket1.second][bracket2.first]*(1-frac2)+parr[bracket1.second][bracket2.second]*frac2;
 		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 	      }
 
@@ -1238,8 +1374,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		ind_out=pos_str - var_out.begin();
 		//std::cout << var_out[ind_out]<< std::endl;
 		//for E
-		temp1=Earr[ind1-1][ind2-1]*(1-frac2)+Earr[ind1-1][ind2]*frac2;
-		temp2=Earr[ind1][ind2-1]*(1-frac2)+Earr[ind1][ind2]*frac2;
+			temp1=Earr[bracket1.first][bracket2.first]*(1-frac2)+Earr[bracket1.first][bracket2.second]*frac2;
+			temp2=Earr[bracket1.second][bracket2.first]*(1-frac2)+Earr[bracket1.second][bracket2.second]*frac2;
 		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 	      }
 
@@ -1249,8 +1385,8 @@ std::vector<double> EOS::calc_var(std::vector<double> var, std::vector<std::stri
 		ind_out=pos_str - var_out.begin();
 		//std::cout << var_out[ind_out]<< std::endl;
 		//for S
-		temp1=Sarr[ind1-1][ind2-1]*(1-frac2)+Sarr[ind1-1][ind2]*frac2;
-		temp2=Sarr[ind1][ind2-1]*(1-frac2)+Sarr[ind1][ind2]*frac2;
+			temp1=Sarr[bracket1.first][bracket2.first]*(1-frac2)+Sarr[bracket1.first][bracket2.second]*frac2;
+			temp2=Sarr[bracket1.second][bracket2.first]*(1-frac2)+Sarr[bracket1.second][bracket2.second]*frac2;
 		output[ind_out]=temp1*(1-frac1)+temp2*frac1;
 	      }
 

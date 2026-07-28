@@ -1,6 +1,6 @@
 //SJL: 10/15
 /*
-Function that sets up the HERCULES model before itteration
+Function that sets up the HERCULES model before iteration
 */
 
 #include "header.h"
@@ -9,7 +9,7 @@ Function that sets up the HERCULES model before itteration
 void initialisation(planet& p, parameters& param)
 {
   if (param.flag_verbosity!=0){
-    std::cout << "Intialising " <<  std::endl;
+    std::cout << "Initialising " <<  std::endl;
   }
   //Read in the input data from the input file
   //This also reads in the EOS data
@@ -29,6 +29,8 @@ void initialisation(planet& p, parameters& param)
 	for (int count=p.Nlayer-1; count>=0; --count){
 	  p.layers[count].omega=p.omega_rot;
 	}
+	//Calculate the AM of the initial fixed-rotation structure
+	p.calc_Ltot();
 	if (param.flag_verbosity!=0){
 	  std::cout << "\t \t Constant rotation with omega = " << p.omega_rot << std::endl;
 	}

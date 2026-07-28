@@ -19,6 +19,12 @@ Failure to start with no error flag
    
 Failure after first few iterations
    This failure is often associated with properties of the planets being returned as ``NAN`` or ``INF``. This error is usually solved by using a different starting structure, closer to the equilibrium structure. The actual cause of this error is not yet known.
+
+Optimisation-sensitive planet-array iteration
+   Detailed profiles in AM and mass arrays can vary with compiler and optimisation-level numerical differences, even when the same array sequence, mass conservation, and AM conservation are recovered. This is most apparent near CoRoL, but also occurs in the ``Arrays/AM_arrays`` and ``Arrays/Mass_arrays`` regression calculations. These cases therefore have documented output-comparison exceptions. This should be addressed in a future release by making planet-array iteration less sensitive to numerical differences.
+
+Shape-point iteration limits
+   The per-point shape Newton iteration can reach ``xi_nint_max`` with a finite residual above ``xi_toll`` when the potential derivative is estimated using ``dxi``. This is reported at high verbosity, while a non-finite shape iteration is fatal. The outer structure and mass/AM iterations are required to converge. A future release should use a shape-residual criterion and derivative calculation that make ``xi_toll`` a reliable convergence bound.
    
 Drift in polar points
    In some cases it has been observed that the surface point that defines the pole can drift away from the rotation axis by about 100 m for Earth-mass bodies. Cause unknown. Error introduced unknown.

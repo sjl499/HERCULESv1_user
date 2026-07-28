@@ -6,7 +6,7 @@ HERCULES v1 Input format
 =========================================================================================================
 
 .. Warning::
-   In HERCULES v1, the input file was a custom file type that is now depreciated. The documentation on the original input file is given below.
+   In HERCULES v1, the input file was a custom file type that is now deprecated. The documentation on the original input file is given below.
 
 The main input file for HERCULES, ``HERCULES_input.txt``, is read from the directory in which HERCULES is run. 
 This file contains the various parameters that HERCULES needs to initialize a structure and run.

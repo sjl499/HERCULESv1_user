@@ -135,13 +135,13 @@ int parser_get_opt_param_string_array(struct input_params *params,
 void parser_free_param_string_array(int nval, char **values);
 
 //Also definining and error and message statement to avoid having to edit some functions. Modified so as not to need other parameters from rest of swift
-/** Print a parser error with file, function, and line information. */
-#define error(s, ...)                                                      \
-  ({                                                                       \
-    fflush(stdout);                                                        \
-    fprintf(stderr, "%s %s:%s():%i: " s "\n", "", \
-            __FILE__, __FUNCTION__, __LINE__, ##__VA_ARGS__);              \
-  })
+/** Throw a parser error with file, function, and line information. */
+[[noreturn]] void parser_error(const char *file, const char *function, int line,
+                               const char *format, ...);
+
+/** Throw a parser error using the current source location. */
+#define error(s, ...) \
+  parser_error(__FILE__, __FUNCTION__, __LINE__, s, ##__VA_ARGS__)
 
 /** Print a parser status message with function information. */
 #define message(s, ...)                                                 \

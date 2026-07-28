@@ -19,7 +19,7 @@ HERCULES allows for two different ways of initializing a structure, either assum
     Float. If ``Initialization:flag_start`` is 0, the initial aspect ratio assumed for all concentric layers in the body when constructing the initial guess at the planetary structure. 
 
 ``Initialization:material_amax_init``
-    Array of floats. If ``Initialization:flag_start`` is 0, the initial outer equitorial radius of each of the material layers in the planet, starting from the surface inwards.
+    Array of floats. If ``Initialization:flag_start`` is 0, the initial outer equatorial radius of each of the material layers in the planet, starting from the surface inwards.
 
 ``Initialization:flag_format_start_file``
     Integer. If ``Initialization:flag_start`` is 1, this gives the format of the HERCULES output file that is being passed as the initialization file. The format of output files in a format newer than version 1 is determined automatically.

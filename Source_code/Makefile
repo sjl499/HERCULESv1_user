@@ -1,7 +1,7 @@
 #SJL: 10/15
 #The make file for the HERCULES code using gnu compilers
 
-#CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I /Applications/C_libraries/boost_1_59_0
+#CFLAGS = -O3 -ansi -g -Wall -std=c++14 -I /Applications/C_libraries/boost_1_59_0
 BOOST_VERSION_REQUIRED = 109000
 BOOST_LIB_VERSION_REQUIRED = 1_90
 BOOST_ROOT ?=
@@ -23,12 +23,15 @@ else
 BOOST_INCLUDE ?= /opt/homebrew/include
 endif
 
-CFLAGS = -o3 -ansi -g -Wall -std=c++14 -I $(BOOST_INCLUDE)
+CFLAGS = -O3 -ansi -g -Wall -Werror=implicit-fallthrough -std=c++14 -I $(BOOST_INCLUDE)
+ASAN_CFLAGS = -O1 -ansi -g -Wall -Werror=implicit-fallthrough -std=c++14 -I $(BOOST_INCLUDE) -fsanitize=address -fno-omit-frame-pointer
 LIBS = -l stdc++ -lm
 ifeq ($(origin CXX),default)
 CXX = g++
 endif
-OBJECTS= hercules.o initialisation.o EOS_functions.o thermo_profile_functions.o vector_operators.o planet_functions.o concentric_layer_functions.o general_functions.o itterate.o parameters_functions.o io_routines.o parser.o
+OBJECTS= hercules.o initialisation.o EOS_functions.o thermo_profile_functions.o vector_operators.o planet_functions.o concentric_layer_functions.o general_functions.o iterate.o parameters_functions.o io_routines.o parser.o
+TEST_OBJECTS= $(filter-out hercules.o,$(OBJECTS))
+SOURCES= $(OBJECTS:.o=.cc)
 
 # These lines define what each file depends on, and how to make it
 all: hercules #clean #add clean if needed
@@ -36,12 +39,27 @@ all: hercules #clean #add clean if needed
 hercules: ${OBJECTS} | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) ${OBJECTS} -o hercules
 
+test-eos: EOS_functions.o vector_operators.o | check_boost
+	$(CXX) $(CFLAGS) $(LIBS) ../Tests/test_eos_interpolation.cc EOS_functions.o vector_operators.o -o /tmp/hercules_test_eos
+	/tmp/hercules_test_eos
+
+test-thermo-profile: thermo_profile_functions.o vector_operators.o | check_boost
+	$(CXX) $(CFLAGS) $(LIBS) ../Tests/test_thermo_profile.cc thermo_profile_functions.o vector_operators.o -o /tmp/hercules_test_thermo_profile
+	/tmp/hercules_test_thermo_profile
+
+test-angular-momentum: $(TEST_OBJECTS) | check_boost
+	$(CXX) $(CFLAGS) $(LIBS) ../Tests/test_planet_angular_momentum.cc $(TEST_OBJECTS) -o /tmp/hercules_test_angular_momentum
+	/tmp/hercules_test_angular_momentum
+
+asan: | check_boost
+	$(CXX) $(ASAN_CFLAGS) $(SOURCES) $(LIBS) -o /tmp/hercules_asan
+
 %.o: %.cc | check_boost
 	$(CXX) $(CFLAGS) $< -c -o $@
 %: %.cc Makefile | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) $< -o $@
 
-.PHONY: all check_boost clean
+.PHONY: all asan check_boost clean test-eos test-thermo-profile test-angular-momentum
 
 check_boost:
 	@test -f "$(BOOST_INCLUDE)/boost/version.hpp" || (echo "Error: boost/version.hpp not found in $(BOOST_INCLUDE). Set BOOST_ROOT or BOOST_INCLUDE to a Boost 1.90 installation." >&2; exit 1)

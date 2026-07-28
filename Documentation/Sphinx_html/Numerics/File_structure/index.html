@@ -150,10 +150,12 @@ declaring header.</p>
 </dd>
 <dt><a class="reference external" href="../../../doxygen_html/_e_o_s__class_8h.html">EOS_class.h</a></dt><dd><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">class</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html">EOS</a> - Class to store the information needed for a material EOS in HERCULES.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">class</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s__bounds__error.html">EOS_bounds_error</a> - Exception raised when an EOS interpolation request is invalid or ambiguous.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s__bounds__error.html#a6811f55f7ee8b1df25ed765d154297fd">EOS_bounds_error::EOS_bounds_error</a> - Construct an EOS bounds error with a description of the invalid request.</p></li>
 </ul>
 </dd>
 <dt><a class="reference external" href="../../../doxygen_html/_e_o_s__functions_8cc.html">EOS_functions.cc</a></dt><dd><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html#a833870fbd9c67b070ca7c53052b8488a">EOS::calc_var</a> - Function to calculate thermodynamic properties from other properties.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html#a71774beff678a63c4fcf631fe7829a34">EOS::calc_var</a> - Function to calculate thermodynamic properties from other properties.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html#ab211873785b44e5b4ee63ea518f20c77">EOS::read_binary</a> - Function to read an EOS record from a binary file.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html#a7ebdc19c36b4f3f5e2b90f698848e395">EOS::read_EOSfile</a> - Function to read a HERCULES EOS file into the EOS class.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/class_e_o_s.html#a92e3b0ca1f3f75410367bcbcc03da86a">EOS::write_binary</a> - Function to write an EOS record to a binary file.</p></li>
@@ -165,7 +167,10 @@ declaring header.</p>
 </dd>
 <dt><a class="reference external" href="../../../doxygen_html/general__functions_8h.html">general_functions.h</a></dt><dd><p>No separate class, namespace, struct, or implementation entries are shown for this file.</p>
 </dd>
-<dt><a class="reference external" href="../../../doxygen_html/header_8h.html">header.h</a></dt><dd><p>No separate class, namespace, struct, or implementation entries are shown for this file.</p>
+<dt><a class="reference external" href="../../../doxygen_html/header_8h.html">header.h</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">class</span></code> <a class="reference external" href="../../../doxygen_html/classiteration__convergence__error.html">iteration_convergence_error</a> - Exception raised when an equilibrium iteration reaches its limit without converging.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classiteration__convergence__error.html#abee680a8954de09142bd9903f29c4c81">iteration_convergence_error::iteration_convergence_error</a></p></li>
+</ul>
 </dd>
 <dt><a class="reference external" href="../../../doxygen_html/hercules_8cc.html">hercules.cc</a></dt><dd><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/hercules_8cc.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> - Entry point for the HERCULES executable.</p></li>
@@ -178,13 +183,13 @@ declaring header.</p>
 <dt><a class="reference external" href="../../../doxygen_html/io__routines_8cc.html">io_routines.cc</a></dt><dd><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/io__routines_8cc.html#ab8f7c751a08aca6c90e71c4af7794241">read_binary_structure</a> - Function to read a full HERCULES structure from a binary file.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/io__routines_8cc.html#ab222a176bcea3d7add2402e0390c6234">read_input</a> - Function to read the HERCULES parameter file and allocate run structures.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/io__routines_8cc.html#a8b2bd90443e26a7cfce2e4f74edc229b">write_binary_structure</a> - Function to write a full HERCULES structure to a binary file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/io__routines_8cc.html#a974813added75253046ac10b60ca6dff">write_binary_structure</a> - Function to write a full HERCULES structure to a binary file.</p></li>
 </ul>
 </dd>
 <dt><a class="reference external" href="../../../doxygen_html/io__routines_8h.html">io_routines.h</a></dt><dd><p>No separate class, namespace, struct, or implementation entries are shown for this file.</p>
 </dd>
-<dt><a class="reference external" href="../../../doxygen_html/itterate_8cc.html">itterate.cc</a></dt><dd><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/itterate_8cc.html#ac98f520f5183744d6050dac27354c8db">itterate</a> - Iterate the HERCULES structure toward equilibrium.</p></li>
+<dt><a class="reference external" href="../../../doxygen_html/iterate_8cc.html">iterate.cc</a></dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/iterate_8cc.html#a6c92645b23f17f5ac12bf0cb840ee416">iterate</a> - Iterate the HERCULES structure toward equilibrium.</p></li>
 </ul>
 </dd>
 <dt><a class="reference external" href="../../../doxygen_html/parameters__class_8h.html">parameters_class.h</a></dt><dd><ul class="simple">
@@ -198,6 +203,7 @@ declaring header.</p>
 </dd>
 <dt><a class="reference external" href="../../../doxygen_html/parser_8cc.html">parser.cc</a></dt><dd><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a2cff50070edd9ec87c4d980ca324ee58">parser_does_param_exist</a> - Checks whether a parameter is currently present in the params structure. Do not use this function to test if a parameter exists, and then provide an optional value instead. That can be achieved using the parser_get_opt_param_TYPE functions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a9505d8518a01de96ef4b32b7dc70a036">parser_error</a> - Throw a parser error with the source location included.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a047c002c0f0197974285afdfca567403">parser_free_param_string_array</a> - Free string array allocated by parser_get_param_string_array.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a5f409ed27869ba87e09950d64ebe162c">parser_get_opt_param_char</a> - Retrieve optional char parameter from structure.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/parser_8cc.html#a3ffb97987214837b1de8e0908ad6efb7">parser_get_opt_param_char_array</a> - Retrieve optional char array parameter from structure.</p></li>
@@ -255,7 +261,7 @@ declaring header.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#afcead91f5c7623922a7d597f23590276">planet::initialise_ellipsoids</a> - Initialization routine for constant density ellipsoids.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a27eab11634d46e9c218fdd841d24ccfc">planet::precalc_Plegendre</a> - Function to pre-calculate the Legendre polynomials for each mu point.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a361a81ff6ddf0491ca887e506f3dc3c0">planet::read_binary</a> - Function to read the structure from a binary file.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#a71ddc8a354f28335c71c9007fd7b32c0">planet::write_binary</a> - Function to write the structure to a binary file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">function</span></code> <a class="reference external" href="../../../doxygen_html/classplanet.html#ab90eb3d957f3d47c9d2644ee82bd9713">planet::write_binary</a> - Function to write the structure to a binary file.</p></li>
 </ul>
 </dd>
 <dt><a class="reference external" href="../../../doxygen_html/test___e_o_s__functions_8cc.html">test_EOS_functions.cc</a></dt><dd><ul class="simple">

@@ -6,8 +6,13 @@
 Source_code/*.o
 #and output files
 Source_code/Output/*
+Tests/**/Output/
+Tests/**/_last_test_run/
+ci-tolerance-report.json
+ci-tolerance-report.md
 #and the executable
 Source_code/hercules
+Tests/**/hercules
 Source_code/test_EOS
 Source_code/Makefile_user
 Source_code/HERCULES_input_user.yml

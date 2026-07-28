@@ -423,12 +423,17 @@ class planet
    * \param thermo_var_output Array of strings giving the thermodynamic variables
    * to append when ``flag_file_format`` is 1. Recognised options include
    * temperature, entropy, and internal energy aliases.
+   * \param flag_final_EOS If true, require all EOS output calculations to have
+   * unique in-range interpolation brackets.
+   * \param flag_verbosity Output verbosity used for non-final EOS warnings.
    *
    * \rst
    * See Section :ref:`HUG-sec-output`.
    * \endrst
    */
-  void write_binary(std::ofstream& file, int flag_file_format, std::vector<std::string> thermo_var_output);
+  void write_binary(std::ofstream& file, int flag_file_format,
+		    std::vector<std::string> thermo_var_output,
+		    bool flag_final_EOS, int flag_verbosity);
   /**
    * \brief Function to read the structure from a binary file.
    *

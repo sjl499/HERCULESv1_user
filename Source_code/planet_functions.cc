@@ -42,10 +42,8 @@ void planet::initialise_ellipsoids(parameters& params)
   //For now assume linearly spaced in mu
     std::cout<< "\t \t Using evenly spaced mu points"  << std::endl;
   }
-  double Deltamu=1.0/(Nmu-1);
-  mu[0]=0.0;
-  for (int count=1; count<Nmu; ++count){
-    mu[count]=mu[count-1]+Deltamu;
+  for (int count=0; count<Nmu; ++count){
+    mu[count]=static_cast<double>(count)/(Nmu-1);
   }
 
   //Now precompute the Legendre polynomials at the mu points
@@ -247,7 +245,7 @@ double planet::calc_Q(double calc_r, int ind_mu, int ind_layer)
 }
 
 //////////////////////////////////////////////////////
-//Function to calculate the value of the itterative equation
+//Function to calculate the value of the iterative equation
  double planet::calc_X(double calc_r, int ind_mu, int ind_layer)
  {
    double X;
@@ -282,24 +280,26 @@ void planet::calc_Ltot()
 {
   double temp_Ltot=0.0;
 
-  //Loop over all the layers only considering the moment inertia of mass with that layer
+  //No angular momentum for a planet with no layers
+  if (Nlayer==0){
+    Ltot=0.0;
+    return;
+  }
+
+  //Loop over all layers other than the innermost layer
   for (int count=0; count<Nlayer-1; ++count){
-    for (int j=0; j<count+1; ++j){
-      temp_Ltot+=((layers[j].rho/layers[count].rho)*layers[count].I-
-		  (layers[j].rho/layers[count+1].rho)*layers[count+1].I)*layers[count].omega;
-    }
+    //Use density-independent moments of inertia to avoid division by small density increments
+    temp_Ltot+=real_rho[count]*(layers[count].Ibar-layers[count+1].Ibar)*layers[count].omega;
   }
-  //Need to deal with inner layer seperately
-  for (int j=0; j<Nlayer; ++j){
-    temp_Ltot+=(layers[j].rho/layers[Nlayer-1].rho)*layers[Nlayer-1].I*layers[Nlayer-1].omega;
-  }
+  //Add the angular momentum of the innermost layer
+  temp_Ltot+=real_rho[Nlayer-1]*layers[Nlayer-1].Ibar*layers[Nlayer-1].omega;
   
   Ltot=temp_Ltot;
 }
 
 
 ///////////////////////////////////////////////////////
-//Function to calculate the mass beyond the equitorial radii of each layer
+//Function to calculate the mass beyond the equatorial radii of each layer
 void planet::calc_Mout()
 {
   //loop over all the layers
@@ -346,7 +346,7 @@ void planet::calc_Mout()
 
 
 ///////////////////////////////////////////////////////
-//Function to calculate the AM beyond the equitorial radii of each layer
+//Function to calculate the AM beyond the equatorial radii of each layer
 void planet::calc_Lout()
 {
   //loop over all the layers
@@ -430,13 +430,28 @@ void planet::calc_Mint_material()
       pos=std::find(flag_material.begin(), flag_material.end(), i);
       outside=std::distance(flag_material.begin(), pos);
 
+      //Check that the material contains at least one layer
+      if (outside>=inside){
+	throw std::domain_error("Invalid material range in calc_Mint_material");
+      }
+
       //Run between the inside and outside and find the total mass
       M_materials_temp=0.0;
       for (int j=outside; j<inside; j++){
-	M_materials_temp+=(layers[j].Vol-layers[j+1].Vol)*real_rho[j];
+	//Use zero enclosed volume for the inner boundary of the central layer
+	double inner_V=0.0;
+	if (j<Nlayer-1){
+	  inner_V=layers[j+1].Vol;
+	}
+	M_materials_temp+=(layers[j].Vol-inner_V)*real_rho[j];
       }
 
-      //No go through and find the integrated mass
+      //Check that the total material mass can be used for normalisation
+      if ((!std::isfinite(M_materials_temp))||(M_materials_temp<=0.0)){
+	throw std::domain_error("Invalid material mass in calc_Mint_material");
+      }
+
+      //Now go through and find the integrated mass
       Mint_material[outside]=0.0;
       for (int j=outside+1; j<inside; j++){
 	Mint_material[j]=Mint_material[j-1]+
@@ -452,7 +467,9 @@ void planet::calc_Mint_material()
 
 ///////////////////////////////////////////////////////////////
 //Function to write planer to binary
-void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector<std::string> thermo_var_output)
+void planet::write_binary(std::ofstream& file, int flag_file_format,
+			  std::vector<std::string> thermo_var_output,
+			  bool flag_final_EOS, int flag_verbosity)
 {
   if (flag_file_format==1){
     //write out the size constraining parameters
@@ -532,13 +549,15 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       for (int count=0; count<Nlayer-1; ++count){
 	var[0]=0.5*(press[count]+press[count+1]);
 	var[1]=real_rho[count];
-	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
+	ans=materials[flag_material[count]].calc_var(var,var_in,var_out,
+						   !flag_final_EOS,flag_verbosity)[0];
 	file.write ((char*)&ans, sizeof (double));
       }
       //last layer values
       var[0]=0.5*(press[Nlayer-1]+pcore);
       var[1]=real_rho[Nlayer-1];
-      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
+      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out,
+						      !flag_final_EOS,flag_verbosity)[0];
       file.write ((char*)&ans, sizeof (double));
       
     }
@@ -562,13 +581,15 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       for (int count=0; count<Nlayer-1; ++count){
 	var[0]=0.5*(press[count]+press[count+1]);
 	var[1]=real_rho[count];
-	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
+	ans=materials[flag_material[count]].calc_var(var,var_in,var_out,
+						   !flag_final_EOS,flag_verbosity)[0];
 	file.write ((char*)&ans, sizeof (double));
       }
       //and the core values
       var[0]=0.5*(press[Nlayer-1]+pcore);
       var[1]=real_rho[Nlayer-1];
-      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
+      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out,
+						      !flag_final_EOS,flag_verbosity)[0];
       file.write ((char*)&ans, sizeof (double));
     }
 
@@ -593,13 +614,15 @@ void planet::write_binary(std::ofstream& file, int flag_file_format, std::vector
       for (int count=0; count<Nlayer-1; ++count){
 	var[0]=0.5*(press[count]+press[count+1]);
 	var[1]=real_rho[count];
-	ans=materials[flag_material[count]].calc_var(var,var_in,var_out)[0];
+	ans=materials[flag_material[count]].calc_var(var,var_in,var_out,
+						   !flag_final_EOS,flag_verbosity)[0];
 	file.write ((char*)&ans, sizeof (double));
       }
       //and the core values
       var[0]=0.5*(press[Nlayer-1]+pcore);
       var[1]=real_rho[Nlayer-1];
-      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out)[0];
+      ans=materials[flag_material[Nlayer-1]].calc_var(var,var_in,var_out,
+						      !flag_final_EOS,flag_verbosity)[0];
       file.write ((char*)&ans, sizeof (double));
       
     }

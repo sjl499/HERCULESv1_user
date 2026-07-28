@@ -136,9 +136,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a5e092c2c7f3dbd9d0ee4a09ff32e253f" id="r_a5e092c2c7f3dbd9d0ee4a09ff32e253f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a5e092c2c7f3dbd9d0ee4a09ff32e253f">xi_nint_max</a></td></tr>
 <tr class="memitem:af7ada62a1086a65348070d9e133ed015" id="r_af7ada62a1086a65348070d9e133ed015"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#af7ada62a1086a65348070d9e133ed015">xi_toll</a></td></tr>
 <tr class="memitem:a1099119bf7719970157b0622c748786a" id="r_a1099119bf7719970157b0622c748786a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a1099119bf7719970157b0622c748786a">dxi</a></td></tr>
-<tr class="memitem:a221973246f802653c9d8a9cdaedcce4b" id="r_a221973246f802653c9d8a9cdaedcce4b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a221973246f802653c9d8a9cdaedcce4b">flag_start</a></td></tr>
+<tr class="memitem:a221973246f802653c9d8a9cdaedcce4b" id="r_a221973246f802653c9d8a9cdaedcce4b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a221973246f802653c9d8a9cdaedcce4b">flag_start</a> =0</td></tr>
 <tr class="memitem:aaaa1508907530164762d480bd2145d03" id="r_aaaa1508907530164762d480bd2145d03"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aaaa1508907530164762d480bd2145d03">flag_format_start_file</a> =1</td></tr>
-<tr class="memitem:a75d8754d6af279bad151c9aeec7b710e" id="r_a75d8754d6af279bad151c9aeec7b710e"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a75d8754d6af279bad151c9aeec7b710e">start_file</a></td></tr>
+<tr class="memitem:a75d8754d6af279bad151c9aeec7b710e" id="r_a75d8754d6af279bad151c9aeec7b710e"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a75d8754d6af279bad151c9aeec7b710e">start_file</a> =&quot;&quot;</td></tr>
 <tr class="memitem:aaf06e06f31e84f1292dcc0f1f527b97b" id="r_aaf06e06f31e84f1292dcc0f1f527b97b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aaf06e06f31e84f1292dcc0f1f527b97b">flag_Mconc</a></td></tr>
 <tr class="memitem:af32d08110f9cf70c21e4ea751997a15b" id="r_af32d08110f9cf70c21e4ea751997a15b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af32d08110f9cf70c21e4ea751997a15b">flag_Lconc</a></td></tr>
 <tr class="memitem:a241ed966b39f70e5652daf43a6881e68" id="r_a241ed966b39f70e5652daf43a6881e68"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a241ed966b39f70e5652daf43a6881e68">flag_iter_print</a></td></tr>
@@ -261,7 +261,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <pre class="fragment">embed:rst:leading-asterisk 
-* Flag as to use different tollerances (:cpp:var:`parameters::toll_array`, :cpp:var:`parameters::xi_toll_array`) for initial AM or mass array calculations (1) or not (0)
+* Flag as to use different tolerances (:cpp:var:`parameters::toll_array`, :cpp:var:`parameters::xi_toll_array`) for initial AM or mass array calculations (1) or not (0)
 * </pre> 
 </div>
 </div>
@@ -406,7 +406,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int parameters::flag_start</td>
+          <td class="memname">int parameters::flag_start =0</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -527,7 +527,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <pre class="fragment">embed:rst:leading-asterisk 
-* Depreciated after v1. Parameters for angular velocity profile used in some AM control options. See Section :ref:`HUG-sec-AMconc`.
+* Deprecated after v1. Parameters for angular velocity profile used in some AM control options. See Section :ref:`HUG-sec-AMconc`.
 *
 * Symbol in theory: :math:`\lambda_i`
 * </pre> 
@@ -588,7 +588,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::string parameters::start_file</td>
+          <td class="memname">std::string parameters::start_file =&quot;&quot;</td>
         </tr>
       </table>
 </div><div class="memdoc">

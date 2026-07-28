@@ -204,8 +204,11 @@ Section <a class="reference internal" href="../Thermal_pro/index.html#hug-sec-th
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>m</strong> – Integrated mass at which to calculate entropy. </p>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Entropy interpolated from the stored mass-entropy profile, or the nearest endpoint value if the input lies outside the tabulated range.</p>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – If the mass-entropy profile is empty or its stored array sizes are inconsistent with <code class="docutils literal notranslate"><a class="reference internal" href="#classthermo__profile_1ae93acf41a9af4d371eef86e80a4f29c2"><span class="std std-ref"><span class="pre">Npoints</span></span></a></code>.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Entropy interpolated from the stored mass-entropy profile, or the nearest endpoint value if the input lies outside the tabulated range. </p>
 </dd>
 </dl>
 </dd></dl>

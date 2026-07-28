@@ -16,7 +16,7 @@ var searchData=
   ['calc_5fq_13',['calc_Q',['../classplanet.html#add4a0bd12e92ca48eb0bc3812ce71b00',1,'planet']]],
   ['calc_5fs_5fflag1_14',['calc_S_flag1',['../classthermo__profile.html#a8772abfbc7651b08c89afc8529aa984f',1,'thermo_profile']]],
   ['calc_5fv_15',['calc_V',['../classplanet.html#a8d62b6658b87dd6a91afa930d693c2e4',1,'planet']]],
-  ['calc_5fvar_16',['calc_var',['../class_e_o_s.html#a833870fbd9c67b070ca7c53052b8488a',1,'EOS']]],
+  ['calc_5fvar_16',['calc_var',['../class_e_o_s.html#a71774beff678a63c4fcf631fe7829a34',1,'EOS']]],
   ['calc_5fvregi_17',['calc_VRegI',['../classconcentric__layer.html#ae5957f67fba1e2f0a289fed3277f0612',1,'concentric_layer']]],
   ['calc_5fvregii_18',['calc_VRegII',['../classconcentric__layer.html#a38f487734f6dc78c7e338430338c2217',1,'concentric_layer']]],
   ['calc_5fvregiv_19',['calc_VRegIV',['../classconcentric__layer.html#a787660a3aecc2bed0ba6fef12052c9d9',1,'concentric_layer']]],

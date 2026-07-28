@@ -165,7 +165,13 @@ Public Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Entropy interpolated from the stored mass-entropy profile, or the nearest endpoint value if the input lies outside the tabulated range.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Entropy interpolated from the stored mass-entropy profile, or the nearest endpoint value if the input lies outside the tabulated range. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>If the mass-entropy profile is empty or its stored array sizes are inconsistent with <span class="tt"><a class="el" href="#ae93acf41a9af4d371eef86e80a4f29c2">Npoints</a></span>.</td></tr>
+  </table>
+  </dd>
+</dl>
 <pre class="fragment">embed:rst:leading-asterisk 
 * Used for ``flag_type`` 1, the mass-entropy relation described in
 * Section :ref:`HUG-sec-thermo`.

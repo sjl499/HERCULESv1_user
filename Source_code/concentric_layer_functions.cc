@@ -14,13 +14,22 @@ Functions for the class structure for a layer for the HERCULES code
 //Function to calculate the moment of inertia of a layer
 void concentric_layer::calc_I(std::vector< std::vector<double> >& Plegendre)
 {
-std::vector<double> integrand;
+std::vector<double> integrand, integrand_bar;
 integrand.resize(Nmu);
+integrand_bar.resize(Nmu);
 for (int i=0; i<Nmu-1; ++i){
-  integrand[i]=(8.0*M_PI/15.0)*rho*pow((xi[i]*a),5.0)*(1-Plegendre[1][i]);
+  //Calculate the density-independent moment of inertia integrand
+  integrand_bar[i]=(8.0*M_PI/15.0)*pow((xi[i]*a),5.0)*(1-Plegendre[1][i]);
+  //Calculate the density-scaled moment of inertia integrand
+  integrand[i]=rho*integrand_bar[i];
   }
-integrand[Nmu-1]=0.0; //in case of rounding error do last term seperately
+//In case of rounding error do the last term separately
+integrand_bar[Nmu-1]=0.0;
+integrand[Nmu-1]=0.0;
 
+ //Calculate the density-independent moment of inertia integral
+ Ibar=integrate(integrand_bar, 1.0/(Nmu-1), 0, Nmu-1);
+ //Calculate the moment of inertia of the layer
  I=integrate(integrand, 1.0/(Nmu-1), 0, Nmu-1);
 
 }
@@ -51,7 +60,7 @@ void concentric_layer::calc_M()
 
 
 /////////////////////////////////////////////////////
-//Function to precalcualte the Nbar integrand
+//Function to precalculate the Nbar integrand
 void concentric_layer::precalc_Nbar(std::vector< std::vector<double> >& Plegendre)
 {
   // for k=0
@@ -71,7 +80,7 @@ void concentric_layer::precalc_Nbar(std::vector< std::vector<double> >& Plegendr
   }
   }
 
-  //Calcualte the Nbar_mu values (i.e. the integral to each mu)
+  //Calculate the Nbar_mu values (i.e. the integral to each mu)
   int ind_mid=(int)(Nmu/2.0);
   for (int k=0; k<(kmax+1); ++k){
     //set the zero value and set the integral from 0 to 1
@@ -89,7 +98,7 @@ void concentric_layer::precalc_Nbar(std::vector< std::vector<double> >& Plegendr
 }
 
 /////////////////////////////////////////////////////
-//Function to precalcualte the Kbar integrand
+//Function to precalculate the Kbar integrand
 void concentric_layer::precalc_Kbar(std::vector< std::vector<double> >& Plegendre)
 {
   // for k=0
@@ -104,7 +113,7 @@ void concentric_layer::precalc_Kbar(std::vector< std::vector<double> >& Plegendr
     }
   }  
 
-  //Calcualte the Kbar_mu values (i.e. the integral to each mu)
+  //Calculate the Kbar_mu values (i.e. the integral to each mu)
   int ind_mid=(int)(Nmu/2.0);
   for (int k=0; k<(kmax+1); ++k){
     //set the zero value and set the integral from 0 to 1
@@ -255,15 +264,81 @@ double concentric_layer::calc_mu_r(double xi_calc, std::vector<double>::iterator
 {
   double mu_r=0.0;
 
-  //SJL 11/15
-  //Initially find mu_r by linear interpolation
+  //Check that the surface arrays contain enough points
+  if ((xi.size()<2)||(mu.size()!=xi.size())){
+    throw std::domain_error("Invalid surface arrays in calc_mu_r");
+  }
 
-  //find the elements below mu_r
-  pos=std::find_if(xi.begin(), xi.end(), std::bind2nd(std::less<double>(),xi_calc));
-  pos=pos-1;
-  ind=std::distance(xi.begin(), pos);
-  //and linearly interp
-  mu_r=mu[ind]+(xi_calc-xi[ind])*(mu[ind+1]-mu[ind])/(xi[ind+1] - xi[ind]);
+  //Check that the values needed to define the surface are finite
+  if ((!std::isfinite(xi_calc))||(!std::isfinite(xi.front()))||
+      (!std::isfinite(xi.back()))){
+    throw std::domain_error("Invalid surface value in calc_mu_r");
+  }
+
+  //Define a local tolerance scaled to the values of xi
+  double xi_scale=std::max(1.0,std::max(std::abs(xi_calc),
+      std::max(std::abs(xi.front()),std::abs(xi.back()))));
+  double xi_toll_local=16.0*std::numeric_limits<double>::epsilon()*xi_scale;
+
+  //Check whether the point lies at the equatorial endpoint
+  if (xi_calc>=xi.front()-xi_toll_local){
+    //A larger difference indicates an invalid point rather than rounding
+    if (xi_calc>xi.front()+xi_toll_local){
+      throw std::domain_error("xi_calc lies outside the equatorial surface in calc_mu_r");
+    }
+
+    pos=xi.begin();
+    ind=0;
+    return mu.front();
+  }
+
+  //Check whether the point lies at the polar endpoint
+  if (xi_calc<=xi.back()+xi_toll_local){
+    //A larger difference indicates an invalid point rather than rounding
+    if (xi_calc<xi.back()-xi_toll_local){
+      throw std::domain_error("xi_calc lies outside the polar surface in calc_mu_r");
+    }
+
+    pos=std::prev(xi.end());
+    ind=static_cast<int>(xi.size())-1;
+    return mu.back();
+  }
+
+  //Find the first surface point below xi_calc
+  std::vector<double>::iterator inner=std::find_if(std::next(xi.begin()),xi.end(),
+      [xi_calc](double xi_value){return xi_value<xi_calc;});
+
+  //Check that a valid interpolation interval was found
+  if (inner==xi.end()){
+    throw std::domain_error("Unable to bracket xi_calc in calc_mu_r");
+  }
+
+  //Set the position and index of the point above xi_calc
+  pos=std::prev(inner);
+  ind=static_cast<int>(std::distance(xi.begin(),pos));
+
+  //Check that xi decreases across the interpolation interval
+  double denominator=xi[ind+1]-xi[ind];
+  if ((!std::isfinite(denominator))||(denominator>=0.0)){
+    throw std::domain_error("Invalid xi interpolation interval in calc_mu_r");
+  }
+
+  //Linearly interpolate to calculate mu_r
+  mu_r=mu[ind]+(xi_calc-xi[ind])*(mu[ind+1]-mu[ind])/denominator;
+
+  //Check that the interpolated value is finite
+  if (!std::isfinite(mu_r)){
+    throw std::domain_error("Invalid interpolated mu in calc_mu_r");
+  }
+
+  //Allow for rounding at the limits of the mu interval
+  double mu_toll_local=16.0*std::numeric_limits<double>::epsilon();
+  if ((mu_r<-mu_toll_local)||(mu_r>1.0+mu_toll_local)){
+    throw std::domain_error("Interpolated mu lies outside its valid range");
+  }
+
+  //Clamp values that differ from an endpoint only through rounding
+  mu_r=std::max(0.0,std::min(1.0,mu_r));
 
   return mu_r;
 }
@@ -364,6 +439,7 @@ void concentric_layer::write_binary(std::ofstream& file, int flag_file_format)
 
 	//write the Js
 	file.write (reinterpret_cast<const char*>(&Js[0]), (kmax+1)*sizeof(double));
+	break;
       }
     }
   
@@ -413,6 +489,7 @@ void concentric_layer::read_binary(std::ifstream& file, int flag_file_format)
 	  Nbar_mu[k].resize(Nmu);
 	  Kbar_mu[k].resize(Nmu);
 	}
+	break;
       }
     }
 

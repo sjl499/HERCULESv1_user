@@ -1,4 +1,4 @@
-.. Differentiation with unequal seperation of points
+.. Differentiation with unequal separation of points
    
 
 Custom differentiation routine

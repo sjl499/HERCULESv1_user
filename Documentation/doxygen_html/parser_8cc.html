@@ -110,10 +110,13 @@ document.addEventListener('DOMContentLoaded', () => {
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;ctype.h&gt;</code><br />
+<code>#include &lt;stdarg.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
 <code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
 <code>#include &quot;<a class="el" href="parser_8h_source.html">parser.h</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
@@ -136,6 +139,8 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a9505d8518a01de96ef4b32b7dc70a036" id="r_a9505d8518a01de96ef4b32b7dc70a036"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9505d8518a01de96ef4b32b7dc70a036">parser_error</a> (const char *file, const char *function, int line, const char *format,...)</td></tr>
+<tr class="memdesc:a9505d8518a01de96ef4b32b7dc70a036"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throw a parser error with the source location included.  <br /></td></tr>
 <tr class="memitem:a9b9dd0af203fd8f1e4c0735e63e6798d" id="r_a9b9dd0af203fd8f1e4c0735e63e6798d"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#a9b9dd0af203fd8f1e4c0735e63e6798d">trim_leading</a> (char *s)</td></tr>
 <tr class="memdesc:a9b9dd0af203fd8f1e4c0735e63e6798d"><td class="mdescLeft">&#160;</td><td class="mdescRight">trim leading white space from a string.  <br /></td></tr>
 <tr class="memitem:aa0cc5500bd6d332da3b6e3b5d8befc9a" id="r_aa0cc5500bd6d332da3b6e3b5d8befc9a"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#aa0cc5500bd6d332da3b6e3b5d8befc9a">trim_trailing</a> (char *s)</td></tr>
@@ -495,6 +500,54 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether or not the parameter exists as a boolean. </dd></dl>
+
+</div>
+</div>
+<a id="a9505d8518a01de96ef4b32b7dc70a036" name="a9505d8518a01de96ef4b32b7dc70a036"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9505d8518a01de96ef4b32b7dc70a036">&#9670;&#160;</a></span>parser_error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void parser_error </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>file</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>function</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>line</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>...</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Throw a parser error with the source location included. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file</td><td>source file where the parser error was raised. </td></tr>
+    <tr><td class="paramname">function</td><td>function where the parser error was raised. </td></tr>
+    <tr><td class="paramname">line</td><td>source line where the parser error was raised. </td></tr>
+    <tr><td class="paramname">format</td><td>printf-style error message.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Throw a parser error with file, function, and line information. </p>
 
 </div>
 </div>

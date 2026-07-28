@@ -1,0 +1,45 @@
+name: HERCULES tests
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Standard test suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CXX: x86_64-conda-linux-gnu-c++
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up build environment
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          activate-environment: hercules-build
+          auto-activate: true
+          environment-file: .github/ci-environment.yaml
+
+      - name: Run standard tests
+        shell: bash -el {0}
+        run: make test-unit test-input-validation test-regression-calibration
+
+      - name: Upload regression calibration
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-calibration
+          path: |
+            Tests/**/_last_test_run/Output
+            ci-tolerance-report.json
+            ci-tolerance-report.md
+          if-no-files-found: warn
+          retention-days: 14

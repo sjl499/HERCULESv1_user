@@ -8,6 +8,21 @@
 #define EOS_H
 
 /**
+ * \brief Exception raised when an EOS interpolation request is invalid or ambiguous.
+ */
+class EOS_bounds_error : public std::domain_error
+{
+public:
+  /**
+   * \brief Construct an EOS bounds error with a description of the invalid request.
+   *
+   * \param message Description of the invalid interpolation request.
+   */
+  explicit EOS_bounds_error(const std::string& message)
+    : std::domain_error(message) {}
+};
+
+/**
  * \brief Class to store the information needed for a material EOS in HERCULES.
  *
  * \rst
@@ -313,6 +328,9 @@ public:
    * ``var_in``.
    * \param var_in Array of input variable names.
    * \param var_out Array of requested output variable names.
+   * \param flag_intermediate If true, clamp out-of-range requests and permit
+   * the first branch of a multiple match for EOS types 1 and 2.
+   * \param flag_verbosity Output verbosity used for intermediate EOS warnings.
    * \return Array of requested values in the same order as ``var_out``. Values
    * that are not calculated remain ``NaN``.
    *
@@ -336,7 +354,11 @@ public:
    * 3: input ``rho`` and ``T`` in either order; outputs ``p``, ``E``, and ``S``.
    * \endrst
    */
-  std::vector<double> calc_var(std::vector<double> var, std::vector<std::string> var_in, std::vector<std::string> var_out);
+  std::vector<double> calc_var(std::vector<double> var,
+			       std::vector<std::string> var_in,
+			       std::vector<std::string> var_out,
+			       bool flag_intermediate=false,
+			       int flag_verbosity=0);
 
   //EOS();
   //~EOS();

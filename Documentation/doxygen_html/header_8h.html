@@ -103,12 +103,18 @@ document.addEventListener('DOMContentLoaded', () => {
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">header.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;cstdlib&gt;</code><br />
 <code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;iterator&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
 <code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;fstream&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
@@ -131,12 +137,17 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 <p><a href="header_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:iteration_5Fconvergence_5Ferror" id="r_iteration_5Fconvergence_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classiteration__convergence__error.html">iteration_convergence_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exception raised when an equilibrium iteration reaches its limit without converging.  <a href="classiteration__convergence__error.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a1de7a78e71acb7491df659920df8999a" id="r_a1de7a78e71acb7491df659920df8999a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1de7a78e71acb7491df659920df8999a">initialisation</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params)</td></tr>
 <tr class="memdesc:a1de7a78e71acb7491df659920df8999a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the HERCULES structure before iteration.  <br /></td></tr>
-<tr class="memitem:ac98f520f5183744d6050dac27354c8db" id="r_ac98f520f5183744d6050dac27354c8db"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac98f520f5183744d6050dac27354c8db">itterate</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params)</td></tr>
-<tr class="memdesc:ac98f520f5183744d6050dac27354c8db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Iterate the HERCULES structure toward equilibrium.  <br /></td></tr>
+<tr class="memitem:a6c92645b23f17f5ac12bf0cb840ee416" id="r_a6c92645b23f17f5ac12bf0cb840ee416"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6c92645b23f17f5ac12bf0cb840ee416">iterate</a> (<a class="el" href="classplanet.html">planet</a> &amp;p, <a class="el" href="classparameters.html">parameters</a> &amp;params)</td></tr>
+<tr class="memdesc:a6c92645b23f17f5ac12bf0cb840ee416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Iterate the HERCULES structure toward equilibrium.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a1de7a78e71acb7491df659920df8999a" name="a1de7a78e71acb7491df659920df8999a"></a>
@@ -174,14 +185,14 @@ Functions</h2></td></tr>
 * </pre> 
 </div>
 </div>
-<a id="ac98f520f5183744d6050dac27354c8db" name="ac98f520f5183744d6050dac27354c8db"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac98f520f5183744d6050dac27354c8db">&#9670;&#160;</a></span>itterate()</h2>
+<a id="a6c92645b23f17f5ac12bf0cb840ee416" name="a6c92645b23f17f5ac12bf0cb840ee416"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c92645b23f17f5ac12bf0cb840ee416">&#9670;&#160;</a></span>iterate()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void itterate </td>
+          <td class="memname">void iterate </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classplanet.html">planet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
         </tr>
@@ -203,8 +214,10 @@ Functions</h2></td></tr>
 </dl>
 <pre class="fragment">embed:rst:leading-asterisk 
 * This routine performs the main shape iteration and the nested mass/AM control
-* iteration until the convergence criterion or iteration limit is reached. See
-* Section :ref:`HUG-sec-program-flow`.
+* iteration until their convergence criteria are met. It throws
+* ``iteration_convergence_error`` when the main or mass/AM iteration reaches
+* its limit first, or when a shape iteration becomes non-finite. See Section
+* :ref:`HUG-sec-program-flow`.
 * </pre> 
 </div>
 </div>

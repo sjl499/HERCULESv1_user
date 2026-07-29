@@ -126,7 +126,6 @@ void iterate(planet& p, parameters& params)
   double X, X_temp, dXdxi;
   double xi_step;
   double xi_old;
-  double xi_converge=1.0E99;
   int xi_counter=0;
   while ((converge>params.toll) && (counter<params.nint_max))
     {
@@ -140,48 +139,125 @@ void iterate(planet& p, parameters& params)
     for (int l=0; l<p.Nlayer; ++l){
       //loop over the point is a layer
       for (int i=0; i<p.Nmu; ++i){
-	//reset criteria
+	//Reset the shape-iteration criteria for this surface point
 	xi_counter=0;
-	xi_converge=1.0E99;
+	double xi_update=0.0;
+	double xi_residual=0.0;
+	bool made_xi_update=false;
+	const double U_scale=std::max(std::abs(p.Ulayers[l]),1.0);
+	if (!std::isfinite(U_scale)){
+	  std::ostringstream error;
+	  error << "Invalid equipotential scale for layer " << l
+		<< " and mu index " << i;
+	  throw iteration_convergence_error(error.str());
+	}
 
-	//Find dXdxi using default step size
-	X=p.calc_X(p.layers[l].xi[i]*p.layers[l].a, i, l);
-	X_temp=p.calc_X((p.layers[l].xi[i]+params.dxi)*p.layers[l].a, i, l);
-	dXdxi=(X_temp-X)/params.dxi;
-	xi_step=-X/dXdxi;
-
-	//initialise xi value
+	//Initialise xi with the current density surface
 	xi_new[l][i]=p.layers[l].xi[i];
 	  
-	//loop until convergence
-	while ((xi_converge>params.xi_toll) && (xi_counter<params.xi_nint_max))
-	  {
-	    //use N-R to calculate new xi value
-	    xi_old=xi_new[l][i];
-	    xi_new[l][i]+=xi_step;
-
-	    //Calculate new X and dXdxi
-	    X=p.calc_X(xi_new[l][i]*p.layers[l].a, i, l);
-	    X_temp=p.calc_X((xi_new[l][i]+params.dxi)*p.layers[l].a, i, l);
-	    dXdxi=(X_temp-X)/params.dxi;
-	    xi_step=-X/dXdxi;
-	    
-	    //calculate convergence criteria and increment counter
-	    xi_converge=std::abs((xi_new[l][i]-xi_old)*(p.layers[l].a/p.amax));
-	    ++xi_counter;
-
+	//Loop until the equipotential residual has converged
+	while (xi_counter<params.xi_nint_max){
+	  //Calculate the residual at the current shape point
+	  X=p.calc_X(xi_new[l][i]*p.layers[l].a, i, l);
+	  if (!std::isfinite(X)){
+	    std::ostringstream error;
+	    error << "Shape iteration became non-finite for layer " << l
+		  << " and mu index " << i << " after " << xi_counter
+		  << " steps";
+	    throw iteration_convergence_error(error.str());
 	  }
-	if (!std::isfinite(xi_converge)){
+	  xi_residual=std::abs(X)/U_scale;
+	  if (xi_residual<=params.xi_residual_toll){
+	    break;
+	  }
+
+	  //Find dXdxi using a second-order finite-difference approximation
+	  const double xi_current=xi_new[l][i];
+	  const double dxi=params.dxi;
+	  if (((xi_current-dxi)>=0.0)&&((xi_current+dxi)<=1.0)){
+	    //Use a centred difference away from the physical boundaries
+	    const double X_plus=p.calc_X((xi_current+dxi)*p.layers[l].a, i, l);
+	    const double X_minus=p.calc_X((xi_current-dxi)*p.layers[l].a, i, l);
+	    dXdxi=(X_plus-X_minus)/(2.0*dxi);
+	  }
+	  else if ((xi_current+2.0*dxi)<=1.0){
+	    //Use a forward difference close to xi=0
+	    const double X_plus=p.calc_X((xi_current+dxi)*p.layers[l].a, i, l);
+	    const double X_plus2=p.calc_X((xi_current+2.0*dxi)*p.layers[l].a, i, l);
+	    dXdxi=(-3.0*X+4.0*X_plus-X_plus2)/(2.0*dxi);
+	  }
+	  else if ((xi_current-2.0*dxi)>=0.0){
+	    //Use a backward difference close to xi=1
+	    const double X_minus=p.calc_X((xi_current-dxi)*p.layers[l].a, i, l);
+	    const double X_minus2=p.calc_X((xi_current-2.0*dxi)*p.layers[l].a, i, l);
+	    dXdxi=(3.0*X-4.0*X_minus+X_minus2)/(2.0*dxi);
+	  }
+	  else if ((xi_current+dxi)<=1.0){
+	    //Retain a bounded first-order estimate if dxi is unusually large
+	    X_temp=p.calc_X((xi_current+dxi)*p.layers[l].a, i, l);
+	    dXdxi=(X_temp-X)/dxi;
+	  }
+	  else if ((xi_current-dxi)>=0.0){
+	    //Retain a bounded first-order estimate if dxi is unusually large
+	    X_temp=p.calc_X((xi_current-dxi)*p.layers[l].a, i, l);
+	    dXdxi=(X-X_temp)/dxi;
+	  }
+	  else{
+	    std::ostringstream error;
+	    error << "Cannot form a bounded shape derivative for layer " << l
+	          << " and mu index " << i;
+	    throw iteration_convergence_error(error.str());
+	  }
+	  if ((!std::isfinite(dXdxi))||(dXdxi==0.0)){
+	    std::ostringstream error;
+	    error << "Invalid shape derivative for layer " << l
+		  << " and mu index " << i << " after " << xi_counter
+		  << " steps";
+	    throw iteration_convergence_error(error.str());
+	  }
+
+	  //Use Newton-Raphson to calculate the new xi value
+	  xi_step=-X/dXdxi;
+	  xi_old=xi_new[l][i];
+	  xi_new[l][i]+=xi_step;
+	  if (!std::isfinite(xi_new[l][i])){
+	    std::ostringstream error;
+	    error << "Shape iteration became non-finite for layer " << l
+		  << " and mu index " << i << " after " << (xi_counter+1)
+		  << " steps";
+	    throw iteration_convergence_error(error.str());
+	  }
+
+	  //Record the scaled update to diagnose a stalled Newton iteration
+	  xi_update=std::abs((xi_new[l][i]-xi_old)*(p.layers[l].a/p.amax));
+	  made_xi_update=true;
+	  ++xi_counter;
+	}
+
+	//Calculate the final residual after the last Newton update
+	X=p.calc_X(xi_new[l][i]*p.layers[l].a, i, l);
+	if (!std::isfinite(X)){
 	  std::ostringstream error;
 	  error << "Shape iteration became non-finite for layer " << l
 		<< " and mu index " << i << " after " << xi_counter
 		<< " steps";
 	  throw iteration_convergence_error(error.str());
 	}
-	if ((xi_converge>params.xi_toll)&&(params.flag_verbosity>1)){
+	xi_residual=std::abs(X)/U_scale;
+	if ((xi_residual>params.xi_residual_toll)&&(params.flag_verbosity>1)){
 	  std::cout << "Shape iteration reached xi_nint_max for layer " << l
-		    << " and mu index " << i << ": residual " << xi_converge
-		    << " exceeds xi_toll " << params.xi_toll << std::endl;
+		    << " and mu index " << i << ": residual " << xi_residual
+		    << " exceeds xi_residual_toll " << params.xi_residual_toll;
+	  if (made_xi_update){
+	    std::cout << "; final scaled update " << xi_update;
+	    if (xi_update<=params.xi_toll){
+	      std::cout << " is at or below xi_toll " << params.xi_toll;
+	    }
+	  }
+	  else {
+	    std::cout << "; no Newton update was made";
+	  }
+	  std::cout << std::endl;
 	}
       }
     } //out of xi while loop

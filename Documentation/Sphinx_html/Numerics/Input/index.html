@@ -215,109 +215,113 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xi_toll</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span></p></td>
-<td><p>Desired value of convergence criterion for the shape iteration.</p></td>
+<td><p>Scaled update tolerance used to diagnose a stalled shape iteration and the default for <code class="docutils literal notranslate"><span class="pre">xi_residual_toll</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dxi</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xi_residual_toll</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\chi_{\rm toll}^{X}\)</span></p></td>
+<td><p>Desired scaled equipotential residual for shape-iteration convergence. Defaults to <code class="docutils literal notranslate"><span class="pre">xi_toll</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dxi</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\delta\xi\)</span></p></td>
 <td><p>Step size for calculation of the potential gradient in the shape iteration (Section <a class="reference internal" href="../shape.html#hug-sec-shape"><span class="std std-ref">Iteration to find the shape</span></a>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_Mconc</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_Mconc</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\mathcal{F}_{\rm Mconc}\)</span></p></td>
 <td><p>Mass control flag (see Section <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_Lconc</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_Lconc</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\mathcal{F}_{\rm Lconc}\)</span></p></td>
 <td><p>AM control flag (see Section <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">omega_param</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">omega_param</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\Omega_i\)</span></p></td>
 <td><p>Deprecated. Array of parameters used to set the angular velocity profile.</p></td>
 </tr>
-<tr class="row-even"><td colspan="3"><p>Planet:</p></td>
+<tr class="row-odd"><td colspan="3"><p>Planet:</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Nlayers</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Nlayers</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(N_{\rm lay}\)</span></p></td>
 <td><p>Total number of layers/spheroids.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Nmaterial</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Nmaterial</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(N_{\rm mat}\)</span></p></td>
 <td><p>Number of material layers.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Nmaterial_lay</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Nmaterial_lay</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(N_{\rm lay}^{\rm mat}\)</span></p></td>
 <td><p>Array of the number of layers in each material layer. Values are given with the upper most material layer first.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">material_flag_EOS</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">material_flag_EOS</span></code></p></td>
 <td></td>
 <td><p>Flags for the type of EOS for each material. Flags are given with the upper most material layer first.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EOS_files_std</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EOS_files_std</span></code></p></td>
 <td></td>
 <td><p>An array of the standard EOS files to be read in for each material (Section <a class="reference internal" href="../EOS/rhop.html#hug-sec-eos-files"><span class="std std-ref">Fixed \rho-p relationship</span></a>). Upper most material layer first.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EOS_files_ext</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EOS_files_ext</span></code></p></td>
 <td></td>
 <td><p>An array of the extended EOS files that are required for some EOS (Section <a class="reference internal" href="../EOS/rhop.html#hug-sec-eos-files"><span class="std std-ref">Fixed \rho-p relationship</span></a>). Upper most material layer first.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_thermo_profile</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_thermo_profile</span></code></p></td>
 <td></td>
 <td><p>Array of flags for which thermal profile options to use for each material, upper most material first (Section <a class="reference internal" href="../Thermal_pro/index.html#hug-sec-thermo"><span class="std std-ref">Thermal profile options</span></a>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thermo_profile_files</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thermo_profile_files</span></code></p></td>
 <td></td>
 <td><p>Array of files needed for some thermal profile options (Section <a class="reference internal" href="../Thermal_pro/index.html#hug-sec-thermo"><span class="std std-ref">Thermal profile options</span></a>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Mass</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Mass</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(M_{\rm tar}^i\)</span></p></td>
 <td><p>An array of the desired masses for each material layer, used in many mass control options (Section <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a>). Units [kg].</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ref_rho</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ref_rho</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\rho_{\rm ref}\)</span></p></td>
 <td><p>The reference density for the structure, used in some mass control options (Section <a class="reference internal" href="../Mass_conc/index.html#hug-sec-mconc"><span class="std std-ref">Mass control options</span></a>). Units [kg m <span class="math notranslate nohighlight">\(^{-3}\)</span>].</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kmax</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kmax</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(k_{\rm max}\)</span></p></td>
 <td><p>The maximum <span class="math notranslate nohighlight">\(k\)</span> to use in calculating the structure. This corresponds to a maximum spherical harmonic degree of <span class="math notranslate nohighlight">\(2k_{\rm max}\)</span>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Nmu</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Nmu</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(N_{\mu}\)</span></p></td>
 <td><p>The number of <span class="math notranslate nohighlight">\(\mu\)</span> points to describe each surface.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">omega_rot</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">omega_rot</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\omega_{\rm rot}\)</span></p></td>
 <td><p>The corotating angular velocity of the planet, used to set the rotation rate in some AM control options (Section <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>). Units [rad s <span class="math notranslate nohighlight">\(^{-1}\)</span>].</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ltot</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ltot</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(L_{\rm tot}\)</span></p></td>
 <td><p>Total desired AM of the planet used in some AM control options (Section <a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>). Units [kg m <span class="math notranslate nohighlight">\(^2\)</span> s <span class="math notranslate nohighlight">\(^{-1}\)</span>].</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pmin</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pmin</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(p_{\rm min}\)</span></p></td>
 <td><p>Pressure at the outside of the outermost surface of the structure. Units [Pa].</p></td>
 </tr>
-<tr class="row-even"><td colspan="3"><p>Planet_array_calc:</p></td>
+<tr class="row-odd"><td colspan="3"><p>Planet_array_calc:</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Xfinal</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Xfinal</span></code></p></td>
 <td></td>
 <td><p>Final AM or mass if calculating an array of planets (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Xstep</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Xstep</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\Delta X\)</span></p></td>
 <td><p>AM or mass step for calculating arrays of planets (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ndiv_Xstep</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ndiv_Xstep</span></code></p></td>
 <td></td>
 <td><p>Number of times step can be divided when calculating planet arrays (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flag_array_toll</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flag_array_toll</span></code></p></td>
 <td></td>
 <td><p>Flag for whether to use a different initial tolerance for planet arrays before step division (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">toll_array</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">toll_array</span></code></p></td>
 <td></td>
 <td><p>Tolerance for main and mass/AM iterations (Section <a class="reference internal" href="../algorithm.html#secnumalgo"><span class="std std-ref">Outline of algorithm</span></a>) to use when calculating planet arrays until step division begins (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xi_toll_array</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xi_toll_array</span></code></p></td>
 <td></td>
 <td><p>Tolerance for shape iteration (Section <a class="reference internal" href="../algorithm.html#secnumalgo"><span class="std std-ref">Outline of algorithm</span></a>) to use when calculating planet arrays until step division begins (Section <a class="reference internal" href="../planet_arrays.html#hug-sec-mode"><span class="std std-ref">Calculating arrays of bodies</span></a>).</p></td>
 </tr>

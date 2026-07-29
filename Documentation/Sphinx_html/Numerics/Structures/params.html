@@ -93,6 +93,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters4tollE"><code class="docutils literal notranslate"><span class="pre">toll</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters11xi_nint_maxE"><code class="docutils literal notranslate"><span class="pre">xi_nint_max</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters7xi_tollE"><code class="docutils literal notranslate"><span class="pre">xi_toll</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters16xi_residual_tollE"><code class="docutils literal notranslate"><span class="pre">xi_residual_toll</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters3dxiE"><code class="docutils literal notranslate"><span class="pre">dxi</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters10flag_startE"><code class="docutils literal notranslate"><span class="pre">flag_start</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters22flag_format_start_fileE"><code class="docutils literal notranslate"><span class="pre">flag_format_start_file</span></code></a></li>
@@ -298,9 +299,17 @@ for legacy format 0 files. See Section <a class="reference internal" href="../..
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N10parameters7xi_tollE">
 <span id="_CPPv3N10parameters7xi_tollE"></span><span id="_CPPv2N10parameters7xi_tollE"></span><span id="parameters::xi_toll__double"></span><span class="target" id="classparameters_1af7ada62a1086a65348070d9e133ed015"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xi_toll</span></span></span><a class="headerlink" href="#_CPPv4N10parameters7xi_tollE" title="Link to this definition"></a><br /></dt>
-<dd><p><p>Desired value of convergence criterion for the shape iteration.</p>
+<dd><p><p>Scaled update tolerance used to identify a stalled shape iteration. It is
+also the default value of <a class="reference internal" href="#_CPPv4N10parameters16xi_residual_tollE" title="parameters::xi_residual_toll"><code class="xref cpp cpp-var docutils literal notranslate"><span class="pre">parameters::xi_residual_toll</span></code></a> when no
+residual tolerance is given in the input file.</p>
 <p>Symbol in theory: <span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span></p>
 </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters16xi_residual_tollE">
+<span id="_CPPv3N10parameters16xi_residual_tollE"></span><span id="_CPPv2N10parameters16xi_residual_tollE"></span><span id="parameters::xi_residual_toll__double"></span><span class="target" id="classparameters_1a4d9aac2f4de3f933c391999b7a24a97e"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xi_residual_toll</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1E-12</span></span><a class="headerlink" href="#_CPPv4N10parameters16xi_residual_tollE" title="Link to this definition"></a><br /></dt>
+<dd><p>Desired scaled equipotential residual for the shape iteration.</p>
 </dd></dl>
 
 <dl class="cpp var">

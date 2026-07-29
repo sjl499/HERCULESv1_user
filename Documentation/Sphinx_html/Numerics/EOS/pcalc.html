@@ -126,13 +126,13 @@
 <p>The pressure in the structure is calculated assuming hydrostatic equilibrium.
 Given that each of the layers is of constant density, the pressure at the top of a layer can be calculated as follows <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../Theory/bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">Hubbard, 2013</a>]</span>:</p>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-press">
-<span class="eqno">(9)<a class="headerlink" href="#equation-hug-eqn-press" title="Link to this equation"></a></span>\[   \begin{align}
+<span class="eqno">(10)<a class="headerlink" href="#equation-hug-eqn-press" title="Link to this equation"></a></span>\[   \begin{align}
    p_i=p_{i-1}+\rho_{i-1}\left[ U(a_i, 0) - U(a_{i-1}, 0) \right ] \,.
    \end{align}\]</div>
 <p>In HERCULES, the pressure at the surface of the outermost spheroid is specified, <span class="math notranslate nohighlight">\(p_0=p_{\rm min}\)</span>, and so the pressure at the top of all subsequent layers can be determined sequentially.
 The pressure at the centre of the body is given by</p>
 <div class="math notranslate nohighlight" id="equation-tempe58sdfhkjae">
-<span class="eqno">(10)<a class="headerlink" href="#equation-tempe58sdfhkjae" title="Link to this equation"></a></span>\[   \begin{align}
+<span class="eqno">(11)<a class="headerlink" href="#equation-tempe58sdfhkjae" title="Link to this equation"></a></span>\[   \begin{align}
 p_{\rm core}=p_{N_{\rm lay}-1}+\rho_{N_{\rm lay}-1}\left[ U(0, 0) - U(a_{N_{\rm lay}-1}, 0) \right ]\,.
    \end{align}\]</div>
 <p>which is calculated for reference and used for some convergence criteria (see <a class="reference internal" href="../algorithm.html#secnumalgo"><span class="std std-ref">Outline of algorithm</span></a>).</p>

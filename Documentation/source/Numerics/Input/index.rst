@@ -57,7 +57,8 @@ The main parameter file for HERCULES is in a modified `YAML <https://yaml.org/>`
    ``nint_max``                   :math:`n_{\rm int}`                  Maximum number of iterations for both the main iteration and the mass and AM iteration. 
    ``toll``                       :math:`\chi_{\rm toll}`              Desired value of the convergence criterion for both the main iteration and the mass and AM iteration. 
    ``xi_nint_max``                :math:`n_{\rm int}^{\xi}`            Maximum number of iterations allowed for each point in the shape iteration. 
-   ``xi_toll``                    :math:`\chi_{\rm toll}^{\xi}`        Desired value of convergence criterion for the shape iteration.  
+   ``xi_toll``                    :math:`\chi_{\rm toll}^{\xi}`        Scaled update tolerance used to diagnose a stalled shape iteration and the default for ``xi_residual_toll``.
+   ``xi_residual_toll``           :math:`\chi_{\rm toll}^{X}`           Desired scaled equipotential residual for shape-iteration convergence. Defaults to ``xi_toll``.
    ``dxi``                        :math:`\delta\xi`                    Step size for calculation of the potential gradient in the shape iteration (Section :ref:`HUG-sec-shape`).
    ``flag_Mconc``                 :math:`\mathcal{F}_{\rm Mconc}`      Mass control flag (see Section :ref:`HUG-sec-Mconc`). 
    ``flag_Lconc``                 :math:`\mathcal{F}_{\rm Lconc}`      AM control flag (see Section :ref:`HUG-sec-AMconc`). 

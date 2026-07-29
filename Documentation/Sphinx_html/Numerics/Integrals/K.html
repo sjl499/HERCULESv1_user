@@ -127,19 +127,19 @@
 <h1><span class="math notranslate nohighlight">\(K_{i,j}\)</span><a class="headerlink" href="#k-i-j" title="Link to this heading"></a></h1>
 <section id="k-i-0-xi-mu-r">
 <h2><span class="math notranslate nohighlight">\(K_{i,0}(\xi,\mu_r)\)</span><a class="headerlink" href="#k-i-0-xi-mu-r" title="Link to this heading"></a></h2>
-<p>Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ki0">(104)</a>,</p>
+<p>Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ki0">(105)</a>,</p>
 <div class="math notranslate nohighlight" id="equation-temp4987wofj">
-<span class="eqno">(47)<a class="headerlink" href="#equation-temp4987wofj" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(48)<a class="headerlink" href="#equation-temp4987wofj" title="Link to this equation"></a></span>\[        \begin{align}
         K_{i,0}(\xi,\mu_r)  = {} &amp;  \frac{ \int_{0}^{\mu_r} \left [ (\tilde{\xi_i}(\mu'))^3 - \xi^3 \right ] \mathrm{d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' } \,,
         \end{align}\]</div>
 <p>can be rewritten</p>
 <div class="math notranslate nohighlight" id="equation-temp3r8af81">
-<span class="eqno">(48)<a class="headerlink" href="#equation-temp3r8af81" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(49)<a class="headerlink" href="#equation-temp3r8af81" title="Link to this equation"></a></span>\[        \begin{align}
         K_{i,0}(\xi,\mu_r)  = {} &amp;  \frac{ \bar{K}_{i,0}(\mu_r)- \xi^3 \mu_r}{\bar{M}_i } \,,
         \end{align}\]</div>
 <p>where</p>
 <div class="math notranslate nohighlight" id="equation-temp3259sfa">
-<span class="eqno">(49)<a class="headerlink" href="#equation-temp3259sfa" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(50)<a class="headerlink" href="#equation-temp3259sfa" title="Link to this equation"></a></span>\[        \begin{align}
         \bar{K}_{i,0}(\mu_r) = {} &amp; \int_{0}^{\mu_r}  (\tilde{\xi_i}(\mu'))^3  \mathrm{d}\mu' \,.
         \end{align}\]</div>
 <p><span class="math notranslate nohighlight">\(\bar{K}_{i,0}(\mu_r)\)</span> is precomputed at each <span class="math notranslate nohighlight">\(\mu\)</span> point. When
@@ -150,19 +150,19 @@ corresponding integrand values as the endpoint derivatives.</p>
 </section>
 <section id="k-i-2k-xi-mu-r-mathrm-for-k-ge-1">
 <h2><span class="math notranslate nohighlight">\(K_{i,2k}(\xi,\mu_r) \; \mathrm{for} \;  k \ge 1\)</span><a class="headerlink" href="#k-i-2k-xi-mu-r-mathrm-for-k-ge-1" title="Link to this heading"></a></h2>
-<p>Similarly Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ki2k">(105)</a></p>
+<p>Similarly Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ki2k">(106)</a></p>
 <div class="math notranslate nohighlight" id="equation-temp3asf987124">
-<span class="eqno">(50)<a class="headerlink" href="#equation-temp3asf987124" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(51)<a class="headerlink" href="#equation-temp3asf987124" title="Link to this equation"></a></span>\[        \begin{align}
         K_{i,2k}(\xi,\mu_r) =  {} &amp; - \left ( \frac{3}{2k+3} \right ) \frac{ \int_{0}^{\mu_r} \left [ \left ( (\tilde{\xi_i}(\mu'))^{\, 2k+3} - \xi^{\, 2k+3} \right ) P_{2k}(\mu') \right ] \mathrm{d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' }, \; \;\;\; k \ge 1 \,,
         \end{align}\]</div>
 <p>is rewritten</p>
 <div class="math notranslate nohighlight" id="equation-tempdawrih3248u">
-<span class="eqno">(51)<a class="headerlink" href="#equation-tempdawrih3248u" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(52)<a class="headerlink" href="#equation-tempdawrih3248u" title="Link to this equation"></a></span>\[        \begin{align}
         K_{i,2k}(\xi,\mu_r) =  {} &amp; - \left ( \frac{3}{2k+3} \right ) \frac{  \bar{K}_{i,2k}(\mu_r) - \bar{P}_{2k}(\mu_r) \xi^{\, 2k+3} }{\bar{M}_i }, \; \;\;\; k \ge 1 \,,
         \end{align}\]</div>
 <p>where</p>
 <div class="math notranslate nohighlight" id="equation-tempsdf3148ysaofh">
-<span class="eqno">(52)<a class="headerlink" href="#equation-tempsdf3148ysaofh" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(53)<a class="headerlink" href="#equation-tempsdf3148ysaofh" title="Link to this equation"></a></span>\[        \begin{align}
         \bar{K}_{i,2k}(\mu_r) = {} &amp; \int_{0}^{\mu_r} \left [ (\tilde{\xi_i}(\mu'))^{\, 2k+3} P_{2k}(\mu') \right ] \mathrm{d}\mu' , \; \;\;\; k \ge 1 \,.
         \end{align}\]</div>
 <p><span class="math notranslate nohighlight">\(\bar{K}_{i,2k}(\mu_r)\)</span> is precomputed. As for the zero-order term, the

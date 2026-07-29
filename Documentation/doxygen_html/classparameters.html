@@ -135,6 +135,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a33419c471a54a2bcc2ba43b7c5db13a9" id="r_a33419c471a54a2bcc2ba43b7c5db13a9"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a33419c471a54a2bcc2ba43b7c5db13a9">toll</a></td></tr>
 <tr class="memitem:a5e092c2c7f3dbd9d0ee4a09ff32e253f" id="r_a5e092c2c7f3dbd9d0ee4a09ff32e253f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a5e092c2c7f3dbd9d0ee4a09ff32e253f">xi_nint_max</a></td></tr>
 <tr class="memitem:af7ada62a1086a65348070d9e133ed015" id="r_af7ada62a1086a65348070d9e133ed015"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#af7ada62a1086a65348070d9e133ed015">xi_toll</a></td></tr>
+<tr class="memitem:a4d9aac2f4de3f933c391999b7a24a97e" id="r_a4d9aac2f4de3f933c391999b7a24a97e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4d9aac2f4de3f933c391999b7a24a97e">xi_residual_toll</a> =1E-12</td></tr>
 <tr class="memitem:a1099119bf7719970157b0622c748786a" id="r_a1099119bf7719970157b0622c748786a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a1099119bf7719970157b0622c748786a">dxi</a></td></tr>
 <tr class="memitem:a221973246f802653c9d8a9cdaedcce4b" id="r_a221973246f802653c9d8a9cdaedcce4b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a221973246f802653c9d8a9cdaedcce4b">flag_start</a> =0</td></tr>
 <tr class="memitem:aaaa1508907530164762d480bd2145d03" id="r_aaaa1508907530164762d480bd2145d03"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aaaa1508907530164762d480bd2145d03">flag_format_start_file</a> =1</td></tr>
@@ -681,6 +682,22 @@ Public Attributes</h2></td></tr>
 * </pre> 
 </div>
 </div>
+<a id="a4d9aac2f4de3f933c391999b7a24a97e" name="a4d9aac2f4de3f933c391999b7a24a97e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d9aac2f4de3f933c391999b7a24a97e">&#9670;&#160;</a></span>xi_residual_toll</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double parameters::xi_residual_toll =1E-12</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">embed:rst:leading-asterisk 
+* Desired scaled equipotential residual for the shape iteration.
+* </pre> 
+</div>
+</div>
 <a id="af7ada62a1086a65348070d9e133ed015" name="af7ada62a1086a65348070d9e133ed015"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af7ada62a1086a65348070d9e133ed015">&#9670;&#160;</a></span>xi_toll</h2>
 
@@ -693,7 +710,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <pre class="fragment">embed:rst:leading-asterisk 
-* Desired value of convergence criterion for the shape iteration.
+* Scaled update tolerance used to identify a stalled shape iteration. It is
+* also the default value of :cpp:var:`parameters::xi_residual_toll` when no
+* residual tolerance is given in the input file.
 *
 * Symbol in theory: :math:`\chi_{\rm toll}^{\xi}`
 * </pre> 

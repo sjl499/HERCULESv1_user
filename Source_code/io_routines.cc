@@ -59,6 +59,8 @@ void read_input(planet& p, parameters& param)
       getline(input, temp);
       input >> temp >> temp >> param.xi_toll;
       getline(input, temp);
+      //The legacy input format has no separate shape residual tolerance
+      param.xi_residual_toll=param.xi_toll;
       input >> temp >> temp >> param.dxi;
       getline(input, temp);
       input >> temp >> temp >> param.flag_start;
@@ -280,6 +282,10 @@ void read_input(planet& p, parameters& param)
 	param.toll=parser_get_opt_param_double(iparams, "Iteration:toll",1E-10);
 	param.xi_nint_max=parser_get_opt_param_int(iparams, "Iteration:xi_nint_max",100);
 	param.xi_toll=parser_get_opt_param_double(iparams, "Iteration:xi_toll",1E-12);
+	param.xi_residual_toll=parser_get_opt_param_double(iparams, "Iteration:xi_residual_toll",param.xi_toll);
+	if ((!std::isfinite(param.xi_residual_toll))||(param.xi_residual_toll<=0.0)){
+	  throw std::domain_error("Iteration:xi_residual_toll must be finite and positive");
+	}
 	param.dxi=parser_get_opt_param_double(iparams, "Iteration:dxi",1E-2);
 	param.flag_Mconc=parser_get_opt_param_int(iparams, "Iteration:flag_Mconc",0);
 	param.flag_Lconc=parser_get_opt_param_int(iparams, "Iteration:flag_Lconc",0);

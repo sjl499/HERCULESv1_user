@@ -138,13 +138,24 @@ class parameters
   /**
    * \var double parameters::xi_toll
    * \rst
-   * Desired value of convergence criterion for the shape iteration.
+   * Scaled update tolerance used to identify a stalled shape iteration. It is
+   * also the default value of :cpp:var:`parameters::xi_residual_toll` when no
+   * residual tolerance is given in the input file.
    *
    * Symbol in theory: :math:`\chi_{\rm toll}^{\xi}`
    * \endrst
    */
-  //tolerance as to when to stop iteration for xi
+  //tolerance for a stalled xi update and default residual tolerance
   double xi_toll;
+
+  /**
+   * \var double parameters::xi_residual_toll
+   * \rst
+   * Desired scaled equipotential residual for the shape iteration.
+   * \endrst
+   */
+  //tolerance as to when the equipotential residual has converged
+  double xi_residual_toll=1E-12;
 
   /**
    * \var double parameters::dxi

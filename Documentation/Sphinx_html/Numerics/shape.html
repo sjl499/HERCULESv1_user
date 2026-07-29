@@ -115,27 +115,37 @@
              
   <section id="iteration-to-find-the-shape">
 <span id="hug-sec-shape"></span><h1>Iteration to find the shape<a class="headerlink" href="#iteration-to-find-the-shape" title="Link to this heading"></a></h1>
-<p>The shape iteration takes each <span class="math notranslate nohighlight">\(\mu_j\)</span> point on a surface in turn and, using a Newton-Raphson method, solves <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(95)</a> to find the location of the equipotential surface corresponding to the potential at the surface of that spheroid at the equator.
+<p>The shape iteration takes each <span class="math notranslate nohighlight">\(\mu_j\)</span> point on a surface in turn and, using a Newton-Raphson method, solves <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(96)</a> to find the location of the equipotential surface corresponding to the potential at the surface of that spheroid at the equator.
 This routine is in the function <code class="docutils literal notranslate"><span class="pre">iterate</span></code>.
-The equation this routine is solving is <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(95)</a> for a specific <span class="math notranslate nohighlight">\(\mu_j\)</span>:</p>
+The equation this routine is solving is <a class="reference internal" href="../Theory/GCM_model.html#equation-hug-eqn-all-start">(96)</a> for a specific <span class="math notranslate nohighlight">\(\mu_j\)</span>:</p>
 <div class="math notranslate nohighlight" id="equation-tempr587sfdl93">
 <span class="eqno">(6)<a class="headerlink" href="#equation-tempr587sfdl93" title="Link to this equation"></a></span>\[        \begin{align}
         X(\tilde{r}_i(\mu_j), \mu_j)= \Phi(\tilde{r}_i(\mu_j), \mu_j) + Q(\tilde{r}_i(\mu_j), \mu_j)-\Phi(a_i,0) - Q(a_i,0) = 0 \, .
         \end{align}\]</div>
 <p>The current surface of spheroid <span class="math notranslate nohighlight">\(i\)</span> is used as an initial guess to the position of the equipotential surface, i.e., <span class="math notranslate nohighlight">\(\xi_i^0=\tilde{\xi}_i(\mu_j)\)</span>.
-The value of the function <span class="math notranslate nohighlight">\(X\)</span> is calculated at a point <span class="math notranslate nohighlight">\(\xi_i\)</span> and a point <span class="math notranslate nohighlight">\(\xi_i+\delta\xi\)</span>, to numerically determine the gradient of the function. <span class="math notranslate nohighlight">\(\delta\xi\)</span> is defined by the user.
-The approximation to the equipotential surface is then updated using the Newton-Raphson formula with a first order determination of the <span class="math notranslate nohighlight">\(X\)</span> function gradient</p>
+The gradient of <span class="math notranslate nohighlight">\(X\)</span> is calculated numerically using a second-order finite-difference approximation with user-defined step <span class="math notranslate nohighlight">\(\delta\xi\)</span>. Away from the physical boundaries, HERCULES uses the centred approximation</p>
+<div class="math notranslate nohighlight" id="equation-eqn-shape-gradient-centred">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eqn-shape-gradient-centred" title="Link to this equation"></a></span>\[        \begin{align}
+        \frac{\mathrm{d}X}{\mathrm{d}\xi} \approx \frac{X(\xi_i+\delta\xi,\mu_j)-X(\xi_i-\delta\xi,\mu_j)}{2\delta\xi} \, .
+        \end{align}\]</div>
+<p>Near <span class="math notranslate nohighlight">\(\xi=0\)</span> and <span class="math notranslate nohighlight">\(\xi=1\)</span>, it uses the corresponding second-order forward and backward approximations, respectively, so that all potential evaluations remain within the physical range <span class="math notranslate nohighlight">\(0\leq\xi\leq1\)</span>. If <code class="docutils literal notranslate"><span class="pre">dxi</span></code> is too large for any three-point stencil, a bounded first-order one-sided estimate is used. If even that cannot be formed, the shape iteration fails with a descriptive error.
+The approximation to the equipotential surface is then updated using the Newton-Raphson formula</p>
 <div class="math notranslate nohighlight" id="equation-temp3sodg71">
-<span class="eqno">(7)<a class="headerlink" href="#equation-temp3sodg71" title="Link to this equation"></a></span>\[        \begin{align}
-        \xi_i^{n+1}=\xi_i^n-\frac{X(\xi_i^n, \mu_j) \delta\xi}{X(\xi_i^n+\delta\xi, \mu_j)-X(\xi_i^n, \mu_j)} \, .
+<span class="eqno">(8)<a class="headerlink" href="#equation-temp3sodg71" title="Link to this equation"></a></span>\[        \begin{align}
+        \xi_i^{n+1}=\xi_i^n-\frac{X(\xi_i^n, \mu_j)}{\mathrm{d}X/\mathrm{d}\xi} \, .
         \end{align}\]</div>
-<p>The Newton-Raphson method is repeated, with new determinations of <span class="math notranslate nohighlight">\(X\)</span>, until the fractional change in <span class="math notranslate nohighlight">\(\xi\)</span>, scaled by the fractional equatorial radius of the given spheroid, is less than a value <span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span>.
-In other words the iteration continues until</p>
+<p>The Newton-Raphson method is repeated, with new determinations of <span class="math notranslate nohighlight">\(X\)</span>, until the scaled equipotential residual is less than a value <span class="math notranslate nohighlight">\(\chi_{\rm toll}^{X}\)</span>.
+The iteration continues until</p>
 <div class="math notranslate nohighlight" id="equation-eqn-shape-conv">
-<span class="eqno">(8)<a class="headerlink" href="#equation-eqn-shape-conv" title="Link to this equation"></a></span>\[        \begin{align}
-        \left | \left ( \xi_i^{n} -\xi_i^{n-1} \right ) \left ( \frac{a_i}{a_0} \right ) \right | &lt; \chi_{\rm toll}^{\xi} \,,
+<span class="eqno">(9)<a class="headerlink" href="#equation-eqn-shape-conv" title="Link to this equation"></a></span>\[        \begin{align}
+        \left | \frac{X(\xi_i^n,\mu_j)}{\max\left(\left|U_i\right|,1\ \mathrm{m^2\ s^{-2}}\right)} \right | &lt; \chi_{\rm toll}^{X} \,,
         \end{align}\]</div>
-<p>where <span class="math notranslate nohighlight">\(n\)</span> indicates the current iteration and <span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span> is given in the input file. Note that each loop has a maximum number of iterations (<span class="math notranslate nohighlight">\(n_{\rm int}^{\xi}\)</span>) for the shape iteration.</p>
+<p>where <span class="math notranslate nohighlight">\(n\)</span> indicates the current iteration, <span class="math notranslate nohighlight">\(U_i\)</span> is the equipotential value of spheroid <span class="math notranslate nohighlight">\(i\)</span>, and <span class="math notranslate nohighlight">\(\chi_{\rm toll}^{X}\)</span> is given in the input file. The denominator is bounded below by <span class="math notranslate nohighlight">\(1\ \mathrm{m^2\ s^{-2}}\)</span> to avoid division by zero for unusual trial structures.
+The scaled update</p>
+<div class="math notranslate nohighlight">
+\[\left | \left ( \xi_i^{n} -\xi_i^{n-1} \right ) \left ( \frac{a_i}{a_0} \right ) \right |\]</div>
+<p>is retained as a diagnostic for a stalled Newton iteration; it is not itself a success criterion.
+Note that each loop has a maximum number of iterations (<span class="math notranslate nohighlight">\(n_{\rm int}^{\xi}\)</span>) for the shape iteration.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>While the equipotential surfaces are found, the structure used to calculate the gravitational and rotational potential is not changed.</p>
@@ -144,9 +154,11 @@ In other words the iteration continues until</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">Iteration:xi_nint_max</span></code></dt><dd><p>Maximum number of iterations used in determining the radius of each shape point.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">Iteration:xi_toll</span></code></dt><dd><p>Float. Convergence tolerance that needs to be reached to terminate the shape iteration (<span class="math notranslate nohighlight">\(\chi_{\rm toll}^{\xi}\)</span>, Equation <a class="reference internal" href="#equation-eqn-shape-conv">(8)</a>).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Iteration:xi_toll</span></code></dt><dd><p>Float. Scaled update tolerance used to identify a stalled Newton iteration. It is also the default for <code class="docutils literal notranslate"><span class="pre">Iteration:xi_residual_toll</span></code> when that input is omitted.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">Iteration:dxi</span></code></dt><dd><p>The step used to calculate the gradient of the potential, <span class="math notranslate nohighlight">\(\mathrm{d}U/\mathrm{d}\xi\)</span>, used in the Newton-Raphson method.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Iteration:xi_residual_toll</span></code></dt><dd><p>Float. Scaled equipotential residual tolerance that must be reached to terminate the shape iteration (<span class="math notranslate nohighlight">\(\chi_{\rm toll}^{X}\)</span>, Equation <a class="reference internal" href="#equation-eqn-shape-conv">(9)</a>). If omitted, <code class="docutils literal notranslate"><span class="pre">Iteration:xi_toll</span></code> is used.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Iteration:dxi</span></code></dt><dd><p>The step used in the second-order finite-difference calculation of the potential gradient, <span class="math notranslate nohighlight">\(\mathrm{d}U/\mathrm{d}\xi\)</span>, used in the Newton-Raphson method.</p>
 </dd>
 </dl>
 </section>

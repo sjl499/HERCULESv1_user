@@ -131,41 +131,41 @@
 <h1><span class="math notranslate nohighlight">\(N_{i,j}(\xi,\mu_r)\)</span><a class="headerlink" href="#n-i-j-xi-mu-r" title="Link to this heading"></a></h1>
 <section id="n-i-0-xi-mu-r">
 <span id="hug-sec-ni0"></span><h2><span class="math notranslate nohighlight">\(N_{i,0}(\xi,\mu_r)\)</span><a class="headerlink" href="#n-i-0-xi-mu-r" title="Link to this heading"></a></h2>
-<p>We can recast Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ni0">(101)</a>,</p>
+<p>We can recast Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ni0">(102)</a>,</p>
 <div class="math notranslate nohighlight" id="equation-temp435897dsfklj">
-<span class="eqno">(31)<a class="headerlink" href="#equation-temp435897dsfklj" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(32)<a class="headerlink" href="#equation-temp435897dsfklj" title="Link to this equation"></a></span>\[        \begin{align}
         N_{i,0}(\xi,\mu_r)  = {} &amp; \left (  \frac{3}{2} \right ) \frac{ \int_{0}^{\mu_r} \left [ (\tilde{\xi_i}(\mu'))^2 - \xi^2 \right ] \mathrm{d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' } \,,
         \end{align}\]</div>
 <p>as</p>
 <div class="math notranslate nohighlight" id="equation-tempwefjs358u">
-<span class="eqno">(32)<a class="headerlink" href="#equation-tempwefjs358u" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(33)<a class="headerlink" href="#equation-tempwefjs358u" title="Link to this equation"></a></span>\[        \begin{align}
         N_{i,0}(\xi,\mu_r)  = {} &amp; \left (  \frac{3}{2} \right ) \frac{ \int_{0}^{\mu_r}  (\tilde{\xi_i}(\mu'))^2   \mathrm{d}\mu' - \xi^2 \mu_r }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' } \,.
         \end{align}\]</div>
 <p>The integral in the denominator is constant for a given structure and can be precomputed.
 The integral in the numerator varies depending on <span class="math notranslate nohighlight">\(\mu_r\)</span>, but HERCULES precomputes the integral evaluated using <span class="math notranslate nohighlight">\(\mu_r=\mu_i\)</span> for each <span class="math notranslate nohighlight">\(\mu_i\)</span> point on each surface. The value of the integrand is also precomputed at each <span class="math notranslate nohighlight">\(\mu\)</span> point.
 For clarity we write</p>
 <div class="math notranslate nohighlight" id="equation-temp3497uaskfj3">
-<span class="eqno">(33)<a class="headerlink" href="#equation-temp3497uaskfj3" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(34)<a class="headerlink" href="#equation-temp3497uaskfj3" title="Link to this equation"></a></span>\[        \begin{align}
         N_{i,0}(\xi,\mu_r)  = {} &amp; \left (  \frac{3}{2} \right ) \frac{ \bar{N}_{i,0}(\mu_r)- \xi^2 \mu_r }{\bar{M}_i} \,,
         \end{align}\]</div>
 <p>where</p>
 <div class="math notranslate nohighlight" id="equation-temp397548dsfu">
-<span class="eqno">(34)<a class="headerlink" href="#equation-temp397548dsfu" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(35)<a class="headerlink" href="#equation-temp397548dsfu" title="Link to this equation"></a></span>\[        \begin{align}
         \bar{N}_{i,0}(\mu_r)=\int_{0}^{\mu_r}  (\tilde{\xi_i}(\mu'))^2   \mathrm{d}\mu'
         \end{align}\]</div>
 <p>is partially precomputed and</p>
 <div class="math notranslate nohighlight" id="equation-temp3295847sdfka">
-<span class="eqno">(35)<a class="headerlink" href="#equation-temp3295847sdfka" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(36)<a class="headerlink" href="#equation-temp3295847sdfka" title="Link to this equation"></a></span>\[        \begin{align}
         \bar{M}_i=\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' \,.
         \end{align}\]</div>
 <p><span class="math notranslate nohighlight">\(\bar{M}_i\)</span> can be precomputed in full each time we update the structure. Note that</p>
 <div class="math notranslate nohighlight" id="equation-temp359sjk1">
-<span class="eqno">(36)<a class="headerlink" href="#equation-temp359sjk1" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(37)<a class="headerlink" href="#equation-temp359sjk1" title="Link to this equation"></a></span>\[        \begin{align}
         M_i=\frac{4\pi \delta\rho_i a_i^3}{3} \bar{M}_i \,.
         \end{align}\]</div>
 <p><span class="math notranslate nohighlight">\(\bar{N}_{i,0}(\mu_r)\)</span> can be found from the precomputed values as</p>
 <div class="math notranslate nohighlight" id="equation-temp193845kfsdj">
-<span class="eqno">(37)<a class="headerlink" href="#equation-temp193845kfsdj" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(38)<a class="headerlink" href="#equation-temp193845kfsdj" title="Link to this equation"></a></span>\[        \begin{align}
         \bar{N}_{i,0}(\mu_r)=\bar{N}_{i,0}(\mu_j)+\int_{\mu_j}^{\mu_r}  (\tilde{\xi_i}(\mu'))^2 \mathrm{d}\mu' \,,
         \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\mu_j\)</span> is the <span class="math notranslate nohighlight">\(\mu\)</span> point below <span class="math notranslate nohighlight">\(\mu_r\)</span>.
@@ -175,7 +175,7 @@ therefore evaluates the partial integral with a cubic-Hermite interpolation.
 For <span class="math notranslate nohighlight">\(h=\mu_{j+1}-\mu_j\)</span> and
 <span class="math notranslate nohighlight">\(t=(\mu_r-\mu_j)/h\)</span>,</p>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-cumulative-hermite">
-<span class="eqno">(38)<a class="headerlink" href="#equation-hug-eqn-cumulative-hermite" title="Link to this equation"></a></span>\[\begin{split}        \begin{align}
+<span class="eqno">(39)<a class="headerlink" href="#equation-hug-eqn-cumulative-hermite" title="Link to this equation"></a></span>\[\begin{split}        \begin{align}
         \bar{N}_{i,0}(\mu_r) = {} &amp; h_{00}(t)\bar{N}_{i,0}(\mu_j)
         +h_{10}(t)h f_j \\
         &amp; +h_{01}(t)\bar{N}_{i,0}(\mu_{j+1})
@@ -221,50 +221,50 @@ allowed by definition at <span class="math notranslate nohighlight">\(\mu_r\)</s
 </section>
 <section id="n-i-2-xi-mu-r">
 <span id="hug-sec-ni2"></span><h2><span class="math notranslate nohighlight">\(N_{i,2}(\xi,\mu_r)\)</span><a class="headerlink" href="#n-i-2-xi-mu-r" title="Link to this heading"></a></h2>
-<p>Similarly we can rewrite Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ni2">(102)</a>,</p>
+<p>Similarly we can rewrite Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ni2">(103)</a>,</p>
 <div class="math notranslate nohighlight" id="equation-temp32589usdlkfj">
-<span class="eqno">(39)<a class="headerlink" href="#equation-temp32589usdlkfj" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(40)<a class="headerlink" href="#equation-temp32589usdlkfj" title="Link to this equation"></a></span>\[        \begin{align}
         N_{i,2}(\xi,\mu_r) =   {} &amp;- \frac{ 3 \int_{0}^{\mu_r} \left [ \ln \left ( \tilde{\xi_i}(\mu') / \xi \right ) P_2(\mu') \right ] \mathrm{d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' } \,,
         \end{align}\]</div>
 <p>as</p>
 <div class="math notranslate nohighlight" id="equation-temp3587sjkha">
-<span class="eqno">(40)<a class="headerlink" href="#equation-temp3587sjkha" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(41)<a class="headerlink" href="#equation-temp3587sjkha" title="Link to this equation"></a></span>\[        \begin{align}
         N_{i,2}(\xi,\mu_r) =   {} &amp;-3 \frac{ \left [\bar{N}_{i,2}(\mu_r) -  \bar{P}_2 (\mu_r) \ln \xi  \right ]}{\bar{M}_i} \,,
         \end{align}\]</div>
 <p>where</p>
 <div class="math notranslate nohighlight" id="equation-temp329587sjhfa">
-<span class="eqno">(41)<a class="headerlink" href="#equation-temp329587sjhfa" title="Link to this equation"></a></span>\[\begin{split}        \begin{align}
+<span class="eqno">(42)<a class="headerlink" href="#equation-temp329587sjhfa" title="Link to this equation"></a></span>\[\begin{split}        \begin{align}
         \bar{N}_{i,2}(\mu_r) = {} &amp; \int_{0}^{\mu_r} P_2(\mu')  \ln  \tilde{\xi_i}(\mu')  \mathrm{d}\mu' \,, \\
         \bar{P}_{2k}(\mu_r)= {} &amp; \int_{0}^{\mu_r} P_{2k}(\mu')\mathrm{d}\mu' = \frac{P_{2k+1}(\mu_r) - P_{2k-1}(\mu_r)}{4k+1},\; \;\;\; k&gt;0 \,,
         \end{align}\end{split}\]</div>
 <p>and <span class="math notranslate nohighlight">\(2k\)</span> is the spherical harmonic degree. We can pre-calculate partial integrals and the integrand for <span class="math notranslate nohighlight">\(\bar{N}_{i,1}(\mu_r)\)</span> and calculate <span class="math notranslate nohighlight">\(\bar{P}_{2k}(\mu_r)\)</span> on the fly as it is needed.</p>
 <p>Note that <span class="math notranslate nohighlight">\(\bar{P}_{2k}(1)=0\)</span> so</p>
 <div class="math notranslate nohighlight" id="equation-temp354a97sf">
-<span class="eqno">(42)<a class="headerlink" href="#equation-temp354a97sf" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(43)<a class="headerlink" href="#equation-temp354a97sf" title="Link to this equation"></a></span>\[        \begin{align}
         N_{i,2}(\xi,1) =   {} &amp;-3 \frac{ \bar{N}_{i,2}(1)  }{\bar{M}_i} \,.
         \end{align}\]</div>
 </section>
 <section id="n-i-2k-xi-mu-r-mathrm-for-k-ge-2">
 <span id="hug-sec-ni2k"></span><h2><span class="math notranslate nohighlight">\(N_{i,2k}(\xi,\mu_r) \; \mathrm{for} \; k \ge 2\)</span><a class="headerlink" href="#n-i-2k-xi-mu-r-mathrm-for-k-ge-2" title="Link to this heading"></a></h2>
-<p>We write Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ni2k">(103)</a>,</p>
+<p>We write Equation <a class="reference internal" href="../../Theory/GCM_model.html#equation-hug-eqn-ni2k">(104)</a>,</p>
 <div class="math notranslate nohighlight" id="equation-temp3958uslkjsf">
-<span class="eqno">(43)<a class="headerlink" href="#equation-temp3958uslkjsf" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(44)<a class="headerlink" href="#equation-temp3958uslkjsf" title="Link to this equation"></a></span>\[        \begin{align}
         N_{i,2k}(\xi,\mu_r) = -\left ( \frac{3}{2k-2} \right ) \frac{ \int_{0}^{\mu_r} \left [ \left ( \xi^{\, 2-2k} - (\tilde{\xi_i}(\mu'))^{\, 2-2k} \right ) P_{2k}(\mu') \right ] \mathrm{d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 \mathrm{d}\mu' }, \; \;\;\; k \ge 2 \,,
         \end{align}\]</div>
 <p>as</p>
 <div class="math notranslate nohighlight" id="equation-temp23o48uaosf">
-<span class="eqno">(44)<a class="headerlink" href="#equation-temp23o48uaosf" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(45)<a class="headerlink" href="#equation-temp23o48uaosf" title="Link to this equation"></a></span>\[        \begin{align}
         N_{i,2k}(\xi,\mu_r) = -\left ( \frac{3}{2k-2} \right ) \frac{  \bar{P}_{2k}(\mu_r) \xi^{\, 2-2k}  - \bar{N}_{i,2k}(\mu_r)  }{\bar{M}_i }, \; \;\;\; k \ge 2 \,,
         \end{align}\]</div>
 <p>where</p>
 <div class="math notranslate nohighlight" id="equation-temp32af872423">
-<span class="eqno">(45)<a class="headerlink" href="#equation-temp32af872423" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(46)<a class="headerlink" href="#equation-temp32af872423" title="Link to this equation"></a></span>\[        \begin{align}
         \bar{N}_{i,2k}(\mu_r) = {} &amp; \int_{0}^{\mu_r} \left [ \left ( (\tilde{\xi_i}(\mu'))^{\, 2-2k} \right ) P_{2k}(\mu') \right ] \mathrm{d}\mu' , \; \;\;\; k \ge 2 \,.
         \end{align}\]</div>
 <p><span class="math notranslate nohighlight">\(\bar{N}_{i,2k}(\mu_r)\)</span> is precomputed.</p>
 <p>Note that <span class="math notranslate nohighlight">\(\bar{P}_{2k}(1)=0\)</span> so</p>
 <div class="math notranslate nohighlight" id="equation-temp3549uqaf">
-<span class="eqno">(46)<a class="headerlink" href="#equation-temp3549uqaf" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(47)<a class="headerlink" href="#equation-temp3549uqaf" title="Link to this equation"></a></span>\[        \begin{align}
         N_{i,2k}(\xi,1) = \left ( \frac{3}{2k-2} \right ) \frac{  \bar{N}_{i,2k}(1)  }{\bar{M}_i }, \; \;\;\; k \ge 2 \,.
         \end{align}\]</div>
 </section>

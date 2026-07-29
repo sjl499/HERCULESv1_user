@@ -64,8 +64,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <span class="left">
           <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
           <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)"
-               onblur="searchBox.OnSearchFieldFocus(false)"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
                onkeyup="searchBox.OnSearchFieldChange(event)"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </div><!--header-->
 <div class="contents">
 
-<p>Class to store the properties of a concentric layer/spheroid.
+<p>Class to store the properties of a concentric layer/spheroid.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="concentric__layer__class_8h_source.html">concentric_layer_class.h</a>&gt;</code></p>
@@ -167,7 +167,7 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Class to store the properties of a concentric layer/spheroid. </p>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * The ``concentric_layer`` class stores the properties of one layer/spheroid
 * in the HERCULES structure and contains the functions used to calculate its
 * mass, moment of inertia, gravitational moments, and contribution to the
@@ -221,9 +221,9 @@ Public Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Requires calculation of :math:`\bar{M}_i` before being called.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a82f5de43a858ba9cd46026a71f34e62d" name="a82f5de43a858ba9cd46026a71f34e62d"></a>
@@ -272,10 +272,10 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Array of K values for the harmonic degrees used in the calculation.</dd></dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Calculates :math:`K_{i,2k}(\tilde{\xi}_i(\mu), \mu)`. Requires calling
 * :cpp:func:`concentric_layer::precalc_Kbar` before being called.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="abb74ed1e2e45cdd6c7909f963e6cab51" name="abb74ed1e2e45cdd6c7909f963e6cab51"></a>
@@ -294,9 +294,9 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Function to calculate the mass and volume of the spheroid. </p>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Requires calculation of :math:`\bar{M}_i` before being called.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="af46bec294d3044f4b05cad35f568324c" name="af46bec294d3044f4b05cad35f568324c"></a>
@@ -407,10 +407,10 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Array of N values for the harmonic degrees used in the calculation.</dd></dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Calculates :math:`N_{i,2k}(\tilde{\xi}_i(\mu), \mu)`. Requires calling
 * :cpp:func:`concentric_layer::precalc_Nbar` before being called.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="aaff56c4dba21c75b3d25b22cee9751c4" name="aaff56c4dba21c75b3d25b22cee9751c4"></a>
@@ -478,13 +478,13 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Contribution of this spheroid to the gravitational potential.</dd></dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Regime I corresponds to :math:`r \leq b`. Requires calling
 * :cpp:func:`concentric_layer::precalc_Nbar`,
 * :cpp:func:`concentric_layer::precalc_Kbar`,
 * :cpp:func:`concentric_layer::calc_Mbar`, and
 * :cpp:func:`concentric_layer::calc_Js` before being called.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a38f487734f6dc78c7e338430338c2217" name="a38f487734f6dc78c7e338430338c2217"></a>
@@ -521,13 +521,13 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Contribution of this spheroid to the gravitational potential.</dd></dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Regimes II and III correspond to :math:`b &lt; r &lt; a`. Requires calling
 * :cpp:func:`concentric_layer::precalc_Nbar`,
 * :cpp:func:`concentric_layer::precalc_Kbar`,
 * :cpp:func:`concentric_layer::calc_Mbar`, and
 * :cpp:func:`concentric_layer::calc_Js` before being called.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a787660a3aecc2bed0ba6fef12052c9d9" name="a787660a3aecc2bed0ba6fef12052c9d9"></a>
@@ -564,13 +564,13 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Contribution of this spheroid to the gravitational potential.</dd></dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Regime IV corresponds to :math:`r \geq a`. Requires calling
 * :cpp:func:`concentric_layer::precalc_Nbar`,
 * :cpp:func:`concentric_layer::precalc_Kbar`,
 * :cpp:func:`concentric_layer::calc_Mbar`, and
 * :cpp:func:`concentric_layer::calc_Js` before being called.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a8aaf1fdaddaf39e7910e8e2a62b9c6c2" name="a8aaf1fdaddaf39e7910e8e2a62b9c6c2"></a>
@@ -595,10 +595,10 @@ Public Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Populates :cpp:member:`concentric_layer::Kbar_mu` and
 * :cpp:member:`concentric_layer::Kbar_integrand`.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="af1cb6e894770672ccda092a0be4e87a2" name="af1cb6e894770672ccda092a0be4e87a2"></a>
@@ -623,10 +623,10 @@ Public Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Populates :cpp:member:`concentric_layer::Nbar_mu` and
 * :cpp:member:`concentric_layer::Nbar_integrand`.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="ae4cc4c73f0249f35d598b154f87a23b8" name="ae4cc4c73f0249f35d598b154f87a23b8"></a>
@@ -686,9 +686,9 @@ Public Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * See Section :ref:`HUG-sec-output`.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -703,11 +703,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Equatorial radius of the spheroid.
 *
 * Symbol in theory: :math:`a_i`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="acb53aa1023fac65ff1aa3183bec6186f" name="acb53aa1023fac65ff1aa3183bec6186f"></a>
@@ -721,11 +721,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Polar radius of the spheroid.
 *
 * Symbol in theory: :math:`b_i`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a2684b1f657fddfac3660b4888819bfb9" name="a2684b1f657fddfac3660b4888819bfb9"></a>
@@ -739,11 +739,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Moment of inertia of the spheroid.
 *
 * Symbol in theory: :math:`I_i`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a7fded49ccbf2a4c87237118a3cef8b7f" name="a7fded49ccbf2a4c87237118a3cef8b7f"></a>
@@ -757,13 +757,13 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Density-independent moment-of-inertia integral of the spheroid. This is
 * used when calculating the angular momentum to avoid dividing by a small
 * density increment.
 *
 * Symbol in theory: :math:`\bar{I}_i`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a721ada4a4ff75a2f18f2d4001a76c112" name="a721ada4a4ff75a2f18f2d4001a76c112"></a>
@@ -777,11 +777,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Scaled gravitational moments for the spheroid. See Section :ref:`HUG-sec-Js`.
 *
 * Symbol in theory: :math:`J_{2k}`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a67a8c715c8866af66cedfa62157134bd" name="a67a8c715c8866af66cedfa62157134bd"></a>
@@ -795,10 +795,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Array of the integrand used to calculate :math:`\bar{K}_{i,2k}`,
 * evaluated at each surface point.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="ae1976d42dceda4616f6b3f513dc4ec4a" name="ae1976d42dceda4616f6b3f513dc4ec4a"></a>
@@ -812,11 +812,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Array of :math:`\bar{K}_{i,2k}` for each surface point.
 *
 * Symbol in theory: :math:`\bar{K}_{i,2k}(\tilde{\xi}_i(\mu_j), \mu_j)`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="acdf985b005081bf458dc858fc0b62d2c" name="acdf985b005081bf458dc858fc0b62d2c"></a>
@@ -830,13 +830,13 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Maximum value of :math:`k` considered. :math:`2 k_{\rm max}` is the maximum
 * spherical harmonic degree included in the calculation. Same as in
 * :cpp:class:`planet` class.
 *
 * Symbol in theory: :math:`k_{\rm max}`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="af977a5695f360c4a182d6e22e3071034" name="af977a5695f360c4a182d6e22e3071034"></a>
@@ -850,11 +850,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Mass of the concentric spheroid.
 *
 * Symbol in theory: :math:`M_i`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a7b51fc8bef0bb6fac05aa2da1898bf48" name="a7b51fc8bef0bb6fac05aa2da1898bf48"></a>
@@ -868,11 +868,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Precomputed integral for the spheroid. See Section :ref:`HUG-sec-precalc`.
 *
 * Symbol in theory: :math:`\bar{M}_i`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a51ed6e6034d998454a1b8951a692a99b" name="a51ed6e6034d998454a1b8951a692a99b"></a>
@@ -886,11 +886,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * :math:`\mu` for each of the points on the surface of the spheroid.
 *
 * Symbol in theory: :math:`\mu_j`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a73e120e93a04581a9ebe72af6d6a33f7" name="a73e120e93a04581a9ebe72af6d6a33f7"></a>
@@ -904,10 +904,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Array of the integrand used to calculate :math:`\bar{N}_{i,2k}`,
 * evaluated at each surface point.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="ad44e634cce35adb6bbc0669609c23271" name="ad44e634cce35adb6bbc0669609c23271"></a>
@@ -921,11 +921,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Array of :math:`\bar{N}_{i,2k}` for each surface point.
 *
 * Symbol in theory: :math:`\bar{N}_{i,2k}(\tilde{\xi}_i(\mu_j), \mu_j)`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a49b84ad503dc9d407b351d355635bf60" name="a49b84ad503dc9d407b351d355635bf60"></a>
@@ -939,12 +939,12 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Number of :math:`\mu` points used to describe the surface of the spheroid.
 * Same as in :cpp:class:`planet` class.
 *
 * Symbol in theory: :math:`N_{\mu}`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="ae223b9e90416117ce942a61f6255b2ec" name="ae223b9e90416117ce942a61f6255b2ec"></a>
@@ -958,11 +958,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Rotation rate of the layer.
 *
 * Symbol in theory: :math:`\omega_i`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a8b17d0fd2f386468c04fde952341c9a0" name="a8b17d0fd2f386468c04fde952341c9a0"></a>
@@ -976,11 +976,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Density of the concentric spheroid.
 *
 * Symbol in theory: :math:`\delta \rho_i`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="ab4f1b5272d5b8af3731d2b5f2520eef2" name="ab4f1b5272d5b8af3731d2b5f2520eef2"></a>
@@ -994,11 +994,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Volume of the concentric spheroid.
 *
 * Symbol in theory: :math:`V_i`
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a24e7502e17f1e6c236872f26470dbc5d" name="a24e7502e17f1e6c236872f26470dbc5d"></a>
@@ -1012,11 +1012,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * Array of :math:`\xi_i` for each :math:`\mu_j` point.
 *
 * Symbol in theory: :math:`\tilde{\xi}_i(\mu_j)`
-* </pre>
+* </pre> 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>

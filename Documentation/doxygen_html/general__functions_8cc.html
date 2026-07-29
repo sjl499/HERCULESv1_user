@@ -64,8 +64,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <span class="left">
           <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
           <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)"
-               onblur="searchBox.OnSearchFieldFocus(false)"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
                onkeyup="searchBox.OnSearchFieldChange(event)"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
@@ -163,7 +163,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Integral between <span class="tt">ind_start</span> and <span class="tt">ind_end</span>.</dd></dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * The integration rule is chosen from the number of intervals:
 *
 * 0: return 0.
@@ -180,7 +180,7 @@ Functions</h2></td></tr>
 *
 * The indices are inclusive and must lie within ``integrand`` with
 * ``ind_end &gt;= ind_start``.
-* </pre>
+* </pre> 
 </div>
 </div>
 <a id="a751713f9b9f45f5acace93c1b48fb24a" name="a751713f9b9f45f5acace93c1b48fb24a"></a>
@@ -229,12 +229,12 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Cubic-Hermite interpolation of the cumulative integral.</dd></dl>
-<pre class="fragment">embed:rst:leading-asterisk
+<pre class="fragment">embed:rst:leading-asterisk 
 * The interpolation is exact at each sampled cumulative value and matches the
 * sampled integrand at both ends of an interval. This keeps partial integrals
 * continuous when an interpolation request crosses from one coordinate cell to
 * the next.
-* </pre>
+* </pre> 
 </div>
 </div>
 </div><!-- contents -->

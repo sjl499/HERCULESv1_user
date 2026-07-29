@@ -24,7 +24,7 @@ Optimisation-sensitive planet-array iteration
    Detailed profiles in AM and mass arrays can vary with compiler and optimisation-level numerical differences, even when the same array sequence, mass conservation, and AM conservation are recovered. This is most apparent near CoRoL, but also occurs in the ``Arrays/AM_arrays`` and ``Arrays/Mass_arrays`` regression calculations. These cases therefore have documented output-comparison exceptions. This should be addressed in a future release by making planet-array iteration less sensitive to numerical differences.
 
 Shape-point iteration limits
-   The per-point shape Newton iteration can reach ``xi_nint_max`` with a finite residual above ``xi_toll`` when the potential derivative is estimated using ``dxi``. This is reported at high verbosity, while a non-finite shape iteration is fatal. The outer structure and mass/AM iterations are required to converge. A future release should use a shape-residual criterion and derivative calculation that make ``xi_toll`` a reliable convergence bound.
+   Each per-point shape Newton iteration uses the scaled equipotential residual as its convergence criterion and a second-order finite-difference estimate of the potential derivative. It can still reach ``xi_nint_max`` for difficult structures, for example when the Newton step is poorly conditioned. This is reported at high verbosity, while non-finite residuals and derivatives are fatal. A future release should add a safeguarded step-selection method to improve convergence in these cases.
    
 Drift in polar points
    In some cases it has been observed that the surface point that defines the pole can drift away from the rotation axis by about 100 m for Earth-mass bodies. Cause unknown. Error introduced unknown.

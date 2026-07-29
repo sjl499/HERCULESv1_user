@@ -126,11 +126,11 @@ The density is determined from the EOS for the relevant material using the calcu
 The scaling factors, <span class="math notranslate nohighlight">\(\lambda_i\)</span>, depend on each other as conserving the mass in one material layer requires knowledge of the density of all concentric spheroids that have a volume that intersects part of the volume of the material layer.
 After scaling, the mass of a given material <span class="math notranslate nohighlight">\(k\)</span> is given by</p>
 <div class="math notranslate nohighlight" id="equation-tempdfgkh358i9">
-<span class="eqno">(11)<a class="headerlink" href="#equation-tempdfgkh358i9" title="Link to this equation"></a></span>\[M_{k}^{\rm mat} =\sum_{i&lt;k}^{\rm material} \lambda_i \sum_{j:i}^{\rm layers}  \delta \rho_j (V_{\rm out}^k - V_{\rm in}^k) +\sum_{i:k}^{\rm layers} \rho_i \lambda_k (V_{i} - V_{\rm in}^k) \, ,\]</div>
+<span class="eqno">(12)<a class="headerlink" href="#equation-tempdfgkh358i9" title="Link to this equation"></a></span>\[M_{k}^{\rm mat} =\sum_{i&lt;k}^{\rm material} \lambda_i \sum_{j:i}^{\rm layers}  \delta \rho_j (V_{\rm out}^k - V_{\rm in}^k) +\sum_{i:k}^{\rm layers} \rho_i \lambda_k (V_{i} - V_{\rm in}^k) \, ,\]</div>
 <p>where <span class="math notranslate nohighlight">\(M_k^{\rm mat}\)</span> is the mass of material layer <span class="math notranslate nohighlight">\(k\)</span>, <span class="math notranslate nohighlight">\(V_{\rm out}^k\)</span> and <span class="math notranslate nohighlight">\(V_{\rm in}^k\)</span> are the volume of the outside and inside spheroids, and <span class="math notranslate nohighlight">\(\lambda_k\)</span> is the density scaling factor for material <span class="math notranslate nohighlight">\(k\)</span>. <span class="math notranslate nohighlight">\(i:k\)</span> indicates the layers that are of material <span class="math notranslate nohighlight">\(k\)</span>.
 We can rewrite this to give</p>
 <div class="math notranslate nohighlight" id="equation-tempsdf396aaf">
-<span class="eqno">(12)<a class="headerlink" href="#equation-tempsdf396aaf" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(13)<a class="headerlink" href="#equation-tempsdf396aaf" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         \lambda_k = \frac{M_{k}^{\rm mat} -\sum_{i&lt;k}^{\rm material} \lambda_i \sum_{j :i}^{\rm layers}  \delta\rho_j (V_{\rm out}^k - V_{\rm in}^k) }{\sum_{i:k}^{\rm layers} \delta\rho_i  (V_{i} - V_{\rm in}^k)} \, ,
         \end{aligned}

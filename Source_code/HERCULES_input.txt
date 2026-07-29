@@ -8,7 +8,7 @@
 	nint_max = 200	  	\\Maximum number of iterations
 	toll = 1E-8	  	\\Tolerance for stopping of the iteration
 	xi_nint_max = 200	\\Maximum number of iterations for xi
-	xi_toll = 1E-10		\\Tolerance for xi iteration
+	xi_toll = 1E-10		\\Scaled xi-update tolerance and residual tolerance for legacy input
 	dxi = 1E-2		\\Change in xi for calculating dQdxi
 	flag_start = 0	  	\\Start flag (0=spheroids, 1=restart file)
 	start_file = binary_HERCULES_output_file	\\Name of start file (flag_start=1)

@@ -73,7 +73,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../planet_arrays.html">Calculating arrays of bodies</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Integrated quantities</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#"><span class="math notranslate nohighlight">\(N_{i,j}(\xi,\mu_r)\)</span></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#n-i-0-xi-mu-r"><span class="math notranslate nohighlight">\(N_{i,0}(\xi,\mu_r)\)</span></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#n-i-0-xi-mu-r"><span class="math notranslate nohighlight">\(N_{i,0}(\xi,\mu_r)\)</span></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv431interpolate_cumulative_integralRKNSt6vectorIdEERKNSt6vectorIdEERKNSt6vectorIdEEid"><code class="docutils literal notranslate"><span class="pre">interpolate_cumulative_integral()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#n-i-2-xi-mu-r"><span class="math notranslate nohighlight">\(N_{i,2}(\xi,\mu_r)\)</span></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#n-i-2k-xi-mu-r-mathrm-for-k-ge-2"><span class="math notranslate nohighlight">\(N_{i,2k}(\xi,\mu_r) \; \mathrm{for} \; k \ge 2\)</span></a></li>
 </ul>
@@ -166,12 +169,55 @@ For clarity we write</p>
         \bar{N}_{i,0}(\mu_r)=\bar{N}_{i,0}(\mu_j)+\int_{\mu_j}^{\mu_r}  (\tilde{\xi_i}(\mu'))^2 \mathrm{d}\mu' \,,
         \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\mu_j\)</span> is the <span class="math notranslate nohighlight">\(\mu\)</span> point below <span class="math notranslate nohighlight">\(\mu_r\)</span>.
-Using a first order trapezium rule</p>
-<div class="math notranslate nohighlight" id="equation-temp-tey18ysfglkjj">
-<span class="eqno">(38)<a class="headerlink" href="#equation-temp-tey18ysfglkjj" title="Link to this equation"></a></span>\[        \begin{align}
-        \bar{N}_{i,0}(\mu_r)=\bar{N}_{i,0}(\mu_j)+ \frac{1}{2} \left [(\xi_i)^2 + (\tilde{\xi_i}(\mu_j))^2 \right ] \left [\mu_r-\mu_j \right ] \,.
-        \end{align}\]</div>
-<p>Note that the substitution <span class="math notranslate nohighlight">\(\tilde{\xi_i}(\mu_r)=\xi_i\)</span>, where <span class="math notranslate nohighlight">\(\xi_i\)</span> is the point at which the function is being evaluated, is allowed by definition at <span class="math notranslate nohighlight">\(\mu_r\)</span>. We use the same approach for all of the precomputed integrals that depend on <span class="math notranslate nohighlight">\(\mu_r\)</span>.</p>
+The precomputed cumulative values and integrands define both the value and the
+first derivative of <span class="math notranslate nohighlight">\(\bar{N}_{i,0}\)</span> at the ends of an interval. HERCULES
+therefore evaluates the partial integral with a cubic-Hermite interpolation.
+For <span class="math notranslate nohighlight">\(h=\mu_{j+1}-\mu_j\)</span> and
+<span class="math notranslate nohighlight">\(t=(\mu_r-\mu_j)/h\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-hug-eqn-cumulative-hermite">
+<span class="eqno">(38)<a class="headerlink" href="#equation-hug-eqn-cumulative-hermite" title="Link to this equation"></a></span>\[\begin{split}        \begin{align}
+        \bar{N}_{i,0}(\mu_r) = {} &amp; h_{00}(t)\bar{N}_{i,0}(\mu_j)
+        +h_{10}(t)h f_j \\
+        &amp; +h_{01}(t)\bar{N}_{i,0}(\mu_{j+1})
+        +h_{11}(t)h f_{j+1} \, ,
+        \end{align}\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(f_j\)</span> and <span class="math notranslate nohighlight">\(f_{j+1}\)</span> are the recorded integrand values and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}h_{00}=2t^3-3t^2+1, \qquad h_{10}=t^3-2t^2+t, \\
+h_{01}=-2t^3+3t^2, \qquad h_{11}=t^3-t^2 \,.\end{split}\]</div>
+<p>This construction is exact at the sampled cumulative-integral values and
+matches the sampled integrand at both interval ends. The same interpolation is
+used for every <span class="math notranslate nohighlight">\(\mu_r\)</span>-dependent <span class="math notranslate nohighlight">\(\bar{N}\)</span> and <span class="math notranslate nohighlight">\(\bar{K}\)</span>
+integral. The shared implementation is
+<code class="docutils literal notranslate"><span class="pre">interpolate_cumulative_integral</span></code> in <code class="file docutils literal notranslate"><span class="pre">general_functions.cc</span></code>:</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv431interpolate_cumulative_integralRKNSt6vectorIdEERKNSt6vectorIdEERKNSt6vectorIdEEid">
+<span id="_CPPv331interpolate_cumulative_integralRKNSt6vectorIdEERKNSt6vectorIdEERKNSt6vectorIdEEid"></span><span id="_CPPv231interpolate_cumulative_integralRKNSt6vectorIdEERKNSt6vectorIdEERKNSt6vectorIdEEid"></span><span id="interpolate_cumulative_integral__std::vector:double:CR.std::vector:double:CR.std::vector:double:CR.i.double"></span><span class="target" id="general__functions_8h_1a751713f9b9f45f5acace93c1b48fb24a"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interpolate_cumulative_integral</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">cumulative</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">integrand</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">coordinate</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">coordinate_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv431interpolate_cumulative_integralRKNSt6vectorIdEERKNSt6vectorIdEERKNSt6vectorIdEEid" title="Link to this definition"></a><br /></dt>
+<dd><p>Interpolate a cumulative integral and its sampled derivative. </p>
+<p><p>The interpolation is exact at each sampled cumulative value and matches the
+sampled integrand at both ends of an interval. This keeps partial integrals
+continuous when an interpolation request crosses from one coordinate cell to
+the next.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cumulative</strong> – Cumulative-integral values at the coordinate points. </p></li>
+<li><p><strong>integrand</strong> – Values of the derivative of <code class="docutils literal notranslate"><span class="pre">cumulative</span></code> at those points. </p></li>
+<li><p><strong>coordinate</strong> – Coordinate points associated with the sampled values. </p></li>
+<li><p><strong>ind</strong> – Index of the lower endpoint of the interpolation interval. </p></li>
+<li><p><strong>coordinate_value</strong> – Coordinate at which to evaluate the interpolation. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Cubic-Hermite interpolation of the cumulative integral.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Note that the substitution <span class="math notranslate nohighlight">\(\tilde{\xi_i}(\mu_r)=\xi_i\)</span>, where
+<span class="math notranslate nohighlight">\(\xi_i\)</span> is the point at which the function is being evaluated, is
+allowed by definition at <span class="math notranslate nohighlight">\(\mu_r\)</span>.</p>
 </section>
 <section id="n-i-2-xi-mu-r">
 <span id="hug-sec-ni2"></span><h2><span class="math notranslate nohighlight">\(N_{i,2}(\xi,\mu_r)\)</span><a class="headerlink" href="#n-i-2-xi-mu-r" title="Link to this heading"></a></h2>

@@ -64,8 +64,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <span class="left">
           <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
           <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onfocus="searchBox.OnSearchFieldFocus(true)"
+               onblur="searchBox.OnSearchFieldFocus(false)"
                onkeyup="searchBox.OnSearchFieldChange(event)"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
@@ -109,12 +109,18 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="contents">
 <div class="textblock"><code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
 <code>#include &lt;cstdlib&gt;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a348574ba332d4df5b205585f93692069" id="r_a348574ba332d4df5b205585f93692069"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a348574ba332d4df5b205585f93692069">integrate</a> (std::vector&lt; double &gt; &amp;integrand, double h, int ind_start, int ind_end)</td></tr>
 <tr class="memdesc:a348574ba332d4df5b205585f93692069"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to integrate a vector sampled at evenly spaced points.  <br /></td></tr>
+<tr class="memitem:a751713f9b9f45f5acace93c1b48fb24a" id="r_a751713f9b9f45f5acace93c1b48fb24a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a751713f9b9f45f5acace93c1b48fb24a">interpolate_cumulative_integral</a> (const std::vector&lt; double &gt; &amp;cumulative, const std::vector&lt; double &gt; &amp;integrand, const std::vector&lt; double &gt; &amp;coordinate, int ind, double coordinate_value)</td></tr>
+<tr class="memdesc:a751713f9b9f45f5acace93c1b48fb24a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate a cumulative integral and its sampled derivative.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a348574ba332d4df5b205585f93692069" name="a348574ba332d4df5b205585f93692069"></a>
@@ -157,7 +163,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Integral between <span class="tt">ind_start</span> and <span class="tt">ind_end</span>.</dd></dl>
-<pre class="fragment">embed:rst:leading-asterisk 
+<pre class="fragment">embed:rst:leading-asterisk
 * The integration rule is chosen from the number of intervals:
 *
 * 0: return 0.
@@ -174,7 +180,61 @@ Functions</h2></td></tr>
 *
 * The indices are inclusive and must lie within ``integrand`` with
 * ``ind_end &gt;= ind_start``.
-* </pre> 
+* </pre>
+</div>
+</div>
+<a id="a751713f9b9f45f5acace93c1b48fb24a" name="a751713f9b9f45f5acace93c1b48fb24a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a751713f9b9f45f5acace93c1b48fb24a">&#9670;&#160;</a></span>interpolate_cumulative_integral()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double interpolate_cumulative_integral </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>cumulative</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>integrand</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>coordinate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>coordinate_value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interpolate a cumulative integral and its sampled derivative. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cumulative</td><td>Cumulative-integral values at the coordinate points. </td></tr>
+    <tr><td class="paramname">integrand</td><td>Values of the derivative of <span class="tt">cumulative</span> at those points. </td></tr>
+    <tr><td class="paramname">coordinate</td><td>Coordinate points associated with the sampled values. </td></tr>
+    <tr><td class="paramname">ind</td><td>Index of the lower endpoint of the interpolation interval. </td></tr>
+    <tr><td class="paramname">coordinate_value</td><td>Coordinate at which to evaluate the interpolation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Cubic-Hermite interpolation of the cumulative integral.</dd></dl>
+<pre class="fragment">embed:rst:leading-asterisk
+* The interpolation is exact at each sampled cumulative value and matches the
+* sampled integrand at both ends of an interval. This keeps partial integrals
+* continuous when an interpolation request crosses from one coordinate cell to
+* the next.
+* </pre>
 </div>
 </div>
 </div><!-- contents -->

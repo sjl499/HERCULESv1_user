@@ -7,6 +7,8 @@
 #ifndef GENFUNC_H
 #define GENFUNC_H
 
+#include <vector>
+
 /**
  * \brief Function to integrate a vector sampled at evenly spaced points.
  *
@@ -36,6 +38,30 @@
  * \endrst
  */
 double integrate(std::vector<double>& integrand, double h, int ind_start, int ind_end);
+
+/**
+ * \brief Interpolate a cumulative integral and its sampled derivative.
+ *
+ * \param cumulative Cumulative-integral values at the coordinate points.
+ * \param integrand Values of the derivative of ``cumulative`` at those points.
+ * \param coordinate Coordinate points associated with the sampled values.
+ * \param ind Index of the lower endpoint of the interpolation interval.
+ * \param coordinate_value Coordinate at which to evaluate the interpolation.
+ * \return Cubic-Hermite interpolation of the cumulative integral.
+ *
+ * \rst
+ * The interpolation is exact at each sampled cumulative value and matches the
+ * sampled integrand at both ends of an interval. This keeps partial integrals
+ * continuous when an interpolation request crosses from one coordinate cell to
+ * the next.
+ * \endrst
+ */
+double interpolate_cumulative_integral(
+  const std::vector<double>& cumulative,
+  const std::vector<double>& integrand,
+  const std::vector<double>& coordinate,
+  int ind,
+  double coordinate_value);
 
 
 

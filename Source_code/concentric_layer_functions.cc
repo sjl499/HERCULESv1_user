@@ -349,31 +349,24 @@ std::vector<double> concentric_layer::calc_N(std::vector< std::vector<double> >&
 {
   std::vector<double> Ni;
   Ni.resize(kmax+1);
-  std::vector<double> integrand_extra(2);
 
   ////////////
   // for k=0
-  //Calculate the integrand for mu_r_ind to mu_r
-  integrand_extra[0]=Nbar_integrand[0][mu_r_ind];
-  integrand_extra[1]=pow(xi_calc,2.0);
-
-  Ni[0]=Nbar_mu[0][mu_r_ind]+integrate(integrand_extra, (mu_r-mu[mu_r_ind]), 0, 1);
-  Ni[0]=1.5*(Ni[0]-mu_r*integrand_extra[1])/Mbar;
+  double Nbar_temp=interpolate_cumulative_integral(
+    Nbar_mu[0],Nbar_integrand[0],mu,mu_r_ind,mu_r);
+  Ni[0]=1.5*(Nbar_temp-mu_r*pow(xi_calc,2.0))/Mbar;
 
   // for k=1
-  integrand_extra[0]=Nbar_integrand[1][mu_r_ind];
-  integrand_extra[1]=log(xi_calc)*boost::math::legendre_p(2,mu_r);
-
-  Ni[1]=Nbar_mu[1][mu_r_ind]+integrate(integrand_extra, (mu_r-mu[mu_r_ind]), 0, 1);
-  Ni[1]=-3.0*(Ni[1]-calc_Pbar(1, mu_r)*log(xi_calc))/Mbar;
+  Nbar_temp=interpolate_cumulative_integral(
+    Nbar_mu[1],Nbar_integrand[1],mu,mu_r_ind,mu_r);
+  Ni[1]=-3.0*(Nbar_temp-calc_Pbar(1,mu_r)*log(xi_calc))/Mbar;
 
   // for k>1
   for (int k=2; k<(kmax+1); ++k){
-    integrand_extra[0]=Nbar_integrand[k][mu_r_ind];
-    integrand_extra[1]=pow(xi_calc, 2.0-2.0*k)*boost::math::legendre_p(2*k,mu_r);
-
-    Ni[k]=Nbar_mu[k][mu_r_ind]+integrate(integrand_extra, (mu_r-mu[mu_r_ind]), 0, 1);
-    Ni[k]=(-3.0/(2.0*k-2.0))*(calc_Pbar(k, mu_r)*pow(xi_calc, 2.0-2.0*k)-Ni[k])/Mbar;
+    Nbar_temp=interpolate_cumulative_integral(
+      Nbar_mu[k],Nbar_integrand[k],mu,mu_r_ind,mu_r);
+    Ni[k]=(-3.0/(2.0*k-2.0))*(
+      calc_Pbar(k,mu_r)*pow(xi_calc,2.0-2.0*k)-Nbar_temp)/Mbar;
   }
 
   return Ni;
@@ -386,24 +379,19 @@ std::vector<double> concentric_layer::calc_K(std::vector< std::vector<double> >&
 {
   std::vector<double> Ki;
   Ki.resize(kmax+1);
-  std::vector<double> integrand_extra(2);
 
   ////////////
   // for k=0
-  //Calculate the integrand for mu_r_ind to mu_r
-  integrand_extra[0]=Kbar_integrand[0][mu_r_ind];
-  integrand_extra[1]=pow(xi_calc,3.0);
-
-  Ki[0]=Kbar_mu[0][mu_r_ind]+integrate(integrand_extra, (mu_r-mu[mu_r_ind]), 0, 1);
-  Ki[0]=(Ki[0]-mu_r*integrand_extra[1])/Mbar;
+  double Kbar_temp=interpolate_cumulative_integral(
+    Kbar_mu[0],Kbar_integrand[0],mu,mu_r_ind,mu_r);
+  Ki[0]=(Kbar_temp-mu_r*pow(xi_calc,3.0))/Mbar;
 
   // for k>0
   for (int k=1; k<(kmax+1); ++k){
-    integrand_extra[0]=Kbar_integrand[k][mu_r_ind];
-    integrand_extra[1]=pow(xi_calc, 2*k+3)*boost::math::legendre_p(2*k,mu_r);
-
-    Ki[k]=Kbar_mu[k][mu_r_ind]+integrate(integrand_extra, (mu_r-mu[mu_r_ind]), 0, 1);
-    Ki[k]=(-3.0/(2.0*k+3.0))*(Ki[k]-calc_Pbar(k, mu_r)*pow(xi_calc, 2.0*k+3.0))/Mbar;
+    Kbar_temp=interpolate_cumulative_integral(
+      Kbar_mu[k],Kbar_integrand[k],mu,mu_r_ind,mu_r);
+    Ki[k]=(-3.0/(2.0*k+3.0))*(
+      Kbar_temp-calc_Pbar(k,mu_r)*pow(xi_calc,2*k+3.0))/Mbar;
   }
   
 

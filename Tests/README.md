@@ -64,6 +64,25 @@ The calculation is copied to `_last_test_run` inside its case directory. The
 `--rtol` and `--atol` options override both the default and case-specific
 comparison tolerances, and also override the material-mass tolerances.
 
+## Cumulative-integral tests and plots
+
+`make test` includes the `test-cumulative-interpolation` unit test. It checks
+`interpolate_cumulative_integral()` against the directly evaluated cumulative
+integral :math:`\mu^3`, including both interpolation intervals and their shared
+endpoint. Run that focused test with:
+
+```console
+make -C Source_code test-cumulative-interpolation
+```
+
+`cumulative_integral_plots` contains a reproducible visual check of the
+`Nbar` and `Kbar` interpolation used by `calc_N()` and `calc_K()`. It plots
+the directly calculated discrete cumulative values against the cubic-Hermite
+curve. From that directory, activate the `hercules-build` environment and run
+`python3 plot_cumulative_integrals.py`. The local README describes the default
+reference output, generated figures, and options for plotting a different
+HERCULES structure.
+
 ## Calibrating compiler variation
 
 The normal regression tolerances are hard limits: a test never changes them at

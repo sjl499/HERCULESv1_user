@@ -35,7 +35,11 @@ where
 	   \bar{K}_{i,0}(\mu_r) = {} & \int_{0}^{\mu_r}  (\tilde{\xi_i}(\mu'))^3  \mathrm{d}\mu' \,.
 	   \end{align}
 
-:math:`\bar{K}_{i,0}(\mu_r)` is  precomputed at each :math:`\mu` point.
+:math:`\bar{K}_{i,0}(\mu_r)` is precomputed at each :math:`\mu` point. When
+:math:`\mu_r` falls between precomputed points, HERCULES evaluates it with the
+cubic-Hermite cumulative-integral interpolation described in
+:ref:`HUG-sec-Ni0`. It uses the stored :math:`\bar{K}_{i,0}` values and the
+corresponding integrand values as the endpoint derivatives.
 
 
 :math:`K_{i,2k}(\xi,\mu_r) \; \mathrm{for} \;  k \ge 1`
@@ -68,6 +72,6 @@ where
 	   \bar{K}_{i,2k}(\mu_r) = {} & \int_{0}^{\mu_r} \left [ (\tilde{\xi_i}(\mu'))^{\, 2k+3} P_{2k}(\mu') \right ] \mathrm{d}\mu' , \; \;\;\; k \ge 1 \,. 
 	   \end{align}
 
-:math:`\bar{K}_{i,2k}(\mu_r)` is precomputed.
-
+:math:`\bar{K}_{i,2k}(\mu_r)` is precomputed. As for the zero-order term, the
+same cubic-Hermite interpolation is used between adjacent precomputed points.
 

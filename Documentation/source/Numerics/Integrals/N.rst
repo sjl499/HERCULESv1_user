@@ -78,16 +78,40 @@ is partially precomputed and
 	   \end{align}
 
 where :math:`\mu_j` is the :math:`\mu` point below :math:`\mu_r`.
-Using a first order trapezium rule 
+The precomputed cumulative values and integrands define both the value and the
+first derivative of :math:`\bar{N}_{i,0}` at the ends of an interval. HERCULES
+therefore evaluates the partial integral with a cubic-Hermite interpolation.
+For :math:`h=\mu_{j+1}-\mu_j` and
+:math:`t=(\mu_r-\mu_j)/h`,
 
 .. math::
-   :label: temp tey18ysfglkjj
+   :label: HUG-eqn-cumulative-hermite
       
 	   \begin{align}
-	   \bar{N}_{i,0}(\mu_r)=\bar{N}_{i,0}(\mu_j)+ \frac{1}{2} \left [(\xi_i)^2 + (\tilde{\xi_i}(\mu_j))^2 \right ] \left [\mu_r-\mu_j \right ] \,.
+	   \bar{N}_{i,0}(\mu_r) = {} & h_{00}(t)\bar{N}_{i,0}(\mu_j)
+	   +h_{10}(t)h f_j \\
+	   & +h_{01}(t)\bar{N}_{i,0}(\mu_{j+1})
+	   +h_{11}(t)h f_{j+1} \, ,
 	   \end{align}
 
-Note that the substitution :math:`\tilde{\xi_i}(\mu_r)=\xi_i`, where :math:`\xi_i` is the point at which the function is being evaluated, is allowed by definition at :math:`\mu_r`. We use the same approach for all of the precomputed integrals that depend on :math:`\mu_r`.
+where :math:`f_j` and :math:`f_{j+1}` are the recorded integrand values and
+
+.. math::
+
+	 h_{00}=2t^3-3t^2+1, \qquad h_{10}=t^3-2t^2+t, \\
+	 h_{01}=-2t^3+3t^2, \qquad h_{11}=t^3-t^2 \,.
+
+This construction is exact at the sampled cumulative-integral values and
+matches the sampled integrand at both interval ends. The same interpolation is
+used for every :math:`\mu_r`-dependent :math:`\bar{N}` and :math:`\bar{K}`
+integral. The shared implementation is
+``interpolate_cumulative_integral`` in :file:`general_functions.cc`:
+
+.. doxygenfunction:: interpolate_cumulative_integral(const std::vector<double>& cumulative, const std::vector<double>& integrand, const std::vector<double>& coordinate, int ind, double coordinate_value)
+
+Note that the substitution :math:`\tilde{\xi_i}(\mu_r)=\xi_i`, where
+:math:`\xi_i` is the point at which the function is being evaluated, is
+allowed by definition at :math:`\mu_r`.
 
 
 
@@ -178,5 +202,4 @@ Note that :math:`\bar{P}_{2k}(1)=0` so
 	   \begin{align}
 	   N_{i,2k}(\xi,1) = \left ( \frac{3}{2k-2} \right ) \frac{  \bar{N}_{i,2k}(1)  }{\bar{M}_i }, \; \;\;\; k \ge 2 \,.
 	   \end{align}
-
 

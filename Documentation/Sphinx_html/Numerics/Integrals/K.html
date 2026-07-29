@@ -142,7 +142,11 @@
 <span class="eqno">(49)<a class="headerlink" href="#equation-temp3259sfa" title="Link to this equation"></a></span>\[        \begin{align}
         \bar{K}_{i,0}(\mu_r) = {} &amp; \int_{0}^{\mu_r}  (\tilde{\xi_i}(\mu'))^3  \mathrm{d}\mu' \,.
         \end{align}\]</div>
-<p><span class="math notranslate nohighlight">\(\bar{K}_{i,0}(\mu_r)\)</span> is  precomputed at each <span class="math notranslate nohighlight">\(\mu\)</span> point.</p>
+<p><span class="math notranslate nohighlight">\(\bar{K}_{i,0}(\mu_r)\)</span> is precomputed at each <span class="math notranslate nohighlight">\(\mu\)</span> point. When
+<span class="math notranslate nohighlight">\(\mu_r\)</span> falls between precomputed points, HERCULES evaluates it with the
+cubic-Hermite cumulative-integral interpolation described in
+<a class="reference internal" href="N.html#hug-sec-ni0"><span class="std std-ref">N_{i,0}(\xi,\mu_r)</span></a>. It uses the stored <span class="math notranslate nohighlight">\(\bar{K}_{i,0}\)</span> values and the
+corresponding integrand values as the endpoint derivatives.</p>
 </section>
 <section id="k-i-2k-xi-mu-r-mathrm-for-k-ge-1">
 <h2><span class="math notranslate nohighlight">\(K_{i,2k}(\xi,\mu_r) \; \mathrm{for} \;  k \ge 1\)</span><a class="headerlink" href="#k-i-2k-xi-mu-r-mathrm-for-k-ge-1" title="Link to this heading"></a></h2>
@@ -161,7 +165,8 @@
 <span class="eqno">(52)<a class="headerlink" href="#equation-tempsdf3148ysaofh" title="Link to this equation"></a></span>\[        \begin{align}
         \bar{K}_{i,2k}(\mu_r) = {} &amp; \int_{0}^{\mu_r} \left [ (\tilde{\xi_i}(\mu'))^{\, 2k+3} P_{2k}(\mu') \right ] \mathrm{d}\mu' , \; \;\;\; k \ge 1 \,.
         \end{align}\]</div>
-<p><span class="math notranslate nohighlight">\(\bar{K}_{i,2k}(\mu_r)\)</span> is precomputed.</p>
+<p><span class="math notranslate nohighlight">\(\bar{K}_{i,2k}(\mu_r)\)</span> is precomputed. As for the zero-order term, the
+same cubic-Hermite interpolation is used between adjacent precomputed points.</p>
 </section>
 </section>
 

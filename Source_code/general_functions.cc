@@ -6,6 +6,11 @@ File containing various functions used in the HERCULES code
 //include io
 #include <iostream>
 
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <stdexcept>
+
 //Added for compilation on oddysey
 #include <cstdlib>
 
@@ -60,4 +65,58 @@ result=result/3.0;
 return (result*h);
 }
 
+////////////////////////////////////////////////
+//Function to interpolate a cumulative integral between adjacent sample points
+double interpolate_cumulative_integral(
+  const std::vector<double>& cumulative,
+  const std::vector<double>& integrand,
+  const std::vector<double>& coordinate,
+  int ind,
+  double coordinate_value)
+{
+  if ((cumulative.size()!=integrand.size())||
+      (cumulative.size()!=coordinate.size())||
+      (cumulative.size()<2)){
+    throw std::domain_error("Invalid cumulative-integral arrays");
+  }
+  if ((ind<0)||(ind>=static_cast<int>(coordinate.size()))){
+    throw std::domain_error("Invalid cumulative-integral index");
+  }
+
+  //The final point has no following interpolation interval
+  if (ind==static_cast<int>(coordinate.size())-1){
+    return cumulative[ind];
+  }
+
+  double coordinate_step=coordinate[ind+1]-coordinate[ind];
+  if ((!std::isfinite(coordinate_step))||(coordinate_step<=0.0)){
+    throw std::domain_error("Invalid cumulative-integral interval");
+  }
+  if ((!std::isfinite(coordinate_value))||
+      (!std::isfinite(cumulative[ind]))||
+      (!std::isfinite(cumulative[ind+1]))||
+      (!std::isfinite(integrand[ind]))||
+      (!std::isfinite(integrand[ind+1]))){
+    throw std::domain_error("Non-finite cumulative-integral value");
+  }
+
+  //Find the fractional position in the interpolation interval
+  double fraction=(coordinate_value-coordinate[ind])/coordinate_step;
+  double fraction_toll=16.0*std::numeric_limits<double>::epsilon();
+  if ((fraction<-fraction_toll)||(fraction>1.0+fraction_toll)){
+    throw std::domain_error("Cumulative-integral coordinate lies outside interval");
+  }
+  fraction=std::max(0.0,std::min(1.0,fraction));
+
+  //Use cubic Hermite interpolation to match the integral and integrand at both ends
+  double fraction2=fraction*fraction;
+  double fraction3=fraction2*fraction;
+  double h00=2.0*fraction3-3.0*fraction2+1.0;
+  double h10=fraction3-2.0*fraction2+fraction;
+  double h01=-2.0*fraction3+3.0*fraction2;
+  double h11=fraction3-fraction2;
+
+  return h00*cumulative[ind]+h10*coordinate_step*integrand[ind]+
+    h01*cumulative[ind+1]+h11*coordinate_step*integrand[ind+1];
+}
 

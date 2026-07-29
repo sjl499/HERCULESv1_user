@@ -133,12 +133,12 @@ The ‘real’ densities of the layers, <span class="math notranslate nohighligh
 The density of each individual spheroid is therefore given by <span class="math notranslate nohighlight">\(\delta \rho_i = \rho_i - \rho_{i-1}\)</span> for <span class="math notranslate nohighlight">\(i&gt;0\)</span> and <span class="math notranslate nohighlight">\(\delta \rho_0 = \rho_0\)</span>.
 Conversely</p>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-rho-sum">
-<span class="eqno">(91)<a class="headerlink" href="#equation-hug-eqn-rho-sum" title="Link to this equation"></a></span>\[\begin{align}
+<span class="eqno">(92)<a class="headerlink" href="#equation-hug-eqn-rho-sum" title="Link to this equation"></a></span>\[\begin{align}
 \rho_k=\sum_{i\leq k} \delta\rho_i \, .
 \end{align}\]</div>
 <p>The gravitational potential at any point is given by summing the gravitational potentials from each of the spheroids, accounting for fact that they are in different regimes:</p>
 <div class="math notranslate nohighlight" id="equation-tempd3riu">
-<span class="eqno">(92)<a class="headerlink" href="#equation-tempd3riu" title="Link to this equation"></a></span>\[\begin{align}
+<span class="eqno">(93)<a class="headerlink" href="#equation-tempd3riu" title="Link to this equation"></a></span>\[\begin{align}
 \Phi (r, \mu) = \sum_{i=0}^{i_{I}} \Phi^{I}_i (r, \mu) + \sum_{i=i_{I}+1}^{i_{IV}-1} \Phi^{II}_i (r, \mu) +  \sum_{i=i_{IV}^{N_{\rm lay}-1}} \Phi^{IV}_i (r, \mu) \, ,
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(i_{I}\)</span> is the lowermost spheroid for which <span class="math notranslate nohighlight">\(r &lt; b_i\)</span>, <span class="math notranslate nohighlight">\(i_{IV}\)</span> is the uppermost spheroid for which <span class="math notranslate nohighlight">\(r &gt; a_i\)</span> and <span class="math notranslate nohighlight">\(N_{\rm lay}\)</span> is the total number of spheroids.
@@ -146,12 +146,12 @@ Note that as regime II and III have the same expression for potential, we have c
 <p>To calculate the equilibrium structure we solve for the position of the surfaces of the constant density spheroids, assuming they are equipotential surfaces.
 The radius of a point on the surface of the <span class="math notranslate nohighlight">\(i^{\mathrm{th}}\)</span> spheroid, <span class="math notranslate nohighlight">\(\tilde{r}_i(\mu)\)</span>, is then given by equating the potential at a point on the surface with the potential of that surface at the equator</p>
 <div class="math notranslate nohighlight" id="equation-tempdkfhsflkds34">
-<span class="eqno">(93)<a class="headerlink" href="#equation-tempdkfhsflkds34" title="Link to this equation"></a></span>\[\begin{align}
+<span class="eqno">(94)<a class="headerlink" href="#equation-tempdkfhsflkds34" title="Link to this equation"></a></span>\[\begin{align}
 U (\tilde{r}_i(\mu), \mu) -U(a_i,0) = 0 \, ,
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(U=\Phi+Q\)</span> is the total potential. The centrifugal potential, <span class="math notranslate nohighlight">\(Q\)</span>, for a corotating body is given by</p>
 <div class="math notranslate nohighlight" id="equation-tempdfkhs334">
-<span class="eqno">(94)<a class="headerlink" href="#equation-tempdfkhs334" title="Link to this equation"></a></span>\[\begin{align}
+<span class="eqno">(95)<a class="headerlink" href="#equation-tempdfkhs334" title="Link to this equation"></a></span>\[\begin{align}
 \begin{aligned}
 Q (r,\mu) =\frac{1}{3} r^2 \omega_{\rm rot}^2 \left [ 1 - P_2(\mu) \right ] \,,
 \end{aligned}
@@ -159,83 +159,83 @@ Q (r,\mu) =\frac{1}{3} r^2 \omega_{\rm rot}^2 \left [ 1 - P_2(\mu) \right ] \,,
 <p>where <span class="math notranslate nohighlight">\(\omega_{\rm rot}\)</span> is the corotating angular velocity. The total potential <span class="math notranslate nohighlight">\(U\)</span> is given by summing the gravitational and centrifugal potentials i.e.,  <span class="math notranslate nohighlight">\(U=\Phi+Q\)</span>.</p>
 <p>Combining our previous results, the equation that must be solved iteratively to find <span class="math notranslate nohighlight">\(\tilde{r}_j (\mu)\)</span> is therefore</p>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-all-start">
-<span class="eqno">(95)<a class="headerlink" href="#equation-hug-eqn-all-start" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(96)<a class="headerlink" href="#equation-hug-eqn-all-start" title="Link to this equation"></a></span>\[        \begin{align}
         \begin{aligned}
         \Phi(\tilde{r}_j(\mu), \mu) + Q(\tilde{r}_j(\mu), \mu)-\Phi(a_j,0) - Q(a_j,0) = 0 \,,
         \end{aligned}
         \end{align}\]</div>
 <p>with</p>
 <div class="math notranslate nohighlight" id="equation-temp3r98dfjh">
-<span class="eqno">(96)<a class="headerlink" href="#equation-temp3r98dfjh" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(97)<a class="headerlink" href="#equation-temp3r98dfjh" title="Link to this equation"></a></span>\[        \begin{align}
         &amp; \begin{aligned}
         \Phi (r, \mu) &amp; = \sum_{i=0}^{i_{I}} \Phi^{I}_i (r, \mu) + \sum_{i=i_{I}+1}^{i_{IV}-1} \Phi^{II}_i (r, \mu) +  \sum_{i=i_{IV}}^{N_{\rm lay}-1} \Phi^{IV}_i (r, \mu) \,,
         \end{aligned}
         \end{align}\]</div>
 <div class="math notranslate nohighlight" id="equation-temp3r98dfjh1">
-<span class="eqno">(97)<a class="headerlink" href="#equation-temp3r98dfjh1" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
+<span class="eqno">(98)<a class="headerlink" href="#equation-temp3r98dfjh1" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
 \begin{aligned}
 \Phi_i^I(r,\mu){}  =&amp;  \frac{4\pi}{3} \delta\rho_i G r^2 \\
 &amp; + \frac{G M_i}{r} \left [ \left ( \frac{r}{a_i} \right ) N_{i,0}(\xi_i, 1) \right . \left . - \sum_{k=1}^{\infty}  \left ( \frac{r}{a_i} \right )^{2k+1} N_{i,2k}(\xi_i,1) P_{2k}(\mu) \right ] \,,
 \end{aligned}
 \end{align}\end{split}\]</div>
 <div class="math notranslate nohighlight" id="equation-temp3r98dfjh2">
-<span class="eqno">(98)<a class="headerlink" href="#equation-temp3r98dfjh2" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
+<span class="eqno">(99)<a class="headerlink" href="#equation-temp3r98dfjh2" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
 \begin{aligned}
 \Phi^{II}_i(r,\mu) = &amp; \frac{G M_i}{r} \left \{ \left [ 1 - K_{i,0}(\xi_i, \mu_{r,i}) + \left ( \frac{r}{a_i} \right ) N_{i,0} (\xi_i, \mu_{r,i}) \right ] \right .\\
 &amp; \left . - \sum_{k=1}^{\infty} \left [   \left (\frac{r}{a_i} \right )^{ \, 2 k + 1} N_{i,2k}(\xi_i, \mu_{r, i}) \right. \right. \left.  \left. + \left (\frac{a_i}{r} \right )^{2 k} (J_{i,2k}-K_{i,2k}(\xi_i, \mu_{r,i}) )\right ] P_{2k}(\mu) \right \} \,,
 \end{aligned}
 \end{align}\end{split}\]</div>
 <div class="math notranslate nohighlight" id="equation-temp3r98dfjh12">
-<span class="eqno">(99)<a class="headerlink" href="#equation-temp3r98dfjh12" title="Link to this equation"></a></span>\[\begin{align}
+<span class="eqno">(100)<a class="headerlink" href="#equation-temp3r98dfjh12" title="Link to this equation"></a></span>\[\begin{align}
 &amp; \begin{aligned}
 \Phi^{IV}_i(r,\mu) {} &amp;= \frac{G M_i}{r} \left [ 1-\sum_{k=1}^{\infty} \left ( \frac{a_i}{r} \right )^{2k} J_{i,2k} P_{2k}(\mu) \right ] \,,
 \end{aligned}
 \end{align}\]</div>
 <div class="math notranslate nohighlight" id="equation-temp3r98dfjh11">
-<span class="eqno">(100)<a class="headerlink" href="#equation-temp3r98dfjh11" title="Link to this equation"></a></span>\[\begin{align}
+<span class="eqno">(101)<a class="headerlink" href="#equation-temp3r98dfjh11" title="Link to this equation"></a></span>\[\begin{align}
 &amp; \begin{aligned}
 Q (r,\mu) =\frac{1}{3} r^2 \omega_{\rm rot}^2 \left [ 1 - P_2(\mu) \right ] \,,
 \end{aligned}
 \end{align}\]</div>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-ni0">
-<span class="eqno">(101)<a class="headerlink" href="#equation-hug-eqn-ni0" title="Link to this equation"></a></span>\[\begin{align}
+<span class="eqno">(102)<a class="headerlink" href="#equation-hug-eqn-ni0" title="Link to this equation"></a></span>\[\begin{align}
 &amp; \begin{aligned}
 N_{i,0}(\xi_i,\mu_r)  {} &amp; = \left (  \frac{3}{2} \right ) \frac{ \int_{0}^{\mu_r} \left [ (\tilde{\xi_i}(\mu'))^2 - \xi_i^2 \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 {\rm d}\mu' } \,,
 \end{aligned}
 \end{align}\]</div>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-ni2">
-<span class="eqno">(102)<a class="headerlink" href="#equation-hug-eqn-ni2" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
+<span class="eqno">(103)<a class="headerlink" href="#equation-hug-eqn-ni2" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
 &amp; \begin{aligned}
 N_{i,2}(\xi_i,\mu_r) {} &amp;= - \frac{ 3 \int_{0}^{\mu_r} \left [ \ln \left ( \tilde{\xi_i}(\mu') / \xi_i \right ) P_2(\mu') \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 {\rm d}\mu' } \,,
 \end{aligned} \\[4ex]
 \end{align}\end{split}\]</div>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-ni2k">
-<span class="eqno">(103)<a class="headerlink" href="#equation-hug-eqn-ni2k" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
+<span class="eqno">(104)<a class="headerlink" href="#equation-hug-eqn-ni2k" title="Link to this equation"></a></span>\[\begin{split}\begin{align}
 &amp; \begin{aligned}
 N_{i,2k}(\xi_i,\mu_r) {} &amp;=  -\left ( \frac{3}{2k-2} \right ) \frac{ \int_{0}^{\mu_r} \left [ \left ( \xi_i^{\, 2-2k} - (\tilde{\xi_i}(\mu'))^{\, 2-2k} \right ) P_{2k}(\mu') \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 {\rm d}\mu' } \;\; \textrm{for} \; k \ge 2 \,,
 \end{aligned} \\[4ex]
 \end{align}\end{split}\]</div>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-ki0">
-<span class="eqno">(104)<a class="headerlink" href="#equation-hug-eqn-ki0" title="Link to this equation"></a></span>\[\begin{align}
+<span class="eqno">(105)<a class="headerlink" href="#equation-hug-eqn-ki0" title="Link to this equation"></a></span>\[\begin{align}
 &amp; \begin{aligned}
 K_{i,0}(\xi_i,\mu_r)  {} &amp;=  \frac{ \int_{0}^{\mu_r} \left [ (\tilde{\xi_i}(\mu'))^3 - \xi_i^3 \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 {\rm d}\mu' } \;\;,
 \end{aligned}
 \end{align}\]</div>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-ki2k">
-<span class="eqno">(105)<a class="headerlink" href="#equation-hug-eqn-ki2k" title="Link to this equation"></a></span>\[\begin{align}
+<span class="eqno">(106)<a class="headerlink" href="#equation-hug-eqn-ki2k" title="Link to this equation"></a></span>\[\begin{align}
 &amp; \begin{aligned}
 K_{i,2k}(\xi_i,\mu_r) {} &amp;=  - \left ( \frac{3}{2k+3} \right ) \frac{ \int_{0}^{\mu_r} \left [ \left ( (\tilde{\xi_i}(\mu'))^{\, 2k+3} - \xi_i^{\, 2k+3} \right ) P_{2k}(\mu') \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 {\rm d}\mu' } \; \; \textrm{for} \; k \ge 1 \,,
 \end{aligned}
 \end{align}\]</div>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-ji2k">
-<span class="eqno">(106)<a class="headerlink" href="#equation-hug-eqn-ji2k" title="Link to this equation"></a></span>\[\begin{align}
+<span class="eqno">(107)<a class="headerlink" href="#equation-hug-eqn-ji2k" title="Link to this equation"></a></span>\[\begin{align}
 &amp; \begin{aligned}
 J_{i,2k}  {} &amp;=  - \left ( \frac{3}{2k+3} \right ) \frac{ \int_{0}^{1} \left [ (\tilde{\xi_i}(\mu'))^{\, 2k+3}  P_{2k}(\mu') \right ] {\rm d}\mu' }{\int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 {\rm d}\mu' } \,,
 \end{aligned}
 \end{align}\]</div>
 <p>and</p>
 <div class="math notranslate nohighlight" id="equation-hug-eqn-mi">
-<span class="eqno">(107)<a class="headerlink" href="#equation-hug-eqn-mi" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(108)<a class="headerlink" href="#equation-hug-eqn-mi" title="Link to this equation"></a></span>\[        \begin{align}
         &amp; \begin{aligned}
         M_i {} &amp;= \frac{4 \pi \delta \rho_i a_i^3}{3}  \int_{0}^{1} \left [ \tilde{\xi_i}(\mu') \right ]^3 {\rm d}\mu' \,.
         \end{aligned}
@@ -244,7 +244,7 @@ J_{i,2k}  {} &amp;=  - \left ( \frac{3}{2k+3} \right ) \frac{ \int_{0}^{1} \left
 Also note that the the <span class="math notranslate nohighlight">\(J_{i,2k}\)</span> defined here for each spheroid are not the true gravitational moments as in <span class="bibtex-citation" id="id4">Hubbard [<a class="reference internal" href="bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>, but scaled versions of the moments.
 For a discussion of this see <a class="reference internal" href="../Numerics/Integrals/J.html#hug-sec-js"><span class="std std-ref">Gravitational moments, J_{i,j}</span></a>.
 These changes have been made to allow the spheroids to remain independent of each other for ease of calculation.</p>
-<p>The Equations <a class="reference internal" href="#equation-hug-eqn-all-start">(95)</a>-<a class="reference internal" href="#equation-hug-eqn-mi">(107)</a> are much more complicated than in <span class="bibtex-citation" id="id5">Hubbard [<a class="reference internal" href="bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>, however they correctly account for all the different regimes for gravitational potential calculation and non-synchronous rotation.
+<p>The Equations <a class="reference internal" href="#equation-hug-eqn-all-start">(96)</a>-<a class="reference internal" href="#equation-hug-eqn-mi">(108)</a> are much more complicated than in <span class="bibtex-citation" id="id5">Hubbard [<a class="reference internal" href="bib.html#id1916" title="WB B. Hubbard. Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768(1):43, 2013. doi:10.1088/0004-637X/768/1/43.">2013</a>]</span>, however they correctly account for all the different regimes for gravitational potential calculation and non-synchronous rotation.
 This allow HERCULES to calculate the structure of rapidly rotating and substantially more oblate structures.</p>
 </section>
 

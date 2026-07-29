@@ -37,7 +37,7 @@ The table below describes the parameters that must be provided in the input file
    ``nint_max``                   :math:`n_{\rm int}`                  Maximum number of iterations for both the main iteration and the mass and AM iteration. 
    ``toll``                       :math:`\chi_{\rm toll}`              Desired value of the convergence criterion for both the main iteration and the mass and AM iteration. 
    ``xi_nint_max``                :math:`n_{\rm int}^{\xi}`            Maximum number of iterations allowed for each point in the shape iteration. 
-   ``xi_toll``                    :math:`\chi_{\rm toll}^{\xi}`        Desired value of convergence criterion for the shape iteration.  
+   ``xi_toll``                    :math:`\chi_{\rm toll}^{\xi}`        Scaled update tolerance and scaled equipotential residual tolerance for the legacy shape iteration.
    ``dxi``                        :math:`\delta\xi`                    Step size for calculation of the potential gradient in the shape iteration. Code is generally insensitive to exact value. 
    ``flag_start``                 :math:`\mathcal{F}_{\rm start}`      Start flag (see Section :ref:`HUG-sec-init`). 
    ``start_file``                                                      HERCULES structure file to use to initialize the structure if :math:`\mathcal{F}_{\rm start}=1`. Unused otherwise. 

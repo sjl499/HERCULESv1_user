@@ -239,7 +239,7 @@ CASES = (
         name="Arrays/AM_array_CoRoL_find",
         path=TESTS_ROOT / "Arrays" / "AM_array_CoRoL_find",
         description=(
-            "A 14-layer test of automatic AM-step reduction near CoRoL, initialized from a saved L=0.5 L_EM structure."
+            "A 14-layer test of automatic AM-step reduction near CoRoL, initialized from a saved L=1.5 L_EM structure."
         ),
         output_rtol=5e-4,
         output_atol=5e-8,

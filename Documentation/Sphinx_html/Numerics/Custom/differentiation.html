@@ -128,21 +128,22 @@ Fortunately, it is still possible to make an expression for the derivative that 
 I have not found a reference for this expression so I give the derivation here for future reference.
 Starting from the Taylor expansion of a function at a point:</p>
 <div class="math notranslate nohighlight" id="equation-temp349qusfkma">
-<span class="eqno">(60)<a class="headerlink" href="#equation-temp349qusfkma" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(61)<a class="headerlink" href="#equation-temp349qusfkma" title="Link to this equation"></a></span>\[        \begin{align}
         f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(x) + O(h^3) \,,
         \end{align}\]</div>
 <p>we use the expansion at two separate points to write</p>
 <div class="math notranslate nohighlight" id="equation-temp398ruolskaf">
-<span class="eqno">(61)<a class="headerlink" href="#equation-temp398ruolskaf" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(62)<a class="headerlink" href="#equation-temp398ruolskaf" title="Link to this equation"></a></span>\[        \begin{align}
         h_2^2 f(x+h_1)-h_1^2 f(x+h_2)=h_2^2 f(x)- h_1^2 f(x) + h_1 h_2^2 f'(x) - h_2 h_1^2 f'(x)  + O(h_i^3) \,.
         \end{align}\]</div>
 <p>This can be rearranged to give</p>
 <div class="math notranslate nohighlight" id="equation-temp359uasjfm">
-<span class="eqno">(62)<a class="headerlink" href="#equation-temp359uasjfm" title="Link to this equation"></a></span>\[        \begin{align}
+<span class="eqno">(63)<a class="headerlink" href="#equation-temp359uasjfm" title="Link to this equation"></a></span>\[        \begin{align}
         f'(x)=\frac{ h_2^2 [ f(x+h_1)-f(x) ] + h_1^2 [f(x) - f(x+h_2) ]}{h_1 h_2 (h_2-h_1)} \,.
         \end{align}\]</div>
 <p>This expression reduces to the normal centered difference, backward and forward difference formulae with the correct choice of <span class="math notranslate nohighlight">\(h_1\)</span> and <span class="math notranslate nohighlight">\(h_2\)</span>.
-We use this expression in HERCULES to find the pressure gradient, as the spacing of the surfaces of the spheroids can be unequal.</p>
+We use this expression in HERCULES to find the pressure gradient, as the spacing of the surfaces of the spheroids can be unequal.
+This calculation is implemented by the <code class="docutils literal notranslate"><span class="pre">VecDoub::VecGrad2</span></code> routine, declared in <code class="docutils literal notranslate"><span class="pre">vector_operations.h</span></code> and defined in <code class="docutils literal notranslate"><span class="pre">vector_operators.cc</span></code>.</p>
 </section>
 
 

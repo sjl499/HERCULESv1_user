@@ -26,7 +26,8 @@ Iteration:
     nint_max:    200    #Maximum number of iterations for mass/AM iteration
     toll:        1E-8    #1E-8 Tolerance for stopping of the iteration
     xi_nint_max:    200    #Maximum number of iterations for xi
-    xi_toll:    1E-10    #1E-10 Tolerance for xi iteration
+    xi_toll:    1E-10    #Scaled xi-update tolerance and default residual tolerance
+    xi_residual_toll:    1E-10    #Scaled equipotential residual tolerance for xi iteration
     dxi:        1E-2    #Change in xi for calculating dQdxi
     flag_Mconc:    2    #Mass conservation flag (0=constant density, 1=density scaling, 2=radius scaling)
     flag_Lconc:    1    #AM conservation flag (0=constant omega, 1=conserve)

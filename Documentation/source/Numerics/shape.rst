@@ -19,27 +19,44 @@ The equation this routine is solving is :eq:`HUG-eqn-all_start` for a specific :
 	   \end{align}
 
 The current surface of spheroid :math:`i` is used as an initial guess to the position of the equipotential surface, i.e., :math:`\xi_i^0=\tilde{\xi}_i(\mu_j)`.
-The value of the function :math:`X` is calculated at a point :math:`\xi_i` and a point :math:`\xi_i+\delta\xi`, to numerically determine the gradient of the function. :math:`\delta\xi` is defined by the user.
-The approximation to the equipotential surface is then updated using the Newton-Raphson formula with a first order determination of the :math:`X` function gradient
+The gradient of :math:`X` is calculated numerically using a second-order finite-difference approximation with user-defined step :math:`\delta\xi`. Away from the physical boundaries, HERCULES uses the centred approximation
+
+.. math::
+   :label: eqn-shape-gradient-centred
+
+	   \begin{align}
+	   \frac{\mathrm{d}X}{\mathrm{d}\xi} \approx \frac{X(\xi_i+\delta\xi,\mu_j)-X(\xi_i-\delta\xi,\mu_j)}{2\delta\xi} \, .
+	   \end{align}
+
+Near :math:`\xi=0` and :math:`\xi=1`, it uses the corresponding second-order forward and backward approximations, respectively, so that all potential evaluations remain within the physical range :math:`0\leq\xi\leq1`. If ``dxi`` is too large for any three-point stencil, a bounded first-order one-sided estimate is used. If even that cannot be formed, the shape iteration fails with a descriptive error.
+The approximation to the equipotential surface is then updated using the Newton-Raphson formula
 
 .. math::
    :label: temp3sodg71
 	   
 	   \begin{align}
-	   \xi_i^{n+1}=\xi_i^n-\frac{X(\xi_i^n, \mu_j) \delta\xi}{X(\xi_i^n+\delta\xi, \mu_j)-X(\xi_i^n, \mu_j)} \, .
+	   \xi_i^{n+1}=\xi_i^n-\frac{X(\xi_i^n, \mu_j)}{\mathrm{d}X/\mathrm{d}\xi} \, .
 	   \end{align}
 
-The Newton-Raphson method is repeated, with new determinations of :math:`X`, until the fractional change in :math:`\xi`, scaled by the fractional equatorial radius of the given spheroid, is less than a value :math:`\chi_{\rm toll}^{\xi}`.
-In other words the iteration continues until
+The Newton-Raphson method is repeated, with new determinations of :math:`X`, until the scaled equipotential residual is less than a value :math:`\chi_{\rm toll}^{X}`.
+The iteration continues until
 
 .. math::
    :label: eqn-shape-conv
 	   
 	   \begin{align}
-	   \left | \left ( \xi_i^{n} -\xi_i^{n-1} \right ) \left ( \frac{a_i}{a_0} \right ) \right | < \chi_{\rm toll}^{\xi} \,,
+	   \left | \frac{X(\xi_i^n,\mu_j)}{\max\left(\left|U_i\right|,1\ \mathrm{m^2\ s^{-2}}\right)} \right | < \chi_{\rm toll}^{X} \,,
 	   \end{align}
 
-where :math:`n` indicates the current iteration and :math:`\chi_{\rm toll}^{\xi}` is given in the input file. Note that each loop has a maximum number of iterations (:math:`n_{\rm int}^{\xi}`) for the shape iteration.
+where :math:`n` indicates the current iteration, :math:`U_i` is the equipotential value of spheroid :math:`i`, and :math:`\chi_{\rm toll}^{X}` is given in the input file. The denominator is bounded below by :math:`1\ \mathrm{m^2\ s^{-2}}` to avoid division by zero for unusual trial structures.
+The scaled update
+
+.. math::
+
+	   \left | \left ( \xi_i^{n} -\xi_i^{n-1} \right ) \left ( \frac{a_i}{a_0} \right ) \right |
+
+is retained as a diagnostic for a stalled Newton iteration; it is not itself a success criterion.
+Note that each loop has a maximum number of iterations (:math:`n_{\rm int}^{\xi}`) for the shape iteration.
 
 
 .. note::
@@ -53,11 +70,12 @@ The parameters that control the shape iteration
 
 
 ``Iteration:xi_toll``
-   Float. Convergence tolerance that needs to be reached to terminate the shape iteration (:math:`\chi_{\rm toll}^{\xi}`, Equation :eq:`eqn-shape-conv`).
+   Float. Scaled update tolerance used to identify a stalled Newton iteration. It is also the default for ``Iteration:xi_residual_toll`` when that input is omitted.
+
+
+``Iteration:xi_residual_toll``
+   Float. Scaled equipotential residual tolerance that must be reached to terminate the shape iteration (:math:`\chi_{\rm toll}^{X}`, Equation :eq:`eqn-shape-conv`). If omitted, ``Iteration:xi_toll`` is used.
 
 
 ``Iteration:dxi``
-   The step used to calculate the gradient of the potential, :math:`\mathrm{d}U/\mathrm{d}\xi`, used in the Newton-Raphson method.
-
-
-
+   The step used in the second-order finite-difference calculation of the potential gradient, :math:`\mathrm{d}U/\mathrm{d}\xi`, used in the Newton-Raphson method.

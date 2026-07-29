@@ -64,6 +64,36 @@ The calculation is copied to `_last_test_run` inside its case directory. The
 `--rtol` and `--atol` options override both the default and case-specific
 comparison tolerances, and also override the material-mass tolerances.
 
+## Cumulative-integral tests and plots
+
+`make test` includes the `test-cumulative-interpolation` unit test. It checks
+`interpolate_cumulative_integral()` against the directly evaluated cumulative
+integral :math:`\mu^3`, including both interpolation intervals and their shared
+endpoint. Run that focused test with:
+
+```console
+make -C Source_code test-cumulative-interpolation
+```
+
+`cumulative_integral_plots` contains a reproducible visual check of the
+`Nbar` and `Kbar` interpolation used by `calc_N()` and `calc_K()`. It plots
+the directly calculated discrete cumulative values against the cubic-Hermite
+curve. From that directory, activate the `hercules-build` environment and run
+`python3 plot_cumulative_integrals.py`. The local README describes the default
+reference output, generated figures, and options for plotting a different
+HERCULES structure.
+
+## Shape-derivative convergence diagnostic
+
+`shape_iteration_convergence` contains an optional AM-array sweep of the
+shape-derivative step `dxi`. It runs the array calculation in temporary
+directories, compares the high-AM final structures over nineteen derivative
+steps from `1e-1` to `1e-10`, and writes CSV, PNG, and SVG results. It is not
+part of `make test` because the complete diagnostic takes about twenty-six
+minutes with final array tolerances enabled.
+Run it with `python3 Tests/shape_iteration_convergence/run_dxi_convergence.py`;
+the local README explains the plotted quantities and available options.
+
 ## Calibrating compiler variation
 
 The normal regression tolerances are hard limits: a test never changes them at

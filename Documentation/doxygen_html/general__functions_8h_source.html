@@ -109,13 +109,23 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#ifndef GENFUNC_H</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#define GENFUNC_H</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keywordtype">double</span> <a class="code hl_function" href="general__functions_8h.html#a348574ba332d4df5b205585f93692069">integrate</a>(std::vector&lt;double&gt;&amp; integrand, <span class="keywordtype">double</span> h, <span class="keywordtype">int</span> ind_start, <span class="keywordtype">int</span> ind_end);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="ageneral__functions_8h_html_a348574ba332d4df5b205585f93692069"><div class="ttname"><a href="general__functions_8h.html#a348574ba332d4df5b205585f93692069">integrate</a></div><div class="ttdeci">double integrate(std::vector&lt; double &gt; &amp;integrand, double h, int ind_start, int ind_end)</div><div class="ttdoc">Function to integrate a vector sampled at evenly spaced points.</div><div class="ttdef"><b>Definition</b> general_functions.cc:14</div></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keywordtype">double</span> <a class="code hl_function" href="general__functions_8h.html#a348574ba332d4df5b205585f93692069">integrate</a>(std::vector&lt;double&gt;&amp; integrand, <span class="keywordtype">double</span> h, <span class="keywordtype">int</span> ind_start, <span class="keywordtype">int</span> ind_end);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keywordtype">double</span> <a class="code hl_function" href="general__functions_8h.html#a751713f9b9f45f5acace93c1b48fb24a">interpolate_cumulative_integral</a>(</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="keyword">const</span> std::vector&lt;double&gt;&amp; cumulative,</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <span class="keyword">const</span> std::vector&lt;double&gt;&amp; integrand,</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  <span class="keyword">const</span> std::vector&lt;double&gt;&amp; coordinate,</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="keywordtype">int</span> ind,</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="keywordtype">double</span> coordinate_value);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="ageneral__functions_8h_html_a348574ba332d4df5b205585f93692069"><div class="ttname"><a href="general__functions_8h.html#a348574ba332d4df5b205585f93692069">integrate</a></div><div class="ttdeci">double integrate(std::vector&lt; double &gt; &amp;integrand, double h, int ind_start, int ind_end)</div><div class="ttdoc">Function to integrate a vector sampled at evenly spaced points.</div><div class="ttdef"><b>Definition</b> general_functions.cc:19</div></div>
+<div class="ttc" id="ageneral__functions_8h_html_a751713f9b9f45f5acace93c1b48fb24a"><div class="ttname"><a href="general__functions_8h.html#a751713f9b9f45f5acace93c1b48fb24a">interpolate_cumulative_integral</a></div><div class="ttdeci">double interpolate_cumulative_integral(const std::vector&lt; double &gt; &amp;cumulative, const std::vector&lt; double &gt; &amp;integrand, const std::vector&lt; double &gt; &amp;coordinate, int ind, double coordinate_value)</div><div class="ttdoc">Interpolate a cumulative integral and its sampled derivative.</div><div class="ttdef"><b>Definition</b> general_functions.cc:70</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

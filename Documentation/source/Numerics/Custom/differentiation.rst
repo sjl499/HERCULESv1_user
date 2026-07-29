@@ -36,4 +36,4 @@ This can be rearranged to give
 
 This expression reduces to the normal centered difference, backward and forward difference formulae with the correct choice of :math:`h_1` and :math:`h_2`. 
 We use this expression in HERCULES to find the pressure gradient, as the spacing of the surfaces of the spheroids can be unequal.
-
+This calculation is implemented by the ``VecDoub::VecGrad2`` routine, declared in ``vector_operations.h`` and defined in ``vector_operators.cc``.

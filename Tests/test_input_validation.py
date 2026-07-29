@@ -66,6 +66,18 @@ def insert_input_scalar_after(
     return input_text[: match.end()] + addition + input_text[match.end() :]
 
 
+def replace_or_insert_input_scalar(
+    input_text: str, anchor_key: str, key: str, value: str, source: Path
+) -> str:
+    """Set an optional scalar whether or not the baseline already defines it."""
+    matches = [match for match in SCALAR_PATTERN.finditer(input_text) if match["key"] == key]
+    if len(matches) == 1:
+        return replace_input_scalar(input_text, key, value, source)
+    if not matches:
+        return insert_input_scalar_after(input_text, anchor_key, key, value, source)
+    raise ValueError(f"Expected at most one {key!r} entry in {source}, found {len(matches)}")
+
+
 def input_with_too_short_material_lay() -> tuple[str, str, int]:
     """Return an input with a one-entry material_lay array."""
     input_text = BASE_INPUT.read_text()
@@ -180,6 +192,26 @@ def check_malformed_scalar(workdir: Path) -> None:
     )
 
 
+def check_invalid_shape_residual_tolerance(workdir: Path) -> None:
+    """Check that a non-positive shape residual tolerance is rejected."""
+    input_path = workdir / BASE_CASE.input_file
+    input_path.write_text(
+        replace_or_insert_input_scalar(
+            BASE_INPUT.read_text(),
+            "xi_toll",
+            "xi_residual_toll",
+            "0",
+            BASE_INPUT,
+        )
+    )
+    result = run_hercules(workdir, BASE_CASE)
+    require_clean_failure(
+        result,
+        "HERCULES error: Iteration:xi_residual_toll must be finite and positive",
+        "Invalid shape residual tolerance",
+    )
+
+
 def check_too_short_array(workdir: Path) -> None:
     """Check that arrays with too few entries are fatal parser errors."""
     input_path = workdir / BASE_CASE.input_file
@@ -287,6 +319,7 @@ def main() -> int:
         temp_root = Path(temp_name)
         missing_input_workdir = temp_root / "missing-input"
         malformed_scalar_workdir = temp_root / "malformed-scalar"
+        invalid_shape_residual_tolerance_workdir = temp_root / "invalid-shape-residual-tolerance"
         too_short_array_workdir = temp_root / "too-short-array"
         missing_workdir = temp_root / "missing"
         valid_workdir = temp_root / "valid"
@@ -294,6 +327,7 @@ def main() -> int:
         mass_iteration_limit_workdir = temp_root / "mass-iteration-limit"
         missing_input_workdir.mkdir()
         malformed_scalar_workdir.mkdir()
+        invalid_shape_residual_tolerance_workdir.mkdir()
         too_short_array_workdir.mkdir()
         missing_workdir.mkdir()
         valid_workdir.mkdir()
@@ -301,6 +335,7 @@ def main() -> int:
         mass_iteration_limit_workdir.mkdir()
         check_missing_input_file(missing_input_workdir)
         check_malformed_scalar(malformed_scalar_workdir)
+        check_invalid_shape_residual_tolerance(invalid_shape_residual_tolerance_workdir)
         check_too_short_array(too_short_array_workdir)
         check_missing_start_file(missing_workdir)
         check_supplied_start_file(valid_workdir)

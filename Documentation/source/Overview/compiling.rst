@@ -22,7 +22,7 @@ For new installations, use boost 1.90. Older boost versions may also work if the
 The *boost* libraries are used to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.
 
 A conda environment file for compiling and testing the C++ code is provided at :file:`Source_code/environment.yaml`.
-It installs a C++ compiler, :code:`make`, the boost headers pinned to version 1.90.0, Python, and NumPy.
+It installs a C++ compiler, :code:`make`, the boost headers pinned to version 1.90.0, Python, NumPy, and Matplotlib.
 From the top-level HERCULES directory, the environment can be created using
 
 .. code:: bash

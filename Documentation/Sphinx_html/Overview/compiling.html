@@ -135,7 +135,7 @@ The active <code class="file docutils literal notranslate"><span class="pre">Mak
 For new installations, use boost 1.90. Older boost versions may also work if they provide the required special functions, but they are not accepted by the current default build.
 The <em>boost</em> libraries are used to efficiently calculate the Legendre polynomials and could be replaced by another library if preferred.</p>
 <p>A conda environment file for compiling and testing the C++ code is provided at <code class="file docutils literal notranslate"><span class="pre">Source_code/environment.yaml</span></code>.
-It installs a C++ compiler, <code class="code docutils literal notranslate"><span class="pre">make</span></code>, the boost headers pinned to version 1.90.0, Python, and NumPy.
+It installs a C++ compiler, <code class="code docutils literal notranslate"><span class="pre">make</span></code>, the boost headers pinned to version 1.90.0, Python, NumPy, and Matplotlib.
 From the top-level HERCULES directory, the environment can be created using</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>Source_code/environment.yaml
 conda<span class="w"> </span>activate<span class="w"> </span>hercules-build
@@ -522,7 +522,7 @@ Material masses and structural consistency checks remain strict and are not incl
 <p>Small high-order spheroid gravitational moments use an absolute tolerance and the final outer-surface shape has a field-specific relative tolerance. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 3 required reference outputs.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">Arrays/AM_array_CoRoL_find</span></code></dt><dd><p>A 14-layer test of automatic AM-step reduction near CoRoL, initialized from a saved L=0.5 L_EM structure.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Arrays/AM_array_CoRoL_find</span></code></dt><dd><p>A 14-layer test of automatic AM-step reduction near CoRoL, initialized from a saved L=1.5 L_EM structure.</p>
 <p>Output-comparison tolerances:</p>
 <table class="hercules-test-tolerance-table docutils align-default">
 <thead>

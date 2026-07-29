@@ -34,6 +34,21 @@ int main()
     return 1;
   }
 
-  std::cout << "Angular-momentum zero-density test passed" << std::endl;
+  // The trial radius, rather than the stored shape coordinate, must set Q.
+  p.Plegendre={{1.0},{0.25}};
+  p.layers[0].a=10.0;
+  p.layers[0].xi={0.2};
+  const double Q_at_4=p.calc_Q(4.0,0,0);
+  const double Q_at_8=p.calc_Q(8.0,0,0);
+  const double expected_Q_at_4=36.0;
+
+  if (std::abs(Q_at_4-expected_Q_at_4)>1e-12 ||
+      std::abs(Q_at_8-4.0*Q_at_4)>1e-12){
+    std::cerr << "Rotational potential did not scale with the trial radius"
+	      << std::endl;
+    return 1;
+  }
+
+  std::cout << "Angular-momentum and rotational-potential tests passed" << std::endl;
   return 0;
 }

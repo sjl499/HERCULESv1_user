@@ -53,6 +53,6 @@ Planet_array_calc: #Parameters for either varying AM or mass array (relevant var
     Xfinal:    2.E34    #Final AM/Mass
     Xstep:    7.5E33    #Step in AM/Mass
     Ndiv_Xstep:    2     #Number of times to decrease the step if a run fails or CoRoL found
-    flag_array_toll:    1     #Whether to use a reduced tolerance until step division begins
+    flag_array_toll:    0     #Whether to use a reduced tolerance until step division begins
     toll_array:    1E-4    #Tolerance to use until step division begins
     xi_toll_array:    1E-6    #Xi tolerance to use until step division begins

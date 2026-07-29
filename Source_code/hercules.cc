@@ -173,6 +173,7 @@ int main(int argc, char **argv)
   parameters param_temp;
   bool test=1;
   double toll_final=param.toll, xi_toll_final=param.xi_toll;
+  double xi_residual_toll_final=param.xi_residual_toll;
   
   switch(param.flag_run_mode)
     {
@@ -192,6 +193,7 @@ int main(int argc, char **argv)
 	if (param.flag_array_toll==1){
 	  param.toll=param.toll_array;
 	  param.xi_toll=param.xi_toll_array;
+	  param.xi_residual_toll=param.xi_toll_array;
 	}
 	
 	if (param.flag_verbosity!=0){
@@ -261,6 +263,7 @@ int main(int argc, char **argv)
 	    }
 	    param.toll=toll_final;
 	    param.xi_toll=xi_toll_final;
+	    param.xi_residual_toll=xi_residual_toll_final;
 	  }
 	  //Otherwise, go ahead and reduce the AM step and
 	  else{

@@ -83,6 +83,16 @@ curve. From that directory, activate the `hercules-build` environment and run
 reference output, generated figures, and options for plotting a different
 HERCULES structure.
 
+## Shape-derivative convergence diagnostic
+
+`shape_iteration_convergence` contains an optional AM-array sweep of the
+shape-derivative step `dxi`. It runs the array calculation in temporary
+directories, compares the high-AM final structures over thirteen derivative
+steps from `1e-1` to `1e-7`, and writes CSV, PNG, and SVG results. It is not
+part of `make test` because the complete diagnostic takes several minutes.
+Run it with `python3 Tests/shape_iteration_convergence/run_dxi_convergence.py`;
+the local README explains the plotted quantities and available options.
+
 ## Calibrating compiler variation
 
 The normal regression tolerances are hard limits: a test never changes them at

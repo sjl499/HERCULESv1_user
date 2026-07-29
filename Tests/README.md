@@ -87,9 +87,10 @@ HERCULES structure.
 
 `shape_iteration_convergence` contains an optional AM-array sweep of the
 shape-derivative step `dxi`. It runs the array calculation in temporary
-directories, compares the high-AM final structures over thirteen derivative
-steps from `1e-1` to `1e-7`, and writes CSV, PNG, and SVG results. It is not
-part of `make test` because the complete diagnostic takes several minutes.
+directories, compares the high-AM final structures over nineteen derivative
+steps from `1e-1` to `1e-10`, and writes CSV, PNG, and SVG results. It is not
+part of `make test` because the complete diagnostic takes about twenty-six
+minutes with final array tolerances enabled.
 Run it with `python3 Tests/shape_iteration_convergence/run_dxi_convergence.py`;
 the local README explains the plotted quantities and available options.
 

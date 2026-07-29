@@ -42,6 +42,12 @@ DEFAULT_DXI_VALUES = (
     1.0e-6,
     3.0e-7,
     1.0e-7,
+    3.0e-8,
+    1.0e-8,
+    3.0e-9,
+    1.0e-9,
+    3.0e-10,
+    1.0e-10,
 )
 DXI_PATTERN = re.compile(r"^(\s*dxi:\s*)[^#\n]+(\s*#.*)?$", re.MULTILINE)
 RESULT_FIELDS = ("Mtot", "Ltot", "amax", "aspect", "pcore", "J1", "J2", "J3", "J4")
@@ -86,6 +92,11 @@ def parse_arguments() -> argparse.Namespace:
         "--plot-only",
         action="store_true",
         help="Regenerate the PNG and SVG from an existing convergence CSV.",
+    )
+    parser.add_argument(
+        "--append",
+        action="store_true",
+        help="Update selected dxi rows in an existing convergence CSV.",
     )
     return parser.parse_args()
 
@@ -326,6 +337,8 @@ def main() -> int:
         )
     if not arguments.plot_only and any(dxi <= 0.0 for dxi in arguments.dxi):
         raise ValueError("All dxi values must be positive")
+    if arguments.plot_only and arguments.append:
+        raise ValueError("--plot-only and --append cannot be used together")
 
     arguments.output_dir.mkdir(parents=True, exist_ok=True)
     reference = result_values(
@@ -335,16 +348,18 @@ def main() -> int:
     if arguments.plot_only:
         results = read_results(results_path)
     else:
-        results = []
+        existing_results = read_results(results_path) if arguments.append and results_path.exists() else []
+        results_by_dxi = {result["dxi"]: result for result in existing_results}
         for dxi in arguments.dxi:
             print(f"Running AM-array convergence calculation with dxi={dxi:.0e}", flush=True)
             result = run_case(arguments.case_dir, arguments.executable, dxi)
-            results.append(result)
+            results_by_dxi[dxi] = result
             print(
                 "  runtime={runtime_s:.2f} s, J1={J1:.10g}, J2={J2:.10g}, "
                 "amax={amax:.7g} m".format(**result),
                 flush=True,
             )
+        results = sorted(results_by_dxi.values(), key=lambda result: result["dxi"], reverse=True)
         write_results(results_path, results)
 
     plot_convergence(arguments.output_dir, results, reference)

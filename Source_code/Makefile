@@ -51,6 +51,10 @@ test-cumulative-interpolation: general_functions.o | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) ../Tests/test_cumulative_interpolation.cc general_functions.o -o /tmp/hercules_test_cumulative_interpolation
 	/tmp/hercules_test_cumulative_interpolation
 
+test-linear-interpolation: general_functions.o | check_boost
+	$(CXX) $(CFLAGS) $(LIBS) ../Tests/test_linear_interpolation.cc general_functions.o -o /tmp/hercules_test_linear_interpolation
+	/tmp/hercules_test_linear_interpolation
+
 test-angular-momentum: $(TEST_OBJECTS) | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) ../Tests/test_planet_angular_momentum.cc $(TEST_OBJECTS) -o /tmp/hercules_test_angular_momentum
 	/tmp/hercules_test_angular_momentum
@@ -63,7 +67,7 @@ asan: | check_boost
 %: %.cc Makefile | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) $< -o $@
 
-.PHONY: all asan check_boost clean test-eos test-thermo-profile test-cumulative-interpolation test-angular-momentum
+.PHONY: all asan check_boost clean test-eos test-thermo-profile test-cumulative-interpolation test-linear-interpolation test-angular-momentum
 
 check_boost:
 	@test -f "$(BOOST_INCLUDE)/boost/version.hpp" || (echo "Error: boost/version.hpp not found in $(BOOST_INCLUDE). Set BOOST_ROOT or BOOST_INCLUDE to a Boost 1.90 installation." >&2; exit 1)

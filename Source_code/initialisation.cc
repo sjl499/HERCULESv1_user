@@ -80,8 +80,8 @@ void initialisation(planet& p, parameters& param)
     //std::cout << param.flag_version << "\t" << read_param.flag_version << std::endl;
 
 
-    //Test to see if the number of layers and mu are the same
-    if ((read_p.Nlayer==p.Nlayer) && (read_p.Nmu==p.Nmu)){
+    //Test to see if the number of layers is the same
+    if (read_p.Nlayer==p.Nlayer){
       //attribute the necessary components to the structure
       p.omega_rot=read_p.omega_rot;
       p.amax=read_p.amax;
@@ -89,7 +89,24 @@ void initialisation(planet& p, parameters& param)
       p.real_rho=read_p.real_rho;
       p.press=read_p.press;
       p.dpdr=read_p.dpdr;
-      p.mu=read_p.mu;
+
+      //Set up the current calculation's mu grid when it differs from the start file
+      bool interpolate_mu=(read_p.Nmu!=p.Nmu);
+      if (interpolate_mu){
+	if ((read_p.Nmu<2)||(p.Nmu<2)){
+	  throw std::domain_error("At least two mu points are required for restart interpolation");
+	}
+	for (int ind=0; ind<p.Nmu; ++ind){
+	  p.mu[ind]=static_cast<double>(ind)/(p.Nmu-1);
+	}
+	if (param.flag_verbosity!=0){
+	  std::cout << "\t Start file Nmu is " << read_p.Nmu
+		    << "; using input Nmu " << p.Nmu << std::endl;
+	}
+      }
+      else {
+	p.mu=read_p.mu;
+      }
 
       //Use the shape and physical state from the start file, but use the
       //harmonic resolution selected for the present calculation
@@ -99,6 +116,11 @@ void initialisation(planet& p, parameters& param)
       }
       for (int count=0; count<p.Nlayer; ++count){
 	p.layers[count]=read_p.layers[count];
+	p.layers[count].mu=p.mu;
+	if (interpolate_mu){
+	  p.layers[count].xi=interpolate_linear(
+	    read_p.layers[count].mu,read_p.layers[count].xi,p.mu);
+	}
 	p.layers[count].Nmu=p.Nmu;
 	p.layers[count].kmax=p.kmax;
 	p.layers[count].Js.assign(p.kmax+1,0.0);

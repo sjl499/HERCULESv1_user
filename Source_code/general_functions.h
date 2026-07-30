@@ -63,6 +63,22 @@ double interpolate_cumulative_integral(
   int ind,
   double coordinate_value);
 
+/**
+ * \brief Linearly interpolate sampled values onto a new coordinate grid.
+ *
+ * \param source_coordinate Strictly increasing coordinates of the source data.
+ * \param source_values Values sampled at ``source_coordinate``.
+ * \param target_coordinate Ordered coordinates where interpolated values are required.
+ * \return Values interpolated onto ``target_coordinate``.
+ *
+ * \throws std::domain_error If an array is invalid, a coordinate is non-finite,
+ * or a target point lies outside the source-coordinate range.
+ */
+std::vector<double> interpolate_linear(
+  const std::vector<double>& source_coordinate,
+  const std::vector<double>& source_values,
+  const std::vector<double>& target_coordinate);
+
 
 
 #endif

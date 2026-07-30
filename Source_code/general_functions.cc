@@ -120,3 +120,65 @@ double interpolate_cumulative_integral(
     h01*cumulative[ind+1]+h11*coordinate_step*integrand[ind+1];
 }
 
+////////////////////////////////////////////////
+//Function to linearly interpolate values from one coordinate grid to another
+std::vector<double> interpolate_linear(
+  const std::vector<double>& source_coordinate,
+  const std::vector<double>& source_values,
+  const std::vector<double>& target_coordinate)
+{
+  if ((source_coordinate.size()!=source_values.size())||
+      (source_coordinate.size()<2)){
+    throw std::domain_error("Invalid linear-interpolation source arrays");
+  }
+
+  //Check that the source coordinates and values are finite and ordered
+  for (int ind=0; ind<static_cast<int>(source_coordinate.size()); ++ind){
+    if ((!std::isfinite(source_coordinate[ind]))||
+        (!std::isfinite(source_values[ind]))){
+      throw std::domain_error("Non-finite linear-interpolation source value");
+    }
+    if ((ind>0)&&(source_coordinate[ind]<=source_coordinate[ind-1])){
+      throw std::domain_error("Linear-interpolation coordinates are not ordered");
+    }
+  }
+
+  std::vector<double> interpolated_values(target_coordinate.size());
+  double coordinate_scale=std::max(
+    1.0,std::max(std::abs(source_coordinate.front()),
+                 std::abs(source_coordinate.back())));
+  double coordinate_toll=16.0*std::numeric_limits<double>::epsilon()*
+    coordinate_scale;
+  int source_ind=0;
+
+  //Walk through the ordered target grid and interpolate within each source interval
+  for (int ind=0; ind<static_cast<int>(target_coordinate.size()); ++ind){
+    if (!std::isfinite(target_coordinate[ind])){
+      throw std::domain_error("Non-finite linear-interpolation target coordinate");
+    }
+    if ((ind>0)&&(target_coordinate[ind]<target_coordinate[ind-1])){
+      throw std::domain_error("Linear-interpolation target coordinates are not ordered");
+    }
+    if ((target_coordinate[ind]<source_coordinate.front()-coordinate_toll)||
+        (target_coordinate[ind]>source_coordinate.back()+coordinate_toll)){
+      throw std::domain_error("Linear-interpolation target lies outside source range");
+    }
+
+    double coordinate_value=std::max(
+      source_coordinate.front(),
+      std::min(source_coordinate.back(),target_coordinate[ind]));
+    while ((source_ind+1<static_cast<int>(source_coordinate.size())-1)&&
+           (source_coordinate[source_ind+1]<coordinate_value)){
+      ++source_ind;
+    }
+
+    double coordinate_step=source_coordinate[source_ind+1]-
+      source_coordinate[source_ind];
+    double fraction=(coordinate_value-source_coordinate[source_ind])/
+      coordinate_step;
+    interpolated_values[ind]=source_values[source_ind]+fraction*
+      (source_values[source_ind+1]-source_values[source_ind]);
+  }
+
+  return interpolated_values;
+}

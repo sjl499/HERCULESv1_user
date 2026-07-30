@@ -122,6 +122,7 @@
   <section id="constant-density-spheroids">
 <h1>Constant density spheroids<a class="headerlink" href="#constant-density-spheroids" title="Link to this heading"></a></h1>
 <p>If <code class="docutils literal notranslate"><span class="pre">Iteration:flag_Mconc</span></code> is 0, the density of each concentric layer is set to be the same density, given to the code as <code class="docutils literal notranslate"><span class="pre">Planet:ref_rho</span></code>, on every iteration.</p>
+<p>After the final shape iteration, HERCULES recalculates the pressure profile, core potential, and core pressure from the converged shape before writing the final structure. The prescribed layer densities are not changed.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Using this option overalls all EOS or thermal profile options and the only compatible AM conservation option is an imposed, constant rotation rate: AM control routine option <code class="docutils literal notranslate"><span class="pre">flag_AMconc</span></code> <span class="math notranslate nohighlight">\(=0\)</span> (<a class="reference internal" href="../AM_conc/index.html#hug-sec-amconc"><span class="std std-ref">Rotation control options</span></a>). This routine does not conserve the mass of the body or of material layers.</p>

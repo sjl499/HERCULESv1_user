@@ -789,6 +789,20 @@ void iterate(planet& p, parameters& params)
 	  throw iteration_convergence_error("Main structure iteration did not converge");
 	}
 
+	//For fixed-density structures, update the pressure profile for the final shape
+	if (params.flag_Mconc==0){
+	  p.press[0]=p.pmin;
+	  for (int count=1; count<p.Nlayer; ++count){
+	    p.press[count]=p.press[count-1]+p.real_rho[count-1]*
+	      (p.Ulayers[count]-p.Ulayers[count-1]);
+	  }
+
+	  //Find the core potential and pressure for the final shape
+	  p.Ucore=p.calc_V(0.0, 0);
+	  p.pcore=p.press[p.Nlayer-1]+p.real_rho[p.Nlayer-1]*
+	    (p.Ucore-p.Ulayers[p.Nlayer-1]);
+	}
+
   //Require a unique in-range density calculation for the final structure
   validate_final_density_EOS(p,params);
 

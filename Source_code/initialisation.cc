@@ -91,10 +91,21 @@ void initialisation(planet& p, parameters& param)
       p.dpdr=read_p.dpdr;
       p.mu=read_p.mu;
 
-      //for the layers assign the whole layer and correct kmax
+      //Use the shape and physical state from the start file, but use the
+      //harmonic resolution selected for the present calculation
+      if ((read_p.kmax!=p.kmax)&&(param.flag_verbosity!=0)){
+	std::cout << "\t Start file kmax is " << read_p.kmax
+		  << "; using input kmax " << p.kmax << std::endl;
+      }
       for (int count=0; count<p.Nlayer; ++count){
-	p.layers[count].kmax=p.kmax;
 	p.layers[count]=read_p.layers[count];
+	p.layers[count].Nmu=p.Nmu;
+	p.layers[count].kmax=p.kmax;
+	p.layers[count].Js.assign(p.kmax+1,0.0);
+	p.layers[count].Nbar_mu.assign(p.kmax+1,std::vector<double>(p.Nmu,0.0));
+	p.layers[count].Kbar_mu.assign(p.kmax+1,std::vector<double>(p.Nmu,0.0));
+	p.layers[count].Nbar_integrand.assign(p.kmax+1,std::vector<double>(p.Nmu,0.0));
+	p.layers[count].Kbar_integrand.assign(p.kmax+1,std::vector<double>(p.Nmu,0.0));
       }
 
       //now precompute the various parameters

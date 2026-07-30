@@ -196,7 +196,7 @@ CASES = (
         name="single_structure/initialization_from_structure",
         path=TESTS_ROOT / "single_structure" / "initialization_from_structure",
         description=(
-            "Tests initialization from a previous 21-layer radius-scaling structure, then solves the body at a different AM."
+            "Tests restart from a 21-layer, kmax=8 radius-scaling structure, then recalculates it at kmax=4 and a different AM."
         ),
         field_tolerances=INITIALIZATION_TOLERANCES,
         comparison_note=(

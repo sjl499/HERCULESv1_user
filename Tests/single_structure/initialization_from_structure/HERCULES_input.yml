@@ -41,7 +41,7 @@ Planet:
     flag_thermo_profile:                     [0,0]                     #Form of thermo profile (0: rho-p, 1: M-S relation)
     Mass:        [4.1729748E24, 1.81499E24]         #Mass of each of the materials
     ref_rho:    1.0E3           #Reference density for flag_Mconc=0
-    kmax:        8           #Maximum degree to consider
+    kmax:        4           #Maximum degree to consider (the start structure uses kmax=8)
     Nmu:        1000          #Number of angular points to calculate
     omega_rot:    0.1E-4           #Rotation rate (for flag_Lconc=0)
     Ltot:        1.0E34           #Total angular momentum of body (for flag_Lconc=1)

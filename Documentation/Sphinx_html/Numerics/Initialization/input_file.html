@@ -122,7 +122,7 @@
 <h1>From output file<a class="headerlink" href="#from-output-file" title="Link to this heading"></a></h1>
 <p>The structure can also be initialized by reading in a HERCULES binary output file whose file location is given in the input file.
 This is done in the <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> function.
-The shape, thermodynamic properties and rotational state of the structure are set to be the same as the given start file. <span class="math notranslate nohighlight">\(k_{\rm max}\)</span>, material EOSs, target mass and AM, <span class="math notranslate nohighlight">\(p_{\rm min}\)</span>, and run parameters are all maintained from the original input file.
+The shape, thermodynamic properties and rotational state of the structure are set to be the same as the given start file. <span class="math notranslate nohighlight">\(k_{\rm max}\)</span>, material EOSs, target mass and AM, <span class="math notranslate nohighlight">\(p_{\rm min}\)</span>, and run parameters are all maintained from the original input file. If the input and start file have different <span class="math notranslate nohighlight">\(k_{\rm max}\)</span> values, HERCULES rebuilds the gravitational moments and precomputed integrals using the value from the input file.
 The properties of the planet are then recalculated within the code to ensure consistency.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>

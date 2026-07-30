@@ -33,9 +33,9 @@ Iteration:
     omega_param:    [0.92,0.1,2.0]         #Flag for setting non-uniform rotation. DEPRECATED V1.1
 
 Planet:
-    Nlayers:    21    #Number of layers in model
+    Nlayers:    20    #Number of layers in model (the start structure uses 21)
     Nmaterial:    2    #Number of materials in model
-    material_lay:    [11,10]    #Number of layers for each material (outside in).
+    material_lay:    [12,8]    #Number of layers for each material (the start structure uses [11,10])
     material_flag_EOS:    [0,0]    #Form of EOS used for each layers (outside in). 0=rho-p profile; 1: tabulated EOS SESAME rho-T; 2: tabulated EOS GADGET rho-S, 3: Tabulated EOS in the style of Senft & Stewart 2008 water table [SESAME with p, E, S and c as variables]
     EOS_files_std:    [HERCULES_EOS_forsterite_S5.00c_log.txt, HERCULES_EOS_Fe_S1.50c_lin.txt]     #EOS extended files if needed
     flag_thermo_profile:                     [0,0]                     #Form of thermo profile (0: rho-p, 1: M-S relation)

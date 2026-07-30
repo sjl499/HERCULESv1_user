@@ -37,6 +37,8 @@ class RegressionCase:
     # Cases used as stable fixtures by input-validation tests.
     validation_tags: tuple[str, ...] = ()
     comparison_note: str | None = None
+    # Start-file fixture used to verify material-by-material restart resampling.
+    restart_resampling_source: str | None = None
 
 
 AM_ARRAY_TOLERANCES = (
@@ -196,9 +198,12 @@ CASES = (
         name="single_structure/initialization_from_structure",
         path=TESTS_ROOT / "single_structure" / "initialization_from_structure",
         description=(
-            "Tests restart from a 21-layer, Nmu=1000, kmax=8 radius-scaling structure, then recalculates it at Nmu=567, kmax=4 and a different AM."
+            "Tests restart from a 21-layer, Nmu=1000, kmax=8 radius-scaling structure, then recalculates it with 20 layers ([12,8]), Nmu=567, kmax=4 and a different AM."
         ),
         field_tolerances=INITIALIZATION_TOLERANCES,
+        restart_resampling_source=(
+            "mass_conc_radius_scaling_L0_N21_Nm1000_k8_f020_p10_l0.92_0.1_2_final"
+        ),
         comparison_note=(
             "Restarted calculations use a field-specific tolerance for the "
             "final spheroid shape. All other output fields use the standard "

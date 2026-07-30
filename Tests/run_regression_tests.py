@@ -608,6 +608,129 @@ def validate_structure_invariants(
     return failures
 
 
+def validate_restart_resampling(
+    source: HerculesOutput, output: HerculesOutput
+) -> list[str]:
+    """Check the material-by-material restart interpolation in an initial output."""
+    source_planet = source.planet
+    planet = output.planet
+    failures: list[str] = []
+
+    if source_planet.Nmaterial != planet.Nmaterial:
+        return [
+            "restart resampling: source and output have different numbers of materials"
+        ]
+
+    source_start = 0
+    target_start = 0
+    for material_index in range(planet.Nmaterial):
+        source_count = int(source_planet.material_lay[material_index])
+        target_count = int(planet.material_lay[material_index])
+        source_end = source_start + source_count
+        target_end = target_start + target_count
+        if source_count <= 0 or target_count <= 0:
+            failures.append(
+                f"restart resampling material {material_index}: non-positive layer count"
+            )
+            break
+
+        source_a = np.asarray(
+            [layer.a for layer in source_planet.layers[source_start:source_end]], dtype=float
+        )
+        if target_count == 1:
+            expected_a = source_a[:1]
+        else:
+            expected_a = np.linspace(source_a[0], source_a[-1], target_count)
+        actual_a = np.asarray(
+            [layer.a for layer in planet.layers[target_start:target_end]], dtype=float
+        )
+        if not np.allclose(actual_a, expected_a, rtol=INVARIANT_RTOL, atol=INVARIANT_ATOL):
+            failures.append(
+                format_float_difference(
+                    f"restart resampling material {material_index}: outer radius",
+                    float(actual_a[np.argmax(np.abs(actual_a - expected_a))]),
+                    float(expected_a[np.argmax(np.abs(actual_a - expected_a))]),
+                    INVARIANT_RTOL,
+                    INVARIANT_ATOL,
+                )
+            )
+
+        source_real_rho = source_planet.real_rho[source_start:source_end]
+        source_dpdr = source_planet.dpdr[source_start:source_end]
+        source_omega = np.asarray(
+            [layer.omega for layer in source_planet.layers[source_start:source_end]], dtype=float
+        )
+        expected_real_rho = np.interp(expected_a, source_a[::-1], source_real_rho[::-1])
+        expected_dpdr = np.interp(expected_a, source_a[::-1], source_dpdr[::-1])
+        expected_omega = np.interp(expected_a, source_a[::-1], source_omega[::-1])
+        profile_checks = (
+            ("real_rho", planet.real_rho[target_start:target_end], expected_real_rho),
+            ("dpdr", planet.dpdr[target_start:target_end], expected_dpdr),
+            (
+                "omega",
+                np.asarray(
+                    [layer.omega for layer in planet.layers[target_start:target_end]], dtype=float
+                ),
+                expected_omega,
+            ),
+        )
+        for name, actual_values, expected_values in profile_checks:
+            if not np.allclose(
+                actual_values, expected_values, rtol=INVARIANT_RTOL, atol=INVARIANT_ATOL
+            ):
+                worst_index = int(np.argmax(np.abs(actual_values - expected_values)))
+                failures.append(
+                    format_float_difference(
+                        f"restart resampling material {material_index}: {name}[{worst_index}]",
+                        float(actual_values[worst_index]),
+                        float(expected_values[worst_index]),
+                        INVARIANT_RTOL,
+                        INVARIANT_ATOL,
+                    )
+                )
+
+        for target_local_index, target_layer in enumerate(
+            planet.layers[target_start:target_end]
+        ):
+            expected_xi_at_source_surfaces = np.asarray(
+                [
+                    np.interp(
+                        target_layer.mu, source_layer.mu, source_layer.xi
+                    )
+                    for source_layer in source_planet.layers[source_start:source_end]
+                ]
+            )
+            expected_xi = np.asarray(
+                [
+                    np.interp(
+                        expected_a[target_local_index],
+                        source_a[::-1],
+                        expected_xi_at_source_surfaces[:, mu_index][::-1],
+                    )
+                    for mu_index in range(planet.Nmu)
+                ]
+            )
+            if not np.allclose(
+                target_layer.xi, expected_xi, rtol=INVARIANT_RTOL, atol=INVARIANT_ATOL
+            ):
+                worst_mu_index = int(np.argmax(np.abs(target_layer.xi - expected_xi)))
+                failures.append(
+                    format_float_difference(
+                        "restart resampling material "
+                        f"{material_index}: xi[{target_local_index}][{worst_mu_index}]",
+                        float(target_layer.xi[worst_mu_index]),
+                        float(expected_xi[worst_mu_index]),
+                        INVARIANT_RTOL,
+                        INVARIANT_ATOL,
+                    )
+                )
+
+        source_start = source_end
+        target_start = target_end
+
+    return failures
+
+
 def compare_structure(
     actual: Any,
     reference: Any,
@@ -948,10 +1071,17 @@ def run_case(
                         continue
                     try:
                         actual_output = read_hercules_output(actual_path)
-                        actual_mass_failures = validate_material_masses(
-                            actual_output,
-                            rtol=mass_rtol,
-                            atol=mass_atol,
+                        # Initial structures are guesses. In particular, restart
+                        # resampling changes the discrete shell quadrature before
+                        # the mass-control iteration restores the target masses.
+                        actual_mass_failures = (
+                            validate_material_masses(
+                                actual_output,
+                                rtol=mass_rtol,
+                                atol=mass_atol,
+                            )
+                            if actual_path.name.endswith("_final")
+                            else []
                         )
                     except (OSError, ValueError, struct.error) as error:
                         failures.append(
@@ -979,6 +1109,20 @@ def run_case(
                         f"{case.name}/{reference_path.name}: generated output invariant check: {failure}"
                         for failure in actual_invariant_failures
                     )
+                    if (
+                        case.restart_resampling_source is not None
+                        and actual_path.name.endswith("_0")
+                    ):
+                        restart_source = read_hercules_output(
+                            case.path / case.restart_resampling_source
+                        )
+                        restart_failures = validate_restart_resampling(
+                            restart_source, actual_output
+                        )
+                        failures.extend(
+                            f"{case.name}/{reference_path.name}: restart resampling check: {failure}"
+                            for failure in restart_failures
+                        )
 
                     reference_output: HerculesOutput | None = None
                     try:
@@ -996,10 +1140,14 @@ def run_case(
                             )
                         continue
 
-                    reference_mass_failures = validate_material_masses(
-                        reference_output,
-                        rtol=mass_rtol,
-                        atol=mass_atol,
+                    reference_mass_failures = (
+                        validate_material_masses(
+                            reference_output,
+                            rtol=mass_rtol,
+                            atol=mass_atol,
+                        )
+                        if reference_path.name.endswith("_final")
+                        else []
                     )
                     reference_invariant_failures = validate_structure_invariants(
                         reference_output,

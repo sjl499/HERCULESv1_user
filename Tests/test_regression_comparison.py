@@ -16,6 +16,7 @@ from run_regression_tests import (
     compare_structure,
     output_name_failures,
     tolerance_for_path,
+    validate_constant_material_density_initialization,
     validate_structure_invariants,
 )
 
@@ -241,6 +242,39 @@ def check_structure_invariants() -> list[str]:
     return []
 
 
+def check_constant_material_density_initialization() -> list[str]:
+    layers = [
+        SimpleNamespace(Vol=8.0, rho=2.0),
+        SimpleNamespace(Vol=4.0, rho=0.0),
+        SimpleNamespace(Vol=1.0, rho=2.0),
+    ]
+    output = HerculesOutput(
+        params=SimpleNamespace(flag_start=2, flag_Mconc=2),
+        planet=SimpleNamespace(
+            Nlayer=3,
+            Nmaterial=2,
+            layers=layers,
+            material_lay=np.asarray([2, 1]),
+            M_materials=np.asarray([14.0, 4.0]),
+            real_rho=np.asarray([2.0, 2.0, 4.0]),
+            flag_material=np.asarray([0, 0, 1]),
+        ),
+    )
+    failures = validate_constant_material_density_initialization(
+        output, rtol=1e-12, atol=1e-10
+    )
+    if failures:
+        return ["Rejected a constant material-density initialization"]
+
+    output.planet.layers[1].rho = 1.0
+    failures = validate_constant_material_density_initialization(
+        output, rtol=1e-12, atol=1e-10
+    )
+    if not any("layers[1].rho" in failure for failure in failures):
+        return ["Did not detect a non-zero interior density increment"]
+    return []
+
+
 def check_case_specific_tolerances() -> list[str]:
     validation_tags: set[str] = set()
     for case in CASES:
@@ -359,6 +393,11 @@ def main() -> int:
         return 1
 
     failures = check_structure_invariants()
+    if failures:
+        print(failures[0])
+        return 1
+
+    failures = check_constant_material_density_initialization()
     if failures:
         print(failures[0])
         return 1

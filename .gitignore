@@ -42,6 +42,7 @@ Documentation/source/doxygen_output
 Documentation/source/Figures/*.pdf
 Documentation/Sphinx_html/.buildinfo
 Documentation/Sphinx_html/.doctrees
+Source_code/*.d
 Documentation/Sphinx_html/_sources
 Documentation/Sphinx_html/objects.inv
 #Make file

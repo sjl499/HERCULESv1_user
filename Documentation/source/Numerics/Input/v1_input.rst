@@ -49,11 +49,11 @@ The table below describes the parameters that must be provided in the input file
    Planet properties
    -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
    
-   ``aspect``                     :math:`\mathcal{A}`                  The initial aspect ratio used for the structure if :math:`\mathcal{F}_{\rm start}=0`. 
+   ``aspect``                     :math:`\mathcal{A}`                  The initial aspect ratio used for the structure if :math:`\mathcal{F}_{\rm start}=0` or 2.
    ``Nlayers``                    :math:`N_{\rm lay}`                  Total number of layers/spheroids. 
    ``Nmaterial``                  :math:`N_{\rm mat}`                  Number of material layers. 
    ``Nmaterial_lay``              :math:`N_{\rm lay}^{\rm mat}`        Array of the number of layers in each material layer. The values must be in a form { :math:`N_{\rm lay}^0`,  :math:`N_{\rm lay}^1`, ...}  with the upper most material layer first. 
-   ``Nmaterial_amax``             :math:`a_{\rm mat}`                  The outer equatorial radii of each material layer used in initializing the planet if :math:`\mathcal{F}_{\rm start}=0`. Must be given in the form { :math:`a_{\rm mat}^0`,  :math:`a_{\rm mat}^1`, ...} with the upper most material layer first. Units [m]. 
+   ``Nmaterial_amax``             :math:`a_{\rm mat}`                  The outer equatorial radii of each material layer used in initializing the planet if :math:`\mathcal{F}_{\rm start}=0` or 2. Must be given in the form { :math:`a_{\rm mat}^0`,  :math:`a_{\rm mat}^1`, ...} with the upper most material layer first. Units [m].
    ``material_files``                                                  An array of the EOS files to be read in for each material. Must be given rigidly in the format { file0 ,  file1 , ...} with the upper most material layer first. The space between the file and the comma is required. See Section :ref:`HUG-sec-EOS_files` for a description of EOS files. 
    ``Mass``                       :math:`M_{\rm tar}^i`                An array of the desired masses for each material layer. The masses are used in many initialization and mass control routines. Units [kg]. 
    ``ref_rho``                    :math:`\rho_{\rm ref}`               The reference density for the structure. This is used if :math:`\mathcal{F}_{\rm Mconc}=0` and :math:`\mathcal{F}_{\rm start}=0` to define a constant density for layers in the structure. 

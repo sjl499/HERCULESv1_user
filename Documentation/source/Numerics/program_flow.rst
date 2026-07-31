@@ -44,8 +44,10 @@ The starting structure is then selected using ``Initialization:flag_start``.
 ``Initialization:flag_start = 0`` initializes the structure from concentric spheroids using the parameter file values.
 If AM conservation is selected, the starting rotation rate is adjusted so that the initial structure has the requested AM.
 
+``Initialization:flag_start = 2`` also initializes the structure from concentric spheroids using the parameter file geometry. It assigns constant absolute density within each material layer using the requested material masses and initial material volumes.
+
 ``Initialization:flag_start = 1`` initializes the structure from a HERCULES binary start file using ``read_binary_structure``.
-The number of spheroids and :math:`\mu` points in the start file must match the current input file.
+The start file may use a different number of spheroids in each material and a different number of :math:`\mu` points. When the requested layer counts match in every material, HERCULES retains the start-file radial grid unless ``Initialization:flag_force_relayer`` is 1; otherwise it resamples the radial and shape profiles onto the requested discretization.
 The start file supplies the shape, density, pressure, and rotation state of the initial structure; the current input file supplies the run options and material information.
 
 Once the starting structure has been selected, HERCULES recalculates the layer and planet properties needed by the iteration.

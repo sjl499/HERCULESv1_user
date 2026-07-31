@@ -37,6 +37,8 @@ class RegressionCase:
     # Cases used as stable fixtures by input-validation tests.
     validation_tags: tuple[str, ...] = ()
     comparison_note: str | None = None
+    # Start-file fixture used to verify material-by-material restart resampling.
+    restart_resampling_source: str | None = None
 
 
 AM_ARRAY_TOLERANCES = (
@@ -179,6 +181,23 @@ CASES = (
         ),
     ),
     RegressionCase(
+        name="single_structure/constant_material_density_initialization",
+        path=TESTS_ROOT / "single_structure" / "constant_material_density_initialization",
+        description=(
+            "A 7-layer, two-material radius-scaling calculation initialized "
+            "with constant absolute density in each material layer "
+            "(flag_start=2). The initial structure checks the material masses, "
+            "physical densities, and density increments explicitly."
+        ),
+        field_tolerances=MASS_RADIUS_SCALING_TOLERANCES,
+        comparison_note=(
+            "The calculation uses the same field-specific tolerances as the "
+            "radius-scaling mass-conservation case. The initial structure is "
+            "also checked directly for constant physical density within each "
+            "material layer."
+        ),
+    ),
+    RegressionCase(
         name="single_structure/M-S_thermal_profiles",
         path=TESTS_ROOT / "single_structure" / "M-S_thermal_profiles",
         description=(
@@ -196,9 +215,12 @@ CASES = (
         name="single_structure/initialization_from_structure",
         path=TESTS_ROOT / "single_structure" / "initialization_from_structure",
         description=(
-            "Tests initialization from a previous 21-layer radius-scaling structure, then solves the body at a different AM."
+            "Tests restart from a 21-layer, Nmu=1000, kmax=8 radius-scaling structure, then recalculates it with 20 layers ([12,8]), Nmu=567, kmax=4 and a different AM."
         ),
         field_tolerances=INITIALIZATION_TOLERANCES,
+        restart_resampling_source=(
+            "mass_conc_radius_scaling_L0_N21_Nm1000_k8_f020_p10_l0.92_0.1_2_final"
+        ),
         comparison_note=(
             "Restarted calculations use a field-specific tolerance for the "
             "final spheroid shape. All other output fields use the standard "

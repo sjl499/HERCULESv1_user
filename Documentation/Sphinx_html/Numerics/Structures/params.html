@@ -97,6 +97,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters3dxiE"><code class="docutils literal notranslate"><span class="pre">dxi</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters10flag_startE"><code class="docutils literal notranslate"><span class="pre">flag_start</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters22flag_format_start_fileE"><code class="docutils literal notranslate"><span class="pre">flag_format_start_file</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters18flag_force_relayerE"><code class="docutils literal notranslate"><span class="pre">flag_force_relayer</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters10start_fileE"><code class="docutils literal notranslate"><span class="pre">start_file</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters10flag_MconcE"><code class="docutils literal notranslate"><span class="pre">flag_Mconc</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N10parameters10flag_LconcE"><code class="docutils literal notranslate"><span class="pre">flag_Lconc</span></code></a></li>
@@ -323,7 +324,9 @@ residual tolerance is given in the input file.</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N10parameters10flag_startE">
 <span id="_CPPv3N10parameters10flag_startE"></span><span id="_CPPv2N10parameters10flag_startE"></span><span id="parameters::flag_start__i"></span><span class="target" id="classparameters_1a221973246f802653c9d8a9cdaedcce4b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_start</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N10parameters10flag_startE" title="Link to this definition"></a><br /></dt>
-<dd><p><p>Flag for how to initiate the structure. See Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>.</p>
+<dd><p><p>Flag for how to initiate the structure: 0 for equal-density spheroids, 1
+for a HERCULES start file, or 2 for constant real density within each
+material layer. See Section <a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>.</p>
 <p>Symbol in theory: <span class="math notranslate nohighlight">\(\mathcal{F}_{\rm start}\)</span></p>
 </p>
 </dd></dl>
@@ -332,6 +335,14 @@ residual tolerance is given in the input file.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N10parameters22flag_format_start_fileE">
 <span id="_CPPv3N10parameters22flag_format_start_fileE"></span><span id="_CPPv2N10parameters22flag_format_start_fileE"></span><span id="parameters::flag_format_start_file__i"></span><span class="target" id="classparameters_1aaaa1508907530164762d480bd2145d03"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_format_start_file</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N10parameters22flag_format_start_fileE" title="Link to this definition"></a><br /></dt>
 <dd><p>The format of the start file passed to HERCULES</p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N10parameters18flag_force_relayerE">
+<span id="_CPPv3N10parameters18flag_force_relayerE"></span><span id="_CPPv2N10parameters18flag_force_relayerE"></span><span id="parameters::flag_force_relayer__i"></span><span class="target" id="classparameters_1a6b6d7c7563064755768464f4c8bd065d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flag_force_relayer</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N10parameters18flag_force_relayerE" title="Link to this definition"></a><br /></dt>
+<dd><p>Flag to force radial relayering of a restart structure even when every
+material has the requested number of spheroids. See Section
+<a class="reference internal" href="../Initialization/index.html#hug-sec-init"><span class="std std-ref">Initialization</span></a>.</p>
 </dd></dl>
 
 <dl class="cpp var">

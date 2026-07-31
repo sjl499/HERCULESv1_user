@@ -8,11 +8,12 @@ Main:
     flag_run_mode:    0    #Run mode: 0: single structure; 1: AM array; 2: M array
 
 Initialization:
-    flag_start:    0    #Start flag (0=spheroids, 1=restart file)
+    flag_start:    0    #Start flag (0=equal-density spheroids, 1=restart file, 2=constant material density)
+    flag_force_relayer:    0    #For a restart file, force equally spaced material layers (0=no, 1=yes)
     start_file:     Output/Testing_new_input_L0_N65_Nm200_k12_f021_p10_l0.92_0.1_2_final    #Name of start file (flag_start=1)
     flag_format_start_file:    1    #What output format is the start file in (read automattically for 1 onwards)
-    aspect_init:    0.95    #Initial aspect ratio (for flag_start=0)
-    material_amax_init:    [8E6,4E6]    #Initial max equatorial radius for layers (outside in) (for flag_start=0)
+    aspect_init:    0.95    #Initial aspect ratio (for flag_start=0 or 2)
+    material_amax_init:    [8E6,4E6]    #Initial max equatorial radius for layers (outside in) (for flag_start=0 or 2)
 
 Output:
     run_name_base:    Testing_new_input    #Name trunk to identify output files 

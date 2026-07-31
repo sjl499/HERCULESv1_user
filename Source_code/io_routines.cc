@@ -301,6 +301,12 @@ void read_input(planet& p, parameters& param)
 
 	//Initialization options
 	param.flag_start=parser_get_opt_param_int(iparams, "Initialization:flag_start",0);
+	param.flag_force_relayer=parser_get_opt_param_int(
+	  iparams, "Initialization:flag_force_relayer",0);
+	if ((param.flag_force_relayer!=0)&&(param.flag_force_relayer!=1)){
+	  throw std::domain_error(
+	    "Initialization:flag_force_relayer must be 0 or 1");
+	}
 	//Read the start file if it is present without creating an empty parser default
 	temp_flag_found=parser_does_param_exist(iparams, "Initialization:start_file");
 	if (temp_flag_found==1){

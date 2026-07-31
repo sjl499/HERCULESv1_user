@@ -10,7 +10,7 @@ test: test-unit test-input-validation test-regression
 test-fast: test
 
 test-unit: build
-	$(MAKE) -C Source_code test-eos test-thermo-profile test-cumulative-interpolation test-angular-momentum
+	$(MAKE) -C Source_code test-eos test-thermo-profile test-cumulative-interpolation test-linear-interpolation test-angular-momentum
 
 test-input-validation: build
 	python3 Tests/test_input_validation.py

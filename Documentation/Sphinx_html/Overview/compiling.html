@@ -334,6 +334,45 @@ Material masses and structural consistency checks remain strict and are not incl
 <p>Low-order gravitational moments and the final spheroid shape use field-specific tolerances for radius-scaling variation. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 required reference outputs.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">single_structure/constant_material_density_initialization</span></code></dt><dd><p>A 7-layer, two-material radius-scaling calculation initialized with constant absolute density in each material layer (flag_start=2). The initial structure checks the material masses, physical densities, and density increments explicitly.</p>
+<p>Output-comparison tolerances:</p>
+<table class="hercules-test-tolerance-table docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Output field or scope</p></th>
+<th class="head"><p>Relative tolerance</p></th>
+<th class="head"><p>Absolute tolerance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>All other floating-point fields</p></td>
+<td><p>1e-08</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.Js</p></td>
+<td><p>1e-08</p></td>
+<td><p>1e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.aspect</p></td>
+<td><p>2e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].Js</p></td>
+<td><p>1e-08</p></td>
+<td><p>1e-08</p></td>
+</tr>
+<tr class="row-even"><td><p>planet.layers[].b</p></td>
+<td><p>2e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>planet.layers[].xi</p></td>
+<td><p>2.5e-07</p></td>
+<td><p>1e-10</p></td>
+</tr>
+</tbody>
+</table>
+<p>The calculation uses the same field-specific tolerances as the radius-scaling mass-conservation case. The initial structure is also checked directly for constant physical density within each material layer.</p>
+<p>Input version 2; 2 required reference outputs.</p>
+</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">single_structure/M-S_thermal_profiles</span></code></dt><dd><p>A 7-layer test for the flag_thermo_profile=1 case where the thermal profile is given by an M-S relation. In this case, the body is a terrestrial planet with the thermal profile just after a giant impact. </p>
 <p>Output-comparison tolerances:</p>
 <table class="hercules-test-tolerance-table docutils align-default">
@@ -365,7 +404,7 @@ Material masses and structural consistency checks remain strict and are not incl
 <p>Final spheroid shape and small high-order gravitational moments have field-specific tolerances for M-S inversion variation. All other output fields use the standard tolerance.</p>
 <p>Input version 2; 2 required reference outputs.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">single_structure/initialization_from_structure</span></code></dt><dd><p>Tests initialization from a previous 21-layer radius-scaling structure, then solves the body at a different AM.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">single_structure/initialization_from_structure</span></code></dt><dd><p>Tests restart from a 21-layer, Nmu=1000, kmax=8 radius-scaling structure, then recalculates it with 20 layers ([12,8]), Nmu=567, kmax=4 and a different AM.</p>
 <p>Output-comparison tolerances:</p>
 <table class="hercules-test-tolerance-table docutils align-default">
 <thead>

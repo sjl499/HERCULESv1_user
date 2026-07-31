@@ -121,6 +121,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a348574ba332d4df5b205585f93692069"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to integrate a vector sampled at evenly spaced points.  <br /></td></tr>
 <tr class="memitem:a751713f9b9f45f5acace93c1b48fb24a" id="r_a751713f9b9f45f5acace93c1b48fb24a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a751713f9b9f45f5acace93c1b48fb24a">interpolate_cumulative_integral</a> (const std::vector&lt; double &gt; &amp;cumulative, const std::vector&lt; double &gt; &amp;integrand, const std::vector&lt; double &gt; &amp;coordinate, int ind, double coordinate_value)</td></tr>
 <tr class="memdesc:a751713f9b9f45f5acace93c1b48fb24a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate a cumulative integral and its sampled derivative.  <br /></td></tr>
+<tr class="memitem:a4b9c81adc13df37fc9bcf7353fae9090" id="r_a4b9c81adc13df37fc9bcf7353fae9090"><td class="memItemLeft">std::vector&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4b9c81adc13df37fc9bcf7353fae9090">interpolate_linear</a> (const std::vector&lt; double &gt; &amp;source_coordinate, const std::vector&lt; double &gt; &amp;source_values, const std::vector&lt; double &gt; &amp;target_coordinate)</td></tr>
+<tr class="memdesc:a4b9c81adc13df37fc9bcf7353fae9090"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linearly interpolate sampled values onto a new coordinate grid.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a348574ba332d4df5b205585f93692069" name="a348574ba332d4df5b205585f93692069"></a>
@@ -235,6 +237,49 @@ Functions</h2></td></tr>
 * continuous when an interpolation request crosses from one coordinate cell to
 * the next.
 * </pre> 
+</div>
+</div>
+<a id="a4b9c81adc13df37fc9bcf7353fae9090" name="a4b9c81adc13df37fc9bcf7353fae9090"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b9c81adc13df37fc9bcf7353fae9090">&#9670;&#160;</a></span>interpolate_linear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; interpolate_linear </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>source_coordinate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>source_values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>target_coordinate</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Linearly interpolate sampled values onto a new coordinate grid. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source_coordinate</td><td>Strictly increasing coordinates of the source data. </td></tr>
+    <tr><td class="paramname">source_values</td><td>Values sampled at <span class="tt">source_coordinate</span>. </td></tr>
+    <tr><td class="paramname">target_coordinate</td><td>Ordered coordinates where interpolated values are required. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Values interpolated onto <span class="tt">target_coordinate</span>.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::domain_error</td><td>If an array is invalid, a coordinate is non-finite, or a target point lies outside the source-coordinate range. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
 </div><!-- contents -->

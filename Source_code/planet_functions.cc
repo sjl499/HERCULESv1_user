@@ -101,6 +101,47 @@ void planet::initialise_ellipsoids(parameters& params)
     Mtot=temp_M;
   }
   
+  else if ((params.flag_Mconc==1 || params.flag_Mconc==2) && params.flag_start==2){
+    //Assign constant absolute density to each material layer
+    double rho_outside=0.0;
+    int outside=0;
+    for (int count=0; count<Nmaterial; ++count){
+      //Find the index of the layer on the inside of the material
+      std::vector<int>::iterator pos;
+      pos=std::find(flag_material.begin(), flag_material.end(), count+1);
+      int inside=std::distance(flag_material.begin(), pos);
+
+      //Find the volume occupied by this material
+      double Vinside=(inside==static_cast<int>(layers.size()))
+	? 0.0 : layers[inside].Vol;
+      double Vmaterial=layers[outside].Vol-Vinside;
+      if (!std::isfinite(Vmaterial) || Vmaterial<=0.0 ||
+	  !std::isfinite(M_materials[count]) || M_materials[count]<=0.0){
+	std::cerr << "Error in input. Invalid material mass or volume for "
+	  << "constant material-density initialization." << std::endl;
+	std::exit(1);
+      }
+
+      //Find the absolute density and its contrast with the outer material
+      double rho_material=M_materials[count]/Vmaterial;
+      double rho_increment=rho_material-rho_outside;
+
+      //Set zero density increments inside this material layer
+      for (int i=outside; i<inside; ++i){
+	layers[i].rho=0.0;
+	layers[i].M=0.0;
+      }
+
+      //Assign the material density contrast to the outermost spheroid
+      layers[outside].rho=rho_increment;
+      layers[outside].M=layers[outside].Vol*rho_increment;
+
+      //Move inside to the next material layer
+      rho_outside=rho_material;
+      outside=inside;
+    }
+  }
+
   else if (params.flag_Mconc==1 || params.flag_Mconc==2){
     //Assign the density of layers depending on the mass of each material layer
     //Note in this section M is a proxy for volume

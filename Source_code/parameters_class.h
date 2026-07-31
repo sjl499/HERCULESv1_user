@@ -171,7 +171,9 @@ class parameters
   /**
    * \var int parameters::flag_start
    * \rst
-   * Flag for how to initiate the structure. See Section :ref:`HUG-sec-init`.
+   * Flag for how to initiate the structure: 0 for equal-density spheroids, 1
+   * for a HERCULES start file, or 2 for constant real density within each
+   * material layer. See Section :ref:`HUG-sec-init`.
    *
    * Symbol in theory: :math:`\mathcal{F}_{\rm start}`
    * \endrst
@@ -182,8 +184,17 @@ class parameters
    * The format of the start file passed to HERCULES
    * \endrst
    */
+  /**
+   * \var int parameters::flag_force_relayer
+   * \rst
+   * Flag to force radial relayering of a restart structure even when every
+   * material has the requested number of spheroids. See Section
+   * :ref:`HUG-sec-init`.
+   * \endrst
+   */
   //flags for different parts of the code
   int flag_start=0, flag_format_start_file=1;
+  int flag_force_relayer=0;
 
   /**
    * \var std::string parameters::start_file

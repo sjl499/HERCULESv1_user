@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Iteration to find the shape" href="../shape.html" />
-    <link rel="prev" title="Equal-density spheroids" href="spheroids.html" /> 
+    <link rel="prev" title="Spheroid-based initialization" href="spheroids.html" />
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -65,8 +65,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Initialization</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="spheroids.html">Equal-density spheroids</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">From output file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spheroids.html">Spheroid-based initialization</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">From output file</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#resampling-a-restart">Resampling a restart</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../shape.html">Iteration to find the shape</a></li>
@@ -122,19 +125,35 @@
 <h1>From output file<a class="headerlink" href="#from-output-file" title="Link to this heading"></a></h1>
 <p>The structure can also be initialized by reading in a HERCULES binary output file whose file location is given in the input file.
 This is done in the <code class="docutils literal notranslate"><span class="pre">initialisation</span></code> function.
-The shape, thermodynamic properties and rotational state of the structure are set to be the same as the given start file. <span class="math notranslate nohighlight">\(k_{\rm max}\)</span>, material EOSs, target mass and AM, <span class="math notranslate nohighlight">\(p_{\rm min}\)</span>, and run parameters are all maintained from the original input file.
-The properties of the planet are then recalculated within the code to ensure consistency.</p>
+The shape, thermodynamic properties and rotational state of the structure are set to be the same as the given start file. <span class="math notranslate nohighlight">\(k_{\rm max}\)</span>, material EOSs, target mass and AM, <span class="math notranslate nohighlight">\(p_{\rm min}\)</span>, and run parameters are all maintained from the original input file. If the input and start file have a different <span class="math notranslate nohighlight">\(k_{\rm max}\)</span>, HERCULES rebuilds the gravitational moments and precomputed integrals using the value from the input file.</p>
+<section id="resampling-a-restart">
+<h2>Resampling a restart<a class="headerlink" href="#resampling-a-restart" title="Link to this heading"></a></h2>
+<p>A restart may use a different number of <span class="math notranslate nohighlight">\(\mu\)</span> points and a different number of spheroids in each material. If every material has the same number of spheroids in the input and start file and <code class="docutils literal notranslate"><span class="pre">Initialization:flag_force_relayer</span></code> is 0 (the default), HERCULES copies the complete radial grid and physical state directly from the start file. The equatorial radii are therefore not remapped. If <span class="math notranslate nohighlight">\(N_{\mu}\)</span> differs in this case, only each <span class="math notranslate nohighlight">\(\xi(\mu)\)</span> profile is linearly interpolated onto the requested <span class="math notranslate nohighlight">\(\mu\)</span> grid.</p>
+<p>Setting <code class="docutils literal notranslate"><span class="pre">Initialization:flag_force_relayer</span> <span class="pre">=</span> <span class="pre">1</span></code> forces radial resampling onto equally spaced equatorial radii within each material, including when the requested layer counts match the start file.</p>
+<p>If the number of spheroids differs for one or more materials, HERCULES constructs the requested initial structure as follows:</p>
+<ol class="arabic simple">
+<li><p>If <span class="math notranslate nohighlight">\(N_{\mu}\)</span> differs, each source <span class="math notranslate nohighlight">\(\xi(\mu)\)</span> profile is linearly interpolated onto the evenly spaced <span class="math notranslate nohighlight">\(\mu\)</span> grid requested by the input file.</p></li>
+<li><p>For each material separately, new spheroids are placed at equally spaced equatorial radii between the outermost and innermost source surfaces of that material. The material-boundary gap is therefore retained, and no interpolation is performed across a material boundary.</p></li>
+<li><p>The cumulative density, pressure gradient, layer rotation, and each resampled <span class="math notranslate nohighlight">\(\xi(\mu)\)</span> value are linearly interpolated as functions of equatorial radius within the material. HERCULES converts the cumulative density back into the density increments stored for the concentric spheroids.</p></li>
+<li><p>The gravitational potential, mass, moments of inertia, gravitational moments, and precomputed integrals are then recalculated from this new structure. Potential values are therefore not copied directly from the start file.</p></li>
+</ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>At present, the body in the start file is required to have the same <span class="math notranslate nohighlight">\(N_{\rm lay}\)</span>, <span class="math notranslate nohighlight">\(N_{\rm mat}\)</span>, <span class="math notranslate nohighlight">\(N_{\rm lay}^{\rm mat}\)</span> and <span class="math notranslate nohighlight">\(N_{\mu}\)</span> as defined in the input file for the present run.</p>
+<p>A change to the layer count of any material activates radial resampling for every material. Consequently, a material whose requested layer count happens to match the start file is also placed onto the evenly spaced radial grid when another material has a different count.</p>
 </div>
+<p>Changing the radial discretization changes the discrete volume quadrature, so the resampled structure is an initial guess rather than a mass-conserving remap. With <code class="docutils literal notranslate"><span class="pre">Iteration:flag_Mconc</span></code> set to 1 or 2, the subsequent mass-control iteration restores the requested material masses before the final structure is written.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The input and start file must have the same positive number of materials in the same outer-to-inner order. The number of layers in each corresponding material may differ. A start-file material represented by one spheroid can only be restarted with one spheroid, because it does not define a radial profile to interpolate.</p>
+</div>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="spheroids.html" class="btn btn-neutral float-left" title="Equal-density spheroids" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="spheroids.html" class="btn btn-neutral float-left" title="Spheroid-based initialization" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../shape.html" class="btn btn-neutral float-right" title="Iteration to find the shape" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

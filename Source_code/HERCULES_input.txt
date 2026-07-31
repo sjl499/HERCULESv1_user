@@ -10,7 +10,7 @@
 	xi_nint_max = 200	\\Maximum number of iterations for xi
 	xi_toll = 1E-10		\\Scaled xi-update tolerance and residual tolerance for legacy input
 	dxi = 1E-2		\\Change in xi for calculating dQdxi
-	flag_start = 0	  	\\Start flag (0=spheroids, 1=restart file)
+	flag_start = 0	  	\\Start flag (0=equal-density spheroids, 1=restart file, 2=constant material density)
 	start_file = binary_HERCULES_output_file	\\Name of start file (flag_start=1)
 	flag_Mconc = 2	  	\\Mass conservation flag (0=constant density, 1=density scaling, 2=radius scaling)
 	flag_Lconc = 1	  	\\AM conservation flag (0=constant omega, 1=conserve)
@@ -19,11 +19,11 @@
 
 //Set properties of planet 
 #################################
-	aspect = 0.9		\\Initial aspect ratio (for flag_start=0)
+	aspect = 0.9		\\Initial aspect ratio (for flag_start=0 or 2)
 	Nlayers = 50		\\Number of layers in model
 	Nmaterial = 2		\\Number of materials in model
 	Nmaterial_lay = { 45, 5 }	\\Number of layers for each material (outside in). Need space between brackets and numbers to read.
-	Nmaterial_amax = { 3.0E7, 3.5E6 }		\\Initial max equatorial radius for layers (outside in) (for flag_start=0)
+	Nmaterial_amax = { 3.0E7, 3.5E6 }		\\Initial max equatorial radius for layers (outside in) (for flag_start=0 or 2)
 	material_files = { HERCULES_EOS_forsterite_S6.00c_lin.txt , HERCULES_EOS_Fe_S1.50c_lin.txt }   \\Names of the EOS files to read for each material. Need space either side of file name.
 	Mass = { 4.1729748E24, 1.81499E24 }	\\Mass of each of the materials
 	ref_rho = 1.0E3	 	\\Reference density for flag_Mconc=0

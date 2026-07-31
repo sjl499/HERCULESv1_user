@@ -20,7 +20,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Equal-density spheroids" href="spheroids.html" />
+    <link rel="next" title="Spheroid-based initialization" href="spheroids.html" />
     <link rel="prev" title="Planet model" href="../Setup/index.html" /> 
 </head>
 
@@ -64,7 +64,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Initialization</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="spheroids.html">Equal-density spheroids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spheroids.html">Spheroid-based initialization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="input_file.html">From output file</a></li>
 </ul>
 </li>
@@ -118,17 +118,20 @@
              
   <section id="initialization">
 <span id="hug-sec-init"></span><h1>Initialization<a class="headerlink" href="#initialization" title="Link to this heading"></a></h1>
-<p>HERCULES allows for two different ways of initializing a structure, either assuming a constant density for all spheroids or from a HERCULES binary output file. The initialization routine is controlled by a number of input variables</p>
+<p>HERCULES provides three initialization modes: equal-density spheroids, constant absolute density within each material layer, or a HERCULES binary output file. The initialization routine is controlled by a number of input variables.</p>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code></dt><dd><p>Integer that sets the mode of initialization.</p>
 <blockquote>
-<div><p>0: Constant density spheroids. This routine initializes a planet by setting the density of each spheroid to the same value, as set by the need for mass conservation.</p>
+<div><p>0: Equal-density spheroids. This routine initializes a planet by setting the density increment of each spheroid to the same value within a material, as set by the need for mass conservation.</p>
 <p>1: Initialization from a start file. This routine takes an initial guess to the planet from a previous HERCULES output file.</p>
+<p>2: Constant material density. This routine assigns a constant absolute (real) density within each material layer from the requested material masses and the initial material volumes. It requires <code class="docutils literal notranslate"><span class="pre">Iteration:flag_Mconc</span></code> to be 1 or 2.</p>
 </div></blockquote>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">Initialization:aspect_init</span></code></dt><dd><p>Float. If <code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> is 0, the initial aspect ratio assumed for all concentric layers in the body when constructing the initial guess at the planetary structure.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Initialization:flag_force_relayer</span></code></dt><dd><p>Integer used only with <code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span> <span class="pre">=</span> <span class="pre">1</span></code>. A value of 0 (the default) retains the radial grid from the start file when every material has the requested number of spheroids. A value of 1 forces HERCULES to place equally spaced equatorial radii within every material, even when the layer counts already match.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">Initialization:material_amax_init</span></code></dt><dd><p>Array of floats. If <code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> is 0, the initial outer equatorial radius of each of the material layers in the planet, starting from the surface inwards.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Initialization:aspect_init</span></code></dt><dd><p>Float. If <code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> is 0 or 2, the initial aspect ratio assumed for all concentric layers in the body when constructing the initial guess at the planetary structure.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Initialization:material_amax_init</span></code></dt><dd><p>Array of floats. If <code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> is 0 or 2, the initial outer equatorial radius of each of the material layers in the planet, starting from the surface inwards.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Initialization:flag_format_start_file</span></code></dt><dd><p>Integer. If <code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> is 1, this gives the format of the HERCULES output file that is being passed as the initialization file. The format of output files in a format newer than version 1 is determined automatically.</p>
 </dd>
@@ -136,8 +139,15 @@
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Initialization options</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="spheroids.html">Equal-density spheroids</a></li>
-<li class="toctree-l1"><a class="reference internal" href="input_file.html">From output file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spheroids.html">Spheroid-based initialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="spheroids.html#equal-density-spheroids">Equal-density spheroids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spheroids.html#constant-material-density">Constant material density</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="input_file.html">From output file</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="input_file.html#resampling-a-restart">Resampling a restart</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>
@@ -147,7 +157,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../Setup/index.html" class="btn btn-neutral float-left" title="Planet model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="spheroids.html" class="btn btn-neutral float-right" title="Equal-density spheroids" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="spheroids.html" class="btn btn-neutral float-right" title="Spheroid-based initialization" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

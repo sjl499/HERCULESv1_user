@@ -1,10 +1,10 @@
-.. Description of the initialization routine for constant density spheroids
+.. Description of the spheroid-based initialization routines
    
 
-Equal-density spheroids
+Spheroid-based initialization
 =========================================================================================================
    
-This procedure (in ``planet.initialise_ellipsoids`` called from ``initialisation``) initializes the structure as nested Maclaurin spheroids.
+The equal-density-spheroid (``Initialization:flag_start`` =0) and constant-material-density (``Initialization:flag_start`` =2) modes use ``planet.initialise_ellipsoids``, called from ``initialisation``, to initialize the structure as nested Maclaurin spheroids.
 The surfaces are equally spaced in equatorial radius within each material layer. The number of layers in each material, :math:`N_{\rm lay}^{\rm mat}`, and the initial equatorial radii for each material layer, :math:`a_{\rm mat}`, are given in the input file. 
 The shape of the spheroids is dictated by the initial aspect ratio, :math:`\mathcal{A}=b/a`, given in the input file.
 The surface points on each ellipsoid are given by
@@ -15,6 +15,9 @@ The surface points on each ellipsoid are given by
 	   \begin{align}
 	   \xi_i(\mu_j)^2=\frac{b_i^2}{\left(a_i\mu_j\right)^2 + b_i^2 \left (1 - \mu_j \right)^2} \, .
 	   \end{align}
+
+Equal-density spheroids
+---------------------------------------------------------------------------------------------------------
 
 The density of the spheroids is set depending on the mass control flag.
 For constant density layers (``Iteration:flag_Mconc`` =0) the density of the layers is set to the reference density, :math:`\rho_{\rm ref}`, given in the input file.
@@ -44,9 +47,28 @@ This can be rearranged to give the density of spheroids in material layer :math:
 
 The density for spheroids in each material layer can then be found, working from the outermost material inwards. 
 
+Constant material density
+---------------------------------------------------------------------------------------------------------
+
+With ``Initialization:flag_start`` =2, HERCULES instead assigns a constant absolute density to the volume occupied by each material. This mode requires ``Iteration:flag_Mconc`` to be 1 or 2. The initial density of material :math:`k` is
+
+.. math::
+
+   \rho_k^{\rm real}=\frac{M_k^{\rm mat}}{V_{\rm out}^k-V_{\rm in}^k}.
+
+HERCULES stores density as the increments :math:`\delta\rho_i` of the superimposed spheroids. Therefore, only the outermost spheroid of each material receives a non-zero density increment:
+
+.. math::
+
+   \delta\rho_i=\begin{cases}
+   \rho_k^{\rm real}-\rho_{k-1}^{\rm real}, & \text{if spheroid }i\text{ is the outermost spheroid of material }k, \\
+   0, & \text{otherwise},
+   \end{cases}
+
+where :math:`\rho_{-1}^{\rm real}=0`. The physical density in a layer is the cumulative contribution of the enclosing spheroids, :math:`\rho_i^{\rm real}=\sum_{j=0}^{i}\delta\rho_j`. A zero increment for an interior spheroid therefore does not represent a zero-density physical layer.
+
 This routine also initializes a constant rotation for each layer.
 If ``Iteration:flag_Lconc`` =0 then the rotation rate is set to be that given in the input file; otherwise a constant rotation rate that satisfies AM conservation is set.
 This can be later overruled depending on the AM control routine used.
 Some
-
 

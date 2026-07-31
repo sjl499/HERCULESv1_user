@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Equal-density spheroids &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+  <title>Spheroid-based initialization &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
@@ -65,7 +65,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../Input/index.html">Parameter file</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Setup/index.html">Planet model</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Initialization</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Equal-density spheroids</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Spheroid-based initialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#equal-density-spheroids">Equal-density spheroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#constant-material-density">Constant material density</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="input_file.html">From output file</a></li>
 </ul>
 </li>
@@ -109,7 +113,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Initialization</a></li>
-      <li class="breadcrumb-item active">Equal-density spheroids</li>
+      <li class="breadcrumb-item active">Spheroid-based initialization</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -118,9 +122,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="equal-density-spheroids">
-<h1>Equal-density spheroids<a class="headerlink" href="#equal-density-spheroids" title="Link to this heading"></a></h1>
-<p>This procedure (in <code class="docutils literal notranslate"><span class="pre">planet.initialise_ellipsoids</span></code> called from <code class="docutils literal notranslate"><span class="pre">initialisation</span></code>) initializes the structure as nested Maclaurin spheroids.
+  <section id="spheroid-based-initialization">
+<h1>Spheroid-based initialization<a class="headerlink" href="#spheroid-based-initialization" title="Link to this heading"></a></h1>
+<p>The equal-density-spheroid (<code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> =0) and constant-material-density (<code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> =2) modes use <code class="docutils literal notranslate"><span class="pre">planet.initialise_ellipsoids</span></code>, called from <code class="docutils literal notranslate"><span class="pre">initialisation</span></code>, to initialize the structure as nested Maclaurin spheroids.
 The surfaces are equally spaced in equatorial radius within each material layer. The number of layers in each material, <span class="math notranslate nohighlight">\(N_{\rm lay}^{\rm mat}\)</span>, and the initial equatorial radii for each material layer, <span class="math notranslate nohighlight">\(a_{\rm mat}\)</span>, are given in the input file.
 The shape of the spheroids is dictated by the initial aspect ratio, <span class="math notranslate nohighlight">\(\mathcal{A}=b/a\)</span>, given in the input file.
 The surface points on each ellipsoid are given by</p>
@@ -128,6 +132,8 @@ The surface points on each ellipsoid are given by</p>
 <span class="eqno">(3)<a class="headerlink" href="#equation-temp33857" title="Link to this equation"></a></span>\[        \begin{align}
         \xi_i(\mu_j)^2=\frac{b_i^2}{\left(a_i\mu_j\right)^2 + b_i^2 \left (1 - \mu_j \right)^2} \, .
         \end{align}\]</div>
+<section id="equal-density-spheroids">
+<h2>Equal-density spheroids<a class="headerlink" href="#equal-density-spheroids" title="Link to this heading"></a></h2>
 <p>The density of the spheroids is set depending on the mass control flag.
 For constant density layers (<code class="docutils literal notranslate"><span class="pre">Iteration:flag_Mconc</span></code> =0) the density of the layers is set to the reference density, <span class="math notranslate nohighlight">\(\rho_{\rm ref}\)</span>, given in the input file.
 For all other routines, the density is calculated so that each material layer has the desired mass, with each spheroid in each material layer having the same density.
@@ -147,10 +153,24 @@ This can be rearranged to give the density of spheroids in material layer <span 
         \end{aligned}
         \end{align}\]</div>
 <p>The density for spheroids in each material layer can then be found, working from the outermost material inwards.</p>
+</section>
+<section id="constant-material-density">
+<h2>Constant material density<a class="headerlink" href="#constant-material-density" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">Initialization:flag_start</span></code> =2, HERCULES instead assigns a constant absolute density to the volume occupied by each material. This mode requires <code class="docutils literal notranslate"><span class="pre">Iteration:flag_Mconc</span></code> to be 1 or 2. The initial density of material <span class="math notranslate nohighlight">\(k\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\rho_k^{\rm real}=\frac{M_k^{\rm mat}}{V_{\rm out}^k-V_{\rm in}^k}.\]</div>
+<p>HERCULES stores density as the increments <span class="math notranslate nohighlight">\(\delta\rho_i\)</span> of the superimposed spheroids. Therefore, only the outermost spheroid of each material receives a non-zero density increment:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\delta\rho_i=\begin{cases}
+\rho_k^{\rm real}-\rho_{k-1}^{\rm real}, &amp; \text{if spheroid }i\text{ is the outermost spheroid of material }k, \\
+0, &amp; \text{otherwise},
+\end{cases}\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\rho_{-1}^{\rm real}=0\)</span>. The physical density in a layer is the cumulative contribution of the enclosing spheroids, <span class="math notranslate nohighlight">\(\rho_i^{\rm real}=\sum_{j=0}^{i}\delta\rho_j\)</span>. A zero increment for an interior spheroid therefore does not represent a zero-density physical layer.</p>
 <p>This routine also initializes a constant rotation for each layer.
 If <code class="docutils literal notranslate"><span class="pre">Iteration:flag_Lconc</span></code> =0 then the rotation rate is set to be that given in the input file; otherwise a constant rotation rate that satisfies AM conservation is set.
 This can be later overruled depending on the AM control routine used.
 Some</p>
+</section>
 </section>
 
 

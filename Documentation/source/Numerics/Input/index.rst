@@ -35,10 +35,11 @@ The main parameter file for HERCULES is in a modified `YAML <https://yaml.org/>`
    -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
    
    ``flag_start``                 :math:`\mathcal{F}_{\rm start}`      Start flag (see Section :ref:`HUG-sec-init`). 
+   ``flag_force_relayer``                                              Force equally spaced radial relayering of a start file, even with matching layer counts (Section :ref:`HUG-sec-init`).
    ``start_file``                                                      HERCULES structure file to use to initialize the structure if ``flag_start`` is 1. Unused otherwise.
    ``flag_format_start_file``                                          If using a start file, what format is that HERCULES output file in (Section :ref:`HUG-sec-output`).
-   ``aspect_init``                :math:`\mathcal{A}`                  The initial aspect ratio used for some body initialization options (Section :ref:`HUG-sec-init`).
-   ``material_amax_init``         :math:`a_{\rm mat}`                  The outer equatorial radii of each material layer used in some initialization options (Section :ref:`HUG-sec-init`). Units [m].
+   ``aspect_init``                :math:`\mathcal{A}`                  The initial aspect ratio used for ``flag_start`` 0 and 2 (Section :ref:`HUG-sec-init`).
+   ``material_amax_init``         :math:`a_{\rm mat}`                  The outer equatorial radii of each material layer used for ``flag_start`` 0 and 2 (Section :ref:`HUG-sec-init`). Units [m].
    
    Output:
    -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------

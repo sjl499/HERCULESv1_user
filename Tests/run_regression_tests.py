@@ -731,6 +731,108 @@ def validate_restart_resampling(
     return failures
 
 
+def validate_constant_material_density_initialization(
+    output: HerculesOutput,
+    *,
+    rtol: float,
+    atol: float,
+) -> list[str]:
+    """Check the piecewise-constant physical-density spheroid initialization."""
+    if output.params.flag_start != 2:
+        return []
+
+    planet = output.planet
+    failures: list[str] = []
+    if output.params.flag_Mconc not in (1, 2):
+        return ["constant material-density initialization requires flag_Mconc=1 or 2"]
+    if len(planet.layers) != planet.Nlayer:
+        return [
+            f"constant material-density initialization: got {len(planet.layers)} layers, "
+            f"expected {planet.Nlayer}"
+        ]
+    if planet.material_lay.size != planet.Nmaterial:
+        return [
+            "constant material-density initialization: material_lay length differs from "
+            "Nmaterial"
+        ]
+    if planet.M_materials.size != planet.Nmaterial:
+        return [
+            "constant material-density initialization: M_materials length differs from "
+            "Nmaterial"
+        ]
+
+    outside = 0
+    rho_outside = 0.0
+    for material_index in range(planet.Nmaterial):
+        layer_count = int(planet.material_lay[material_index])
+        inside = outside + layer_count
+        if layer_count <= 0 or inside > planet.Nlayer:
+            failures.append(
+                "constant material-density initialization: invalid layer count for "
+                f"material {material_index}"
+            )
+            break
+
+        inner_volume = 0.0 if inside == planet.Nlayer else planet.layers[inside].Vol
+        material_volume = planet.layers[outside].Vol - inner_volume
+        if not math.isfinite(material_volume) or material_volume <= 0.0:
+            failures.append(
+                "constant material-density initialization: invalid volume for "
+                f"material {material_index}"
+            )
+            break
+
+        expected_density = planet.M_materials[material_index] / material_volume
+        for layer_index in range(outside, inside):
+            if not floats_close(
+                float(planet.real_rho[layer_index]),
+                float(expected_density),
+                rtol=rtol,
+                atol=atol,
+            ):
+                failures.append(
+                    format_float_difference(
+                        "constant material-density initialization: "
+                        f"real_rho[{layer_index}]",
+                        float(planet.real_rho[layer_index]),
+                        float(expected_density),
+                        rtol,
+                        atol,
+                    )
+                )
+
+            expected_increment = (
+                expected_density - rho_outside if layer_index == outside else 0.0
+            )
+            if not floats_close(
+                float(planet.layers[layer_index].rho),
+                float(expected_increment),
+                rtol=rtol,
+                atol=atol,
+            ):
+                failures.append(
+                    format_float_difference(
+                        "constant material-density initialization: "
+                        f"layers[{layer_index}].rho",
+                        float(planet.layers[layer_index].rho),
+                        float(expected_increment),
+                        rtol,
+                        atol,
+                    )
+                )
+
+        rho_outside = expected_density
+        outside = inside
+
+    if outside != planet.Nlayer:
+        failures.append(
+            "constant material-density initialization: material layers do not cover "
+            "the planet"
+        )
+    failures.extend(validate_material_masses(output, rtol=rtol, atol=atol))
+    return failures
+
+
 def compare_structure(
     actual: Any,
     reference: Any,
@@ -1123,6 +1225,19 @@ def run_case(
                             f"{case.name}/{reference_path.name}: restart resampling check: {failure}"
                             for failure in restart_failures
                         )
+                    if actual_path.name.endswith("_0"):
+                        initialization_failures = (
+                            validate_constant_material_density_initialization(
+                                actual_output,
+                                rtol=mass_rtol,
+                                atol=mass_atol,
+                            )
+                        )
+                        failures.extend(
+                            f"{case.name}/{reference_path.name}: "
+                            f"constant material-density initialization check: {failure}"
+                            for failure in initialization_failures
+                        )
 
                     reference_output: HerculesOutput | None = None
                     try:
@@ -1163,6 +1278,19 @@ def run_case(
                         f"{case.name}/{reference_path.name}: reference output invariant check: {failure}"
                         for failure in reference_invariant_failures
                     )
+                    if reference_path.name.endswith("_0"):
+                        reference_initialization_failures = (
+                            validate_constant_material_density_initialization(
+                                reference_output,
+                                rtol=mass_rtol,
+                                atol=mass_atol,
+                            )
+                        )
+                        failures.extend(
+                            f"{case.name}/{reference_path.name}: "
+                            f"reference constant material-density initialization check: {failure}"
+                            for failure in reference_initialization_failures
+                        )
 
                     if tolerance_report is not None:
                         collect_tolerance_measurements(

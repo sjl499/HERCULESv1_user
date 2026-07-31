@@ -1,0 +1,45 @@
+#SJL 9/22
+#Revised input file for HERCULES based on adapted YAML files from SWIFT
+#All units are in base SI
+
+Main:
+    flag_version:    2    #Version of HERCULES
+    flag_subversion:    0    #Subversion for HERCULES
+    flag_run_mode:    0    #Run mode: 0: single structure; 1: AM array; 2: M array
+
+Initialization:
+    flag_start:    2    #Start flag (0=equal-density spheroids, 1=restart file, 2=constant material density)
+    aspect_init:    0.95    #Initial aspect ratio (for flag_start=0 or 2)
+    material_amax_init:    [8E6,4E6]    #Initial max equatorial radius for layers (outside in) (for flag_start=0 or 2)
+
+Output:
+    run_name_base:    constant_material_density_initialization    #Name trunk to identify output files
+    flag_naming:    1    #Flag for how to name output files
+    flag_output_format:    1        #Flag for the output format (see user manual)
+    output_dir:    Output            #Directory for output
+    flag_iter_print: 0            #Whether to plot each iteration of the iteration routine or just initial and final
+
+Iteration:
+    nint_max:    500    #Maximum number of iterations for mass/AM iteration
+    toll:        1E-9    #Tolerance for stopping of the iteration
+    xi_nint_max:    500    #Maximum number of iterations for xi
+    xi_toll:    1E-9    #Tolerance for xi iteration
+    dxi:        1E-2    #Change in xi for calculating dQdxi
+    flag_Mconc:    2    #Mass conservation flag (0=constant density, 1=density scaling, 2=radius scaling)
+    flag_Lconc:    0    #AM conservation flag (0=constant omega, 1=conserve)
+    omega_param:    [0.92,0.1,2.0]         #Flag for setting non-uniform rotation. DEPRECATED V1.1
+
+Planet:
+    Nlayers:    7    #Number of layers in model
+    Nmaterial:    2    #Number of materials in model
+    material_lay:    [4,3]    #Number of layers for each material (outside in).
+    material_flag_EOS:    [0,0]    #Form of EOS used for each layers (outside in). 0=rho-p profile; 1: tabulated EOS SESAME rho-T; 2: tabulated EOS GADGET rho-S, 3: Tabulated EOS in the style of Senft & Stewart 2008 water table [SESAME with p, E, S and c as variables]
+    EOS_files_std:    [HERCULES_EOS_forsterite_S5.00c_log.txt, HERCULES_EOS_Fe_S1.50c_lin.txt]     #EOS extended files if needed
+    flag_thermo_profile:                     [0,0]                     #Form of thermo profile (0: rho-p, 1: M-S relation)
+    Mass:        [4.1729748E24, 1.81499E24]         #Mass of each of the materials
+    ref_rho:    1.0E3           #Reference density for flag_Mconc=0
+    kmax:        8           #Maximum degree to consider
+    Nmu:        1000          #Number of angular points to calculate
+    omega_rot:    0.1E-4           #Rotation rate (for flag_Lconc=0)
+    Ltot:        0.0E34           #Total angular momentum of body (for flag_Lconc=1)
+    pmin:        1E6           #Outer layer pressure

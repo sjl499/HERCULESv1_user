@@ -118,12 +118,29 @@ def input_for_restart(start_file: str | None = None) -> str:
     return input_text
 
 
+def input_for_constant_material_density_without_mass_conservation() -> str:
+    """Return an invalid constant-material-density initialization input."""
+    input_text = replace_input_scalar(BASE_INPUT.read_text(), "flag_start", "2", BASE_INPUT)
+    return replace_input_scalar(input_text, "flag_Mconc", "0", BASE_INPUT)
+
+
 def run_hercules(
-    workdir: Path, case: RegressionCase, input_file: str | None = None
+    workdir: Path,
+    case: RegressionCase,
+    input_file: str | None = None,
+    *,
+    extra_arguments: tuple[str, ...] = (),
 ) -> subprocess.CompletedProcess[str]:
     """Run HERCULES with the input in the supplied working directory."""
     return subprocess.run(
-        [str(EXECUTABLE), "-if", input_file or case.input_file, "-iv", case.input_version],
+        [
+            str(EXECUTABLE),
+            *extra_arguments,
+            "-if",
+            input_file or case.input_file,
+            "-iv",
+            case.input_version,
+        ],
         cwd=workdir,
         text=True,
         stdout=subprocess.PIPE,
@@ -246,8 +263,22 @@ def check_missing_start_file(workdir: Path) -> None:
         )
 
 
+def check_constant_material_density_requires_mass_conservation(workdir: Path) -> None:
+    """Check that constant material density requires a mass-control mode."""
+    copy_case_support_files(BASE_CASE, workdir)
+    (workdir / BASE_CASE.input_file).write_text(
+        input_for_constant_material_density_without_mass_conservation()
+    )
+    result = run_hercules(workdir, BASE_CASE)
+    require_clean_failure(
+        result,
+        "Error in input. Constant material-density initialization requires mass conservation.",
+        "Constant material density without mass conservation",
+    )
+
+
 def check_supplied_start_file(workdir: Path) -> None:
-    """Check that a supplied start file is retained and used."""
+    """Check that a matching-grid restart can be forced onto an equal radial grid."""
     restart_name = "restart_structure"
     final_references = [path for path in reference_files(BASE_CASE) if path.name.endswith("_final")]
     if len(final_references) != 1:
@@ -256,14 +287,54 @@ def check_supplied_start_file(workdir: Path) -> None:
     shutil.copy2(final_references[0], workdir / restart_name)
     copy_case_support_files(BASE_CASE, workdir)
     (workdir / "Output").mkdir()
-    (workdir / BASE_CASE.input_file).write_text(input_for_restart(restart_name))
+    input_text = input_for_restart(restart_name)
+    input_text = replace_or_insert_input_scalar(
+        input_text, "flag_start", "flag_force_relayer", "1", BASE_INPUT
+    )
+    (workdir / BASE_CASE.input_file).write_text(input_text)
 
-    result = run_hercules(workdir, BASE_CASE)
+    result = run_hercules(workdir, BASE_CASE, extra_arguments=("-v",))
     if result.returncode != 0 or result.stderr.strip():
         raise AssertionError(
             f"Valid start file returned {result.returncode}, expected a quiet success\n"
             f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
         )
+    if "Forced relayer requested; resampling each material" not in result.stdout:
+        raise AssertionError(
+            "Forced relayering was not reported for a matching-grid restart\n"
+            f"stdout:\n{result.stdout}"
+        )
+
+    initial_files = list((workdir / "Output").glob("*_0"))
+    if len(initial_files) != 1:
+        raise AssertionError(f"Expected one initial output, found {len(initial_files)}")
+    start_output = read_hercules_output(workdir / restart_name)
+    initial_output = read_hercules_output(initial_files[0])
+    source_start = 0
+    target_start = 0
+    for material, count in enumerate(start_output.planet.material_lay):
+        source_count = int(count)
+        target_count = int(initial_output.planet.material_lay[material])
+        if source_count != target_count:
+            raise AssertionError("Restart fixture no longer has matching layer counts")
+        source_radii = [
+            layer.a
+            for layer in start_output.planet.layers[source_start : source_start + source_count]
+        ]
+        expected_spacing = (
+            (source_radii[-1] - source_radii[0]) / (target_count - 1)
+            if target_count > 1
+            else 0.0
+        )
+        for layer_index in range(target_count):
+            expected_radius = source_radii[0] + layer_index * expected_spacing
+            actual_radius = initial_output.planet.layers[target_start + layer_index].a
+            if abs(actual_radius - expected_radius) > 1.0e-8:
+                raise AssertionError(
+                    "Forced relayering did not create an equally spaced material grid"
+                )
+        source_start += source_count
+        target_start += target_count
 
     output_files = list((workdir / "Output").glob("*_final"))
     if len(output_files) != 1:
@@ -322,6 +393,7 @@ def main() -> int:
         invalid_shape_residual_tolerance_workdir = temp_root / "invalid-shape-residual-tolerance"
         too_short_array_workdir = temp_root / "too-short-array"
         missing_workdir = temp_root / "missing"
+        constant_material_density_workdir = temp_root / "constant-material-density"
         valid_workdir = temp_root / "valid"
         iteration_limit_workdir = temp_root / "iteration-limit"
         mass_iteration_limit_workdir = temp_root / "mass-iteration-limit"
@@ -330,6 +402,7 @@ def main() -> int:
         invalid_shape_residual_tolerance_workdir.mkdir()
         too_short_array_workdir.mkdir()
         missing_workdir.mkdir()
+        constant_material_density_workdir.mkdir()
         valid_workdir.mkdir()
         iteration_limit_workdir.mkdir()
         mass_iteration_limit_workdir.mkdir()
@@ -338,6 +411,9 @@ def main() -> int:
         check_invalid_shape_residual_tolerance(invalid_shape_residual_tolerance_workdir)
         check_too_short_array(too_short_array_workdir)
         check_missing_start_file(missing_workdir)
+        check_constant_material_density_requires_mass_conservation(
+            constant_material_density_workdir
+        )
         check_supplied_start_file(valid_workdir)
         check_main_iteration_limit(iteration_limit_workdir)
         check_mass_iteration_limit(mass_iteration_limit_workdir)

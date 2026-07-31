@@ -115,7 +115,13 @@ void initialisation(planet& p, parameters& param)
   ////////////////////////////////////////////////////////////////////////
   //1) Start from concentric spheroids
   ////////////////////////////////////////////////////////////////////////
-  if (param.flag_start==0){
+  if (param.flag_start==0 || param.flag_start==2){
+    if (param.flag_start==2 && param.flag_Mconc==0){
+      std::cerr << "Error in input. Constant material-density initialization "
+		<< "requires mass conservation." << std::endl;
+      std::exit(1);
+    }
+
     //Initialise the major properties with constant rotation
     p.initialise_ellipsoids(param);
     //Test as to whether to conserve AM
@@ -203,16 +209,24 @@ void initialisation(planet& p, parameters& param)
 	p.mu=read_p.mu;
       }
 
-      //Check whether the requested material grids differ from the start file
-      bool interpolate_layers=(read_p.Nlayer!=p.Nlayer);
-      for (int material=0; material<p.Nmaterial; ++material){
-	if (read_p.material_lay[material]!=p.material_lay[material]){
-	  interpolate_layers=true;
+	//Check whether the requested material grids differ from the start file
+	bool layer_counts_differ=(read_p.Nlayer!=p.Nlayer);
+	for (int material=0; material<p.Nmaterial; ++material){
+	  if (read_p.material_lay[material]!=p.material_lay[material]){
+	    layer_counts_differ=true;
+	  }
 	}
-      }
-      if (interpolate_layers&&(param.flag_verbosity!=0)){
-	std::cout << "\t Start file layer counts differ; resampling each material"
-		  << std::endl;
+	//Relayer when the grid changes or when explicitly requested by the input file
+	bool interpolate_layers=(layer_counts_differ||(param.flag_force_relayer==1));
+	if (interpolate_layers&&(param.flag_verbosity!=0)){
+	  if (layer_counts_differ){
+	    std::cout << "\t Start file layer counts differ; resampling each material"
+		      << std::endl;
+	  }
+	  else {
+	    std::cout << "\t Forced relayer requested; resampling each material"
+		      << std::endl;
+	  }
       }
 
       //Use the shape and physical state from the start file, but use the
@@ -221,6 +235,7 @@ void initialisation(planet& p, parameters& param)
 	std::cout << "\t Start file kmax is " << read_p.kmax
 		  << "; using input kmax " << p.kmax << std::endl;
       }
+	//When no relayering is needed, retain the start-file radial grid and state
 	if (!interpolate_layers){
 	  p.real_rho=read_p.real_rho;
 	  p.press=read_p.press;
@@ -244,7 +259,7 @@ void initialisation(planet& p, parameters& param)
 	p.layers[count].Kbar_integrand.assign(p.kmax+1,std::vector<double>(p.Nmu,0.0));
       }
 
-      //When layer counts change, make an evenly spaced radial grid in each material
+	//When relayering, make an evenly spaced radial grid in each material
       if (interpolate_layers){
 	int read_start=0;
 	int target_start=0;

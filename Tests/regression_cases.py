@@ -181,6 +181,23 @@ CASES = (
         ),
     ),
     RegressionCase(
+        name="single_structure/constant_material_density_initialization",
+        path=TESTS_ROOT / "single_structure" / "constant_material_density_initialization",
+        description=(
+            "A 7-layer, two-material radius-scaling calculation initialized "
+            "with constant absolute density in each material layer "
+            "(flag_start=2). The initial structure checks the material masses, "
+            "physical densities, and density increments explicitly."
+        ),
+        field_tolerances=MASS_RADIUS_SCALING_TOLERANCES,
+        comparison_note=(
+            "The calculation uses the same field-specific tolerances as the "
+            "radius-scaling mass-conservation case. The initial structure is "
+            "also checked directly for constant physical density within each "
+            "material layer."
+        ),
+    ),
+    RegressionCase(
         name="single_structure/M-S_thermal_profiles",
         path=TESTS_ROOT / "single_structure" / "M-S_thermal_profiles",
         description=(

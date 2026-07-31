@@ -30,6 +30,7 @@ ifeq ($(origin CXX),default)
 CXX = g++
 endif
 OBJECTS= hercules.o initialisation.o EOS_functions.o thermo_profile_functions.o vector_operators.o planet_functions.o concentric_layer_functions.o general_functions.o iterate.o parameters_functions.o io_routines.o parser.o
+DEPFILES= $(OBJECTS:.o=.d)
 TEST_OBJECTS= $(filter-out hercules.o,$(OBJECTS))
 SOURCES= $(OBJECTS:.o=.cc)
 
@@ -63,9 +64,11 @@ asan: | check_boost
 	$(CXX) $(ASAN_CFLAGS) $(SOURCES) $(LIBS) -o /tmp/hercules_asan
 
 %.o: %.cc | check_boost
-	$(CXX) $(CFLAGS) $< -c -o $@
+	$(CXX) $(CFLAGS) -MMD -MP $< -c -o $@
 %: %.cc Makefile | check_boost
 	$(CXX) $(CFLAGS) $(LIBS) $< -o $@
+
+-include $(DEPFILES)
 
 .PHONY: all asan check_boost clean test-eos test-thermo-profile test-cumulative-interpolation test-linear-interpolation test-angular-momentum
 
@@ -79,5 +82,5 @@ check_boost:
 	fi
 
 clean:
-	rm *.o
+	rm -f *.o *.d
 	echo Clean done

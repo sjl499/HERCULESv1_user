@@ -139,6 +139,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a1099119bf7719970157b0622c748786a" id="r_a1099119bf7719970157b0622c748786a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a1099119bf7719970157b0622c748786a">dxi</a></td></tr>
 <tr class="memitem:a221973246f802653c9d8a9cdaedcce4b" id="r_a221973246f802653c9d8a9cdaedcce4b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a221973246f802653c9d8a9cdaedcce4b">flag_start</a> =0</td></tr>
 <tr class="memitem:aaaa1508907530164762d480bd2145d03" id="r_aaaa1508907530164762d480bd2145d03"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aaaa1508907530164762d480bd2145d03">flag_format_start_file</a> =1</td></tr>
+<tr class="memitem:a6b6d7c7563064755768464f4c8bd065d" id="r_a6b6d7c7563064755768464f4c8bd065d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6b6d7c7563064755768464f4c8bd065d">flag_force_relayer</a> =0</td></tr>
 <tr class="memitem:a75d8754d6af279bad151c9aeec7b710e" id="r_a75d8754d6af279bad151c9aeec7b710e"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a75d8754d6af279bad151c9aeec7b710e">start_file</a> =&quot;&quot;</td></tr>
 <tr class="memitem:aaf06e06f31e84f1292dcc0f1f527b97b" id="r_aaf06e06f31e84f1292dcc0f1f527b97b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aaf06e06f31e84f1292dcc0f1f527b97b">flag_Mconc</a></td></tr>
 <tr class="memitem:af32d08110f9cf70c21e4ea751997a15b" id="r_af32d08110f9cf70c21e4ea751997a15b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af32d08110f9cf70c21e4ea751997a15b">flag_Lconc</a></td></tr>
@@ -264,6 +265,24 @@ Public Attributes</h2></td></tr>
 <pre class="fragment">embed:rst:leading-asterisk 
 * Flag as to use different tolerances (:cpp:var:`parameters::toll_array`, :cpp:var:`parameters::xi_toll_array`) for initial AM or mass array calculations (1) or not (0)
 * </pre> 
+</div>
+</div>
+<a id="a6b6d7c7563064755768464f4c8bd065d" name="a6b6d7c7563064755768464f4c8bd065d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b6d7c7563064755768464f4c8bd065d">&#9670;&#160;</a></span>flag_force_relayer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int parameters::flag_force_relayer =0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">embed:rst:leading-asterisk
+* Flag to force radial relayering of a restart structure even when every
+* material has the requested number of spheroids. See Section
+* :ref:`HUG-sec-init`.
+* </pre>
 </div>
 </div>
 <a id="aaaa1508907530164762d480bd2145d03" name="aaaa1508907530164762d480bd2145d03"></a>
@@ -412,7 +431,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <pre class="fragment">embed:rst:leading-asterisk 
-* Flag for how to initiate the structure. See Section :ref:`HUG-sec-init`.
+* Flag for how to initiate the structure: 0 for equal-density spheroids, 1
+* for a HERCULES start file, or 2 for constant real density within each
+* material layer. See Section :ref:`HUG-sec-init`.
 *
 * Symbol in theory: :math:`\mathcal{F}_{\rm start}`
 * </pre> 

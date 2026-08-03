@@ -1,5 +1,12 @@
 var searchData=
 [
-  ['write_5fbinary_0',['write_binary',['../classconcentric__layer.html#a68d065944b58166e69338194a5c441a4',1,'concentric_layer::write_binary()'],['../class_e_o_s.html#a92e3b0ca1f3f75410367bcbcc03da86a',1,'EOS::write_binary()'],['../classparameters.html#ac538bf29fa72ff89a64d8bb82ddd3be5',1,'parameters::write_binary()'],['../classplanet.html#ab90eb3d957f3d47c9d2644ee82bd9713',1,'planet::write_binary()'],['../classthermo__profile.html#aed525f888035d2c7bb89dc6672bb831a',1,'thermo_profile::write_binary()']]],
-  ['write_5fbinary_5fstructure_1',['write_binary_structure',['../io__routines_8cc.html#a974813added75253046ac10b60ca6dff',1,'write_binary_structure(planet &amp;p, parameters &amp;params, std::string fileID, int flag_file_format, bool flag_final_EOS):&#160;io_routines.cc'],['../io__routines_8h.html#a974813added75253046ac10b60ca6dff',1,'write_binary_structure(planet &amp;p, parameters &amp;params, std::string fileID, int flag_file_format, bool flag_final_EOS):&#160;io_routines.cc']]]
+  ['vecadd_0',['VecAdd',['../namespace_vec_doub.html#acf4105a32484988ac6e43709ba991a0b',1,'VecDoub']]],
+  ['vecdivide_1',['VecDivide',['../namespace_vec_doub.html#ae1de7fb52101eb0c668a8d61e9ec41aa',1,'VecDoub']]],
+  ['vecexp_2',['VecExp',['../namespace_vec_doub.html#a7b98cd53d8d0dc94c5ba493816b60513',1,'VecDoub']]],
+  ['vecexponent_3',['VecExponent',['../namespace_vec_doub.html#a9f48c488c73c674268f51811b99b9aac',1,'VecDoub']]],
+  ['vecgrad2_4',['VecGrad2',['../namespace_vec_doub.html#a87b3e35985a0fe872780b2667d5e6dda',1,'VecDoub']]],
+  ['vecmultiply_5',['VecMultiply',['../namespace_vec_doub.html#a31870527c930800112f350d665f891d6',1,'VecDoub']]],
+  ['vecpow_6',['VecPow',['../namespace_vec_doub.html#a1b45a7076413271878ea5126c2ebc47d',1,'VecDoub']]],
+  ['vecsubtract_7',['VecSubtract',['../namespace_vec_doub.html#a4c3def6ad45f063874435f4dc0ba82fa',1,'VecDoub']]],
+  ['vecsum_8',['VecSum',['../namespace_vec_doub.html#a9f9bc987d948d79c602d94b4377137b9',1,'VecDoub']]]
 ];

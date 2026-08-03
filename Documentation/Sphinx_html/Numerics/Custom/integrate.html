@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adaptive integration routine &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
+  <title>Integration routines &mdash; HERCULES: Highly Eccentric Rotating Concentric *U* Layers Equilibrium Structure v2.0alpha documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=bdd9a24e" />
@@ -17,6 +17,7 @@
       <script src="../../_static/documentation_options.js?v=f22a2a9c"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -74,8 +75,9 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Other functions and namespaces</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="differentiation.html">Custom differentiation routine</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vector_math.html">C++ std::vector operations</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Adaptive integration routine</a><ul>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Integration routines</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#_CPPv49integrateRNSt6vectorIdEEdii"><code class="docutils literal notranslate"><span class="pre">integrate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv420integrate_cumulativeRKNSt6vectorIdEEdRNSt6vectorIdEERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">integrate_cumulative()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="parser.html">Input parser routines</a></li>
@@ -114,7 +116,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Other functions and namespaces</a></li>
-      <li class="breadcrumb-item active">Adaptive integration routine</li>
+      <li class="breadcrumb-item active">Integration routines</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -123,9 +125,10 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="adaptive-integration-routine">
-<h1>Adaptive integration routine<a class="headerlink" href="#adaptive-integration-routine" title="Link to this heading"></a></h1>
+  <section id="integration-routines">
+<h1>Integration routines<a class="headerlink" href="#integration-routines" title="Link to this heading"></a></h1>
 <p>The <code class="docutils literal notranslate"><span class="pre">integrate</span></code> function integrates evenly spaced sampled points. The routine is adapted to use the most accurate method available for the number of intervals from Bode’s rule; Simpson’s ‘3/8’ths rule; Simpson’s rule; the trapezoidal rule; or the extended Simpson’s rule <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../Theory/bib.html#id743" title="Eric Ziegel, William Press, Brian Flannery, Saul Teukolsky, and William Vetterling. Numerical Recipes: The Art of Scientific Computing. Cambridge University Press, 3rd edition, 2007. ISBN 0521431085. doi:10.2307/1269484.">Ziegel <em>et al.</em>, 2007</a>]</span>.</p>
+<p>For quantities required at every sampled point, <code class="docutils literal notranslate"><span class="pre">integrate_cumulative</span></code> returns cumulative integrals in both directions along the same grid. It applies the same low-order rules as <code class="docutils literal notranslate"><span class="pre">integrate</span></code> near the starting point in each direction, then advances the extended-Simpson result without re-summing earlier points. This reduces the calculation of a complete set of cumulative values from quadratic to linear in the number of <span class="math notranslate nohighlight">\(\mu\)</span> points.</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv49integrateRNSt6vectorIdEEdii">
 <span id="_CPPv39integrateRNSt6vectorIdEEdii"></span><span id="_CPPv29integrateRNSt6vectorIdEEdii"></span><span id="integrate__std::vector:double:R.double.i.i"></span><span class="target" id="general__functions_8h_1a348574ba332d4df5b205585f93692069"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">integrate</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">integrand</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_start</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ind_end</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49integrateRNSt6vectorIdEEdii" title="Link to this definition"></a><br /></dt>
@@ -152,6 +155,27 @@
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Integral between <code class="docutils literal notranslate"><span class="pre">ind_start</span></code> and <code class="docutils literal notranslate"><span class="pre">ind_end</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv420integrate_cumulativeRKNSt6vectorIdEEdRNSt6vectorIdEERNSt6vectorIdEE">
+<span id="_CPPv320integrate_cumulativeRKNSt6vectorIdEEdRNSt6vectorIdEERNSt6vectorIdEE"></span><span id="_CPPv220integrate_cumulativeRKNSt6vectorIdEEdRNSt6vectorIdEERNSt6vectorIdEE"></span><span id="integrate_cumulative__std::vector:double:CR.double.std::vector:double:R.std::vector:double:R"></span><span class="target" id="general__functions_8h_1a99ce6b6e4245cd438c6f4a29a68eaafa"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">integrate_cumulative</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">integrand</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">integral_from_start</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">integral_to_end</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420integrate_cumulativeRKNSt6vectorIdEEdRNSt6vectorIdEERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Calculate cumulative integrals from both ends of an evenly spaced grid. </p>
+<p><p>The integration rules match <a class="reference internal" href="#_CPPv49integrateRNSt6vectorIdEEdii" title="integrate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">integrate()</span></code></a>. Calculating both
+directions allows callers to retain the established total-minus-reverse
+construction near the first endpoint without repeating the integrations
+for every grid point.</p>
+ </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>integrand</strong> – Vector of sampled integrand values. </p></li>
+<li><p><strong>h</strong> – Spacing between adjacent sample points. </p></li>
+<li><p><strong>integral_from_start</strong> – Integral from the first point to each point. </p></li>
+<li><p><strong>integral_to_end</strong> – Integral from each point to the final point.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>

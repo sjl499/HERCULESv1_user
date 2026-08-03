@@ -33,6 +33,14 @@ OBJECTS= hercules.o initialisation.o EOS_functions.o thermo_profile_functions.o 
 DEPFILES= $(OBJECTS:.o=.d)
 TEST_OBJECTS= $(filter-out hercules.o,$(OBJECTS))
 SOURCES= $(OBJECTS:.o=.cc)
+PROFILE_EXECUTABLE= /tmp/hercules_profile
+PROFILE_OBJECT= /tmp/hercules_profiler.o
+
+ifeq ($(shell uname -s),Darwin)
+PROFILE_LIBS= $(LIBS)
+else
+PROFILE_LIBS= $(LIBS) -ldl
+endif
 
 # These lines define what each file depends on, and how to make it
 all: hercules #clean #add clean if needed
@@ -63,6 +71,10 @@ test-angular-momentum: $(TEST_OBJECTS) | check_boost
 asan: | check_boost
 	$(CXX) $(ASAN_CFLAGS) $(SOURCES) $(LIBS) -o /tmp/hercules_asan
 
+profile: $(SOURCES) profiler.cc | check_boost
+	$(CXX) $(CFLAGS) -c profiler.cc -o $(PROFILE_OBJECT)
+	$(CXX) $(CFLAGS) -finstrument-functions-after-inlining $(SOURCES) $(PROFILE_OBJECT) $(PROFILE_LIBS) -o $(PROFILE_EXECUTABLE)
+
 %.o: %.cc | check_boost
 	$(CXX) $(CFLAGS) -MMD -MP $< -c -o $@
 %: %.cc Makefile | check_boost
@@ -70,7 +82,7 @@ asan: | check_boost
 
 -include $(DEPFILES)
 
-.PHONY: all asan check_boost clean test-eos test-thermo-profile test-cumulative-interpolation test-linear-interpolation test-angular-momentum
+.PHONY: all asan check_boost clean profile test-eos test-thermo-profile test-cumulative-interpolation test-linear-interpolation test-angular-momentum
 
 check_boost:
 	@test -f "$(BOOST_INCLUDE)/boost/version.hpp" || (echo "Error: boost/version.hpp not found in $(BOOST_INCLUDE). Set BOOST_ROOT or BOOST_INCLUDE to a Boost 1.90 installation." >&2; exit 1)

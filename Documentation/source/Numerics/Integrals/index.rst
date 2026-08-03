@@ -11,6 +11,9 @@ In the formulation of :cite:t:`Hubbard2013`, the :math:`J_i` can be computed usi
 However, in our more general formulation, there are integrals whose limits depend on :math:`\mu_r`, which is dependent on the point for which the potential is being calculated.
 It is not possible to precompute these integrals in full before each iteration, making calculation of the equilibrium structure more numerically expensive.
 To minimize the computational intensity, HERCULES precomputes the integrals with an upper limit corresponding to each :math:`\mu` point. The integrands at each :math:`\mu` point are also recorded. A cubic-Hermite interpolation, constrained by the cumulative-integral values and their integrands at both ends of the enclosing interval, is used to find the value of a full integral for a given :math:`\mu_r` point when required. The partial integrals and integrands are recalculated at specific points between iterations.
+
+For the :math:`\bar{N}` and :math:`\bar{K}` arrays, HERCULES forms these partial integrals with one forward pass from :math:`\mu=0` and one reverse pass from :math:`\mu=1`. The lower half of each array is still constructed as the full integral minus the reverse partial integral, while the upper half uses the forward partial integral. This retains the established endpoint treatment while avoiding repeated integrations for every :math:`\mu` point. It does not precompute the full :math:`\mu_r`-dependent potential integrals; the cubic-Hermite interpolation remains unchanged.
+
 On each page below, we show how each of the Equations :eq:`HUG-eqn-Ni0`-:eq:`HUG-eqn-Mi` can be recast in terms of pre-computable integrals.
 Note that the :math:`J_{i,2k}`, :math:`M_i` and some other integrals are fully pre-computable. 
 

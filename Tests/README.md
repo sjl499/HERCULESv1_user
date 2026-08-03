@@ -67,9 +67,12 @@ comparison tolerances, and also override the material-mass tolerances.
 ## Cumulative-integral tests and plots
 
 `make test` includes the `test-cumulative-interpolation` unit test. It checks
-`interpolate_cumulative_integral()` against the directly evaluated cumulative
-integral :math:`\mu^3`, including both interpolation intervals and their shared
-endpoint. Run that focused test with:
+`integrate_cumulative()` against direct integrations in both directions on grids
+from 1 to 1000 points, including the lower/upper-half construction used for
+`Nbar_mu` and `Kbar_mu`. It also checks `interpolate_cumulative_integral()`
+against the directly evaluated cumulative integral :math:`\mu^3`, including
+both interpolation intervals and their shared endpoint. Run that focused test
+with:
 
 ```console
 make -C Source_code test-cumulative-interpolation

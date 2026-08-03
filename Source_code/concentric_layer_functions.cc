@@ -81,17 +81,17 @@ void concentric_layer::precalc_Nbar(std::vector< std::vector<double> >& Plegendr
   }
 
   //Calculate the Nbar_mu values (i.e. the integral to each mu)
-  int ind_mid=(int)(Nmu/2.0);
+  const int ind_mid=static_cast<int>(Nmu/2.0);
+  const double dmu=1.0/(Nmu-1);
+  std::vector<double> Nbar_from_end;
   for (int k=0; k<(kmax+1); ++k){
-    //set the zero value and set the integral from 0 to 1
-    Nbar_mu[k][0]=0.0;
-    Nbar_mu[k][Nmu-1]=integrate(Nbar_integrand[k], 1.0/(Nmu-1), 0, Nmu-1);
-    //for the first half of points do the reverse integral
+    //Calculate all forward and reverse cumulative integrals once
+    integrate_cumulative(
+      Nbar_integrand[k],dmu,Nbar_mu[k],Nbar_from_end);
+
+    //Use the reverse integral in the lower half to retain the existing method
     for (int i=1; i<ind_mid; ++i){
-      Nbar_mu[k][i]=Nbar_mu[k][Nmu-1]-integrate(Nbar_integrand[k], 1.0/(Nmu-1), i, Nmu-1);
-    }
-    for (int i=ind_mid; i<Nmu-1; ++i){
-      Nbar_mu[k][i]=integrate(Nbar_integrand[k], 1.0/(Nmu-1), 0, i);
+      Nbar_mu[k][i]=Nbar_mu[k][Nmu-1]-Nbar_from_end[i];
     }
   }
  
@@ -114,17 +114,17 @@ void concentric_layer::precalc_Kbar(std::vector< std::vector<double> >& Plegendr
   }  
 
   //Calculate the Kbar_mu values (i.e. the integral to each mu)
-  int ind_mid=(int)(Nmu/2.0);
+  const int ind_mid=static_cast<int>(Nmu/2.0);
+  const double dmu=1.0/(Nmu-1);
+  std::vector<double> Kbar_from_end;
   for (int k=0; k<(kmax+1); ++k){
-    //set the zero value and set the integral from 0 to 1
-    Kbar_mu[k][0]=0.0;
-    Kbar_mu[k][Nmu-1]=integrate(Kbar_integrand[k], 1.0/(Nmu-1), 0, Nmu-1);
-    //for the first half of points do the reverse integral
+    //Calculate all forward and reverse cumulative integrals once
+    integrate_cumulative(
+      Kbar_integrand[k],dmu,Kbar_mu[k],Kbar_from_end);
+
+    //Use the reverse integral in the lower half to retain the existing method
     for (int i=1; i<ind_mid; ++i){
-      Kbar_mu[k][i]=Kbar_mu[k][Nmu-1]-integrate(Kbar_integrand[k], 1.0/(Nmu-1), i, Nmu-1);
-    }
-    for (int i=ind_mid; i<Nmu-1; ++i){
-      Kbar_mu[k][i]=integrate(Kbar_integrand[k], 1.0/(Nmu-1), 0, i);
+      Kbar_mu[k][i]=Kbar_mu[k][Nmu-1]-Kbar_from_end[i];
     }
   }
 

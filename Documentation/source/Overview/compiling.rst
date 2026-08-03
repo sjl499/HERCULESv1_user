@@ -127,6 +127,25 @@ Memory errors can be checked with an AddressSanitizer build using
 
 This runs the registered calculations with the instrumented executable but does not compare their numerical values, because compiler instrumentation can change floating-point results.
 
+Local runtime profiles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For a local function-call profile, build the instrumented executable with
+
+.. code:: bash
+
+      make -C Source_code profile
+
+It writes a function-level report, including call counts and inclusive and exclusive times, to :file:`/tmp/hercules_profile.txt` by default. To profile the representative M-S thermal-profile calculation without comparing its floating-point output, run
+
+.. code:: bash
+
+      HERCULES_PROFILE_REPORT=/tmp/hercules-ms-profile.txt \\
+      python3 Tests/run_regression_tests.py --executable /tmp/hercules_profile \\
+          --run-only single_structure/M-S_thermal_profiles
+
+The instrumentation has a measurable runtime cost, so use an ordinary build and the regression runner when comparing wall-clock runtimes. The profile is intended to identify the functions responsible for the work, not to report production performance.
+
 Available tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

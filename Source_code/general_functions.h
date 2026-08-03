@@ -40,6 +40,25 @@
 double integrate(std::vector<double>& integrand, double h, int ind_start, int ind_end);
 
 /**
+ * \brief Calculate cumulative integrals from both ends of an evenly spaced grid.
+ *
+ * \param integrand Vector of sampled integrand values.
+ * \param h Spacing between adjacent sample points.
+ * \param integral_from_start Integral from the first point to each point.
+ * \param integral_to_end Integral from each point to the final point.
+ *
+ * \rst
+ * The integration rules match :cpp:func:`integrate`. Calculating both
+ * directions allows callers to retain the established total-minus-reverse
+ * construction near the first endpoint without repeating the integrations
+ * for every grid point.
+ * \endrst
+ */
+void integrate_cumulative(const std::vector<double>& integrand, double h,
+                          std::vector<double>& integral_from_start,
+                          std::vector<double>& integral_to_end);
+
+/**
  * \brief Interpolate a cumulative integral and its sampled derivative.
  *
  * \param cumulative Cumulative-integral values at the coordinate points.

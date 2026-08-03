@@ -248,6 +248,17 @@ class concentric_layer
   double calc_Pbar(int k, double mu_r);
 
   /**
+   * \brief Function to calculate Pbar for every harmonic order at a given mu value.
+   *
+   * The values are generated from one ascending Legendre-polynomial recurrence,
+   * avoiding repeated evaluation of the lower orders for each value of k.
+   *
+   * \param mu_r Value of mu at the surface intersection radius.
+   * \return Pbar values from k=0 through kmax.
+   */
+  std::vector<double> calc_Pbars(double mu_r);
+
+  /**
    * \brief Function to calculate the gravitational potential for a point in Regime I.
    *
    * \param Plegendre Precomputed Legendre polynomial array from the planet class.

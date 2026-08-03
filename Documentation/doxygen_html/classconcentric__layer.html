@@ -127,6 +127,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a8aaf1fdaddaf39e7910e8e2a62b9c6c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to precalculate Kbar values and their integrands.  <br /></td></tr>
 <tr class="memitem:aaff56c4dba21c75b3d25b22cee9751c4" id="r_aaff56c4dba21c75b3d25b22cee9751c4"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aaff56c4dba21c75b3d25b22cee9751c4">calc_Pbar</a> (int k, double mu_r)</td></tr>
 <tr class="memdesc:aaff56c4dba21c75b3d25b22cee9751c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to calculate Pbar for a given harmonic degree and mu value.  <br /></td></tr>
+<tr class="memitem:ad2060aefbb63b604b298d689cbad04e7" id="r_ad2060aefbb63b604b298d689cbad04e7"><td class="memItemLeft">std::vector&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad2060aefbb63b604b298d689cbad04e7">calc_Pbars</a> (double mu_r)</td></tr>
+<tr class="memdesc:ad2060aefbb63b604b298d689cbad04e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to calculate Pbar for every harmonic order at a given mu value.  <br /></td></tr>
 <tr class="memitem:ae5957f67fba1e2f0a289fed3277f0612" id="r_ae5957f67fba1e2f0a289fed3277f0612"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ae5957f67fba1e2f0a289fed3277f0612">calc_VRegI</a> (std::vector&lt; std::vector&lt; double &gt; &gt; &amp;Plegendre, double calc_r, int ind_mu)</td></tr>
 <tr class="memdesc:ae5957f67fba1e2f0a289fed3277f0612"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to calculate the gravitational potential for a point in Regime I.  <br /></td></tr>
 <tr class="memitem:a38f487734f6dc78c7e338430338c2217" id="r_a38f487734f6dc78c7e338430338c2217"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a38f487734f6dc78c7e338430338c2217">calc_VRegII</a> (std::vector&lt; std::vector&lt; double &gt; &gt; &amp;Plegendre, double calc_r, int ind_mu)</td></tr>
@@ -441,6 +443,33 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pbar for the requested k and mu value. </dd></dl>
+
+</div>
+</div>
+<a id="ad2060aefbb63b604b298d689cbad04e7" name="ad2060aefbb63b604b298d689cbad04e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2060aefbb63b604b298d689cbad04e7">&#9670;&#160;</a></span>calc_Pbars()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; concentric_layer::calc_Pbars </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>mu_r</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Function to calculate Pbar for every harmonic order at a given mu value. </p>
+<p>The values are generated from one ascending Legendre-polynomial recurrence, avoiding repeated evaluation of the lower orders for each value of k.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mu_r</td><td>Value of mu at the surface intersection radius. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pbar values from k=0 through kmax. </dd></dl>
 
 </div>
 </div>

@@ -158,6 +158,39 @@ double concentric_layer::calc_Pbar(int k, double mu_r)
 }
 
 
+//////////////////////////////////////////////////////
+//Function to calculate Pbar for all required harmonic orders
+std::vector<double> concentric_layer::calc_Pbars(double mu_r)
+{
+  std::vector<double> Pbar(kmax+1,1.0);
+  if (kmax==0){
+    return Pbar;
+  }
+
+  //Start the Legendre recurrence with the degree zero and one terms
+  double P_previous=1.0;
+  double P_current=mu_r;
+
+  //Advance through the odd orders used to form each Pbar value
+  for (int degree=1; degree<=2*kmax; ++degree){
+    double P_next=boost::math::legendre_next(
+      static_cast<unsigned>(degree),mu_r,P_current,P_previous);
+
+    //At even degree, P_previous and P_next bracket the required odd terms
+    if ((degree%2)==0){
+      int k=degree/2;
+      Pbar[k]=(P_next-P_previous)/(2.0*degree+1.0);
+    }
+
+    //Retain the two preceding values required by the next recurrence step
+    P_previous=P_current;
+    P_current=P_next;
+  }
+
+  return Pbar;
+}
+
+
 /////////////////////////////////////////////////////
 //Function to calculate the moment of inertia of a layer
 //Mbar must be up to date to call this function
@@ -384,6 +417,7 @@ std::vector<double> concentric_layer::calc_N(std::vector< std::vector<double> >&
 {
   std::vector<double> Ni;
   Ni.resize(kmax+1);
+  const std::vector<double> Pbar=calc_Pbars(mu_r);
   double xi2=xi_calc*xi_calc;
 
   ////////////
@@ -395,7 +429,7 @@ std::vector<double> concentric_layer::calc_N(std::vector< std::vector<double> >&
   // for k=1
   Nbar_temp=interpolate_cumulative_integral(
     Nbar_mu[1],Nbar_integrand[1],mu,mu_r_ind,mu_r);
-  Ni[1]=-3.0*(Nbar_temp-calc_Pbar(1,mu_r)*log(xi_calc))/Mbar;
+  Ni[1]=-3.0*(Nbar_temp-Pbar[1]*log(xi_calc))/Mbar;
 
   // for k>1
   double inverse_xi2=1.0/xi2;
@@ -404,7 +438,7 @@ std::vector<double> concentric_layer::calc_N(std::vector< std::vector<double> >&
     Nbar_temp=interpolate_cumulative_integral(
       Nbar_mu[k],Nbar_integrand[k],mu,mu_r_ind,mu_r);
     Ni[k]=(-3.0/(2.0*k-2.0))*(
-      calc_Pbar(k,mu_r)*xi_power-Nbar_temp)/Mbar;
+      Pbar[k]*xi_power-Nbar_temp)/Mbar;
     xi_power*=inverse_xi2;
   }
 
@@ -418,6 +452,7 @@ std::vector<double> concentric_layer::calc_K(std::vector< std::vector<double> >&
 {
   std::vector<double> Ki;
   Ki.resize(kmax+1);
+  const std::vector<double> Pbar=calc_Pbars(mu_r);
   double xi2=xi_calc*xi_calc;
   double xi3=xi_calc*xi2;
 
@@ -433,7 +468,7 @@ std::vector<double> concentric_layer::calc_K(std::vector< std::vector<double> >&
     Kbar_temp=interpolate_cumulative_integral(
       Kbar_mu[k],Kbar_integrand[k],mu,mu_r_ind,mu_r);
     Ki[k]=(-3.0/(2.0*k+3.0))*(
-      Kbar_temp-calc_Pbar(k,mu_r)*xi_power)/Mbar;
+      Kbar_temp-Pbar[k]*xi_power)/Mbar;
     xi_power*=xi2;
   }
   

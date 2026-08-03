@@ -144,6 +144,8 @@ void iterate(planet& p, parameters& params)
 	double xi_update=0.0;
 	double xi_residual=0.0;
 	bool made_xi_update=false;
+	//Records whether X already describes the final value of xi
+	bool final_X_is_current=false;
 	const double U_scale=std::max(std::abs(p.Ulayers[l]),1.0);
 	if (!std::isfinite(U_scale)){
 	  std::ostringstream error;
@@ -168,6 +170,8 @@ void iterate(planet& p, parameters& params)
 	  }
 	  xi_residual=std::abs(X)/U_scale;
 	  if (xi_residual<=params.xi_residual_toll){
+	    //No Newton update was made, so X already describes final xi
+	    final_X_is_current=true;
 	    break;
 	  }
 
@@ -234,15 +238,20 @@ void iterate(planet& p, parameters& params)
 	  ++xi_counter;
 	}
 
-	//Calculate the final residual after the last Newton update
-	X=p.calc_X(xi_new[l][i]*p.layers[l].a, i, l);
-	if (!std::isfinite(X)){
-	  std::ostringstream error;
-	  error << "Shape iteration became non-finite for layer " << l
-		<< " and mu index " << i << " after " << xi_counter
-		<< " steps";
-	  throw iteration_convergence_error(error.str());
+	//A final evaluation is only required when the last Newton update changed xi,
+	//or when xi_nint_max prevented the loop from evaluating the residual
+	if (!final_X_is_current){
+	  X=p.calc_X(xi_new[l][i]*p.layers[l].a, i, l);
+	  if (!std::isfinite(X)){
+	    std::ostringstream error;
+	    error << "Shape iteration became non-finite for layer " << l
+		  << " and mu index " << i << " after " << xi_counter
+		  << " steps";
+	    throw iteration_convergence_error(error.str());
+	  }
 	}
+
+	//Use the current residual for convergence diagnostics in either path
 	xi_residual=std::abs(X)/U_scale;
 	if ((xi_residual>params.xi_residual_toll)&&(params.flag_verbosity>1)){
 	  std::cout << "Shape iteration reached xi_nint_max for layer " << l

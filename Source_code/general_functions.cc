@@ -14,6 +14,66 @@ File containing various functions used in the HERCULES code
 //Added for compilation on oddysey
 #include <cstdlib>
 
+namespace {
+
+//Function to calculate cumulative integrals in one direction
+void integrate_cumulative_direction(
+  const std::vector<double>& integrand, double h, int first, int step,
+  std::vector<double>& cumulative)
+{
+  const int Ndata=static_cast<int>(integrand.size());
+
+  //Set the output size and assign a zero integral at the starting point
+  cumulative.assign(Ndata,0.0);
+  if (Ndata<2){
+    return;
+  }
+
+  //Convert an offset from the starting point into an integrand index
+  const auto point=[first,step](int offset){
+    return first+step*offset;
+  };
+
+  //Read an integrand value in the selected direction
+  const auto value=[&integrand,&point](int offset){
+    return integrand[point(offset)];
+  };
+
+  //Use the same low-order integration rules as integrate()
+  cumulative[point(1)]=0.5*h*(value(0)+value(1));
+
+  if (Ndata>=3){
+    cumulative[point(2)]=h*(value(0)+4.0*value(1)+value(2))/3.0;
+  }
+
+  if (Ndata>=4){
+    cumulative[point(3)]=h*(3.0*value(0)+9.0*value(1)+
+                             9.0*value(2)+3.0*value(3))/8.0;
+  }
+
+  if (Ndata>=5){
+    cumulative[point(4)]=h*(14.0*(value(0)+value(4))+
+                             64.0*(value(1)+value(3))+
+                             24.0*value(2))/45.0;
+  }
+
+  if (Ndata>=6){
+    //Use the extended Simpson expression for the first applicable interval
+    cumulative[point(5)]=h*((3.0/8.0)*(value(0)+value(5))+
+                             (7.0/6.0)*(value(1)+value(4))+
+                             (23.0/24.0)*(value(2)+value(3)));
+  }
+
+  //Advance the extended Simpson integral without resumming earlier points
+  for (int offset=6; offset<Ndata; ++offset){
+    cumulative[point(offset)]=cumulative[point(offset-1)]+h*(
+      (3.0/8.0)*value(offset)+(19.0/24.0)*value(offset-1)-
+      (5.0/24.0)*value(offset-2)+(1.0/24.0)*value(offset-3));
+  }
+}
+
+}
+
 ////////////////////////////////////////////////
 //Function to calculate the integral of a vector with evenly spaced points between two given points
 double integrate(std::vector<double>& integrand, double h, int ind_start, int ind_end)
@@ -63,6 +123,29 @@ result=result/3.0;
       std::exit(2);
 }
 return (result*h);
+}
+
+////////////////////////////////////////////////
+//Function to calculate cumulative integrals from both grid endpoints
+void integrate_cumulative(const std::vector<double>& integrand, double h,
+                          std::vector<double>& integral_from_start,
+                          std::vector<double>& integral_to_end)
+{
+  //An empty integrand has no cumulative-integral values
+  if (integrand.empty()){
+    integral_from_start.clear();
+    integral_to_end.clear();
+    return;
+  }
+
+  //Calculate the integral from the first grid point to every point
+  integrate_cumulative_direction(
+    integrand,h,0,1,integral_from_start);
+
+  //Calculate the integral from every point to the final grid point
+  integrate_cumulative_direction(
+    integrand,h,static_cast<int>(integrand.size())-1,-1,
+    integral_to_end);
 }
 
 ////////////////////////////////////////////////

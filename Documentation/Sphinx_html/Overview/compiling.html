@@ -53,6 +53,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#gnu-compiler">GNU compiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#intel-compilers">Intel compilers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#regression-tests">Regression tests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#local-runtime-profiles">Local runtime profiles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#available-tests">Available tests</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#adding-a-test">Adding a test</a></li>
 </ul>
@@ -214,6 +215,20 @@ The GitHub Actions workflow runs the regression suite with a pinned Linux GCC to
 </pre></div>
 </div>
 <p>This runs the registered calculations with the instrumented executable but does not compare their numerical values, because compiler instrumentation can change floating-point results.</p>
+<section id="local-runtime-profiles">
+<h3>Local runtime profiles<a class="headerlink" href="#local-runtime-profiles" title="Link to this heading"></a></h3>
+<p>For a local function-call profile, build the instrumented executable with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-C<span class="w"> </span>Source_code<span class="w"> </span>profile
+</pre></div>
+</div>
+<p>It writes a function-level report, including call counts and inclusive and exclusive times, to <code class="file docutils literal notranslate"><span class="pre">/tmp/hercules_profile.txt</span></code> by default. To profile the representative M-S thermal-profile calculation without comparing its floating-point output, run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">HERCULES_PROFILE_REPORT</span><span class="o">=</span>/tmp/hercules-ms-profile.txt<span class="w"> </span><span class="se">\\</span>
+python3<span class="w"> </span>Tests/run_regression_tests.py<span class="w"> </span>--executable<span class="w"> </span>/tmp/hercules_profile<span class="w"> </span><span class="se">\\</span>
+<span class="w">    </span>--run-only<span class="w"> </span>single_structure/M-S_thermal_profiles
+</pre></div>
+</div>
+<p>The instrumentation has a measurable runtime cost, so use an ordinary build and the regression runner when comparing wall-clock runtimes. The profile is intended to identify the functions responsible for the work, not to report production performance.</p>
+</section>
 <section id="available-tests">
 <h3>Available tests<a class="headerlink" href="#available-tests" title="Link to this heading"></a></h3>
 <p>The following list is generated from the same case definitions used by the test runner:

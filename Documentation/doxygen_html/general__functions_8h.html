@@ -118,6 +118,8 @@ document.addEventListener('DOMContentLoaded', () => {
 Functions</h2></td></tr>
 <tr class="memitem:a348574ba332d4df5b205585f93692069" id="r_a348574ba332d4df5b205585f93692069"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a348574ba332d4df5b205585f93692069">integrate</a> (std::vector&lt; double &gt; &amp;integrand, double h, int ind_start, int ind_end)</td></tr>
 <tr class="memdesc:a348574ba332d4df5b205585f93692069"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to integrate a vector sampled at evenly spaced points.  <br /></td></tr>
+<tr class="memitem:a99ce6b6e4245cd438c6f4a29a68eaafa" id="r_a99ce6b6e4245cd438c6f4a29a68eaafa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a99ce6b6e4245cd438c6f4a29a68eaafa">integrate_cumulative</a> (const std::vector&lt; double &gt; &amp;integrand, double h, std::vector&lt; double &gt; &amp;integral_from_start, std::vector&lt; double &gt; &amp;integral_to_end)</td></tr>
+<tr class="memdesc:a99ce6b6e4245cd438c6f4a29a68eaafa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate cumulative integrals from both ends of an evenly spaced grid.  <br /></td></tr>
 <tr class="memitem:a751713f9b9f45f5acace93c1b48fb24a" id="r_a751713f9b9f45f5acace93c1b48fb24a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a751713f9b9f45f5acace93c1b48fb24a">interpolate_cumulative_integral</a> (const std::vector&lt; double &gt; &amp;cumulative, const std::vector&lt; double &gt; &amp;integrand, const std::vector&lt; double &gt; &amp;coordinate, int ind, double coordinate_value)</td></tr>
 <tr class="memdesc:a751713f9b9f45f5acace93c1b48fb24a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate a cumulative integral and its sampled derivative.  <br /></td></tr>
 <tr class="memitem:a4b9c81adc13df37fc9bcf7353fae9090" id="r_a4b9c81adc13df37fc9bcf7353fae9090"><td class="memItemLeft">std::vector&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4b9c81adc13df37fc9bcf7353fae9090">interpolate_linear</a> (const std::vector&lt; double &gt; &amp;source_coordinate, const std::vector&lt; double &gt; &amp;source_values, const std::vector&lt; double &gt; &amp;target_coordinate)</td></tr>
@@ -183,6 +185,53 @@ Functions</h2></td></tr>
 *
 * The indices are inclusive and must lie within ``integrand`` with
 * ``ind_end &gt;= ind_start``.
+* </pre> 
+</div>
+</div>
+<a id="a99ce6b6e4245cd438c6f4a29a68eaafa" name="a99ce6b6e4245cd438c6f4a29a68eaafa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99ce6b6e4245cd438c6f4a29a68eaafa">&#9670;&#160;</a></span>integrate_cumulative()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void integrate_cumulative </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>integrand</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>h</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>integral_from_start</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>integral_to_end</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculate cumulative integrals from both ends of an evenly spaced grid. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">integrand</td><td>Vector of sampled integrand values. </td></tr>
+    <tr><td class="paramname">h</td><td>Spacing between adjacent sample points. </td></tr>
+    <tr><td class="paramname">integral_from_start</td><td>Integral from the first point to each point. </td></tr>
+    <tr><td class="paramname">integral_to_end</td><td>Integral from each point to the final point.</td></tr>
+  </table>
+  </dd>
+</dl>
+<pre class="fragment">embed:rst:leading-asterisk 
+* The integration rules match :cpp:func:`integrate`. Calculating both
+* directions allows callers to retain the established total-minus-reverse
+* construction near the first endpoint without repeating the integrations
+* for every grid point.
 * </pre> 
 </div>
 </div>

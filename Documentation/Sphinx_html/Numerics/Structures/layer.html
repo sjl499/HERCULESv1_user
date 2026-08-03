@@ -85,6 +85,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_NbarERNSt6vectorINSt6vectorIdEEEE"><code class="docutils literal notranslate"><span class="pre">precalc_Nbar()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer12precalc_KbarERNSt6vectorINSt6vectorIdEEEE"><code class="docutils literal notranslate"><span class="pre">precalc_Kbar()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer9calc_PbarEid"><code class="docutils literal notranslate"><span class="pre">calc_Pbar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer10calc_PbarsEd"><code class="docutils literal notranslate"><span class="pre">calc_Pbars()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer10calc_VRegIERNSt6vectorINSt6vectorIdEEEEdi"><code class="docutils literal notranslate"><span class="pre">calc_VRegI()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer11calc_VRegIIERNSt6vectorINSt6vectorIdEEEEdi"><code class="docutils literal notranslate"><span class="pre">calc_VRegII()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N16concentric_layer11calc_VRegIVERNSt6vectorINSt6vectorIdEEEEdi"><code class="docutils literal notranslate"><span class="pre">calc_VRegIV()</span></code></a></li>
@@ -255,6 +256,21 @@ share an exterior surface are stored in the same structure.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Pbar for the requested k and mu value. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16concentric_layer10calc_PbarsEd">
+<span id="_CPPv3N16concentric_layer10calc_PbarsEd"></span><span id="_CPPv2N16concentric_layer10calc_PbarsEd"></span><span id="concentric_layer::calc_Pbars__double"></span><span class="target" id="classconcentric__layer_1ad2060aefbb63b604b298d689cbad04e7"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_Pbars</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">mu_r</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16concentric_layer10calc_PbarsEd" title="Link to this definition"></a><br /></dt>
+<dd><p>Function to calculate Pbar for every harmonic order at a given mu value. </p>
+<p>The values are generated from one ascending Legendre-polynomial recurrence, avoiding repeated evaluation of the lower orders for each value of k.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mu_r</strong> – Value of mu at the surface intersection radius. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pbar values from k=0 through kmax. </p>
 </dd>
 </dl>
 </dd></dl>

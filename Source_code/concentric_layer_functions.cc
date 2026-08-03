@@ -44,7 +44,7 @@ void concentric_layer::calc_Mbar(std::vector< std::vector<double> >& Plegendre)
   for (int i=0; i<Nmu; ++i){
     integrand[i]=pow(xi[i],3.0);
   }
-  
+
   Mbar=integrate(integrand, 1.0/(Nmu-1), 0, Nmu-1);
   
 }
@@ -65,7 +65,7 @@ void concentric_layer::precalc_Nbar(std::vector< std::vector<double> >& Plegendr
 {
   // for k=0
   for (int i=0; i<Nmu; ++i){
-    Nbar_integrand[0][i]=pow(xi[i],2.0);
+    Nbar_integrand[0][i]=xi[i]*xi[i];
   }
 
   // for k=1
@@ -74,10 +74,14 @@ void concentric_layer::precalc_Nbar(std::vector< std::vector<double> >& Plegendr
   }
 
   // for k>1
-  for (int k=2; k<(kmax+1); ++k){
-    for (int i=0; i<Nmu; ++i){
-      Nbar_integrand[k][i]=pow(xi[i],(2.0-2.0*k))*Plegendre[k][i];
-  }
+  for (int i=0; i<Nmu; ++i){
+    //Each successive term has two additional inverse powers of xi
+    double inverse_xi2=1.0/(xi[i]*xi[i]);
+    double xi_power=inverse_xi2;
+    for (int k=2; k<(kmax+1); ++k){
+      Nbar_integrand[k][i]=xi_power*Plegendre[k][i];
+      xi_power*=inverse_xi2;
+    }
   }
 
   //Calculate the Nbar_mu values (i.e. the integral to each mu)
@@ -103,13 +107,18 @@ void concentric_layer::precalc_Kbar(std::vector< std::vector<double> >& Plegendr
 {
   // for k=0
   for (int i=0; i<Nmu; ++i){
-    Kbar_integrand[0][i]=pow(xi[i],3.0);
+    double xi2=xi[i]*xi[i];
+    Kbar_integrand[0][i]=xi[i]*xi2;
   }
 
   // for k>1
-  for (int k=1; k<(kmax+1); ++k){
-    for (int i=0; i<Nmu; ++i){
-      Kbar_integrand[k][i]=pow(xi[i],(3.0+2.0*k))*Plegendre[k][i];
+  for (int i=0; i<Nmu; ++i){
+    //Each successive term has two additional powers of xi
+    double xi2=xi[i]*xi[i];
+    double xi_power=xi[i]*xi2*xi2;
+    for (int k=1; k<(kmax+1); ++k){
+      Kbar_integrand[k][i]=xi_power*Plegendre[k][i];
+      xi_power*=xi2;
     }
   }  
 
@@ -156,6 +165,13 @@ void concentric_layer::calc_Js(std::vector< std::vector<double> >& Plegendre)
 {
   std::vector<double> integrand;
   integrand.resize(Nmu);
+  std::vector<double> xi_power;
+  xi_power.resize(Nmu);
+
+  //Initialise the k=0 power, xi cubed
+  for (int i=0; i<Nmu; ++i){
+    xi_power[i]=xi[i]*xi[i]*xi[i];
+  }
 
   //loop over all the 2k values to find the corresponding J's
   for (int k=0; k<Js.size(); ++k)
@@ -163,9 +179,16 @@ void concentric_layer::calc_Js(std::vector< std::vector<double> >& Plegendre)
       //Find the integrand at each mu
       for (int i=0; i<Nmu; ++i)
 	{
-	  integrand[i]=pow(xi[i],(2*k+3.0))*Plegendre[k][i];
+	  integrand[i]=xi_power[i]*Plegendre[k][i];
 	}
       Js[k]=(-3.0/(Mbar*(2*k+3.0)))*integrate(integrand, 1.0/(Nmu-1), 0, Nmu-1);
+
+      //Advance from xi^(2k+3) to xi^(2(k+1)+3)
+      if (k<(static_cast<int>(Js.size())-1)){
+	for (int i=0; i<Nmu; ++i){
+	  xi_power[i]*=xi[i]*xi[i];
+	}
+      }
     }
 
   /*
@@ -188,25 +211,28 @@ void concentric_layer::calc_Js(std::vector< std::vector<double> >& Plegendre)
 double concentric_layer::calc_VRegI(std::vector< std::vector<double> >& Plegendre, double calc_r, int ind_mu)
 {
   double xi_calc=calc_r/a;
+  double xi2=xi_calc*xi_calc;
   double V;
   double N_temp;
   
   //Start from the zeroeth order term
-  N_temp=(3.0/2.0)*(Nbar_mu[0][Nmu-1]-pow(xi_calc,2.0))/Mbar;
+  N_temp=(3.0/2.0)*(Nbar_mu[0][Nmu-1]-xi2)/Mbar;
   V=(N_temp)/a;
 
   //k=1
   N_temp=-3.0*Nbar_mu[1][Nmu-1]/Mbar;
-  V+=-pow(xi_calc,2.0)*(N_temp)*Plegendre[1][ind_mu]/a;
+  V+=-xi2*(N_temp)*Plegendre[1][ind_mu]/a;
   
   //Loop over all other terms
+  double xi_power=xi2*xi2;
   for (int k=2; k<(kmax+1); ++k){
     N_temp=(3.0/(2.0*k-2.0))*Nbar_mu[k][Nmu-1]/Mbar;
-    V+=-pow(xi_calc,2.0*k)*N_temp*Plegendre[k][ind_mu]/a;
+    V+=-xi_power*N_temp*Plegendre[k][ind_mu]/a;
+    xi_power*=xi2;
     }
   V=V*M;
   //Add the internal gravity term
-  V+=(4.0*M_PI/3.0)*rho*pow(calc_r,2.0);
+  V+=(4.0*M_PI/3.0)*rho*calc_r*calc_r;
 
   return V*CONST::G;
 
@@ -217,6 +243,8 @@ double concentric_layer::calc_VRegI(std::vector< std::vector<double> >& Plegendr
 double concentric_layer::calc_VRegII(std::vector< std::vector<double> >& Plegendre, double calc_r, int ind_mu)
 {
   double xi_calc=calc_r/a;
+  double xi2=xi_calc*xi_calc;
+  double inverse_xi2=1.0/xi2;
   double V;
   double mu_r;
   std::vector<double>::iterator mu_r_pos;
@@ -234,8 +262,12 @@ double concentric_layer::calc_VRegII(std::vector< std::vector<double> >& Plegend
   V=1.0-Ki[0]+xi_calc*Ni[0];
 
   //Loop over all the other terms
+  double xi_positive_power=xi_calc*xi2;
+  double xi_negative_power=inverse_xi2;
   for (int k=1; k<(kmax+1); ++k){
-    V+=-(pow(xi_calc, 2*k+1.0)*Ni[k]+pow(xi_calc, -2.0*k)*(Js[k]-Ki[k]))*Plegendre[k][ind_mu];
+    V+=-(xi_positive_power*Ni[k]+xi_negative_power*(Js[k]-Ki[k]))*Plegendre[k][ind_mu];
+    xi_positive_power*=xi2;
+    xi_negative_power*=inverse_xi2;
   }
   
   return V*CONST::G*M/calc_r;
@@ -247,11 +279,14 @@ double concentric_layer::calc_VRegII(std::vector< std::vector<double> >& Plegend
 double concentric_layer::calc_VRegIV(std::vector< std::vector<double> >& Plegendre, double calc_r, int ind_mu)
 {
   double xi_calc=calc_r/a;
+  double inverse_xi2=1.0/(xi_calc*xi_calc);
   double V=1.0;
 
   //Loop over each terms
+  double xi_power=inverse_xi2;
   for (int k=1; k<(kmax+1); ++k){
-    V+=-pow(xi_calc, -2.0*k)*Js[k]*Plegendre[k][ind_mu];
+    V+=-xi_power*Js[k]*Plegendre[k][ind_mu];
+    xi_power*=inverse_xi2;
   }
 
   return V*CONST::G*M/calc_r;
@@ -349,12 +384,13 @@ std::vector<double> concentric_layer::calc_N(std::vector< std::vector<double> >&
 {
   std::vector<double> Ni;
   Ni.resize(kmax+1);
+  double xi2=xi_calc*xi_calc;
 
   ////////////
   // for k=0
   double Nbar_temp=interpolate_cumulative_integral(
     Nbar_mu[0],Nbar_integrand[0],mu,mu_r_ind,mu_r);
-  Ni[0]=1.5*(Nbar_temp-mu_r*pow(xi_calc,2.0))/Mbar;
+  Ni[0]=1.5*(Nbar_temp-mu_r*xi2)/Mbar;
 
   // for k=1
   Nbar_temp=interpolate_cumulative_integral(
@@ -362,11 +398,14 @@ std::vector<double> concentric_layer::calc_N(std::vector< std::vector<double> >&
   Ni[1]=-3.0*(Nbar_temp-calc_Pbar(1,mu_r)*log(xi_calc))/Mbar;
 
   // for k>1
+  double inverse_xi2=1.0/xi2;
+  double xi_power=inverse_xi2;
   for (int k=2; k<(kmax+1); ++k){
     Nbar_temp=interpolate_cumulative_integral(
       Nbar_mu[k],Nbar_integrand[k],mu,mu_r_ind,mu_r);
     Ni[k]=(-3.0/(2.0*k-2.0))*(
-      calc_Pbar(k,mu_r)*pow(xi_calc,2.0-2.0*k)-Nbar_temp)/Mbar;
+      calc_Pbar(k,mu_r)*xi_power-Nbar_temp)/Mbar;
+    xi_power*=inverse_xi2;
   }
 
   return Ni;
@@ -379,19 +418,23 @@ std::vector<double> concentric_layer::calc_K(std::vector< std::vector<double> >&
 {
   std::vector<double> Ki;
   Ki.resize(kmax+1);
+  double xi2=xi_calc*xi_calc;
+  double xi3=xi_calc*xi2;
 
   ////////////
   // for k=0
   double Kbar_temp=interpolate_cumulative_integral(
     Kbar_mu[0],Kbar_integrand[0],mu,mu_r_ind,mu_r);
-  Ki[0]=(Kbar_temp-mu_r*pow(xi_calc,3.0))/Mbar;
+  Ki[0]=(Kbar_temp-mu_r*xi3)/Mbar;
 
   // for k>0
+  double xi_power=xi3*xi2;
   for (int k=1; k<(kmax+1); ++k){
     Kbar_temp=interpolate_cumulative_integral(
       Kbar_mu[k],Kbar_integrand[k],mu,mu_r_ind,mu_r);
     Ki[k]=(-3.0/(2.0*k+3.0))*(
-      Kbar_temp-calc_Pbar(k,mu_r)*pow(xi_calc,2*k+3.0))/Mbar;
+      Kbar_temp-calc_Pbar(k,mu_r)*xi_power)/Mbar;
+    xi_power*=xi2;
   }
   
 

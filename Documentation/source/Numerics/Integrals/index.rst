@@ -14,6 +14,8 @@ To minimize the computational intensity, HERCULES precomputes the integrals with
 
 For the :math:`\bar{N}` and :math:`\bar{K}` arrays, HERCULES forms these partial integrals with one forward pass from :math:`\mu=0` and one reverse pass from :math:`\mu=1`. The lower half of each array is still constructed as the full integral minus the reverse partial integral, while the upper half uses the forward partial integral. This retains the established endpoint treatment while avoiding repeated integrations for every :math:`\mu` point. It does not precompute the full :math:`\mu_r`-dependent potential integrals; the cubic-Hermite interpolation remains unchanged.
 
+Within the repeated harmonic sums, powers of the dimensionless radius are formed by successively multiplying by :math:`\xi^2` (or its reciprocal) rather than repeatedly evaluating a general power function. This is an implementation optimization only: it evaluates the same terms in the :math:`\bar{N}`, :math:`\bar{K}`, potential, and gravitational-moment expressions.
+
 On each page below, we show how each of the Equations :eq:`HUG-eqn-Ni0`-:eq:`HUG-eqn-Mi` can be recast in terms of pre-computable integrals.
 Note that the :math:`J_{i,2k}`, :math:`M_i` and some other integrals are fully pre-computable. 
 
